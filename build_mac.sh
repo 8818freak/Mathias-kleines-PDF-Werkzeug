@@ -95,7 +95,14 @@ info_plist = """    info_plist={
 marker = "bundle_identifier='de.telefonanleitungen.pdfkrams',"
 if marker not in inhalt:
     raise SystemExit(f"Erwartete Zeile nicht gefunden in {pfad} -- PyInstaller-Spec-Format geaendert?")
-inhalt = inhalt.replace(marker, marker + "\n" + info_plist)
+# DE: Versionsnummer aus pdfkrams/info.py ins Bundle (Finder "Informationen"),
+#     sonst stand dort 0.0.0.
+# EN: Version number from pdfkrams/info.py into the bundle (Finder "Get
+#     Info"), otherwise it showed 0.0.0.
+import re
+with open("pdfkrams/info.py", encoding="utf-8") as f:
+    version = re.search(r'^VERSION\s*=\s*"([^"]+)"', f.read(), re.M).group(1)
+inhalt = inhalt.replace(marker, marker + f"\n    version='{version}',\n" + info_plist)
 
 with open(pfad, "w", encoding="utf-8") as f:
     f.write(inhalt)
