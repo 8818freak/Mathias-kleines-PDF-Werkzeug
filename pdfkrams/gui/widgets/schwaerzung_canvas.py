@@ -302,8 +302,16 @@ class SchwaerzungsCanvas(QWidget):
         x0, y0, x1, y1 = self._ziehstart_rechteck
 
         if self._ziehen == "neu":
-            neues = (min(self._ziehstart_bild.x(), pos_anteil.x()), min(self._ziehstart_bild.y(), pos_anteil.y()),
-                    max(self._ziehstart_bild.x(), pos_anteil.x()), max(self._ziehstart_bild.y(), pos_anteil.y()))
+            # DE: Auf die Seite (0..1) begrenzen -- frueher konnte ein ueber
+            #     den Seitenrand hinaus gezogenes Rechteck negative bzw. >1
+            #     Anteile bekommen.
+            # EN: Clamp to the page (0..1) -- a rectangle dragged past the
+            #     page edge used to get negative resp. >1 fractions.
+            px = max(0.0, min(1.0, pos_anteil.x()))
+            py = max(0.0, min(1.0, pos_anteil.y()))
+            sx = max(0.0, min(1.0, self._ziehstart_bild.x()))
+            sy = max(0.0, min(1.0, self._ziehstart_bild.y()))
+            neues = (min(sx, px), min(sy, py), max(sx, px), max(sy, py))
         elif self._ziehen == "verschieben":
             dx = pos_anteil.x() - self._ziehstart_bild.x()
             dy = pos_anteil.y() - self._ziehstart_bild.y()
@@ -338,5 +346,10 @@ class SchwaerzungsCanvas(QWidget):
                 del self._rechtecke[self._ausgewaehlt]
                 self._ausgewaehlt = None
                 self.update()
+                # DE: Auch dem Werkzeug melden -- sonst bliebe ein waehrend
+                #     des Ziehens schon gemeldetes Mini-Rechteck in der Seite.
+                # EN: Report to the tool as well -- otherwise a tiny
+                #     rectangle already reported during the drag would stay.
+                self.schwaerzungenGeaendert.emit()
         self._ziehen = None
         self._ziehstart_rechteck = None

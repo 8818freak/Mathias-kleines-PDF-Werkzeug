@@ -28,7 +28,8 @@ from typing import Callable
 import pymupdf as fitz  # PyMuPDF (neuer Modulname / new module name)
 from PIL import Image
 
-from ..info import pdf_metadaten
+from ..info import pdf_metadaten, pdf_metadaten_ergaenzen
+from .dokumenteigenschaften import eigenschaften_mit_metadaten
 from .document import WorkingPage
 from .lesezeichen import toc_erzeugen
 from .rotate import ist_rechter_winkel, normalisiert, rotiertes_bild
@@ -188,7 +189,8 @@ def codec_analyse(seiten: list[WorkingPage]) -> tuple[int, int]:
 def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet: int = 75,
                            max_dpi: float | None = 200.0,
                            fortschritt: Callable[[int, int], None] | None = None,
-                           dokument_metadaten: dict[str, str] | None = None) -> tuple[int, int]:
+                           dokument_metadaten: dict[str, str] | None = None,
+                           eigenschaften=None) -> tuple[int, int]:
     """
     DE: Seiten wie combine.export_pdf zusammensetzen, dabei aber jede
         Seite als JPEG mit `jpeg_qualitaet` (1-95) kodieren und optional
@@ -259,6 +261,8 @@ def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet
                     anzahl_seiten += 1
                     if wp.lesezeichen_titel:
                         toc_rohdaten.append((wp.lesezeichen_ebene, wp.lesezeichen_titel, erste_ausgabeseite + 1))
+                    for _ebene, _titel in wp.weitere_lesezeichen:
+                        toc_rohdaten.append((_ebene, _titel, erste_ausgabeseite + 1))
                     if wp.beschriftung_stil is not None:
                         beschriftungs_eintraege.append({
                             "startpage": erste_ausgabeseite, "prefix": wp.beschriftung_praefix,
@@ -290,6 +294,8 @@ def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet
 
             if wp.lesezeichen_titel:
                 toc_rohdaten.append((wp.lesezeichen_ebene, wp.lesezeichen_titel, erste_ausgabeseite + 1))
+            for _ebene, _titel in wp.weitere_lesezeichen:
+                toc_rohdaten.append((_ebene, _titel, erste_ausgabeseite + 1))
 
             if wp.beschriftung_stil is not None:
                 beschriftungs_eintraege.append({
@@ -314,6 +320,12 @@ def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet
         ausgabe.close()
         for doc in offene_pdfs.values():
             doc.close()
+    if eigenschaften is not None:
+        # DE: Dokumenteigenschaften (Ansicht, Sprache, XMP, ...) anwenden.
+        # EN: Apply document properties (view, language, XMP, ...).
+        from ..info import pdf_metadaten_eintrag
+        from .dokumenteigenschaften import anwenden
+        anwenden(ziel, eigenschaften_mit_metadaten(eigenschaften, dokument_metadaten), pdf_metadaten_eintrag())
 
     return anzahl_seiten, ziel.stat().st_size
 
@@ -351,7 +363,7 @@ def strukturell_komprimieren(quelle: Path, ziel: Path) -> tuple[int, int]:
     in_place = quelle == ziel
     schreibziel = ziel.with_name(f".{ziel.name}.tmp") if in_place else ziel
     with fitz.open(quelle) as pdf:
-        pdf.set_metadata(pdf_metadaten())
+        pdf.set_metadata(pdf_metadaten_ergaenzen(pdf.metadata))
         # DE: use_objstms=1 haelt die kompakte Objekt-Stream-Struktur bei --
         #     ohne dieses Flag schreibt PyMuPDF bei vielseitigen PDFs die
         #     Objekte in einem weniger kompakten Format neu, was die

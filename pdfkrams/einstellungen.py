@@ -225,6 +225,18 @@ class _Einstellungen(QObject):
     def splitter_groessen_setzen(self, groessen: list[int]) -> None:
         self._settings.setValue("splitterGroessen", groessen)
 
+    def betrachter_geometrie(self):
+        """DE: Gemerkte Fenstergeometrie des eigenen Betrachterfensters
+            (QByteArray aus saveGeometry) oder None -- damit es auf dem
+            zweiten Monitor wieder an derselben Stelle aufgeht.
+        EN: Remembered window geometry of the separate viewer window
+            (QByteArray from saveGeometry) or None -- so it reopens at
+            the same spot on the second monitor."""
+        return self._settings.value("betrachterGeometrie", None)
+
+    def betrachter_geometrie_setzen(self, geometrie) -> None:
+        self._settings.setValue("betrachterGeometrie", geometrie)
+
     def werkzeugliste_sichtbar(self) -> bool:
         """DE: Ob die linke Werkzeugliste eingeblendet ist (F4 bzw.
             Ansicht-Menue) -- ueber Programmstarts hinweg gemerkt.

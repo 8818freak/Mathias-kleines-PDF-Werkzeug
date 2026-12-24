@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 )
 
 from pdfkrams.core.combine import export_pdf
+from pdfkrams.core.dokumenteigenschaften import lesen as dokumenteigenschaften_lesen
 from pdfkrams.core.document import datei_aufschluesseln
 from pdfkrams.core.update_check import neueste_version_pruefen
 from pdfkrams.einstellungen import einstellungen
@@ -56,6 +57,7 @@ from pdfkrams.gui.tools.combine_tool import CombineToolWidget
 from pdfkrams.gui.tools.heftseiten_tool import HeftseitenToolWidget
 from pdfkrams.gui.tools.leerseiten_tool import LeerseitenToolWidget
 from pdfkrams.gui.tools.lesezeichen_tool import LesezeichenToolWidget
+from pdfkrams.gui.tools.eigenschaften_tool import EigenschaftenToolWidget
 from pdfkrams.gui.tools.metadaten_tool import MetadatenToolWidget
 from pdfkrams.gui.tools.nummerieren_tool import NummerierenToolWidget
 from pdfkrams.gui.tools.passwortschutz_tool import PasswortschutzToolWidget
@@ -69,6 +71,7 @@ from pdfkrams.gui.tools.split_tool import SplitToolWidget
 from pdfkrams.gui.tools.verkleinern_tool import VerkleinernToolWidget
 from pdfkrams.gui.tools.zuschneiden_tool import ZuschneidenToolWidget
 from pdfkrams.gui.tools.zusammenfuegen_tool import ZusammenfuegenToolWidget
+from pdfkrams.gui.widgets.betrachter import BetrachterFenster, BetrachterToolWidget
 from pdfkrams.gui.widgets.datei_dialoge import speichern_dialog
 from pdfkrams.gui.widgets.file_tool_base import DateiListenPanel
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
@@ -93,6 +96,11 @@ _LOGO_PFAD = Path(__file__).parent.parent / "logo" / "telefonanleitungen.png"
 #     None = not implemented yet, shown as a placeholder.
 #     Every class must accept (liste: PageListWidget, parent=None).
 _WERKZEUGE: list[tuple[str, type[QWidget] | None]] = [
+    # DE: Betrachter bewusst ZUERST -- normales Ansehen ist der haeufigste
+    #     Einstieg; zusaetzlich als eigenes Fenster (Ansicht-Menue).
+    # EN: Viewer deliberately FIRST -- plain viewing is the most common
+    #     entry point; also available as a separate window (View menu).
+    ("PDF-Betrachter", BetrachterToolWidget),
     ("PDF erstellen", CombineToolWidget),
     ("Seiten drehen", RotateToolWidget),
     ("Seiten zerteilen", SplitToolWidget),
@@ -111,6 +119,7 @@ _WERKZEUGE: list[tuple[str, type[QWidget] | None]] = [
     ("PDF reparieren & entsperren", ReparaturToolWidget),
     ("Passwortschutz", PasswortschutzToolWidget),
     ("Metadaten bearbeiten", MetadatenToolWidget),
+    ("Dokumenteigenschaften", EigenschaftenToolWidget),
 ]
 
 
@@ -161,6 +170,7 @@ class MainWindow(QMainWindow):
 
         self._letzter_pdf_pfad: Path | None = None
         self._hilfe_fenster: HilfeFenster | None = None
+        self._betrachter_fenster: BetrachterFenster | None = None
         # DE: Ob es seit dem letzten erfolgreichen Speichern (bzw. seit dem
         #     Start/letzten "Datei schliessen") Aenderungen an der Liste
         #     gab -- fuer die Rueckfrage bei "Datei schliessen" und beim
@@ -178,6 +188,8 @@ class MainWindow(QMainWindow):
         self._dateiliste_panel.einzelneDateiGeoeffnet.connect(self._dokument_geoeffnet)
         self._dateiliste_panel.andereDateienHinzugefuegt.connect(self._speicherziel_verwerfen)
         self._liste.geaendert.connect(self._als_ungespeichert_markieren)
+        self._liste.seiteGeaendert.connect(lambda _item: self._als_ungespeichert_markieren())
+        self._liste.eigenschaftenGeaendert.connect(self._als_ungespeichert_markieren)
         self._liste.alsExportiertMarkiert.connect(self._exportziel_uebernehmen)
 
         self._seitenleiste = QListWidget()
@@ -273,6 +285,14 @@ class MainWindow(QMainWindow):
             lambda: self._action_schliessen.setEnabled(self._liste.count() > 0)
         )
         datei_menu.addAction(self._action_schliessen)
+
+        datei_menu.addSeparator()
+
+        action_eigenschaften = QAction(self.tr("Dokumenteigenschaften …"), self)
+        # DE: Befehl-D wie in Acrobat. / EN: Cmd-D as in Acrobat.
+        action_eigenschaften.setShortcut(QKeySequence("Ctrl+D"))
+        action_eigenschaften.triggered.connect(lambda: self.werkzeug_anzeigen("Dokumenteigenschaften"))
+        datei_menu.addAction(action_eigenschaften)
 
         datei_menu.addSeparator()
 
@@ -458,6 +478,11 @@ class MainWindow(QMainWindow):
         self._action_werkzeugliste.setShortcut(QKeySequence("Ctrl+Alt+L"))
         self._action_werkzeugliste.toggled.connect(self._werkzeugliste_umschalten)
         ansicht_menu.addAction(self._action_werkzeugliste)
+
+        action_betrachter_fenster = QAction(self.tr("PDF-Betrachter in eigenem Fenster"), self)
+        action_betrachter_fenster.setShortcut(QKeySequence("Ctrl+Alt+B"))
+        action_betrachter_fenster.triggered.connect(self.betrachter_fenster_oeffnen)
+        ansicht_menu.addAction(action_betrachter_fenster)
 
         werkzeuge_menu = menu.addMenu(self.tr("Werkzeuge"))
         werkzeuge_gruppe = QActionGroup(self)
@@ -674,6 +699,27 @@ class MainWindow(QMainWindow):
         for aktion in self._werkzeug_aktionen:
             self._bearbeiten_menu.insertAction(self._werkzeug_menu_trenner, aktion)
 
+    def werkzeug_anzeigen(self, name: str) -> None:
+        """DE: Zu einem Werkzeug wechseln (unuebersetzter Name aus
+            _WERKZEUGE) -- z. B. aus dem Eigenschaften-Werkzeug heraus.
+        EN: Switch to a tool (untranslated name from _WERKZEUGE) -- e.g.
+            from within the properties tool."""
+        for i, (werkzeugname, _klasse) in enumerate(_WERKZEUGE):
+            if werkzeugname == name:
+                self._seitenleiste.setCurrentRow(i)
+                return
+
+    def betrachter_fenster_oeffnen(self) -> None:
+        """DE: Eigenes Betrachterfenster zeigen (wiederverwendet, wie das
+            Hilfefenster -- Referenz auf self, sonst raeumt Python es weg).
+        EN: Show the separate viewer window (reused, like the help window
+            -- reference on self, otherwise Python garbage-collects it)."""
+        if self._betrachter_fenster is None:
+            self._betrachter_fenster = BetrachterFenster(self._liste)
+        self._betrachter_fenster.show()
+        self._betrachter_fenster.raise_()
+        self._betrachter_fenster.activateWindow()
+
     def _einstellungen_anzeigen(self) -> None:
         EinstellungenDialog(self).exec()
 
@@ -779,6 +825,15 @@ class MainWindow(QMainWindow):
             Einzeldatei noch nicht als "ungespeichert" -- ihr Inhalt
             entspricht ja exakt dem, was schon auf der Platte liegt."""
         self._letzter_pdf_pfad = pfad
+        # DE: Dokumenteigenschaften (Titel, Ansicht beim Oeffnen, eigene
+        #     Felder, ...) der Datei uebernehmen -- sonst ueberschrieb
+        #     "Speichern" sie mit leeren Werten.
+        # EN: Take over the file's document properties (title, initial
+        #     view, custom fields, ...) -- otherwise "Save" overwrote them
+        #     with empty values.
+        eig, info = dokumenteigenschaften_lesen(pfad)
+        self._liste.dokument_eigenschaften = eig
+        self._liste.dokument_info = info
         self._ungespeicherte_aenderungen = False
 
     def _exportziel_uebernehmen(self, pfad: Path) -> None:
@@ -841,6 +896,13 @@ class MainWindow(QMainWindow):
         ):
             event.ignore()
             return
+        # DE: Eigenstaendige Fenster mit schliessen, sonst liefe die App
+        #     nach dem Schliessen des Hauptfensters unsichtbar weiter.
+        # EN: Close standalone windows too, otherwise the app would keep
+        #     running invisibly after closing the main window.
+        for fenster in (self._betrachter_fenster, self._hilfe_fenster):
+            if fenster is not None:
+                fenster.close()
         event.accept()
 
     def _speichern(self) -> None:
@@ -865,7 +927,8 @@ class MainWindow(QMainWindow):
         anzeige = Fortschrittsanzeige(self, self.tr("PDF wird erstellt …"), len(seiten))
         try:
             export_pdf(seiten, ziel, fortschritt=anzeige.callback,
-                      dokument_metadaten=self._liste.pdf_metadaten_felder())
+                      dokument_metadaten=self._liste.pdf_metadaten_felder(),
+                      eigenschaften=self._liste.dokument_eigenschaften)
         except Abgebrochen:
             return
         except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
@@ -873,6 +936,19 @@ class MainWindow(QMainWindow):
             return
         finally:
             anzeige.schliessen()
+
+        # DE: Nur-lesbare Angaben (Groesse, Version, ...) und ein beim
+        #     ersten Speichern neu vergebenes Erstelldatum aus der frisch
+        #     geschriebenen Datei uebernehmen, damit spaeteres Speichern
+        #     das Erstelldatum nicht jedes Mal neu setzt.
+        # EN: Take over read-only facts (size, version, ...) and a
+        #     creation date newly assigned on first save from the freshly
+        #     written file, so later saves don't reset the creation date
+        #     every time.
+        neu_eig, neu_info = dokumenteigenschaften_lesen(ziel)
+        self._liste.dokument_info = neu_info
+        if self._liste.dokument_eigenschaften.erstellt is None:
+            self._liste.dokument_eigenschaften.erstellt = neu_eig.erstellt
 
         # DE: "Speichern" ueberschreibt haeufig direkt die Datei, aus der
         #     die Seiten selbst stammen (z. B. bei einer frisch geoeffneten

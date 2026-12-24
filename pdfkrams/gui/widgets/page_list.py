@@ -42,6 +42,8 @@ from PySide6.QtWidgets import (
     QApplication, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate, QStyleOptionViewItem,
 )
 
+from pdfkrams.core.dokumenteigenschaften import Dokumenteigenschaften, DokumentInfo, info_felder
+from pdfkrams.core.pdf_struktur import struktur_uebernehmen
 from pdfkrams.core.document import PageSource, WorkingPage, render_rgb
 from pdfkrams.core.metadaten import dateiname_vorschlagen, leere_rohdaten, pdf_felder
 from pdfkrams.einstellungen import einstellungen
@@ -108,9 +110,31 @@ def vorschau_pixmap(wp: WorkingPage, max_dim: int) -> QPixmap:
         the list thumbnails and for the large preview of other tools (e.g.
         Split Pages).
     """
-    pixmap = basis_pixmap(wp.source, max_dim)
+    return vorschau_aus_basis(basis_pixmap(wp.source, max_dim), wp)
+
+
+def vorschau_aus_basis(pixmap: QPixmap, wp: WorkingPage) -> QPixmap:
+    """DE: Drehung/Spiegelung/Schwaerzungen von `wp` auf ein bereits
+        gerendertes Basisbild anwenden -- getrennt von vorschau_pixmap(),
+        damit der PDF-Betrachter in eigener (hoeherer) Aufloesung und mit
+        eigenem kleinen Cache rendern kann, ohne den grossen Miniatur-
+        Cache mit riesigen Bildern zu fuellen.
+    EN: Apply `wp`'s rotation/mirroring/redactions onto an already
+        rendered base image -- separate from vorschau_pixmap() so the PDF
+        viewer can render at its own (higher) resolution with its own
+        small cache, without filling the big thumbnail cache with huge
+        images."""
     if wp.rotation == 0.0 and not wp.spiegel_h and not wp.spiegel_v:
-        return pixmap
+        # DE: Auch ungedrehte Seiten brauchen die Schwaerzungen in der
+        #     Vorschau -- frueher kehrte dieser Zweig vorher zurueck, so
+        #     dass Miniaturen und Betrachter bei ungedrehten Seiten (der
+        #     Normalfall!) gar keine Schwaerzung zeigten und es aussah,
+        #     als funktioniere das Schwaerzen nicht.
+        # EN: Unrotated pages need the redactions in the preview too --
+        #     this branch used to return early, so thumbnails and the
+        #     viewer showed no redaction at all for unrotated pages (the
+        #     normal case!), making it look as if redaction didn't work.
+        return _schwaerzungen_zeichnen(pixmap, wp.schwaerzungen)
     transform = QTransform()
     # DE: Reihenfolge passt zu core.rotate.bild_transformieren: erst spiegeln, dann drehen.
     # EN: Order matches core.rotate.bild_transformieren: mirror first, then rotate.
@@ -314,6 +338,25 @@ class PageListWidget(QListWidget):
     #     as PDF" button, and Cmd+S asked for a save location again
     #     instead of writing into the freshly exported file.
     alsExportiertMarkiert = Signal(Path)
+    # DE: Wird gesendet, wenn eine EINZELNE Seite inhaltlich veraendert
+    #     wurde (Drehung, Schwaerzung, Teilung, Lesezeichen, ...), siehe
+    #     item_aktualisieren(). Traegt das QListWidgetItem. Das
+    #     Hauptfenster markiert damit "ungespeichert" (fehlte frueher --
+    #     Schwaerzen/Drehen loeste keine Rueckfrage beim Schliessen aus),
+    #     der PDF-Betrachter zeichnet damit live neu.
+    # EN: Emitted when a SINGLE page's content was changed (rotation,
+    #     redaction, split, bookmark, ...), see item_aktualisieren().
+    #     Carries the QListWidgetItem. The main window uses it to mark
+    #     "unsaved" (was missing -- redacting/rotating didn't trigger the
+    #     prompt on close), the PDF viewer uses it to redraw live.
+    seiteGeaendert = Signal(object)
+    # DE: Dokumentweite Eigenschaften (Werkzeug "Dokumenteigenschaften")
+    #     wurden geaendert -- nur fuer "ungespeichert", loest bewusst
+    #     KEINEN Neuaufbau von Vorschauen aus (anders als `geaendert`).
+    # EN: Document-wide properties ("Document properties" tool) changed
+    #     -- only for "unsaved", deliberately triggers NO preview rebuild
+    #     (unlike `geaendert`).
+    eigenschaftenGeaendert = Signal()
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -397,6 +440,26 @@ class PageListWidget(QListWidget):
         #     gui/tools/metadaten_tool.py). Deliberately not covered by
         #     undo/redo, same as Preferences.
         self.dokument_metadaten: dict[str, str] = leere_rohdaten()
+        # DE: Dokumenteigenschaften wie Acrobats Befehl-D (siehe
+        #     core/dokumenteigenschaften.py, Werkzeug "Dokument-
+        #     eigenschaften"). Beim Oeffnen EINER PDF aus dieser gelesen,
+        #     damit "Speichern" Titel, Ansicht beim Oeffnen, eigene Felder
+        #     usw. nicht verliert. `dokument_info` = nur-lesbare Angaben
+        #     der Quelldatei (oder None).
+        # EN: Document properties like Acrobat's Cmd-D (see
+        #     core/dokumenteigenschaften.py, "Document properties" tool).
+        #     Read from the file when opening ONE PDF, so "Save" doesn't
+        #     lose title, initial view, custom fields etc. `dokument_info`
+        #     = read-only facts of the source file (or None).
+        self.dokument_eigenschaften = Dokumenteigenschaften()
+        self.dokument_info: DokumentInfo | None = None
+
+    def geaendert_ohne_neuaufbau(self) -> None:
+        """DE: Meldet eine Aenderung der Dokumenteigenschaften, siehe
+            eigenschaftenGeaendert.
+        EN: Reports a change of the document properties, see
+            eigenschaftenGeaendert."""
+        self.eigenschaftenGeaendert.emit()
 
     def _releasedatum_formatiert(self) -> str:
         wert = self.dokument_metadaten["releasedatum"]
@@ -409,7 +472,17 @@ class PageListWidget(QListWidget):
         EN: Merges the document-wide raw metadata fields (title, author,
             provider, ...) into the four standard PDF fields -- see
             core/metadaten.py's pdf_felder()."""
-        return pdf_felder(self.dokument_metadaten, self._releasedatum_formatiert())
+        # DE: Grundlage: die Dokumenteigenschaften (aus der Datei bzw. im
+        #     Werkzeug "Dokumenteigenschaften" bearbeitet); was dort leer
+        #     ist, fuellt das zusammengesetzte Ergebnis von "Metadaten
+        #     bearbeiten" (z. B. der voreingestellte Anbieter als Autor).
+        # EN: Basis: the document properties (from the file resp. edited
+        #     in the "Document properties" tool); whatever is empty there
+        #     gets filled from the composed result of "Edit metadata"
+        #     (e.g. the preset provider as author).
+        ergebnis = pdf_felder(self.dokument_metadaten, self._releasedatum_formatiert())
+        ergebnis.update(info_felder(self.dokument_eigenschaften))
+        return ergebnis
 
     def dateiname_vorschlag(self) -> str:
         """DE: Dateinamensvorschlag aus den Metadaten-Rohfeldern -- siehe
@@ -508,6 +581,11 @@ class PageListWidget(QListWidget):
     @staticmethod
     def _erzeuge_item(source: PageSource) -> QListWidgetItem:
         wp = WorkingPage(source=source)
+        # DE: Vorhandene Lesezeichen/Seitenbeschriftungen der Quell-PDF
+        #     uebernehmen, sonst gingen sie beim Speichern verloren.
+        # EN: Take over existing bookmarks/page labels of the source PDF,
+        #     otherwise they'd be lost on saving.
+        struktur_uebernehmen(wp)
         item = QListWidgetItem(QIcon(_thumbnail(wp)), _text(wp))
         item.setData(Qt.ItemDataRole.UserRole, wp)
         # DE: Frisch erzeugte Eintraege haben standardmaessig zwar
@@ -663,6 +741,7 @@ class PageListWidget(QListWidget):
         wp = item.data(Qt.ItemDataRole.UserRole)
         item.setIcon(QIcon(_thumbnail(wp)))
         item.setText(_text(wp))
+        self.seiteGeaendert.emit(item)
 
     def aktuelle_seite(self) -> WorkingPage | None:
         """DE: WorkingPage des fokussierten Eintrags liefern, falls vorhanden.
@@ -707,6 +786,8 @@ class PageListWidget(QListWidget):
         self._rueckgaengig_verlauf.clear()
         self._wiederholen_verlauf.clear()
         self.dokument_metadaten = leere_rohdaten()
+        self.dokument_eigenschaften = Dokumenteigenschaften()
+        self.dokument_info = None
         self.geaendert.emit()
         self.verlaufGeaendert.emit()
 

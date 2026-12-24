@@ -45,7 +45,7 @@ from pathlib import Path
 import pikepdf
 import pymupdf as fitz
 
-from ..info import pdf_metadaten
+from ..info import pdf_metadaten, pdf_metadaten_ergaenzen
 
 
 class ReparaturFehlgeschlagen(Exception):
@@ -82,7 +82,7 @@ def pdf_reparieren(quelle: Path, ziel: Path) -> int:
     except Exception as pikepdf_fehler:  # noqa: BLE001 -- bewusst breit, zweiter Versuch folgt
         try:
             with fitz.open(quelle) as pdf:
-                pdf.set_metadata(pdf_metadaten())
+                pdf.set_metadata(pdf_metadaten_ergaenzen(pdf.metadata))
                 pdf.save(ziel, garbage=4, deflate=True)
                 return pdf.page_count
         except Exception as fitz_fehler:  # noqa: BLE001 -- beide Versuche gescheitert

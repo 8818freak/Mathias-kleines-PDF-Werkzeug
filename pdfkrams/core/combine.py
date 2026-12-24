@@ -31,11 +31,12 @@ from typing import Callable
 import pymupdf as fitz  # PyMuPDF (neuer Modulname / new module name)
 from PIL import Image
 
-from ..info import pdf_metadaten
+from ..info import pdf_metadaten, pdf_metadaten_eintrag
+from .dokumenteigenschaften import anwenden, eigenschaften_mit_metadaten
 from .document import WorkingPage, seitengroesse_pt
 from .lesezeichen import toc_erzeugen
 from .rotate import ist_rechter_winkel, normalisiert, rotiertes_bild
-from .schwaerzung import schwaerzungen_anwenden
+from .schwaerzung import pdf_seite_schwaerzen, schwaerzungen_anwenden
 from .split import teile_bild
 
 
@@ -52,7 +53,8 @@ def _bild_einfuegen(ausgabe: fitz.Document, bild: Image.Image, dpi: float) -> No
 
 def export_pdf(seiten: list[WorkingPage], ziel: Path,
                fortschritt: Callable[[int, int], None] | None = None,
-               dokument_metadaten: dict[str, str] | None = None) -> None:
+               dokument_metadaten: dict[str, str] | None = None,
+               eigenschaften=None) -> None:
     """
     DE: Seiten in der gegebenen Reihenfolge (mit ihren jeweiligen
         Drehungen/Spiegelungen/Teilungen) zu einer PDF-Datei zusammenfuegen
@@ -108,15 +110,20 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
                 for teilbild in teile_bild(bild, wp.split):
                     _bild_einfuegen(ausgabe, teilbild, dpi)
 
-            elif (not wp.schwaerzungen and source.kind == "pdf"
+            elif (source.kind == "pdf"
                   and not wp.spiegel_h and not wp.spiegel_v and ist_rechter_winkel(grad)):
-                # DE: Nur OHNE Schwaerzungen als Vektorseite uebernehmbar --
-                #     sonst bliebe der Original-Text/-Vektorinhalt unter der
-                #     schwarzen Flaeche bestehen (siehe core/schwaerzung.py).
-                # EN: Only takeable as a vector page WITHOUT redactions --
-                #     otherwise the original text/vector content would
-                #     remain intact underneath the black shape (see
-                #     core/schwaerzung.py).
+                # DE: Als Vektorseite uebernehmen. Schwaerzungen werden hier
+                #     seit 1.15 als ECHTE PDF-Schwaerzung angewendet (Text/
+                #     Bildpixel darunter geloescht, siehe core/schwaerzung.py
+                #     pdf_seite_schwaerzen) -- der Rest der Seite bleibt
+                #     Vektor/Text. Laesst sich etwas nicht sicher entfernen,
+                #     wird die Seite unten doch gerastert.
+                # EN: Take over as a vector page. Since 1.15, redactions are
+                #     applied here as TRUE PDF redaction (text/image pixels
+                #     underneath deleted, see core/schwaerzung.py
+                #     pdf_seite_schwaerzen) -- the rest of the page stays
+                #     vector/text. If something can't be removed safely, the
+                #     page gets rasterized below after all.
                 quelle = offene_pdfs.setdefault(source.path, fitz.open(source.path))
                 neue_seite_nr = ausgabe.page_count
                 ausgabe.insert_pdf(quelle, from_page=source.index, to_page=source.index)
@@ -146,6 +153,18 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
                     #     rotated back after saving.
                     neue_seite = ausgabe[neue_seite_nr]
                     neue_seite.set_rotation(round(neue_seite.rotation + grad) % 360)
+                if wp.schwaerzungen and not pdf_seite_schwaerzen(ausgabe[neue_seite_nr], wp.schwaerzungen):
+                    # DE: Nicht sicher schwaerzbar (z. B. Vektorgrafik nur
+                    #     teilweise verdeckt) -- Seite verwerfen und wie
+                    #     bisher gerastert mit eingebrannten Rechtecken
+                    #     einfuegen.
+                    # EN: Not safely redactable (e.g. vector graphics only
+                    #     partly covered) -- discard the page and insert it
+                    #     rasterized with burned-in rectangles as before.
+                    ausgabe.delete_page(neue_seite_nr)
+                    bild, dpi = rotiertes_bild(source, wp.rotation, wp.spiegel_h, wp.spiegel_v)
+                    bild = schwaerzungen_anwenden(bild, wp.schwaerzungen)
+                    _bild_einfuegen(ausgabe, bild, dpi)
 
             elif not wp.schwaerzungen and wp.unveraendert and source.kind == "image":
                 # DE: Unveraendertes Bild -- einfache Platzierung ohne Umweg
@@ -173,6 +192,8 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
 
             if wp.lesezeichen_titel:
                 toc_rohdaten.append((wp.lesezeichen_ebene, wp.lesezeichen_titel, erste_ausgabeseite + 1))
+            for ebene, titel in wp.weitere_lesezeichen:
+                toc_rohdaten.append((ebene, titel, erste_ausgabeseite + 1))
 
             if wp.beschriftung_stil is not None:
                 beschriftungs_eintraege.append({
@@ -188,8 +209,39 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
         if beschriftungs_eintraege:
             ausgabe.set_page_labels(beschriftungs_eintraege)
         ausgabe.set_metadata(pdf_metadaten(dokument_metadaten))
-        ausgabe.save(ziel)
+        # DE: deflate=True -- komprimiert nur bisher UNkomprimierte Streams.
+        #     Noetig, weil apply_redactions (echte Schwaerzung) ein
+        #     geschwaerztes Scanbild unkomprimiert zurueckschreibt (Test:
+        #     JPX-Seite 0,26 MB -> 6,9 MB). Bereits komprimierte Bilder
+        #     bleiben unangetastet (keine Neukodierung, kein Qualitaetsverlust).
+        # EN: deflate=True -- only compresses previously UNcompressed
+        #     streams. Needed because apply_redactions (true redaction)
+        #     writes a redacted scan image back uncompressed (test: JPX page
+        #     0.26 MB -> 6.9 MB). Already compressed images stay untouched
+        #     (no re-encoding, no quality loss).
+        # DE: garbage=1 bei Schwaerzungen PFLICHT: apply_redactions legt fuer
+        #     ein geschwaerztes Bild ein NEUES Objekt an, das ungeschwaerzte
+        #     Original bliebe sonst als verwaistes Objekt in der Datei und
+        #     liesse sich mit jedem PDF-Analysewerkzeug wieder herausholen
+        #     (im Test so nachgewiesen). garbage=1 entfernt nur
+        #     unbenutzte Objekte -- keine Neukodierung.
+        # EN: garbage=1 is MANDATORY with redactions: apply_redactions
+        #     creates a NEW object for a redacted image, the unredacted
+        #     original would otherwise remain as an orphaned object in the
+        #     file and could be pulled out again with any PDF analysis tool
+        #     (demonstrated in testing). garbage=1 only removes unused
+        #     objects -- no re-encoding.
+        hat_schwaerzungen = any(wp.schwaerzungen for wp in seiten)
+        ausgabe.save(ziel, deflate=True, garbage=1 if hat_schwaerzungen else 0)
     finally:
         ausgabe.close()
         for doc in offene_pdfs.values():
             doc.close()
+    if eigenschaften is not None:
+        # DE: Dokumenteigenschaften (Ansicht beim Oeffnen, Sprache,
+        #     benutzerdefinierte Felder, XMP, schnelle Webanzeige, ...)
+        #     per pikepdf in die fertige Datei schreiben.
+        # EN: Write document properties (initial view, language, custom
+        #     fields, XMP, fast web view, ...) into the finished file via
+        #     pikepdf.
+        anwenden(ziel, eigenschaften_mit_metadaten(eigenschaften, dokument_metadaten), pdf_metadaten_eintrag())

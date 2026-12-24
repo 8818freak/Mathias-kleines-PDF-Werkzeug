@@ -263,6 +263,7 @@ class VerkleinernToolWidget(QWidget):
                 seiten, ziel_pfad, jpeg_qualitaet=self._qualitaet_feld.value(),
                 max_dpi=max_dpi, fortschritt=anzeige.callback,
                 dokument_metadaten=self.liste.pdf_metadaten_felder(),
+                eigenschaften=self.liste.dokument_eigenschaften,
             )
         except Abgebrochen:
             return

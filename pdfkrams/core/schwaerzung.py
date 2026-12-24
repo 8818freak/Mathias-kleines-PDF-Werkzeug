@@ -89,3 +89,158 @@ def schwaerzungen_anwenden(
         kasten = (round(x0 * breite), round(y0 * hoehe), round(x1 * breite), round(y1 * hoehe))
         zeichner.rectangle(kasten, fill=ziel_farbe)
     return ergebnis
+
+
+def pdf_seite_schwaerzen(
+    seite, schwaerzungen: list[tuple[float, float, float, float]],
+    farbe: tuple[int, int, int] | None = None,
+) -> bool:
+    """
+    DE: Echte PDF-Schwaerzung einer (bereits fertig gedrehten) PyMuPDF-
+        Seite, wie in Acrobat "Schwaerzen anwenden": Text unter den
+        Rechtecken wird aus dem Inhaltsstrom GELOESCHT, Bildpixel darunter
+        werden ueberschrieben, vollstaendig verdeckte Vektorgrafik wird
+        entfernt, Links/Anmerkungen im Bereich verschwinden -- der Rest
+        der Seite bleibt verlustfrei Vektor/Text (anders als die
+        Rasterung, bei der auch die unbeteiligte Textebene, z. B. eine
+        OCR-Schicht, verloren ging). Die Rechtecke sind Anteile 0..1 der
+        Seite, WIE SIE ANGEZEIGT WIRD (nach /Rotate) -- daher Umrechnung
+        ueber derotation_matrix in das ungedrehte Seitenkoordinatensystem.
+
+        Liefert False, wenn danach noch etwas uebrig ist, das sich nicht
+        sicher entfernen liess (Vektorgrafik, die nur TEILWEISE unter
+        einem Rechteck liegt, oder Text im Bereich) -- der Aufrufer muss
+        die Seite dann zur Sicherheit doch rastern (siehe combine.py).
+        Fuer diesen Fall muss er eine unveraenderte Kopie bereithalten.
+
+    EN: True PDF redaction of an (already finally rotated) PyMuPDF page,
+        like Acrobat's "Apply redactions": text under the rectangles is
+        DELETED from the content stream, image pixels underneath are
+        overwritten, fully covered vector graphics are removed,
+        links/annotations in the area disappear -- the rest of the page
+        stays lossless vector/text (unlike rasterizing, which also lost
+        the unrelated text layer, e.g. an OCR layer). Rectangles are
+        fractions 0..1 of the page AS DISPLAYED (after /Rotate) -- hence
+        conversion via derotation_matrix into the unrotated page
+        coordinate system.
+
+        Returns False if something remains afterwards that couldn't be
+        removed safely (vector graphics only PARTLY under a rectangle, or
+        text in the area) -- the caller must then rasterize the page
+        after all to be safe (see combine.py), keeping an unmodified copy
+        for that case.
+    """
+    import pymupdf as fitz
+
+    if not schwaerzungen:
+        return True
+    r, g, b = farbe if farbe is not None else _aktuelle_farbe
+    fuell = (r / 255.0, g / 255.0, b / 255.0)
+    breite, hoehe = seite.rect.width, seite.rect.height
+    bereiche = []
+    for x0, y0, x1, y1 in schwaerzungen:
+        angezeigt = fitz.Rect(x0 * breite, y0 * hoehe, x1 * breite, y1 * hoehe)
+        bereich = (angezeigt * seite.derotation_matrix).normalize()
+        bereiche.append(bereich)
+        seite.add_redact_annot(bereich, fill=fuell, cross_out=False)
+    verlustbehaftet_vorher = any(
+        eintrag[8] in ("DCTDecode", "JPXDecode") for eintrag in seite.get_images(full=True)
+    )
+    seite.apply_redactions(
+        images=fitz.PDF_REDACT_IMAGE_PIXELS,
+        graphics=fitz.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
+        text=fitz.PDF_REDACT_TEXT_REMOVE,
+    )
+    if verlustbehaftet_vorher:
+        _geschwaerzte_bilder_als_jpeg(seite)
+
+    # DE: Nachkontrolle -- kein Text mehr im Bereich, und keine fremde
+    #     Vektorgrafik, die in einen Bereich hineinragt (die eigenen
+    #     Fuellflaechen, die apply_redactions zeichnet, sind ausgenommen).
+    # EN: Post-check -- no text left in the area, and no foreign vector
+    #     graphics reaching into an area (the fill shapes drawn by
+    #     apply_redactions itself are excluded).
+    for bereich in bereiche:
+        innen = fitz.Rect(bereich.x0 + 0.5, bereich.y0 + 0.5, bereich.x1 - 0.5, bereich.y1 - 0.5)
+        if innen.is_empty:
+            continue
+        if seite.get_text("text", clip=innen).strip():
+            return False
+    for zeichnung in seite.get_drawings():
+        zr = fitz.Rect(zeichnung["rect"])
+        # DE: Waagerechte/senkrechte Linien haben ein entartetes Rechteck
+        #     (Hoehe bzw. Breite 0), das nie etwas "schneidet" -- leicht
+        #     aufweiten, damit auch sie erkannt werden.
+        # EN: Horizontal/vertical lines have a degenerate rectangle (zero
+        #     height resp. width) that never "intersects" anything --
+        #     widen slightly so they get detected too.
+        zr = fitz.Rect(zr.x0 - 0.1, zr.y0 - 0.1, zr.x1 + 0.1, zr.y1 + 0.1)
+        if any(_ist_eigene_fuellung(zeichnung, zr, b_) for b_ in bereiche):
+            continue
+        for bereich in bereiche:
+            innen = fitz.Rect(bereich.x0 + 0.5, bereich.y0 + 0.5, bereich.x1 - 0.5, bereich.y1 - 0.5)
+            if not innen.is_empty and zr.intersects(innen):
+                return False
+    return True
+
+
+def _ist_eigene_fuellung(zeichnung: dict, zr, bereich) -> bool:
+    """DE: True, wenn `zeichnung` die von apply_redactions selbst gezeichnete
+        Fuellflaeche fuer `bereich` ist (gefuelltes Rechteck, deckungsgleich).
+    EN: True if `zeichnung` is the fill shape apply_redactions itself drew
+        for `bereich` (filled rectangle, congruent)."""
+    if zeichnung.get("fill") is None:
+        return False
+    return (abs(zr.x0 - bereich.x0) < 1 and abs(zr.y0 - bereich.y0) < 1
+            and abs(zr.x1 - bereich.x1) < 1 and abs(zr.y1 - bereich.y1) < 1)
+
+
+def _geschwaerzte_bilder_als_jpeg(seite) -> None:
+    """
+    DE: apply_redactions schreibt ein geschwaerztes Bild als unkomprimierte
+        Rohpixel zurueck -- bei einer urspruenglich JPEG/JPEG2000-
+        komprimierten Scanseite wird die Datei dadurch ein Vielfaches
+        groesser (Test: 0,26 MB -> 2,9 MB nach Flate). Solche Bilder werden
+        hier wieder als JPEG (Qualitaet 90) abgelegt -- das Original war
+        ohnehin schon verlustbehaftet. Bilevel-/Graustufen-Strichbilder
+        (JBIG2/CCITT-Herkunft) bleiben unberuehrt (siehe CLAUDE.md Lektion 4).
+    EN: apply_redactions writes a redacted image back as uncompressed raw
+        pixels -- for a scan page that was originally JPEG/JPEG2000
+        compressed, the file grows many times over (test: 0.26 MB ->
+        2.9 MB after Flate). Such images are stored as JPEG (quality 90)
+        again here -- the original was lossy anyway. Bilevel/grayscale
+        line images (JBIG2/CCITT origin) stay untouched (see CLAUDE.md
+        lesson 4).
+    """
+    import io
+
+    import pymupdf as fitz
+
+    dokument = seite.parent
+    for eintrag in seite.get_images(full=True):
+        xref, filter_name = eintrag[0], eintrag[8]
+        if filter_name not in ("", "FlateDecode") or eintrag[4] < 8:
+            continue
+        try:
+            pix = fitz.Pixmap(dokument, xref)
+            if pix.alpha or pix.n not in (1, 3):
+                continue
+            modus = "L" if pix.n == 1 else "RGB"
+            bild = Image.frombytes(modus, (pix.width, pix.height), bytes(pix.samples))
+            puffer = io.BytesIO()
+            bild.save(puffer, format="JPEG", quality=90)
+            # DE: Stream direkt am selben Objekt ersetzen statt
+            #     replace_image() -- das legte ein zweites, doppeltes
+            #     Bildobjekt an (Datei wieder groesser).
+            # EN: Replace the stream directly on the same object instead
+            #     of replace_image() -- that created a second, duplicate
+            #     image object (file bigger again).
+            dokument.update_stream(xref, puffer.getvalue(), compress=False)
+            dokument.xref_set_key(xref, "Filter", "/DCTDecode")
+            dokument.xref_set_key(xref, "DecodeParms", "null")
+            dokument.xref_set_key(xref, "BitsPerComponent", "8")
+            dokument.xref_set_key(xref, "ColorSpace", "/DeviceGray" if modus == "L" else "/DeviceRGB")
+        except Exception:  # noqa: BLE001
+            # DE: Nur Groessenoptimierung -- im Fehlerfall Rohbild behalten.
+            # EN: Size optimization only -- keep the raw image on failure.
+            continue

@@ -150,6 +150,15 @@ class WorkingPage:
     #     stays with the correct physical page when reordering/inserting,
     #     the actual start number in the PDF is computed at export time
     #     from whatever order is current then.
+    # DE: Weitere Lesezeichen derselben Seite aus der Quell-PDF (Ebene,
+    #     Titel) -- eine Seite kann mehrere haben, das Lesezeichen-Werkzeug
+    #     bearbeitet nur den Haupteintrag oben. Werden beim Export hinter
+    #     dem Haupteintrag wieder ausgegeben (siehe core/pdf_struktur.py).
+    # EN: Further bookmarks of the same page from the source PDF (level,
+    #     title) -- a page can have several, the bookmarks tool only edits
+    #     the main entry above. Written out again after the main entry on
+    #     export (see core/pdf_struktur.py).
+    weitere_lesezeichen: list[tuple[int, str]] = field(default_factory=list)
     beschriftung_stil: str | None = None
     beschriftung_praefix: str = ""
     beschriftung_start: int = 1

@@ -62,9 +62,13 @@ class SchwaerzungToolWidget(QWidget):
         hinweis = QLabel(
             self.tr("Auf leerer Fläche ziehen zeichnet ein neues Rechteck; ein bestehendes anklicken "
                    "wählt es aus (Ziehen im Inneren verschiebt, an einer Ecke ändert die Größe). "
-                   "Die Rechtecke werden beim Speichern dauerhaft in die Bildpixel eingebrannt -- "
-                   "nicht nur optisch überdeckt. Betroffene Seiten werden dafür automatisch "
-                   "gerastert, auch wenn sie sonst verlustfrei als Vektorseite exportiert würden.")
+                   "Beim Speichern wird echt geschwärzt: Text unter den Rechtecken wird aus der "
+                   "PDF gelöscht, Bildpixel darunter werden überschrieben, der Rest der Seite "
+                   "bleibt Text/Vektor (durchsuchbar). Lässt sich etwas nicht sicher entfernen "
+                   "(z. B. eine nur halb verdeckte Linie) oder ist die Seite frei gedreht/gespiegelt, "
+                   "wird sie zur Sicherheit gerastert. Die Schwärzung wird erst in der "
+                   "GESPEICHERTEN Datei wirksam -- die Originaldatei bleibt unverändert, bis Sie "
+                   "speichern.")
         )
         hinweis.setWordWrap(True)
 

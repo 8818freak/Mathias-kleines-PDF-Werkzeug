@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from pdfkrams.core.metadaten import pdf_felder
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.page_list import PageListWidget
 
@@ -131,6 +132,21 @@ class MetadatenToolWidget(QWidget):
 
     def _feld_geaendert(self, feld: str, wert: str) -> None:
         self.liste.dokument_metadaten[feld] = wert
+        # DE: Das betroffene PDF-Feld auch in die Dokumenteigenschaften
+        #     uebernehmen (zuletzt bearbeitet gewinnt) -- sonst haette ein
+        #     beim Oeffnen aus der Datei gelesener Titel Vorrang vor dem,
+        #     was hier eingetippt wird.
+        # EN: Also copy the affected PDF field into the document
+        #     properties (last edit wins) -- otherwise a title read from
+        #     the file on opening would take precedence over what is
+        #     typed here.
+        zusammen = pdf_felder(self.liste.dokument_metadaten, self.liste._releasedatum_formatiert())
+        pdf_feld = {"titel": ("title", "titel"), "autor": ("author", "autor"),
+                    "anbieter": ("author", "autor"), "produkt": ("subject", "thema"),
+                    "version": ("keywords", "stichwoerter"), "releasedatum": ("keywords", "stichwoerter"),
+                    "stichwoerter": ("keywords", "stichwoerter")}.get(feld)
+        if pdf_feld is not None:
+            setattr(self.liste.dokument_eigenschaften, pdf_feld[1], zusammen.get(pdf_feld[0], ""))
         self._vorschau_aktualisieren()
 
     def _anbieter_geaendert(self, wert: str) -> None:

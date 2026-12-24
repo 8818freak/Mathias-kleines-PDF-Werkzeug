@@ -17,8 +17,10 @@ EN: Rename files in a folder consistently and number them sequentially --
 
 from __future__ import annotations
 
+import re
 import shutil
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from .datumssortierung import natuerlich, seiten_zeitstempel
@@ -27,6 +29,42 @@ from .document import UNTERSTUETZTE_ENDUNGEN, PageSource
 # DE: Sortierarten. EN: Sort kinds.
 NACH_DATUM = "datum"
 NACH_NAME = "name"
+
+# DE: Datumsquelle fuer den optionalen Datumsanhang " JJ-MM" am Dateinamen.
+#     Reine Namenslogik -- die Zeitstempel der Dateien selbst werden NIE
+#     veraendert.
+# EN: Date source for the optional " YY-MM" date suffix on the filename.
+#     Pure naming logic -- the files' own timestamps are NEVER changed.
+DATUM_KEINS = ""
+DATUM_ERSTELLT = "erstellt"   # DE: Aufnahme-/PDF-/Erstellungsdatum / EN: capture/PDF/creation date
+DATUM_GEAENDERT = "geaendert"  # DE: Aenderungsdatum (mtime) / EN: modification date (mtime)
+DATUMSFORMAT = "%y-%m"
+
+_NUMMER_MIT_DATUM = re.compile(r"^(\d+)(?: \d\d-\d\d)?$")
+
+
+def datum_zeitstempel(pfad: Path, quelle: str) -> float | None:
+    """DE: Zeitstempel fuer den Datumsanhang -- DATUM_ERSTELLT nimmt die
+        verlaesslichste Quelle (Aufnahmezeit, PDF-Erstelldatum, Datei-
+        Erstellungszeit, siehe seiten_zeitstempel), DATUM_GEAENDERT die
+        Datei-Aenderungszeit. None bei DATUM_KEINS.
+    EN: Timestamp for the date suffix -- DATUM_ERSTELLT takes the most
+        reliable source (capture time, PDF creation date, file creation
+        time, see seiten_zeitstempel), DATUM_GEAENDERT the file's
+        modification time. None for DATUM_KEINS."""
+    if quelle == DATUM_ERSTELLT:
+        return seiten_zeitstempel(_quelle_fuer(pfad))[0]
+    if quelle == DATUM_GEAENDERT:
+        return pfad.stat().st_mtime
+    return None
+
+
+def datum_text(zeitstempel: float | None) -> str:
+    """DE: Zeitstempel als "JJ-MM" (z. B. "26-10"), leer bei None.
+    EN: Timestamp as "YY-MM" (e.g. "26-10"), empty for None."""
+    if zeitstempel is None:
+        return ""
+    return datetime.fromtimestamp(zeitstempel).strftime(DATUMSFORMAT)
 
 
 @dataclass
@@ -66,11 +104,14 @@ def sortieren(dateien: list[Path], art: str) -> list[tuple[Path, str]]:
     return [(f, quelle) for f, _zeit, quelle in bewertet]
 
 
-def dateiname(basis: str, nummer: int, stellen: int) -> str:
-    """DE: Dateinamen-Kern (ohne Endung) aus Basisname und laufender Nummer bauen.
-    EN: Build the filename stem (without extension) from a base name and running number."""
+def dateiname(basis: str, nummer: int, stellen: int, datum: str = "") -> str:
+    """DE: Dateinamen-Kern (ohne Endung) aus Basisname, laufender Nummer
+        und optionalem Datum ("JJ-MM", mit Leerzeichen angehaengt) bauen.
+    EN: Build the filename stem (without extension) from a base name,
+        running number and optional date ("YY-MM", appended after a space)."""
     kern = f"{nummer:0{stellen}d}"
-    return f"{basis}_{kern}" if basis else kern
+    name = f"{basis}_{kern}" if basis else kern
+    return f"{name} {datum}" if datum else name
 
 
 def hoechste_nummer(ordner: Path, basis: str, stellen: int) -> int:
@@ -83,14 +124,17 @@ def hoechste_nummer(ordner: Path, basis: str, stellen: int) -> int:
     for f in ordner.iterdir():
         if not f.is_file() or not f.stem.startswith(praefix):
             continue
-        rest = f.stem[len(praefix):]
-        if rest.isdigit():
-            hoechste = max(hoechste, int(rest))
+        # DE: Auch Namen mit Datumsanhang (" 26-10") mitzaehlen.
+        # EN: Also count names carrying a date suffix (" 26-10").
+        treffer = _NUMMER_MIT_DATUM.match(f.stem[len(praefix):])
+        if treffer:
+            hoechste = max(hoechste, int(treffer.group(1)))
     return hoechste
 
 
 def umbenennungsplan(dateien: list[Path], basis: str, start: int, stellen: int,
-                     zielordner: Path | None) -> list[UmbenennungsEintrag]:
+                     zielordner: Path | None, datum_quelle: str = DATUM_KEINS,
+                     zeitstempel_cache: dict | None = None) -> list[UmbenennungsEintrag]:
     """
     DE: Fuer eine bereits sortierte Dateiliste den Umbenennungsplan
         aufstellen (alte -> neue Pfade), ohne etwas auf der Platte zu
@@ -99,12 +143,28 @@ def umbenennungsplan(dateien: list[Path], basis: str, start: int, stellen: int,
     EN: Build the rename plan (old -> new paths) for an already-sorted
         file list, without touching anything on disk. `zielordner=None`
         means: rename in place.
+        DE: `datum_quelle` (DATUM_ERSTELLT/DATUM_GEAENDERT) haengt je Datei
+        ihr eigenes Datum " JJ-MM" an; `zeitstempel_cache` (optional)
+        merkt sich die Zeitstempel fuer schnelle Live-Vorschau.
+        EN: `datum_quelle` (DATUM_ERSTELLT/DATUM_GEAENDERT) appends each
+        file's own date " YY-MM"; `zeitstempel_cache` (optional) remembers
+        the timestamps for a fast live preview.
     """
     plan = []
     nummer = start
     for datei in dateien:
         ziel = zielordner if zielordner is not None else datei.parent
-        neu = ziel / (dateiname(basis, nummer, stellen) + datei.suffix.lower())
+        datum = ""
+        if datum_quelle:
+            schluessel = (datei, datum_quelle)
+            if zeitstempel_cache is not None and schluessel in zeitstempel_cache:
+                zeit = zeitstempel_cache[schluessel]
+            else:
+                zeit = datum_zeitstempel(datei, datum_quelle)
+                if zeitstempel_cache is not None:
+                    zeitstempel_cache[schluessel] = zeit
+            datum = datum_text(zeit)
+        neu = ziel / (dateiname(basis, nummer, stellen, datum) + datei.suffix.lower())
         plan.append(UmbenennungsEintrag(alt=datei, neu=neu))
         nummer += 1
     return plan
@@ -138,10 +198,20 @@ def plan_ausfuehren(plan: list[UmbenennungsEintrag], kopieren: bool) -> None:
         shutil.move(str(temp), str(neu))
 
 
-def kollisionen(plan: list[UmbenennungsEintrag]) -> list[Path]:
+def kollisionen(plan: list[UmbenennungsEintrag], kopieren: bool = False) -> list[Path]:
     """DE: Zielpfade liefern, die bereits existieren und nicht selbst Teil
     des Plans sind -- diese wuerden ueberschrieben und werden deshalb vorher geprueft.
     EN: Return target paths that already exist and aren't themselves part
     of the plan -- these would be overwritten and are therefore checked beforehand."""
+    # DE: Beim KOPIEREN bleibt jede Quelle liegen -- dann ist JEDES schon
+    #     vorhandene Ziel eine Kollision, auch wenn es selbst eine Quelle
+    #     ist (sonst wuerde copy2 eine noch nicht kopierte Quelldatei
+    #     ueberschreiben = Datenverlust; frueher so moeglich).
+    # EN: When COPYING every source stays in place -- then EVERY already
+    #     existing target is a collision, even if it is itself a source
+    #     (otherwise copy2 would overwrite a not-yet-copied source file =
+    #     data loss; this used to be possible).
+    if kopieren:
+        return [e.neu for e in plan if e.neu.exists()]
     quellen = {e.alt.resolve() for e in plan}
     return [e.neu for e in plan if e.neu.exists() and e.neu.resolve() not in quellen]

@@ -46,6 +46,28 @@ def pdf_metadaten_eintrag() -> str:
     return f"{voller_programmname()} -- kostenlos bereitgestellt von {ANBIETER} -- {WEBSITE}"
 
 
+def pdf_metadaten_ergaenzen(vorhanden: dict | None) -> dict[str, str]:
+    """
+    DE: Wie pdf_metadaten(), behaelt aber die schon vorhandenen Felder
+        einer Datei (Titel, Autor, Thema, Stichwoerter, Daten) -- fuer
+        Werkzeuge, die eine bestehende Datei nur umschreiben (verlustfrei
+        komprimieren, reparieren). Frueher loeschte set_metadata(
+        pdf_metadaten()) dort Titel/Autor der Datei.
+    EN: Like pdf_metadaten(), but keeps a file's existing fields (title,
+        author, subject, keywords, dates) -- for tools that merely rewrite
+        an existing file (lossless compression, repair). Previously
+        set_metadata(pdf_metadaten()) wiped the file's title/author there.
+    """
+    behalten = {}
+    for schluessel in ("title", "author", "subject", "keywords", "creationDate", "modDate", "trapped"):
+        wert = (vorhanden or {}).get(schluessel)
+        if wert:
+            behalten[schluessel] = wert
+    behalten["producer"] = pdf_metadaten_eintrag()
+    behalten["creator"] = (vorhanden or {}).get("creator") or pdf_metadaten_eintrag()
+    return behalten
+
+
 def pdf_metadaten(dokument: dict[str, str] | None = None) -> dict[str, str]:
     """
     DE: Fertiges Dict fuer fitz.Document.set_metadata() -- setzt immer

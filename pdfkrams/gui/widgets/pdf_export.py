@@ -60,7 +60,9 @@ def seitenliste_als_pdf_exportieren(
     seiten = liste.seiten()
     anzeige = Fortschrittsanzeige(parent, fortschritt_text, len(seiten))
     try:
-        export_pdf(seiten, ziel, fortschritt=anzeige.callback)
+        export_pdf(seiten, ziel, fortschritt=anzeige.callback,
+                   dokument_metadaten=liste.pdf_metadaten_felder(),
+                   eigenschaften=liste.dokument_eigenschaften)
     except Abgebrochen:
         return
     except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
@@ -116,7 +118,9 @@ def ausgewaehlte_als_pdf_exportieren(
     seiten = [item.data(Qt.ItemDataRole.UserRole) for item in items]
     anzeige = Fortschrittsanzeige(parent, fortschritt_text, len(seiten))
     try:
-        export_pdf(seiten, ziel, fortschritt=anzeige.callback)
+        export_pdf(seiten, ziel, fortschritt=anzeige.callback,
+                   dokument_metadaten=liste.pdf_metadaten_felder(),
+                   eigenschaften=liste.dokument_eigenschaften)
     except Abgebrochen:
         return
     except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
