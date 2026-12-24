@@ -24,13 +24,21 @@ APPNAME="Mathias kleines PDF-Werkzeug"
 
 echo "Lege virtuelle Umgebung an ..."
 python3 -m venv .venv
-source .venv/bin/activate
+# DE: Alles ueber "python -m ..." aufrufen statt ueber pip/pyinstaller-
+#     Startskripte -- deren Startzeile (#!) enthaelt den absoluten Pfad
+#     zum Zeitpunkt der Installation und bricht, sobald der Projektordner
+#     verschoben wird (so geschehen beim Umzug nach ~/Softwareentwicklung).
+# EN: Call everything via "python -m ..." instead of the pip/pyinstaller
+#     launcher scripts -- their shebang line holds the absolute path at
+#     install time and breaks as soon as the project folder is moved (as
+#     happened when moving to ~/Softwareentwicklung).
+PY="$(pwd)/.venv/bin/python"
 
 echo
 echo "Installiere Abhaengigkeiten ..."
-pip install --upgrade pip
-pip install -r requirements.txt
-pip install pyinstaller
+"$PY" -m pip install --upgrade pip
+"$PY" -m pip install -r requirements.txt
+"$PY" -m pip install pyinstaller
 
 echo
 echo "Erzeuge .spec-Datei ..."
@@ -50,14 +58,14 @@ echo "Erzeuge .spec-Datei ..."
 #     stays remembered there) -- LSHandlerRank "Alternate" deliberately
 #     does NOT claim the default-app role automatically, that stays the
 #     user's own choice in Finder's settings.
-pyi-makespec --windowed --name "$APPNAME" \
+"$PY" -m PyInstaller.utils.cliutils.makespec --windowed --name "$APPNAME" \
   --osx-bundle-identifier de.telefonanleitungen.pdfkrams \
   --add-data "pdfkrams/uebersetzungen:pdfkrams/uebersetzungen" \
   --add-data "pdfkrams/hilfe:pdfkrams/hilfe" \
   --add-data "pdfkrams/logo:pdfkrams/logo" \
   pdfkrams/main.py
 
-python3 - "$APPNAME.spec" <<'PYEOF'
+"$PY" - "$APPNAME.spec" <<'PYEOF'
 import sys
 
 pfad = sys.argv[1]
@@ -96,7 +104,7 @@ PYEOF
 
 echo
 echo "Baue die App ..."
-pyinstaller --noconfirm "$APPNAME.spec"
+"$PY" -m PyInstaller --noconfirm "$APPNAME.spec"
 
 echo
 echo "Baue das .dmg ..."
