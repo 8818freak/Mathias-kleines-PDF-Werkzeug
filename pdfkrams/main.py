@@ -111,6 +111,11 @@ def main() -> None:
         uebersetzer = QTranslator(app)
         if uebersetzer.load(str(_UEBERSETZUNGEN_ORDNER / f"pdfkrams_{sprache}.qm")):
             app.installTranslator(uebersetzer)
+            # DE: Miniatur-Beschriftung "Datei · Seite N" mit uebersetzen.
+            # EN: Translate the thumbnail caption "file · Page N" as well.
+            from pdfkrams.core import document as _document
+            from PySide6.QtCore import QCoreApplication
+            _document.SEITE_WORT = QCoreApplication.translate("PageListWidget", "Seite")
 
     windows_dateitypen_registrieren()
 

@@ -18,7 +18,7 @@ from PIL import Image
 
 import pymupdf as fitz  # PyMuPDF (neuer Modulname / new module name)
 
-from .document import PageSource, STANDARD_DPI, bild_dpi
+from .document import PageSource, STANDARD_DPI, bild_als_rgb, bild_dpi
 
 # DE: Toleranz, innerhalb derer ein Winkel als rechter Winkel (0/90/180/270)
 #     gilt -- wichtig, um den verlustfreien PDF-Pfad in combine.py zu treffen.
@@ -148,7 +148,7 @@ def rotiertes_bild(source: PageSource, winkel_grad: float, spiegel_h: bool, spie
     else:
         with Image.open(source.path) as im:
             im.seek(source.index)
-            bild = im.convert("RGB")
+            bild = bild_als_rgb(im)
             dpi_x, _ = bild_dpi(im)
             dpi = dpi_x
 

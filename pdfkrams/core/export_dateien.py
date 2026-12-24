@@ -62,7 +62,8 @@ def dateiname(basis: str, nummer: int, stellen: int) -> str:
     return f"{basis}_{kern}" if basis else kern
 
 
-def _bild_als_pdf(bild: Image.Image, dpi: float, ziel: Path) -> None:
+def _bild_als_pdf(bild: Image.Image, dpi: float, ziel: Path,
+                  dokument_metadaten: dict[str, str] | None = None) -> None:
     doc = fitz.open()
     breite_pt = bild.width / dpi * 72.0
     hoehe_pt = bild.height / dpi * 72.0
@@ -70,7 +71,7 @@ def _bild_als_pdf(bild: Image.Image, dpi: float, ziel: Path) -> None:
     puffer = io.BytesIO()
     bild.save(puffer, format="PNG")
     seite.insert_image(seite.rect, stream=puffer.getvalue())
-    doc.set_metadata(pdf_metadaten())
+    doc.set_metadata(pdf_metadaten(dokument_metadaten))
     doc.save(ziel)
     doc.close()
 
@@ -84,7 +85,8 @@ def _bild_speichern(bild: Image.Image, dpi: float, ziel: Path) -> None:
 
 def export_einzeldateien(seiten: list[WorkingPage], zielordner: Path, endung: str,
                          basis: str = "", start: int = 1, stellen: int = 4,
-                         fortschritt: Callable[[int, int], None] | None = None) -> list[Path]:
+                         fortschritt: Callable[[int, int], None] | None = None,
+                         dokument_metadaten: dict[str, str] | None = None) -> list[Path]:
     """
     DE: Jede Arbeitsseite (bzw. bei Teilung jeden ihrer Teile) als eigene,
         durchnummerierte Datei im Zielordner speichern. `endung` bestimmt
@@ -115,14 +117,16 @@ def export_einzeldateien(seiten: list[WorkingPage], zielordner: Path, endung: st
     for i, wp in enumerate(seiten, start=1):
         if wp.split is None and endung == ".pdf":
             pfad = zielordner / (dateiname(basis, nummer, stellen) + endung)
-            export_pdf([wp], pfad)
+            # DE: Metadaten (Titel, Autor, ...) auch an Einzel-PDFs -- fehlten frueher.
+            # EN: Metadata (title, author, ...) on single PDFs too -- used to be missing.
+            export_pdf([wp], pfad, dokument_metadaten=dokument_metadaten)
             geschrieben.append(pfad)
             nummer += 1
         else:
             for bild, dpi in gerenderte_teile(wp):
                 pfad = zielordner / (dateiname(basis, nummer, stellen) + endung)
                 if endung == ".pdf":
-                    _bild_als_pdf(bild, dpi, pfad)
+                    _bild_als_pdf(bild, dpi, pfad, dokument_metadaten)
                 else:
                     _bild_speichern(bild, dpi, pfad)
                 geschrieben.append(pfad)

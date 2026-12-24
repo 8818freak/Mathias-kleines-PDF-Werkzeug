@@ -332,17 +332,41 @@
         <translation>Select files</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="166" />
+        <location filename="../gui/widgets/file_tool_base.py" line="176" />
         <source>Dateien werden geladen …</source>
         <translation>Loading files …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="194" />
+        <location filename="../gui/widgets/file_tool_base.py" line="204" />
+        <source>Passwortgeschützt</source>
+        <translation>Password protected</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/file_tool_base.py" line="205" />
+        <source>Diese PDFs sind mit einem Öffnungspasswort geschützt und wurden übersprungen. Bitte zuerst mit dem Werkzeug „PDF reparieren &amp; entsperren“ entsperren:
+{0}</source>
+        <translation>These PDFs are protected by an open password and were skipped. Please unlock them first with the "Repair &amp; unlock PDF" tool:
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/file_tool_base.py" line="212" />
+        <source>Datei nicht lesbar</source>
+        <translation>File not readable</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/file_tool_base.py" line="213" />
+        <source>Diese Dateien ließen sich nicht öffnen (ggf. mit „PDF reparieren &amp; entsperren“ reparieren):
+{0}</source>
+        <translation>These files could not be opened (try repairing them with "Repair &amp; unlock PDF"):
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/file_tool_base.py" line="219" />
         <source>Nicht unterstütztes Format</source>
         <translation>Unsupported format</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="195" />
+        <location filename="../gui/widgets/file_tool_base.py" line="220" />
         <source>Diese Dateien wurden übersprungen:
 {0}</source>
         <translation>These files were skipped:
@@ -709,7 +733,167 @@
         <source>{0} Schrift(en) auf {1} Seite(n).</source>
         <translation>{0} font(s) on {1} page(s).</translation>
     </message>
-<message><source>Einzelne Seite</source><translation>Single Page</translation></message><message><source>Einzelne Seite fortlaufend</source><translation>Single Page Continuous</translation></message><message><source>Doppelseite</source><translation>Two-Up (Facing)</translation></message><message><source>Doppelseite fortlaufend</source><translation>Two-Up Continuous (Facing)</translation></message><message><source>Doppelseite, Deckblatt separat</source><translation>Two-Up (Cover Page)</translation></message><message><source>Doppelseite fortlaufend, Deckblatt separat</source><translation>Two-Up Continuous (Cover Page)</translation></message><message><source>Nur Seite (Standard)</source><translation>Page Only (default)</translation></message><message><source>Nur Seite</source><translation>Page Only</translation></message><message><source>Lesezeichen-Fenster und Seite</source><translation>Bookmarks Panel and Page</translation></message><message><source>Seitenminiaturen und Seite</source><translation>Pages Panel and Page</translation></message><message><source>Anlagen-Fenster und Seite</source><translation>Attachments Panel and Page</translation></message><message><source>Ebenen-Fenster und Seite</source><translation>Layers Panel and Page</translation></message><message><source>Vollbildmodus</source><translation>Full screen mode</translation></message><message><source>Fenstergröße (ganze Seite)</source><translation>Fit Page</translation></message><message><source>Fensterbreite</source><translation>Fit Width</translation></message><message><source>Fensterhöhe</source><translation>Fit Height</translation></message><message><source>Sichtbare Breite</source><translation>Fit Visible</translation></message><message><source>Tatsächliche Größe (100 %)</source><translation>Actual Size (100 %)</translation></message><message><source>Zoomfaktor (siehe Feld)</source><translation>Zoom factor (see field)</translation></message><message><source>Links nach rechts</source><translation>Left to right</translation></message><message><source>Rechts nach links</source><translation>Right to left</translation></message><message><source>Anwendungsstandard</source><translation>Application default</translation></message><message><source>Keine (Originalgröße)</source><translation>None (actual size)</translation></message><message><source>Einseitig</source><translation>Simplex</translation></message><message><source>Beidseitig, kurze Kante wenden</source><translation>Duplex, flip on short edge</translation></message><message><source>Beidseitig, lange Kante wenden</source><translation>Duplex, flip on long edge</translation></message><message><source>Fenstergröße an erste Seite anpassen</source><translation>Resize window to initial page</translation></message><message><source>Fenster auf Bildschirm zentrieren</source><translation>Center window on screen</translation></message><message><source>Dokumenttitel statt Dateiname anzeigen</source><translation>Show document title instead of file name</translation></message><message><source>Menüleiste ausblenden</source><translation>Hide menu bar</translation></message><message><source>Werkzeugleisten ausblenden</source><translation>Hide tool bars</translation></message><message><source>Fenstersteuerelemente ausblenden</source><translation>Hide window controls</translation></message><message><source>Drucken</source><translation>Printing</translation></message><message><source>Drucken in hoher Qualität</source><translation>High-quality printing</translation></message><message><source>Dokument ändern</source><translation>Changing the document</translation></message><message><source>Seiten einfügen/löschen/drehen</source><translation>Document assembly</translation></message><message><source>Inhalt kopieren</source><translation>Content copying</translation></message><message><source>Inhalt für Barrierefreiheit</source><translation>Content copying for accessibility</translation></message><message><source>Kommentieren</source><translation>Commenting</translation></message><message><source>Formularfelder ausfüllen</source><translation>Filling of form fields</translation></message></context>
+    <message>
+        <source>Einzelne Seite</source>
+        <translation>Single Page</translation>
+    </message>
+    <message>
+        <source>Einzelne Seite fortlaufend</source>
+        <translation>Single Page Continuous</translation>
+    </message>
+    <message>
+        <source>Doppelseite</source>
+        <translation>Two-Up (Facing)</translation>
+    </message>
+    <message>
+        <source>Doppelseite fortlaufend</source>
+        <translation>Two-Up Continuous (Facing)</translation>
+    </message>
+    <message>
+        <source>Doppelseite, Deckblatt separat</source>
+        <translation>Two-Up (Cover Page)</translation>
+    </message>
+    <message>
+        <source>Doppelseite fortlaufend, Deckblatt separat</source>
+        <translation>Two-Up Continuous (Cover Page)</translation>
+    </message>
+    <message>
+        <source>Nur Seite (Standard)</source>
+        <translation>Page Only (default)</translation>
+    </message>
+    <message>
+        <source>Nur Seite</source>
+        <translation>Page Only</translation>
+    </message>
+    <message>
+        <source>Lesezeichen-Fenster und Seite</source>
+        <translation>Bookmarks Panel and Page</translation>
+    </message>
+    <message>
+        <source>Seitenminiaturen und Seite</source>
+        <translation>Pages Panel and Page</translation>
+    </message>
+    <message>
+        <source>Anlagen-Fenster und Seite</source>
+        <translation>Attachments Panel and Page</translation>
+    </message>
+    <message>
+        <source>Ebenen-Fenster und Seite</source>
+        <translation>Layers Panel and Page</translation>
+    </message>
+    <message>
+        <source>Vollbildmodus</source>
+        <translation>Full screen mode</translation>
+    </message>
+    <message>
+        <source>Fenstergröße (ganze Seite)</source>
+        <translation>Fit Page</translation>
+    </message>
+    <message>
+        <source>Fensterbreite</source>
+        <translation>Fit Width</translation>
+    </message>
+    <message>
+        <source>Fensterhöhe</source>
+        <translation>Fit Height</translation>
+    </message>
+    <message>
+        <source>Sichtbare Breite</source>
+        <translation>Fit Visible</translation>
+    </message>
+    <message>
+        <source>Tatsächliche Größe (100 %)</source>
+        <translation>Actual Size (100 %)</translation>
+    </message>
+    <message>
+        <source>Zoomfaktor (siehe Feld)</source>
+        <translation>Zoom factor (see field)</translation>
+    </message>
+    <message>
+        <source>Links nach rechts</source>
+        <translation>Left to right</translation>
+    </message>
+    <message>
+        <source>Rechts nach links</source>
+        <translation>Right to left</translation>
+    </message>
+    <message>
+        <source>Anwendungsstandard</source>
+        <translation>Application default</translation>
+    </message>
+    <message>
+        <source>Keine (Originalgröße)</source>
+        <translation>None (actual size)</translation>
+    </message>
+    <message>
+        <source>Einseitig</source>
+        <translation>Simplex</translation>
+    </message>
+    <message>
+        <source>Beidseitig, kurze Kante wenden</source>
+        <translation>Duplex, flip on short edge</translation>
+    </message>
+    <message>
+        <source>Beidseitig, lange Kante wenden</source>
+        <translation>Duplex, flip on long edge</translation>
+    </message>
+    <message>
+        <source>Fenstergröße an erste Seite anpassen</source>
+        <translation>Resize window to initial page</translation>
+    </message>
+    <message>
+        <source>Fenster auf Bildschirm zentrieren</source>
+        <translation>Center window on screen</translation>
+    </message>
+    <message>
+        <source>Dokumenttitel statt Dateiname anzeigen</source>
+        <translation>Show document title instead of file name</translation>
+    </message>
+    <message>
+        <source>Menüleiste ausblenden</source>
+        <translation>Hide menu bar</translation>
+    </message>
+    <message>
+        <source>Werkzeugleisten ausblenden</source>
+        <translation>Hide tool bars</translation>
+    </message>
+    <message>
+        <source>Fenstersteuerelemente ausblenden</source>
+        <translation>Hide window controls</translation>
+    </message>
+    <message>
+        <source>Drucken</source>
+        <translation>Printing</translation>
+    </message>
+    <message>
+        <source>Drucken in hoher Qualität</source>
+        <translation>High-quality printing</translation>
+    </message>
+    <message>
+        <source>Dokument ändern</source>
+        <translation>Changing the document</translation>
+    </message>
+    <message>
+        <source>Seiten einfügen/löschen/drehen</source>
+        <translation>Document assembly</translation>
+    </message>
+    <message>
+        <source>Inhalt kopieren</source>
+        <translation>Content copying</translation>
+    </message>
+    <message>
+        <source>Inhalt für Barrierefreiheit</source>
+        <translation>Content copying for accessibility</translation>
+    </message>
+    <message>
+        <source>Kommentieren</source>
+        <translation>Commenting</translation>
+    </message>
+    <message>
+        <source>Formularfelder ausfüllen</source>
+        <translation>Filling of form fields</translation>
+    </message>
+</context>
 <context>
     <name>EinstellungenDialog</name>
     <message>
@@ -824,8 +1008,8 @@
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/fortschritt.py" line="60" />
         <location filename="../gui/widgets/hintergrund.py" line="109" />
+        <location filename="../gui/widgets/fortschritt.py" line="60" />
         <source>{0} ({1} von {2})</source>
         <translation>{0} ({1} of {2})</translation>
     </message>
@@ -1023,12 +1207,22 @@ Continue anyway?</translation>
         <translation>Page {0}: {1} ({2:.2f} % ink)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/leerseiten_tool.py" line="210" />
+        <location filename="../gui/tools/leerseiten_tool.py" line="214" />
         <source>{0} von {1} geprüften Seiten wahrscheinlich leer.</source>
         <translation>{0} of {1} checked pages likely blank.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/leerseiten_tool.py" line="232" />
+        <location filename="../gui/tools/leerseiten_tool.py" line="238" />
+        <source>Liste geändert</source>
+        <translation>List changed</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/leerseiten_tool.py" line="239" />
+        <source>Die Seitenliste wurde seit der Suche verändert -- bitte erneut suchen.</source>
+        <translation>The page list has changed since the search -- please search again.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/leerseiten_tool.py" line="249" />
         <source>{0} Seite(n) entfernt.</source>
         <translation>{0} page(s) removed.</translation>
     </message>
@@ -1414,91 +1608,99 @@ Open the release page now?</translation>
         <source>Lesezeichen setzen</source>
         <translation>Set bookmarks</translation>
     </message>
-<message><source>PDF-Betrachter</source><translation>PDF viewer</translation></message><message><source>Dokumenteigenschaften</source><translation>Document properties</translation></message></context>
+    <message>
+        <source>PDF-Betrachter</source>
+        <translation>PDF viewer</translation>
+    </message>
+    <message>
+        <source>Dokumenteigenschaften</source>
+        <translation>Document properties</translation>
+    </message>
+</context>
 <context>
     <name>MetadatenToolWidget</name>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="56" />
+        <location filename="../gui/tools/metadaten_tool.py" line="63" />
         <source>Gilt für das gesamte Dokument (nicht pro Seite). PDF kennt nur Titel, Autor, Thema und Stichwörter als feste Felder -- Produkt, Version und Releasedatum werden deshalb automatisch mit in die Stichwörter eingewoben (siehe Vorschau unten). Wird beim Speichern automatisch übernommen.</source>
         <translation>Applies to the whole document (not per page). PDF only has title, author, subject, and keywords as fixed fields -- product, version, and release date are therefore automatically woven into the keywords (see preview below). Applied automatically when saving.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="83" />
+        <location filename="../gui/tools/metadaten_tool.py" line="90" />
         <source>z. B. Gigaset E290</source>
         <translation>e.g. Gigaset E290</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="87" />
+        <location filename="../gui/tools/metadaten_tool.py" line="94" />
         <source>z. B. 1.2</source>
         <translation>e.g. 1.2</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="90" />
+        <location filename="../gui/tools/metadaten_tool.py" line="97" />
         <source>Datum angeben:</source>
         <translation>Specify date:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="105" />
+        <location filename="../gui/tools/metadaten_tool.py" line="112" />
         <source>frei, durch Komma getrennt</source>
         <translation>free-form, comma-separated</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="109" />
+        <location filename="../gui/tools/metadaten_tool.py" line="116" />
         <source>Titel:</source>
         <translation>Title:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="110" />
+        <location filename="../gui/tools/metadaten_tool.py" line="117" />
         <source>Autor:</source>
         <translation>Author:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="111" />
+        <location filename="../gui/tools/metadaten_tool.py" line="118" />
         <source>Anbieter:</source>
         <translation>Provider:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="112" />
+        <location filename="../gui/tools/metadaten_tool.py" line="119" />
         <source>Produkt:</source>
         <translation>Product:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="113" />
+        <location filename="../gui/tools/metadaten_tool.py" line="120" />
         <source>Version:</source>
         <translation>Version:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="115" />
+        <location filename="../gui/tools/metadaten_tool.py" line="122" />
         <source>Stichwörter:</source>
         <translation>Keywords:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="117" />
+        <location filename="../gui/tools/metadaten_tool.py" line="124" />
         <source>Vorschau -- so landet es im PDF:</source>
         <translation>Preview -- how it ends up in the PDF:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="166" />
+        <location filename="../gui/tools/metadaten_tool.py" line="212" />
         <source>Noch keine Angaben -- die PDF-Metadaten bleiben leer.</source>
         <translation>No entries yet -- the PDF metadata will stay empty.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="169" />
+        <location filename="../gui/tools/metadaten_tool.py" line="215" />
         <source>Titel</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="170" />
+        <location filename="../gui/tools/metadaten_tool.py" line="216" />
         <source>Autor</source>
         <translation>Author</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="171" />
+        <location filename="../gui/tools/metadaten_tool.py" line="217" />
         <source>Thema</source>
         <translation>Subject</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="172" />
+        <location filename="../gui/tools/metadaten_tool.py" line="218" />
         <source>Stichwörter</source>
         <translation>Keywords</translation>
     </message>
@@ -1642,6 +1844,11 @@ Open the release page now?</translation>
 <context>
     <name>PageListWidget</name>
     <message>
+        <location filename="../main.py" line="118" />
+        <source>Seite</source>
+        <translation>Page</translation>
+    </message>
+    <message>
         <source>horiz. gespiegelt</source>
         <translation>flipped horizontally</translation>
     </message>
@@ -1713,9 +1920,13 @@ Open the release page now?</translation>
         <translation>Timestamp</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="108" />
         <source>wie Nutzerpasswort, falls leer</source>
         <translation>same as user password, if left blank</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/passwortschutz_tool.py" line="108" />
+        <source>leer = zufällig (wird im Passwort-Protokoll gemerkt)</source>
+        <translation>empty = random (kept in the password log)</translation>
     </message>
     <message>
         <location filename="../gui/tools/passwortschutz_tool.py" line="110" />
@@ -1748,267 +1959,267 @@ Open the release page now?</translation>
         <translation>Permissions password (owner -- can do everything despite restrictions):</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="143" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="155" />
         <source>Versieht eine einzelne, bereits vorhandene PDF-Datei mit einem Passwort.</source>
         <translation>Adds a password to a single, already existing PDF file.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="146" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="158" />
         <source>Nutzerpasswort (zum Öffnen)</source>
         <translation>User password (to open)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="147" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="159" />
         <source>Datei wählen &amp;&amp; schützen …</source>
         <translation>Choose file &amp;&amp; protect …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="150" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="162" />
         <source>Einzelne Datei schützen</source>
         <translation>Protect a single file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="160" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="206" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="172" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="218" />
         <source>Passwort fehlt</source>
         <translation>Password missing</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="160" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="172" />
         <source>Bitte ein Nutzerpasswort eingeben.</source>
         <translation>Please enter a user password.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="162" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="174" />
         <source>PDF-Datei wählen</source>
         <translation>Choose PDF file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="162" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="167" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="174" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="179" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="166" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="178" />
         <source>Geschützte PDF speichern unter</source>
         <translation>Save protected PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="174" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="186" />
         <source>PDF wird geschützt …</source>
         <translation>Protecting PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="178" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="190" />
         <source>Fehlgeschlagen</source>
         <translation>Failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="181" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="290" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="363" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="374" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="193" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="302" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="375" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="386" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="181" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="193" />
         <source>Geschützte PDF gespeichert unter:
 {0}</source>
         <translation>Protected PDF saved to:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="187" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="199" />
         <source>Verschlüsselt ALLE PDF-Dateien in einem Ordner samt Unterordnern mit demselben Passwort -- direkt in den Originaldateien (nicht als Kopie). Vorher ein Backup anlegen, falls die Dateien noch woanders gebraucht werden.</source>
         <translation>Encrypts ALL PDF files in a folder, including subfolders, with the same password -- directly in the original files (not as a copy). Make a backup first if the files are still needed elsewhere unencrypted.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="192" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="204" />
         <source>Passwort für alle Dateien in diesem Ordner</source>
         <translation>Password for all files in this folder</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="193" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="205" />
         <source>Ordner wählen &amp;&amp; verschlüsseln …</source>
         <translation>Choose folder &amp;&amp; encrypt …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="196" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="208" />
         <source>Ordner verschlüsseln (inkl. Unterordner)</source>
         <translation>Encrypt folder (incl. subfolders)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="206" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="218" />
         <source>Bitte ein Passwort eingeben.</source>
         <translation>Please enter a password.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="208" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="220" />
         <source>Ordner wählen</source>
         <translation>Choose folder</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="213" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="225" />
         <source>Keine PDF-Dateien</source>
         <translation>No PDF files</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="213" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="225" />
         <source>In diesem Ordner (und Unterordnern) liegen keine PDF-Dateien.</source>
         <translation>There are no PDF files in this folder (or its subfolders).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="216" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="262" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="228" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="274" />
         <source>Wirklich verschlüsseln?</source>
         <translation>Really encrypt?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="217" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="229" />
         <source>{0} PDF-Datei(en) in "{1}" (samt Unterordnern) werden DIREKT verschlüsselt, nicht als Kopie. Fortfahren?</source>
         <translation>{0} PDF file(s) in "{1}" (including subfolders) will be encrypted DIRECTLY, not as a copy. Continue?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="226" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="238" />
         <source>Ordner wird verschlüsselt …</source>
         <translation>Encrypting folder …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="239" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="251" />
         <source>Verschlüsselt Dateien anhand einer CSV-Liste (Spalten "Dateipfad;Passwort", eine exportierte Log-Datei unten passt direkt) -- jede Datei DIREKT mit ihrem eigenen Passwort, nicht als Kopie.</source>
         <translation>Encrypts files based on a CSV list (columns "file path;password", an exported log file below fits directly) -- each file DIRECTLY with its own password, not as a copy.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="244" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="256" />
         <source>Listendatei wählen &amp;&amp; verschlüsseln …</source>
         <translation>Choose list file &amp;&amp; encrypt …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="247" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="259" />
         <source>Nach Liste verschlüsseln</source>
         <translation>Encrypt from list</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="254" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="266" />
         <source>Liste wählen</source>
         <translation>Choose list</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="254" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="359" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="366" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="266" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="371" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="378" />
         <source>CSV-Datei (*.csv)</source>
         <translation>CSV file (*.csv)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="259" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="271" />
         <source>Leere Liste</source>
         <translation>Empty list</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="259" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="371" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="271" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="383" />
         <source>In dieser Datei stehen keine gültigen Zeilen.</source>
         <translation>This file contains no valid rows.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="263" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="275" />
         <source>{0} Datei(en) aus der Liste werden DIREKT verschlüsselt, nicht als Kopie. Fortfahren?</source>
         <translation>{0} file(s) from the list will be encrypted DIRECTLY, not as a copy. Continue?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="272" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="284" />
         <source>Dateien werden verschlüsselt …</source>
         <translation>Encrypting files …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="283" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="295" />
         <source>{0} Datei(en) erfolgreich verschlüsselt.</source>
         <translation>{0} file(s) successfully encrypted.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="285" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="297" />
         <source>{0} Datei(en) fehlgeschlagen:
 {1}</source>
         <translation>{0} file(s) failed:
 {1}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="288" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="300" />
         <source>Teilweise fehlgeschlagen</source>
         <translation>Partially failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="295" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="307" />
         <source>Passwörter anzeigen</source>
         <translation>Show passwords</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="310" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="322" />
         <source>Log exportieren …</source>
         <translation>Export log …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="312" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="324" />
         <source>Log importieren …</source>
         <translation>Import log …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="314" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="326" />
         <source>Log leeren</source>
         <translation>Clear log</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="324" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="336" />
         <source>Passwort-Log (Klartext -- nur zur eigenen Ablage, nicht verschlüsselt gespeichert)</source>
         <translation>Password log (plaintext -- for your own records only, not stored encrypted)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="357" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="369" />
         <source>Leeres Log</source>
         <translation>Empty log</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="357" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="369" />
         <source>Es gibt noch keine Log-Einträge.</source>
         <translation>There are no log entries yet.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="359" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="371" />
         <source>Log exportieren als</source>
         <translation>Export log as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="363" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="375" />
         <source>Log exportiert nach:
 {0}</source>
         <translation>Log exported to:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="366" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="378" />
         <source>Log importieren</source>
         <translation>Import log</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="371" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="383" />
         <source>Leere Datei</source>
         <translation>Empty file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="374" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="386" />
         <source>{0} Einträge importiert.</source>
         <translation>{0} entries imported.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="380" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="392" />
         <source>Log leeren?</source>
         <translation>Clear log?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="380" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="392" />
         <source>Alle Log-Einträge unwiderruflich entfernen?</source>
         <translation>Remove all log entries irrevocably?</translation>
     </message>
@@ -3433,9 +3644,13 @@ Add it to the password log (see “Password protection” tool)?</translation>
         <translation>shrunk.pdf</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="76" />
         <source>Exportiert die Dateiliste links als deutlich kleinere PDF-Datei -- jede Seite wird verlustbehaftet als JPEG statt verlustfrei kodiert. Bei gescannten Dokumenten oft 10-100x kleiner. Nicht geeignet für Seiten mit echtem Vektortext (der wird dabei zu Pixeln). Bereits effizient komprimierte Seiten (z. B. JPEG2000- oder JBIG2-Scans) werden unverändert übernommen, statt sie zu JPEG umzukodieren -- das würde sie oft eher vergrößern als verkleinern.</source>
         <translation>Exports the file list on the left as a significantly smaller PDF file -- every page is encoded lossy as JPEG instead of losslessly. Often 10-100x smaller for scanned documents. Not suitable for pages with real vector text (which gets rasterized). Pages already efficiently compressed (e.g. JPEG2000 or JBIG2 scans) are carried over unchanged instead of being re-encoded as JPEG -- that would often make them bigger rather than smaller.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/verkleinern_tool.py" line="76" />
+        <source>Exportiert die Dateiliste links als deutlich kleinere PDF-Datei -- jede Seite wird verlustbehaftet als JPEG statt verlustfrei kodiert. Bei gescannten Dokumenten oft 10-100x kleiner. Seiten mit echtem Vektortext (ohne Scanbild) werden unverändert übernommen. Bereits effizient komprimierte Seiten (z. B. JPEG2000- oder JBIG2-Scans) werden unverändert übernommen, statt sie zu JPEG umzukodieren -- das würde sie oft eher vergrößern als verkleinern.</source>
+        <translation>Exports the file list on the left as a much smaller PDF file -- each page is encoded lossily as JPEG instead of losslessly. Often 10-100x smaller for scanned documents. Pages with real vector text (without a scanned image) are taken over unchanged. Already efficiently compressed pages (e.g. JPEG2000 or JBIG2 scans) are taken over unchanged instead of being re-encoded to JPEG -- that would often enlarge rather than shrink them.</translation>
     </message>
     <message>
         <location filename="../gui/tools/verkleinern_tool.py" line="128" />
@@ -3494,17 +3709,17 @@ Add it to the password log (see “Password protection” tool)?</translation>
     </message>
     <message>
         <location filename="../gui/tools/verkleinern_tool.py" line="253" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="310" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="314" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="331" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="315" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="319" />
         <location filename="../gui/tools/verkleinern_tool.py" line="336" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="376" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="341" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="381" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
         <location filename="../gui/tools/verkleinern_tool.py" line="260" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="342" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="347" />
         <source>PDF wird komprimiert …</source>
         <translation>Compressing PDF …</translation>
     </message>
@@ -3515,7 +3730,7 @@ Add it to the password log (see “Password protection” tool)?</translation>
     </message>
     <message>
         <location filename="../gui/tools/verkleinern_tool.py" line="280" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="320" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="325" />
         <source>PDF/A-Kennzeichnung wird erstellt …</source>
         <translation>Creating PDF/A marking …</translation>
     </message>
@@ -3558,44 +3773,44 @@ Note: the new file is not smaller than the original. This can happen when the so
     </message>
     <message>
         <location filename="../gui/tools/verkleinern_tool.py" line="304" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="326" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="350" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="434" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="331" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="355" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="439" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="310" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="331" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="315" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="336" />
         <source>PDF-Datei wählen</source>
         <translation>Choose PDF file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="314" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="319" />
         <source>PDF/A speichern unter</source>
         <translation>Save PDF/A as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="324" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="346" />
-        <location filename="../gui/tools/verkleinern_tool.py" line="420" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="329" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="351" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="425" />
         <source>Fehlgeschlagen</source>
         <translation>Failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="326" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="331" />
         <source>PDF/A-2b-Kennzeichnung gespeichert unter:
 {0}</source>
         <translation>PDF/A-2b marking saved to:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="335" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="340" />
         <source>Komprimierte PDF speichern unter</source>
         <translation>Save compressed PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="351" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="356" />
         <source>Gespeichert unter:
 {0}
 
@@ -3606,42 +3821,42 @@ Note: the new file is not smaller than the original. This can happen when the so
 {1} → {2} ({3} % smaller)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="376" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="381" />
         <source>Dateien wählen</source>
         <translation>Choose files</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="390" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="395" />
         <source>Mehrdeutiges Ziel</source>
         <translation>Ambiguous target</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="391" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="396" />
         <source>Mehrere Ausgabedateien hätten denselben Namen im selben Ordner und würden sich gegenseitig überschreiben. Trotzdem fortfahren?</source>
         <translation>Several output files would have the same name in the same folder and would overwrite each other. Continue anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="417" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="422" />
         <source>Dateien werden verarbeitet …</source>
         <translation>Processing files …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="423" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="428" />
         <source>{0} von {1} Datei(en) erfolgreich verarbeitet.</source>
         <translation>{0} of {1} file(s) processed successfully.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="425" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="430" />
         <source>{0} → {1} insgesamt</source>
         <translation>{0} → {1} total</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="429" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="434" />
         <source>Fehler bei:</source>
         <translation>Errors on:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/verkleinern_tool.py" line="432" />
+        <location filename="../gui/tools/verkleinern_tool.py" line="437" />
         <source>Fertig mit Fehlern</source>
         <translation>Done with errors</translation>
     </message>
@@ -3797,12 +4012,22 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
         <translation>Failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zusammenfuegen_tool.py" line="273" />
+        <location filename="../gui/tools/zusammenfuegen_tool.py" line="270" />
+        <source>Liste geändert</source>
+        <translation>List changed</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/zusammenfuegen_tool.py" line="271" />
+        <source>Die Seitenliste wurde seit dem Erzeugen der Anordnung verändert -- bitte die Anordnung neu erzeugen.</source>
+        <translation>The page list has changed since the layout was generated -- please generate the layout again.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/zusammenfuegen_tool.py" line="285" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zusammenfuegen_tool.py" line="273" />
+        <location filename="../gui/tools/zusammenfuegen_tool.py" line="285" />
         <source>Die Teile wurden zu einer Seite zusammengefügt.</source>
         <translation>The parts were combined into one page.</translation>
     </message>
@@ -4180,7 +4405,7 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
     <message>
         <location filename="../gui/widgets/umbenennen_dialog.py" line="169" />
         <source>Ordner wählen -- die Vorschau (alter Name -&gt; neuer Name) aktualisiert sich bei jeder Änderung sofort. „Vorschau aktualisieren“ liest den Ordner neu ein. Es wird nichts überschrieben; bei Namenskollisionen wird vorher gewarnt.</source>
-        <translation>Choose a folder -- the preview (old name -&gt; new name) updates immediately on every change. "Refresh preview" re-reads the folder. Nothing gets overwritten; name collisions are warned about beforehand.</translation>
+        <translation>Choose a folder -- the preview (old name -&gt; new name) updates immediately on every change. "Update preview" re-reads the folder. Nothing gets overwritten; name collisions are warned about beforehand.</translation>
     </message>
     <message>
         <location filename="../gui/widgets/umbenennen_dialog.py" line="176" />
@@ -4277,5 +4502,17 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
         <source>Name (natürliche Sortierung)</source>
         <translation>Name (natural sort order)</translation>
     </message>
-<message><source>kein Datum anhängen</source><translation>don't append a date</translation></message><message><source>Erstellungs-/Aufnahmedatum anhängen („ JJ-MM“)</source><translation>append creation/capture date (" YY-MM")</translation></message><message><source>Änderungsdatum anhängen („ JJ-MM“)</source><translation>append modification date (" YY-MM")</translation></message></context>
+    <message>
+        <source>kein Datum anhängen</source>
+        <translation>don't append a date</translation>
+    </message>
+    <message>
+        <source>Erstellungs-/Aufnahmedatum anhängen („ JJ-MM“)</source>
+        <translation>append creation/capture date (" YY-MM")</translation>
+    </message>
+    <message>
+        <source>Änderungsdatum anhängen („ JJ-MM“)</source>
+        <translation>append modification date (" YY-MM")</translation>
+    </message>
+</context>
 </TS>

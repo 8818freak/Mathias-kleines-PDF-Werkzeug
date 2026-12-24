@@ -670,12 +670,52 @@ class PageListWidget(QListWidget):
             return
         self.vor_aenderung_sichern()
         zeilen = sorted(self.row(it) for it in items)
+        alte_seiten = [self.item(z).data(Qt.ItemDataRole.UserRole) for z in zeilen]
         einfuegeposition = zeilen[0]
         for zeile in reversed(zeilen):
             self.takeItem(zeile)
-        for versatz, source in enumerate(sources):
-            self.insertItem(einfuegeposition + versatz, self._erzeuge_item(source))
+        neue_items = [self._erzeuge_item(source) for source in sources]
+        if neue_items:
+            self._struktur_uebertragen(alte_seiten, neue_items[0].data(Qt.ItemDataRole.UserRole))
+            neue_items[0].setText(_text(neue_items[0].data(Qt.ItemDataRole.UserRole)))
+        for versatz, item in enumerate(neue_items):
+            self.insertItem(einfuegeposition + versatz, item)
         self.geaendert.emit()
+
+    @staticmethod
+    def _struktur_uebertragen(alte: list[WorkingPage], neu: WorkingPage) -> None:
+        """DE: Lesezeichen und Seitenbeschriftung der ersetzten Seiten auf
+            die erste neue Seite uebertragen -- frueher gingen sie bei jedem
+            "Anwenden" (Zuschneiden, Seitenmass, Bildbereinigung, Teilen,
+            Heftseiten, Zusammenfuegen) verloren. Hat die neue Seite schon
+            eigene (aus ihrer Quelldatei, z. B. beim Neuaufbau nach dem
+            Speichern), bleiben diese unangetastet.
+        EN: Transfer bookmarks and page label of the replaced pages onto
+            the first new page -- they used to get lost on every "Apply"
+            (crop, page size, image cleanup, split, booklet, merge). If the
+            new page already has its own (from its source file, e.g. on
+            the rebuild after saving), those stay untouched."""
+        if neu.lesezeichen_titel or neu.weitere_lesezeichen or neu.beschriftung_stil is not None:
+            return
+        eintraege: list[tuple[int, str]] = []
+        for wp in alte:
+            if wp.lesezeichen_titel:
+                eintraege.append((wp.lesezeichen_ebene, wp.lesezeichen_titel))
+            eintraege.extend(wp.weitere_lesezeichen)
+        if eintraege:
+            ebene, titel = eintraege[0]
+            if ebene <= 2:
+                neu.lesezeichen_ebene, neu.lesezeichen_titel = ebene, titel
+                neu.weitere_lesezeichen = eintraege[1:]
+            else:
+                neu.weitere_lesezeichen = eintraege
+        erste = next((wp for wp in alte if wp.beschriftung_stil is not None), None)
+        if erste is not None and alte and erste is alte[0]:
+            neu.beschriftung_stil = erste.beschriftung_stil
+            neu.beschriftung_praefix = erste.beschriftung_praefix
+            neu.beschriftung_start = erste.beschriftung_start
+        if len(alte) == 1:
+            neu.ziel_nummer = alte[0].ziel_nummer
 
     def neu_anordnen(self, neue_reihenfolge: list[QListWidgetItem]) -> None:
         """DE: Alle vorhandenen Eintraege (dieselben Objekte, keine neuen
@@ -742,6 +782,33 @@ class PageListWidget(QListWidget):
         item.setIcon(QIcon(_thumbnail(wp)))
         item.setText(_text(wp))
         self.seiteGeaendert.emit(item)
+
+    def items_fuer(self, seiten: list[WorkingPage], nach_quelle: bool = False) -> list[QListWidgetItem]:
+        """DE: Die AKTUELLEN Listeneintraege zu WorkingPage-Objekten finden
+            (per Identitaet). Werkzeuge sollen sich WorkingPages merken, nie
+            QListWidgetItems -- Rueckgaengig/Wiederholen baut die Liste mit
+            neuen Items neu auf, ein gemerktes altes Item ist dann bereits
+            von Qt geloescht (Absturz, so in "Seiten entfernen" gefunden).
+            Nicht mehr vorhandene Seiten fehlen im Ergebnis einfach.
+        EN: Find the CURRENT list entries for WorkingPage objects (by
+            identity). Tools should remember WorkingPages, never
+            QListWidgetItems -- undo/redo rebuilds the list with new items,
+            a remembered old item is then already deleted by Qt (crash,
+            found this way in "Remove pages"). Pages no longer present are
+            simply missing from the result."""
+        if nach_quelle:
+            # DE: Rueckgaengig legt flache Kopien an -- die PageSource bleibt
+            #     dasselbe Objekt. Fuer Werkzeuge, die nur WELCHE Seite
+            #     brauchen, nicht deren Bearbeitungszustand.
+            # EN: Undo creates shallow copies -- the PageSource stays the
+            #     same object. For tools that only need WHICH page, not its
+            #     editing state.
+            gesucht = {id(wp.source) for wp in seiten}
+            return [self.item(i) for i in range(self.count())
+                    if id(self.item(i).data(Qt.ItemDataRole.UserRole).source) in gesucht]
+        gesucht = {id(wp) for wp in seiten}
+        return [self.item(i) for i in range(self.count())
+                if id(self.item(i).data(Qt.ItemDataRole.UserRole)) in gesucht]
 
     def aktuelle_seite(self) -> WorkingPage | None:
         """DE: WorkingPage des fokussierten Eintrags liefern, falls vorhanden.

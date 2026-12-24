@@ -32,7 +32,8 @@ from ..info import pdf_metadaten, pdf_metadaten_ergaenzen
 from .dokumenteigenschaften import eigenschaften_mit_metadaten
 from .document import WorkingPage
 from .lesezeichen import toc_erzeugen
-from .rotate import ist_rechter_winkel, normalisiert, rotiertes_bild
+from .combine import interne_links_wiederherstellen
+from .rotate import _native_dpi_gescannter_seite, ist_rechter_winkel, normalisiert, rotiertes_bild
 from .schwaerzung import schwaerzungen_anwenden
 from .split import teile_bild
 
@@ -229,6 +230,7 @@ def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet
     offene_pdfs: dict[Path, fitz.Document] = {}
     toc_rohdaten: list[tuple[int, str, int]] = []
     beschriftungs_eintraege: list[dict] = []
+    vektor_zuordnung: dict[tuple[Path, int], int] = {}
     try:
         for i, wp in enumerate(seiten, start=1):
             source = wp.source
@@ -240,9 +242,19 @@ def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet
             )
             if unveraendert_pdf_seite:
                 quelle = offene_pdfs.setdefault(source.path, fitz.open(source.path))
-                if _bereits_effizient_komprimiert(quelle[source.index]):
+                # DE: Auch reine Vektor-/Textseiten (ohne seitenfuellendes
+                #     Scanbild) unveraendert durchreichen -- als JPEG
+                #     gerastert ging ihr Text verloren und die Datei wurde
+                #     bis zu 100-mal GROESSER statt kleiner.
+                # EN: Also pass pure vector/text pages (without a
+                #     page-filling scan image) through unchanged --
+                #     rasterized as JPEG their text was lost and the file
+                #     got up to 100 times BIGGER instead of smaller.
+                if (_bereits_effizient_komprimiert(quelle[source.index])
+                        or _native_dpi_gescannter_seite(quelle[source.index]) is None):
                     neue_seite_nr = ausgabe.page_count
                     ausgabe.insert_pdf(quelle, from_page=source.index, to_page=source.index)
+                    vektor_zuordnung.setdefault((source.path, source.index), neue_seite_nr)
                     if abs(grad) > 1e-6:
                         # DE: Siehe ausfuehrlicher Kommentar in
                         #     core/combine.py's export_pdf an derselben
@@ -310,6 +322,7 @@ def export_pdf_komprimiert(seiten: list[WorkingPage], ziel: Path, jpeg_qualitaet
         #     komprimiert die PDF-eigenen Datenstroeme zusaetzlich.
         # EN: garbage=4 drops unused objects, deflate additionally
         #     compresses the PDF's own data streams.
+        interne_links_wiederherstellen(ausgabe, vektor_zuordnung, offene_pdfs)
         if toc_rohdaten:
             ausgabe.set_toc(toc_erzeugen(toc_rohdaten))
         if beschriftungs_eintraege:

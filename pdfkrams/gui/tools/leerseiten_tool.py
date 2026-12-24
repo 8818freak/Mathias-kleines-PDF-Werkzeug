@@ -203,7 +203,11 @@ class LeerseitenToolWidget(QWidget):
             )
             eintrag.setFlags(eintrag.flags() | Qt.ItemFlag.ItemIsUserCheckable)
             eintrag.setCheckState(Qt.CheckState.Checked)
-            eintrag.setData(Qt.ItemDataRole.UserRole, item)
+            # DE: WorkingPage merken, nicht das Listen-Item (siehe
+            #     PageListWidget.items_fuer -- sonst Absturz nach Rueckgaengig).
+            # EN: Remember the WorkingPage, not the list item (see
+            #     PageListWidget.items_fuer -- otherwise a crash after undo).
+            eintrag.setData(Qt.ItemDataRole.UserRole, item.data(Qt.ItemDataRole.UserRole))
             self._ergebnis_liste.addItem(eintrag)
 
         self._ergebnis_info.setText(
@@ -222,11 +226,24 @@ class LeerseitenToolWidget(QWidget):
         if not ausgewaehlt:
             return
 
+        items = self.liste.items_fuer(ausgewaehlt, nach_quelle=True)
+        if len(items) != len(ausgewaehlt):
+            # DE: Liste seit der Suche veraendert (z. B. Rueckgaengig) -- nicht
+            #     raten, sondern neu suchen lassen.
+            # EN: List changed since the search (e.g. undo) -- don't guess,
+            #     ask for a new search.
+            self._ergebnis_liste.clear()
+            self._btn_entfernen.setEnabled(False)
+            QMessageBox.information(
+                self, self.tr("Liste geändert"),
+                self.tr("Die Seitenliste wurde seit der Suche verändert -- bitte erneut suchen."),
+            )
+            return
         self.liste.clearSelection()
-        for item in ausgewaehlt:
+        for item in items:
             item.setSelected(True)
         self.liste.ausgewaehlte_entfernen()
 
         self._ergebnis_liste.clear()
         self._btn_entfernen.setEnabled(False)
-        self._ergebnis_info.setText(self.tr("{0} Seite(n) entfernt.").format(len(ausgewaehlt)))
+        self._ergebnis_info.setText(self.tr("{0} Seite(n) entfernt.").format(len(items)))

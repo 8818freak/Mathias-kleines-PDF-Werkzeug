@@ -49,7 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from pdfkrams.core.passwort_log import LogEintrag, csv_als_log, dicts_zu_log, liste_aus_csv, log_als_csv, log_zu_dicts
-from pdfkrams.core.passwortschutz import STANDARD_VERFAHREN, VERFAHREN, Schutzeinstellungen, liste_verschluesseln, ordner_verschluesseln, passwort_hinzufuegen
+from pdfkrams.core.passwortschutz import STANDARD_VERFAHREN, VERFAHREN, Schutzeinstellungen, liste_verschluesseln, ordner_verschluesseln, passwort_hinzufuegen, zufalls_passwort
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.datei_dialoge import einzeln_oeffnen_dialog, ordner_dialog, speichern_dialog
 from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren
@@ -105,7 +105,7 @@ class PasswortschutzToolWidget(QWidget):
             self._verfahren_feld.addItem(self.tr(anzeige), schluessel)
         self._verfahren_feld.setCurrentIndex(self._verfahren_feld.findData(STANDARD_VERFAHREN))
 
-        self._owner_feld = PasswortFeld(self.tr("wie Nutzerpasswort, falls leer"))
+        self._owner_feld = PasswortFeld(self.tr("leer = zufällig (wird im Passwort-Protokoll gemerkt)"))
 
         self._drucken_feld = QCheckBox(self.tr("Drucken erlauben"))
         self._drucken_feld.setChecked(True)
@@ -128,9 +128,21 @@ class PasswortschutzToolWidget(QWidget):
         return gruppe
 
     def _aktuelle_einstellungen(self) -> Schutzeinstellungen:
+        # DE: Bei Einschraenkungen ohne eigenes Rechte-Passwort ein
+        #     zufaelliges erzeugen (landet so auch im Protokoll) -- sonst
+        #     waeren die Einschraenkungen wirkungslos, siehe
+        #     core/passwortschutz.py besitzer_passwort().
+        # EN: With restrictions but no own permissions password, create a
+        #     random one (so it also lands in the log) -- otherwise the
+        #     restrictions would have no effect, see
+        #     core/passwortschutz.py besitzer_passwort().
+        owner = self._owner_feld.text()
+        if not owner and not (self._drucken_feld.isChecked() and self._kopieren_feld.isChecked()
+                              and self._bearbeiten_feld.isChecked()):
+            owner = zufalls_passwort()
         return Schutzeinstellungen(
             verfahren=self._verfahren_feld.currentData(),
-            owner_passwort=self._owner_feld.text(),
+            owner_passwort=owner,
             drucken_erlauben=self._drucken_feld.isChecked(),
             kopieren_erlauben=self._kopieren_feld.isChecked(),
             bearbeiten_erlauben=self._bearbeiten_feld.isChecked(),

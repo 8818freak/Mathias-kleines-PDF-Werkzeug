@@ -19,7 +19,7 @@ from pathlib import Path
 from PySide6.QtCore import QCoreApplication, Signal
 from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QMessageBox, QPushButton, QVBoxLayout, QWidget
 
-from pdfkrams.core.document import UNTERSTUETZTE_ENDUNGEN, datei_aufschluesseln, ist_unterstuetzt
+from pdfkrams.core.document import UNTERSTUETZTE_ENDUNGEN, PasswortGeschuetzt, datei_aufschluesseln, ist_unterstuetzt
 from pdfkrams.gui.widgets.datei_dialoge import oeffnen_dialog
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
@@ -154,15 +154,25 @@ class DateiListenPanel(QWidget):
             return
         war_leer = self.liste.count() == 0
         unbekannt = []
+        geschuetzt = []
+        defekt = []
         quellen_je_datei: list[list | None] = []
         for pfad in pfade:
             if not ist_unterstuetzt(pfad):
                 unbekannt.append(pfad.name)
                 quellen_je_datei.append(None)
-            else:
+                continue
+            try:
                 quellen_je_datei.append(datei_aufschluesseln(pfad))
+            except PasswortGeschuetzt:
+                geschuetzt.append(pfad.name)
+                quellen_je_datei.append(None)
+            except Exception as exc:  # noqa: BLE001 -- defekte Datei melden statt abbrechen
+                defekt.append(f"{pfad.name}: {exc}")
+                quellen_je_datei.append(None)
 
         gesamt_seiten = sum(len(q) for q in quellen_je_datei if q is not None)
+        nichts_geladen = gesamt_seiten == 0
         anzeige = Fortschrittsanzeige(self, self.tr("Dateien werden geladen …"), gesamt_seiten)
         erledigt = 0
         einfuegeposition = einfuege_index
@@ -188,13 +198,33 @@ class DateiListenPanel(QWidget):
             return
         finally:
             anzeige.schliessen()
+        if geschuetzt:
+            QMessageBox.warning(
+                self,
+                self.tr("Passwortgeschützt"),
+                self.tr("Diese PDFs sind mit einem Öffnungspasswort geschützt und wurden übersprungen. "
+                       "Bitte zuerst mit dem Werkzeug „PDF reparieren & entsperren“ entsperren:\n{0}"
+                       ).format("\n".join(geschuetzt)),
+            )
+        if defekt:
+            QMessageBox.warning(
+                self,
+                self.tr("Datei nicht lesbar"),
+                self.tr("Diese Dateien ließen sich nicht öffnen (ggf. mit „PDF reparieren & entsperren“ "
+                       "reparieren):\n{0}").format("\n".join(defekt)),
+            )
         if unbekannt:
             QMessageBox.warning(
                 self,
                 self.tr("Nicht unterstütztes Format"),
                 self.tr("Diese Dateien wurden übersprungen:\n{0}").format("\n".join(unbekannt)),
             )
-        if war_leer and len(pfade) == 1 and not unbekannt and pfade[0].suffix.lower() == ".pdf":
+        if nichts_geladen:
+            # DE: Nichts geladen -- Speicherziel/Zustand der Liste unveraendert lassen.
+            # EN: Nothing loaded -- leave the list's save target/state unchanged.
+            return
+        if war_leer and len(pfade) == 1 and not (unbekannt or geschuetzt or defekt) \
+                and pfade[0].suffix.lower() == ".pdf":
             self.einzelneDateiGeoeffnet.emit(pfade[0])
         else:
             self.andereDateienHinzugefuegt.emit()

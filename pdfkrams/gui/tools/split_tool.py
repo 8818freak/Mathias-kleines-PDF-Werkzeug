@@ -397,7 +397,7 @@ class SplitToolWidget(QWidget):
             pfade = export_einzeldateien(
                 seiten, einstellungen.zielordner, einstellungen.endung,
                 basis=einstellungen.basis, start=einstellungen.start, stellen=einstellungen.stellen,
-                fortschritt=anzeige.callback,
+                fortschritt=anzeige.callback, dokument_metadaten=self.liste.pdf_metadaten_felder(),
             )
         except Abgebrochen:
             return

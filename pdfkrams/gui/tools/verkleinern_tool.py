@@ -75,9 +75,9 @@ class VerkleinernToolWidget(QWidget):
         hinweis = QLabel(
             self.tr("Exportiert die Dateiliste links als deutlich kleinere PDF-Datei -- "
                    "jede Seite wird verlustbehaftet als JPEG statt verlustfrei "
-                   "kodiert. Bei gescannten Dokumenten oft 10-100x kleiner. Nicht "
-                   "geeignet für Seiten mit echtem Vektortext (der wird dabei zu "
-                   "Pixeln). Bereits effizient komprimierte Seiten (z. B. JPEG2000- "
+                   "kodiert. Bei gescannten Dokumenten oft 10-100x kleiner. Seiten "
+                   "mit echtem Vektortext (ohne Scanbild) werden unverändert "
+                   "übernommen. Bereits effizient komprimierte Seiten (z. B. JPEG2000- "
                    "oder JBIG2-Scans) werden unverändert übernommen, statt sie zu "
                    "JPEG umzukodieren -- das würde sie oft eher vergrößern als "
                    "verkleinern.")
@@ -302,7 +302,12 @@ class VerkleinernToolWidget(QWidget):
                 "Höchstauflösung."
             )
         QMessageBox.information(self, self.tr("Fertig"), text)
-        self.liste.alsExportiertMarkiert.emit(ziel_pfad)
+        # DE: Bewusst NICHT als Speicherziel uebernehmen (alsExportiertMarkiert)
+        #     -- sonst ueberschrieb ein spaeteres Befehl-S die kleine Datei
+        #     wieder mit der unkomprimierten Fassung.
+        # EN: Deliberately NOT taken over as save target (alsExportiertMarkiert)
+        #     -- otherwise a later Cmd-S overwrote the small file again with
+        #     the uncompressed version.
 
     # -- PDF/A eigenstaendig / PDF/A standalone ----------------------------
 

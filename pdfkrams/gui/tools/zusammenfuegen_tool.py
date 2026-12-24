@@ -260,7 +260,19 @@ class ZusammenfuegenToolWidget(QWidget):
             anzeige.schliessen()
         ziel = arbeitsordner.pfad() / uuid.uuid4().hex
         source = bild_materialisieren(bild, dpi, ziel, "zusammengefuegt")
-        self.liste.mehrere_ersetzen(self._items, [source])
+        # DE: Aktuelle Items ueber die gemerkten WorkingPages suchen -- die
+        #     gemerkten Items koennen nach Rueckgaengig schon geloescht sein.
+        # EN: Look up current items via the remembered WorkingPages -- the
+        #     remembered items may already be deleted after undo.
+        items = self.liste.items_fuer(self._seiten)
+        if len(items) != len(self._seiten):
+            QMessageBox.information(
+                self, self.tr("Liste geändert"),
+                self.tr("Die Seitenliste wurde seit dem Erzeugen der Anordnung verändert -- bitte "
+                       "die Anordnung neu erzeugen."),
+            )
+            return
+        self.liste.mehrere_ersetzen(items, [source])
 
         self._items = []
         self._seiten = []

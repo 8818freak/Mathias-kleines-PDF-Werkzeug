@@ -33,7 +33,7 @@ from PIL import Image
 
 from ..info import pdf_metadaten, pdf_metadaten_eintrag
 from .dokumenteigenschaften import anwenden, eigenschaften_mit_metadaten
-from .document import WorkingPage, seitengroesse_pt
+from .document import WorkingPage, _exif_ausrichtung, bild_als_rgb, seitengroesse_pt
 from .lesezeichen import toc_erzeugen
 from .rotate import ist_rechter_winkel, normalisiert, rotiertes_bild
 from .schwaerzung import pdf_seite_schwaerzen, schwaerzungen_anwenden
@@ -49,6 +49,48 @@ def _bild_einfuegen(ausgabe: fitz.Document, bild: Image.Image, dpi: float) -> No
     puffer = io.BytesIO()
     bild.save(puffer, format="PNG")
     seite.insert_image(seite.rect, stream=puffer.getvalue())
+
+
+def _ohne_exif_drehung(im: Image.Image) -> bool:
+    return _exif_ausrichtung(im) == 1
+
+
+def interne_links_wiederherstellen(ausgabe: fitz.Document,
+                                   zuordnung: dict[tuple[Path, int], int],
+                                   offene_pdfs: dict[Path, fitz.Document]) -> None:
+    """
+    DE: insert_pdf() wird seitenweise aufgerufen und uebernimmt dabei nur
+        Links, deren Ziel im selben Aufruf mit eingefuegt wird -- interne
+        Sprunglinks (Inhaltsverzeichnis -> Kapitel) gingen beim Speichern
+        deshalb verloren. `zuordnung` bildet (Quelldatei, Quellseite) auf
+        die Ausgabeseite ab (nur unveraendert uebernommene Vektorseiten);
+        jeder Sprunglink, dessen Ziel ebenfalls in der Ausgabe steht, wird
+        mit der neuen Zielseite wieder gesetzt.
+    EN: insert_pdf() is called page by page and only carries over links
+        whose target is inserted in the same call -- internal jump links
+        (table of contents -> chapter) were therefore lost on saving.
+        `zuordnung` maps (source file, source page) to the output page
+        (only vector pages taken over unchanged); every jump link whose
+        target is also in the output is set again with the new target page.
+    """
+    for (pfad, quellseite), ausgabeseite in zuordnung.items():
+        quelle = offene_pdfs.get(pfad)
+        if quelle is None:
+            continue
+        ziel_seite = ausgabe[ausgabeseite]
+        vorhandene = {tuple(round(v, 1) for v in l["from"]) for l in ziel_seite.get_links()}
+        for link in quelle[quellseite].get_links():
+            if link.get("kind") not in (fitz.LINK_GOTO, fitz.LINK_NAMED):
+                continue
+            neues_ziel = zuordnung.get((pfad, link.get("page", -1)))
+            if neues_ziel is None:
+                continue
+            if tuple(round(v, 1) for v in link["from"]) in vorhandene:
+                continue
+            ziel_seite.insert_link({
+                "kind": fitz.LINK_GOTO, "from": link["from"], "page": neues_ziel,
+                "to": link.get("to", fitz.Point(0, 0)), "zoom": link.get("zoom", 0),
+            })
 
 
 def export_pdf(seiten: list[WorkingPage], ziel: Path,
@@ -88,6 +130,7 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
     offene_pdfs: dict[Path, fitz.Document] = {}
     toc_rohdaten: list[tuple[int, str, int]] = []
     beschriftungs_eintraege: list[dict] = []
+    vektor_zuordnung: dict[tuple[Path, int], int] = {}
     try:
         for nummer, wp in enumerate(seiten, start=1):
             source = wp.source
@@ -165,6 +208,8 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
                     bild, dpi = rotiertes_bild(source, wp.rotation, wp.spiegel_h, wp.spiegel_v)
                     bild = schwaerzungen_anwenden(bild, wp.schwaerzungen)
                     _bild_einfuegen(ausgabe, bild, dpi)
+                elif not wp.schwaerzungen:
+                    vektor_zuordnung.setdefault((source.path, source.index), neue_seite_nr)
 
             elif not wp.schwaerzungen and wp.unveraendert and source.kind == "image":
                 # DE: Unveraendertes Bild -- einfache Platzierung ohne Umweg
@@ -175,10 +220,17 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
                 seite = ausgabe.new_page(width=breite_pt, height=hoehe_pt)
                 with Image.open(source.path) as im:
                     im.seek(source.index)
-                    rgb = im.convert("RGB")
-                    puffer = io.BytesIO()
-                    rgb.save(puffer, format="PNG")
-                    seite.insert_image(seite.rect, stream=puffer.getvalue())
+                    if im.format == "JPEG" and im.mode in ("RGB", "L") and _ohne_exif_drehung(im):
+                        # DE: Unveraendertes JPEG direkt einbetten statt als PNG
+                        #     neu zu kodieren (Datei war sonst doppelt so gross).
+                        # EN: Embed an unmodified JPEG directly instead of
+                        #     re-encoding as PNG (file was twice as big otherwise).
+                        seite.insert_image(seite.rect, filename=str(source.path))
+                    else:
+                        rgb = bild_als_rgb(im)
+                        puffer = io.BytesIO()
+                        rgb.save(puffer, format="PNG")
+                        seite.insert_image(seite.rect, stream=puffer.getvalue())
 
             else:
                 # DE: Allgemeiner Fall -- freier Winkel und/oder Spiegelung
@@ -204,6 +256,7 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
             if fortschritt is not None:
                 fortschritt(nummer, len(seiten))
 
+        interne_links_wiederherstellen(ausgabe, vektor_zuordnung, offene_pdfs)
         if toc_rohdaten:
             ausgabe.set_toc(toc_erzeugen(toc_rohdaten))
         if beschriftungs_eintraege:

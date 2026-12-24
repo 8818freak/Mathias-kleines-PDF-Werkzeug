@@ -51,6 +51,13 @@ class MetadatenToolWidget(QWidget):
     def __init__(self, liste: PageListWidget, parent=None) -> None:
         super().__init__(parent)
         self.liste = liste
+        self._laedt = False
+        self._geladen = liste.dokument_metadaten
+        # DE: Neues Metadaten-dict (nach "Datei schliessen") sofort uebernehmen,
+        #     auch wenn das Werkzeug gerade nicht sichtbar ist.
+        # EN: Take over a new metadata dict (after "Close file") right away,
+        #     even if the tool is not visible right now.
+        liste.geaendert.connect(self._evtl_neu_laden)
 
         hinweis = QLabel(
             self.tr("Gilt für das gesamte Dokument (nicht pro Seite). PDF kennt nur Titel, Autor, Thema und "
@@ -130,7 +137,44 @@ class MetadatenToolWidget(QWidget):
 
     # -- Feldaenderungen / field changes ------------------------------------
 
+    def _evtl_neu_laden(self) -> None:
+        if self._geladen is not None and self.liste.dokument_metadaten is not self._geladen:
+            self._felder_laden()
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt-Namenskonvention)
+        # DE: Felder bei jedem Anzeigen aus dem Modell neu fuellen -- nach
+        #     "Datei schliessen" legt die Liste ein neues, leeres dict an;
+        #     frueher zeigten die Felder dann weiter die alten Werte, obwohl
+        #     etwas anderes gespeichert wurde.
+        # EN: Refill fields from the model on every show -- after "Close
+        #     file" the list creates a new, empty dict; the fields used to
+        #     keep showing the old values although something else was saved.
+        super().showEvent(event)
+        self._felder_laden()
+
+    def _felder_laden(self) -> None:
+        rohdaten = self.liste.dokument_metadaten
+        self._geladen = rohdaten
+        if not rohdaten["anbieter"]:
+            rohdaten["anbieter"] = einstellungen.anbieter_standard() or einstellungen.anbieter_letzter()
+        self._laedt = True
+        try:
+            for feld, schluessel in ((self._titel_feld, "titel"), (self._autor_feld, "autor"),
+                                     (self._anbieter_feld, "anbieter"), (self._produkt_feld, "produkt"),
+                                     (self._version_feld, "version"), (self._stichwoerter_feld, "stichwoerter")):
+                feld.setText(rohdaten[schluessel])
+            gesetzt = bool(rohdaten["releasedatum"])
+            self._datum_ankreuzfeld.setChecked(gesetzt)
+            self._datum_feld.setEnabled(gesetzt)
+            if gesetzt:
+                self._datum_feld.setDate(date.fromisoformat(rohdaten["releasedatum"]))
+        finally:
+            self._laedt = False
+        self._vorschau_aktualisieren()
+
     def _feld_geaendert(self, feld: str, wert: str) -> None:
+        if self._laedt:
+            return
         self.liste.dokument_metadaten[feld] = wert
         # DE: Das betroffene PDF-Feld auch in die Dokumenteigenschaften
         #     uebernehmen (zuletzt bearbeitet gewinnt) -- sonst haette ein
@@ -150,6 +194,8 @@ class MetadatenToolWidget(QWidget):
         self._vorschau_aktualisieren()
 
     def _anbieter_geaendert(self, wert: str) -> None:
+        if self._laedt:
+            return
         self._feld_geaendert("anbieter", wert)
         einstellungen.anbieter_letzter_setzen(wert)
 

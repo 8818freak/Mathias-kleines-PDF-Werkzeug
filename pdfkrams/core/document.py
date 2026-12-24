@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pymupdf as fitz  # PyMuPDF (neuer Modulname / new module name)
-from PIL import Image
+from PIL import Image, ImageOps
 
 # DE: Unterstuetzte Dateiendungen, getrennt nach Bild und PDF.
 # EN: Supported file extensions, split into image and PDF.
@@ -48,7 +48,14 @@ class PageSource:
     @property
     def label(self) -> str:
         """DE: Anzeigename fuer Listen/Vorschau. EN: Display name for lists/preview."""
-        return f"{self.path.name} · Seite {self.index + 1}"
+        return f"{self.path.name} · {SEITE_WORT} {self.index + 1}"
+
+
+# DE: Wort "Seite" in Anzeigenamen -- core/ kennt kein Qt, daher setzt
+#     main.py nach dem Laden der Uebersetzung die uebersetzte Fassung.
+# EN: Word "page" in display names -- core/ knows no Qt, so main.py sets
+#     the translated version after loading the translation.
+SEITE_WORT = "Seite"
 
 
 @dataclass
@@ -170,6 +177,15 @@ class WorkingPage:
         return self.rotation == 0.0 and not self.spiegel_h and not self.spiegel_v and self.split is None
 
 
+class PasswortGeschuetzt(Exception):
+    """DE: Die PDF braucht ein Oeffnungspasswort.
+    EN: The PDF needs an open password."""
+
+    def __init__(self, pfad: Path) -> None:
+        super().__init__(str(pfad))
+        self.pfad = pfad
+
+
 def ist_unterstuetzt(path: Path) -> bool:
     """DE: Prueft, ob das Dateiformat verarbeitet werden kann.
     EN: Checks whether the file format can be processed."""
@@ -189,6 +205,12 @@ def datei_aufschluesseln(path: Path) -> list[PageSource]:
     endung = path.suffix.lower()
     if endung == PDF_ENDUNG:
         with fitz.open(path) as doc:
+            if doc.needs_pass:
+                # DE: Mit Oeffnungspasswort geschuetzt -- frueher lief das
+                #     ungefangen in einen Fehler beim Rendern, ohne Meldung.
+                # EN: Protected by an open password -- this used to run
+                #     uncaught into a rendering error, without a message.
+                raise PasswortGeschuetzt(path)
             anzahl = doc.page_count
         return [PageSource(path, i, "pdf") for i in range(anzahl)]
     if endung in BILD_ENDUNGEN:
@@ -196,6 +218,41 @@ def datei_aufschluesseln(path: Path) -> list[PageSource]:
             anzahl = getattr(im, "n_frames", 1)
         return [PageSource(path, i, "image") for i in range(anzahl)]
     raise ValueError(f"Nicht unterstuetztes Dateiformat: {path.suffix}")
+
+
+def _exif_ausrichtung(im: Image.Image) -> int:
+    try:
+        return int(im.getexif().get(0x0112, 1) or 1)
+    except Exception:  # noqa: BLE001
+        return 1
+
+
+def bild_als_rgb(im: Image.Image) -> Image.Image:
+    """
+    DE: Ein (bereits auf den richtigen Frame gesetztes) Bild korrekt nach
+        RGB wandeln -- frueher einfach im.convert("RGB"), was drei Fehler
+        hatte: EXIF-Ausrichtung ignoriert (Handyfotos landeten quer),
+        transparente PNG-Flaechen wurden SCHWARZ statt weiss, 16-Bit-
+        Graustufen-TIFFs wurden fast weiss (Werte > 255 abgeschnitten).
+    EN: Convert an image (already set to the right frame) to RGB
+        correctly -- previously plain im.convert("RGB"), which had three
+        bugs: EXIF orientation ignored (phone photos ended up sideways),
+        transparent PNG areas turned BLACK instead of white, 16-bit
+        grayscale TIFFs turned almost white (values > 255 clipped).
+    """
+    bild = ImageOps.exif_transpose(im) if _exif_ausrichtung(im) != 1 else im
+    if bild.mode in ("I;16", "I;16B", "I;16L", "I;16N", "I"):
+        import numpy as np
+        daten = np.asarray(bild, dtype=np.float64)
+        hoechst = daten.max() if daten.size else 0
+        teiler = 257.0 if hoechst > 255 and hoechst <= 65535 else (hoechst / 255.0 if hoechst > 255 else 1.0)
+        bild = Image.fromarray(np.clip(daten / teiler, 0, 255).astype(np.uint8), mode="L")
+    if bild.mode in ("RGBA", "LA", "PA") or (bild.mode == "P" and "transparency" in bild.info):
+        rgba = bild.convert("RGBA")
+        weiss = Image.new("RGB", rgba.size, (255, 255, 255))
+        weiss.paste(rgba, mask=rgba.getchannel("A"))
+        return weiss
+    return bild.convert("RGB")
 
 
 def bild_dpi(im: Image.Image) -> tuple[float, float]:
@@ -228,6 +285,10 @@ def seitengroesse_pt(source: PageSource) -> tuple[float, float]:
         dpi_x, dpi_y = bild_dpi(im)
         breite_pt = im.width / dpi_x * 72.0
         hoehe_pt = im.height / dpi_y * 72.0
+        if _exif_ausrichtung(im) in (5, 6, 7, 8):
+            # DE: EXIF dreht um 90 Grad -- Seite hoch statt quer.
+            # EN: EXIF rotates by 90 degrees -- page portrait instead of landscape.
+            return hoehe_pt, breite_pt
         return breite_pt, hoehe_pt
 
 
@@ -252,6 +313,6 @@ def render_rgb(source: PageSource, max_dim: int) -> tuple[bytes, int, int]:
             return bytes(pix.samples), pix.width, pix.height
     with Image.open(source.path) as im:
         im.seek(source.index)
-        rgb = im.convert("RGB")
+        rgb = bild_als_rgb(im)
         rgb.thumbnail((max_dim, max_dim), Image.LANCZOS)
         return rgb.tobytes(), rgb.width, rgb.height

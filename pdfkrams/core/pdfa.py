@@ -28,6 +28,8 @@ EN: Retrofits an existing PDF with the structural pieces required for
 
 from __future__ import annotations
 
+import warnings
+
 from pathlib import Path
 
 import pikepdf
@@ -77,13 +79,25 @@ def als_pdfa_markieren(quelle: Path, ziel: Path, titel: str = "") -> None:
 
         eintrag = pdf_metadaten_eintrag()
         pdf.docinfo["/Producer"] = eintrag
-        pdf.docinfo["/Creator"] = eintrag
+        if "/Creator" not in pdf.docinfo:
+            pdf.docinfo["/Creator"] = eintrag
+        if titel and not str(pdf.docinfo.get("/Title", "")).strip():
+            pdf.docinfo["/Title"] = titel
 
-        with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
+        # DE: ZUERST das XMP aus dem Info-Woerterbuch befuellen -- beim
+        #     Schliessen gleicht pikepdf XMP -> Info ab, ein leeres XMP
+        #     loeschte sonst Titel, Autor, Thema, Stichwoerter und Daten der
+        #     Datei. Einen vorhandenen Titel nicht durch den Dateinamen
+        #     ersetzen.
+        # EN: FIRST fill the XMP from the Info dictionary -- on closing,
+        #     pikepdf syncs XMP -> Info, an empty XMP otherwise deleted the
+        #     file's title, author, subject, keywords and dates. Don't
+        #     replace an existing title with the file name.
+        with pdf.open_metadata(set_pikepdf_as_editor=False) as meta, warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            meta.load_from_docinfo(pdf.docinfo)
             meta["pdfaid:part"] = "2"
             meta["pdfaid:conformance"] = "B"
-            meta["xmp:CreatorTool"] = eintrag
-            if titel:
-                meta["dc:title"] = titel
+            meta["xmp:CreatorTool"] = str(pdf.docinfo.get("/Creator", eintrag))
 
         pdf.save(ziel)

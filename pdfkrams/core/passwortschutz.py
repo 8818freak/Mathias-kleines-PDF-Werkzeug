@@ -86,11 +86,48 @@ def _verschluesselung(user_passwort: str, e: Schutzeinstellungen) -> pikepdf.Enc
         print_lowres=e.drucken_erlauben,
         print_highres=e.drucken_erlauben,
     )
+    # DE: metadata=True (pikepdf-Vorgabe) ist erst ab Revision 4 erlaubt --
+    #     sonst schlugen RC4 40/128 Bit IMMER mit "Cannot encrypt metadata
+    #     when R < 4" fehl.
+    # EN: metadata=True (pikepdf default) is only allowed from revision 4
+    #     on -- otherwise RC4 40/128-bit ALWAYS failed with "Cannot
+    #     encrypt metadata when R < 4".
     return pikepdf.Encryption(
-        owner=e.owner_passwort or user_passwort,
+        owner=besitzer_passwort(user_passwort, e),
         user=user_passwort,
-        R=revision, allow=erlaubt, aes=aes,
+        R=revision, allow=erlaubt, aes=aes, metadata=revision >= 4,
     )
+
+
+def hat_einschraenkungen(e: Schutzeinstellungen) -> bool:
+    return not (e.drucken_erlauben and e.kopieren_erlauben and e.bearbeiten_erlauben)
+
+
+def besitzer_passwort(user_passwort: str, e: Schutzeinstellungen) -> str:
+    """DE: Rechte-(Besitzer-)Passwort. Frueher bei leerem Feld = Oeffnungs-
+        passwort -- dann ist jeder, der oeffnen darf, automatisch Besitzer
+        und die Einschraenkungen (z. B. "Drucken verbieten") wirken NICHT.
+        Deshalb muss die GUI bei Einschraenkungen ein eigenes (notfalls
+        zufaelliges) Passwort setzen, siehe zufalls_passwort(); hier nur
+        noch der Rueckfall ohne Einschraenkungen.
+    EN: Permissions (owner) password. Previously, an empty field meant =
+        open password -- then anyone allowed to open is automatically
+        owner and the restrictions (e.g. "no printing") do NOT apply.
+        Hence the GUI must set a separate (if need be random) password
+        when restrictions are set, see zufalls_passwort(); only the
+        fallback without restrictions remains here."""
+    if e.owner_passwort:
+        return e.owner_passwort
+    if hat_einschraenkungen(e):
+        return zufalls_passwort()
+    return user_passwort
+
+
+def zufalls_passwort() -> str:
+    """DE: Zufaelliges, sicheres Rechte-Passwort.
+    EN: Random, secure permissions password."""
+    import secrets
+    return secrets.token_urlsafe(15)
 
 
 def passwort_hinzufuegen(quelle: Path, ziel: Path, user_passwort: str, e: Schutzeinstellungen) -> None:

@@ -1,0 +1,337 @@
+# Mathias' kleines PDF-Werkzeug
+
+[English](README.md) | **Deutsch**
+
+Eine grafische Anwendung zum Nachbearbeiten gescannter Dokumente -- für
+macOS und Windows, ohne dass irgendein zusätzliches Programm installiert
+werden muss.
+
+Kostenlos bereitgestellt von [Telefonanleitungen.de](https://www.telefonanleitungen.de).
+
+![Screenshot](docs/screenshot.png)
+
+## Ideale Vorlage für OCR
+
+Weil dieses Werkzeug Scans zerstörungsfrei begradigt, schwarze Ränder
+abschneidet, vertauschte Broschürenseiten zurücksortiert und Text-/
+Strichseiten säubert -- **ohne dabei die native Auflösung der Scans zu
+verändern** --, eignet es sich gut als Vorstufe für eine anschließende
+Texterkennung (OCR). Der eigentliche OCR-Schritt bleibt einer darauf
+spezialisierten Software überlassen (z. B. ABBYY FineReader oder dem
+quelloffenen Tesseract); dieses Programm liefert dafür sauber ausgerichtetes,
+korrekt beschnittenes Bildmaterial in unveränderter Auflösung. Eine
+OCR-/Texterkennung ist derzeit **nicht** eingebaut.
+
+![Seite mit der Maus geraderücken](docs/pdf-werkzeug-drehen.gif)
+
+*Geraderücken mit farbiger Wasserwaage: frei mit der Maus ziehen oder per
+Pfeiltasten in 0,1°-Schritten feinjustieren -- die native Auflösung bleibt dabei
+unangetastet.*
+
+## Was es kann
+
+Zeigt PDFs in einem eingebauten Betrachter so an, wie sie gespeichert würden
+(auch als eigenes Fenster auf einem zweiten Monitor), fügt Seiten aus
+verschiedenen Dateien zu einer PDF zusammen, dreht schief gescannte Seiten
+gerade, trennt mehrere Seiten aus einem einzelnen Scan, fügt umgekehrt
+mehrere Teile (z. B. A4-Scans einer A1-Zeichnung) zu einer großen Seite
+zusammen, bringt gescannte Doppelseiten aus gehefteten Broschüren
+automatisch in die richtige Lesereihenfolge, ordnet eine
+durcheinandergeratene Seitenfolge neu, bringt Seiten auf ein exaktes
+DIN-Format oder Maß in mm (inkl. automatischem Abschneiden schwarzer
+Scan-Ränder), schwärzt Text und Bilder echt und dauerhaft, bearbeitet die
+Dokumenteigenschaften wie in Acrobat, zerlegt eine PDF in einzelne
+Bilddateien und verkleinert die Dateigröße großer Scans deutlich. Alles in
+einer einzigen App, ohne Internetverbindung und ohne zusätzliche Software.
+
+![PDF-Betrachter](docs/pdf-werkzeug-betrachter.jpg)
+
+*„PDF-Betrachter“: das erste Werkzeug zeigt die Seiten mit allen Bearbeitungen,
+mit Lesezeichenleiste, Zoom und Textsuche (Treffer gelb markiert) -- auf Wunsch
+auch in einem eigenen Fenster, das jede Änderung live mitzeichnet.*
+
+![Seitenmaß normieren](docs/pdf-werkzeug-seitenmass.jpg)
+
+*„Seitenmaß normieren“: exaktes DIN-/US-/Freimaß mit automatischer Erkennung und
+Abschneiden schwarzer Scan-Ränder.*
+
+![Seiten zusammenfügen](docs/pdf-werkzeug-zusammenfuegen.jpg)
+
+*„Seiten zusammenfügen“: mehrere Teilscans einer großformatigen Vorlage (z. B.
+Schaltplan) Kante an Kante zu einer Seite, mit Feindrehung und Randbeschnitt je
+Teil.*
+
+![Seiten zerteilen](docs/pdf-werkzeug-teilen.gif)
+
+*„Seiten zerteilen“: Schnittlinien mit der Maus setzen und eine gescannte
+Doppelseite in einzelne Seiten trennen -- Spalten und Zeilen ergeben ein
+beliebiges Raster.*
+
+## Funktionen
+
+Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
+(Befehl-1 bis Befehl-9 springen direkt zu den ersten neun):
+
+- **PDF-Betrachter** (neu in 1.15) -- ein normaler PDF-Betrachter als
+  erstes Werkzeug, der die Seiten der gemeinsamen Dateiliste so zeigt, wie
+  sie gespeichert würden (inkl. Drehung, Spiegelung, Schwärzungen und
+  geplanter Schnittlinien in Rot): Blättern, Seitenzahl-Sprung, Zoom
+  (ganze Seite, Seitenbreite, Prozent, Befehl +/-, Befehl+Scrollen,
+  Zwei-Finger-Zoom), Lesezeichenleiste und Textsuche mit Markierung der
+  Treffer. Zusätzlich als eigenes, nicht-modales Fenster (Ansicht >
+  „PDF-Betrachter in eigenem Fenster“, Befehl-Wahl-B), z. B. für einen
+  zweiten Monitor -- es bleibt offen und zeichnet jede Bearbeitung live
+  nach, während man im Hauptfenster weiterarbeitet. „Mit Liste koppeln“
+  hält Betrachter und Dateiliste auf derselben Seite.
+- **PDF erstellen** -- PDF/JPG/BMP/TIF(F) (auch mehrseitige TIFFs) zu einer
+  PDF-Datei zusammenfügen. Auch nur markierte Seiten als eigene, neue Datei
+  entnehmen (kopiert oder verschoben). Beim Speichern einer geöffneten PDF
+  bleiben Lesezeichen, Seitenbeschriftungen und Dokumenteigenschaften
+  erhalten.
+- **Seiten drehen** -- frei mit der Maus gerade ziehen, oder 90°/180°,
+  Spiegeln, „abwechselnd drehen“ für gescannte Doppelseiten; Schräglage
+  lässt sich auch automatisch per Textzeilen-Erkennung vorschlagen. Die
+  Farbe der Referenzlinien (Wasserwaage) ist frei wählbar -- praktisch bei
+  farbigen Vorlagen, auf denen die Standardfarbe schlecht zu erkennen ist.
+- **Seiten zerteilen** -- beliebiges Raster aus Zeilen × Spalten, Schnittlinien
+  mit der Maus ziehen, automatische Ausrichtung auf ruhige Bildbereiche.
+- **Heftseiten teilen und neu sortieren** -- gescannte Doppelseiten aus
+  gehefteten Broschüren automatisch in die richtige Reihenfolge bringen
+  (inkl. überbreiter Umschlag-/Aufklappseiten).
+- **Seiten zusammenfügen** -- mehrere Teile (z. B. A4-Scans einer großen
+  Zeichnung) zu einer Seite verbinden: Raster-Anordnung, frei verschiebbar,
+  Feindrehung und Randbeschnitt je Teil.
+- **Seiten zuschneiden** -- Seiten von allen vier Rändern aus um ein frei
+  wählbares Maß beschneiden (z. B. einen Lochrandstreifen oder Heftrand
+  entfernen), mit ziehbaren Linien in der Vorschau und Live-Anzeige der
+  Ergebnisgröße inkl. Formatvorschlag.
+- **Seitenreihenfolge ändern** -- eine durcheinandergeratene Seitenfolge per
+  Zielnummer neu anordnen, plus automatische Sortierung nach Aufnahmedatum.
+  Dazu ein Dialog, der Dateien auf der Platte durchlaufend umbenennt
+  (sortiert nach Datum oder Name) -- seit 1.15 auf Wunsch mit angehängtem
+  Datum „ JJ-MM“ (Erstellungs-/Aufnahmedatum oder Änderungsdatum), mit
+  Live-Vorschau; die Zeitstempel der Dateien bleiben dabei unverändert.
+- **Seiten benennen** -- vergibt PDF-native Seitenbeschriftungen (wie in
+  Acrobats Seiten-Navigator), unabhängig von der tatsächlichen
+  Blattreihenfolge -- z. B. Umschlagseiten in römischen Ziffern vor und
+  nach einem in arabischen Ziffern durchnummerierten Buchblock.
+- **Bildbereinigung** -- für gescannte Schwarzweiß-/Textvorlagen:
+  Binarisieren (Schwellwert, auf Wunsch automatisch per Otsu-Verfahren
+  vorgeschlagen) und Despeckle (kleine dunkle Flecken/Staub entfernen),
+  beide Schritte unabhängig voneinander zuschaltbar, mit Live-Vorschau.
+- **Seiten entfernen** -- markierte Seiten manuell sofort löschen, oder
+  automatisch nach wahrscheinlich leeren Seiten suchen lassen (typisch bei
+  automatisiertem Scannen mit Einzug), als Vorschläge zum Abwählen statt
+  automatisch zu löschen.
+- **Seitenmaß normieren** -- Seiten auf ein exaktes DIN-A-Format, ein
+  US-Format (Letter, Legal, …) oder ein freies Maß bringen (Millimeter
+  oder Zoll, umstellbar in den Einstellungen); schwarze Scan-Ränder werden
+  dabei automatisch erkannt und abgeschnitten, inkl. Größenvorschlag je
+  Seite. Automatik-Modus: erkennt das naheliegendste Format je Seite
+  automatisch und normiert jede Seite darauf -- praktisch für Dokumente
+  mit z. B. einem A3-Deckblatt vor A4-Innenseiten, in einem Durchgang.
+- **Lesezeichen setzen** -- für Broschüren/Bücher jeder Seite optional
+  einen Kapitel- oder Unterkapitel-Titel geben, wird beim Speichern
+  automatisch zu einem Lesezeichen/Inhaltsverzeichnis in der PDF-Datei.
+- **Text und Bilder Schwärzen** -- beliebig viele Bereiche einer Seite
+  dauerhaft unkenntlich machen (frei gezeichnete, verschiebbare
+  Rechtecke), mit wählbarer Farbe und einem Knopf zum Übertragen auf
+  weitere Seiten. Seit 1.15 echte PDF-Schwärzung: Text unter den
+  Rechtecken wird aus der Datei gelöscht, Bildpixel darunter werden
+  überschrieben, der Rest der Seite bleibt Text/Vektor und damit
+  durchsuchbar; lässt sich etwas nicht sicher entfernen (oder ist die
+  Seite frei gedreht/gespiegelt), wird die Seite zur Sicherheit gerastert.
+  Reste des ungeschwärzten Originalbildes werden aus der Datei entfernt.
+- **PDF in Bilder und PDFs zerteilen** -- als einzelne durchnummerierte
+  Bild- oder PDF-Dateien oder als eine mehrseitige TIFF-Datei exportieren.
+  Auch nur markierte Seiten als eigene, weiterhin mehrseitige PDF-Datei
+  entnehmen (kopiert oder verschoben), statt sie in Einzelseiten zu
+  zerlegen.
+- **PDF verkleinern & PDF/A** -- Dateigröße durch JPEG-Kodierung deutlich
+  verringern (erkennt bereits effizient komprimierte Schwarzweißseiten und
+  lässt sie unverändert), verlustfreie Struktur-Komprimierung, sowie
+  PDF/A-2b-Kennzeichnung für die Archivierung. Jede der drei Funktionen
+  auch als Stapel-Variante für mehrere, komplett eigenständige Dateien auf
+  einmal.
+- **PDF reparieren & entsperren** -- drei getrennte Funktionen: eine
+  beschädigte PDF-Datei reparieren, die sich nicht mehr öffnen lässt;
+  den Passwortschutz einer Datei entfernen, wenn das Passwort bekannt
+  ist; oder ein vergessenes Passwort wiederherstellen (Wörterbuch-Angriff
+  oder Brute-Force nach Zeichenart und Länge, mit Zeitschätzung und
+  Abbrechen-Knopf).
+- **Passwortschutz** -- vier getrennte Funktionen mit gemeinsamen
+  Verschlüsselungseinstellungen (RC4/AES, Rechte-Passwort,
+  Berechtigungen): eine einzelne Datei schützen, einen ganzen Ordner
+  samt Unterordnern verschlüsseln, Dateien nach einer CSV-Liste
+  verschlüsseln, sowie ein exportierbares Log der vergebenen Passwörter.
+- **Metadaten bearbeiten** -- dokumentweite PDF-Metadaten (Titel, Autor,
+  Anbieter, Produkt, Version, Releasedatum, Stichwörter) statt pro
+  Seite; wird beim Speichern automatisch übernommen, inkl. automatischem
+  Dateinamen-Vorschlag beim Speichern unter.
+- **Dokumenteigenschaften** (neu in 1.15) -- alles, was Acrobat unter
+  Datei > Dokumenteigenschaften (Befehl-D) zeigt, in denselben Reitern
+  ansehen und bearbeiten: Beschreibung (Titel, Autor, Thema, Stichwörter,
+  Erstellungs-/Änderungsdatum, Anwendung, dazu PDF-Version, Seitengröße,
+  Dateigröße u. a.), Sicherheit (Verschlüsselung und Rechte), Schriften,
+  Ansicht beim Öffnen (Navigationsregisterkarte, Seitenlayout,
+  Vergrößerung, Startseite, Fensteroptionen), Benutzerdefiniert (eigene
+  Info-Felder) und Erweitert (Sprache, Basis-URL, Leserichtung, schnelle
+  Webanzeige/linearisiert, Druckvorgaben: Seitenanpassung, Duplex,
+  Papierquelle, Exemplare). Auch über das Datei-Menü bzw. Befehl-D
+  (Strg-D) erreichbar; die XMP-Metadaten werden synchron gehalten, beim
+  Öffnen einer einzelnen PDF werden ihre Angaben übernommen.
+
+![Dokumenteigenschaften](docs/pdf-werkzeug-dokumenteigenschaften.jpg)
+
+*„Dokumenteigenschaften“: dieselben Reiter wie Acrobats Befehl-D-Dialog, zum
+Ansehen und Bearbeiten.*
+
+![Heftseiten teilen und neu sortieren](docs/pdf-werkzeug-heftseiten.gif)
+
+*„Heftseiten teilen und neu sortieren“: aus den Doppelseiten-Scans eines
+Sattelhefts werden mit einem Klick die Einzelseiten in der richtigen
+Lesereihenfolge -- automatisch, ohne manuelles Ziehen.*
+
+![Dateien umbenennen mit Datum](docs/pdf-werkzeug-umbenennen-datum.jpg)
+
+*Dateien auf der Platte umbenennen, mit angehängtem Datum „ JJ-MM“ und
+Live-Vorschau.*
+
+Alle Werkzeuge arbeiten auf derselben gemeinsamen Dateiliste -- einmal
+laden, mit mehreren Werkzeugen nacheinander bearbeiten, ohne zwischendurch
+exportieren zu müssen. Seiten lassen sich in der Übersicht auch direkt mit
+der Maus neu anordnen (oder über „Reihenfolge umkehren“ im
+Bearbeiten-Menü), dazu: natives Menü mit Datei schließen/Speichern/
+Speichern unter/Rückgängig/Wiederholen (fragt bei ungespeicherten
+Änderungen nach), Drag & Drop an eine bestimmte Stelle in der Dateiliste
+für neue Dateien, eine durchsuchbare Bedienungsanleitung im Programm
+selbst (Hilfe-Menü bzw. Befehl-?/F1), Fortschrittsanzeigen bei allen
+längeren Vorgängen. macOS merkt sich außerdem, dass das Programm PDF- und
+Bilddateien öffnen kann (Finder-Menü „Öffnen mit“) -- unter Windows
+entsprechend über die Registry.
+
+Tastenkürzel im Überblick: Befehl-1 bis Befehl-9 springen zu den ersten
+neun Werkzeugen (Befehl-1 = PDF-Betrachter), Befehl-] / Befehl-[ zum
+nächsten bzw. vorherigen Werkzeug, Befehl-D öffnet die
+Dokumenteigenschaften, Befehl-Wahl-B den Betrachter im eigenen Fenster,
+Befehl-Wahl-L blendet die Werkzeugliste aus und ein. Unter Windows gilt
+jeweils Strg statt Befehl und Alt statt Wahl.
+
+Die Oberfläche ist auf Deutsch und Englisch verfügbar (in den
+Einstellungen umstellbar, Deutsch bleibt die Voreinstellung), dazu eine
+frei wählbare Maßeinheit (mm/Zoll) für „Seitenmaß normieren“ -- beides
+absichtlich nicht an die Systemsprache gekoppelt, da bearbeitete PDFs aus
+jedem Land stammen können.
+
+## Systemvoraussetzungen
+
+- **macOS** 11 (Big Sur) oder neuer, 64-Bit (Apple Silicon oder Intel).
+- **Windows** 10 (64-Bit) oder neuer.
+- **Linux**: keine vorgefertigte Version, aber da die App reines Python +
+  PySide6 ist, läuft/baut sie auch dort -- siehe „Selbst bauen“ unten.
+- Ca. 250 MB freier Speicherplatz für die App, zusätzlich freier Platz für
+  Zwischendateien während der Bearbeitung (grob das 2--3fache der Größe
+  der bearbeiteten PDF-Dateien).
+- Keine Internetverbindung nötig (optional zuschaltbare Update-Prüfung
+  ausgenommen, siehe unten -- standardmäßig aus), nichts selbst zu
+  installieren: die fertige App/exe bringt Python und alle Bibliotheken
+  (siehe [Technik](#technik) unten) bereits fest eingebaut mit --
+  eigenständig lauffähig, ohne dass auf dem Zielrechner vorher Python oder
+  externe Programme wie ImageMagick/Ghostscript vorhanden sein müssen.
+- Optionale Update-Prüfung (standardmäßig **aus**): einmal beim
+  Programmstart eine einzelne, anonyme Anfrage an GitHub, ob eine
+  neuere Version vorliegt -- ein-/ausschaltbar in den Einstellungen,
+  zusätzlich jederzeit manuell auslösbar über das Menü „Nach Updates
+  suchen …“ im Anwendungsmenü.
+
+## Hinweis zu Windows
+
+Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version
+wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei
+Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an
+[telefonmann@telefonanleitungen.de](mailto:telefonmann@telefonanleitungen.de)
+schreiben, dann wird so schnell wie möglich korrigiert.
+
+## Installation
+
+### Vorgefertigte Version
+
+Siehe [Releases](../../releases) für eine fertige macOS-App (.dmg) bzw.
+Windows-exe, falls vorhanden. Empfohlen für alle, die einfach nur die App
+benutzen möchten, ohne sich um Python o. ä. zu kümmern -- alles ist
+bereits enthalten (siehe Systemvoraussetzungen oben). Die fertigen
+Programmversionen und die Anleitungen als PDF gibt es außerdem im
+[Downloadbereich von Telefonanleitungen.de](https://telefonanleitungen.de/php/downloadbereich.php?objekt=Verschiedenes/Mathias%20kleines%20PDF-Werkzeug)
+(nach Anmeldung).
+
+### Über PyPI
+
+Alternative für alle mit vorhandener Python-Installation, die einen
+kleineren Download bevorzugen (die vorgefertigte App bringt Python und
+alle Bibliotheken gebündelt mit, ein pip-Install lädt stattdessen nur die
+Pakete, die nicht schon vorhanden sind):
+
+```bash
+pip install pdfkrams
+pdfkrams
+```
+
+### Selbst bauen
+
+Voraussetzung: Python 3.11--3.13 (entwickelt/gebaut mit 3.12).
+
+```bash
+git clone <URL dieses Repositories>
+cd app
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pdfkrams.main
+```
+
+Unter Linux genügt (mit installiertem Python 3) schon dieser letzte Befehl,
+`python -m pdfkrams.main`, ohne weiteres um die App direkt zu starten --
+alle Abhängigkeiten gibt es als fertige Wheels für Linux auf PyPI.
+
+Eine eigenständige App/exe/Binary bauen -- unter macOS `./build_mac.sh`,
+unter Windows `build_windows.bat` per Doppelklick, unter Linux
+`./build_linux.sh` ausführen. Alle drei installieren die Abhängigkeiten
+automatisch in eine eigene virtuelle Umgebung und bauen dann mit
+[PyInstaller](https://pyinstaller.org/). (Die Linux-Variante wird nicht
+selbst getestet, siehe Skript-Kommentar für Details.)
+
+## Dokumentation
+
+Eine ausführliche, durchsuchbare Bedienungsanleitung ist direkt in der App
+eingebaut (Menü „Hilfe“ bzw. Befehl-?/F1). Online zusätzlich hier:
+
+- **Produktseite:** <https://telefonanleitungen.de/php/page.php?87>
+- **Anleitung (online):** <https://telefonanleitungen.de/php/page.php?88>
+- **Downloadbereich mit den Anleitungen als PDF (Deutsch und Englisch)
+  und den fertigen Programmversionen** (nach Anmeldung):
+  <https://telefonanleitungen.de/php/downloadbereich.php?objekt=Verschiedenes/Mathias%20kleines%20PDF-Werkzeug>
+
+Alle Änderungen je Version stehen im [Änderungsprotokoll](CHANGELOG.md)
+([English](CHANGELOG.en.md)).
+
+## Technik
+
+- [PySide6](https://pypi.org/project/PySide6/) (Qt für Python) -- Oberfläche
+- [PyMuPDF](https://pypi.org/project/pymupdf/) -- PDF lesen/schreiben/rendern, Schwärzung
+- [Pillow](https://pypi.org/project/pillow/) -- Bildverarbeitung inkl. TIFF
+- [pikepdf](https://pypi.org/project/pikepdf/) -- PDF/A-Metadaten, Dokumenteigenschaften, XMP
+- [numpy](https://pypi.org/project/numpy/) -- Bildanalyse (Schräglagenerkennung, Bildbereinigung)
+
+Bewusst ohne jede externe Kommandozeilen-Abhängigkeit (kein ImageMagick,
+kein Ghostscript) -- alles reine Python-Bibliotheken, damit sich eine
+vollständig eigenständige App/exe bauen lässt.
+
+## Lizenz
+
+[GNU General Public License v3.0](LICENSE)
+
+Die mitgelieferten Bibliotheken stehen unter ihren eigenen Lizenzen --
+insbesondere **PyMuPDF (AGPL-3.0)** und **PySide6/Qt (LGPL-3.0)**, dazu
+pikepdf/certifi (MPL-2.0), Pillow (HPND) und NumPy (BSD). Alle sind mit der
+GPLv3 kombinierbar; Einzelheiten und die geforderten Hinweise stehen in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
