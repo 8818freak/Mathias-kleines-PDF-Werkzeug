@@ -80,6 +80,36 @@ def _hex_zu_rgb(hex_code: str) -> tuple[int, int, int]:
     return int(hex_code[0:2], 16), int(hex_code[2:4], 16), int(hex_code[4:6], 16)
 
 
+
+# DE: Weiterspringen nach dem Bearbeiten einer Seite (seit 2.0): Arten und
+#     die Werkzeuge, fuer die es einstellbar ist (Schluessel -> Anzeigename,
+#     Anzeigename = Werkzeugname in der Seitenleiste).
+# EN: Advance after editing a page (since 2.0): modes and the tools for
+#     which it can be configured (key -> display name, display name = tool
+#     name in the sidebar).
+WEITERSPRINGEN_ARTEN = {
+    "aus": "nicht weiterspringen",
+    "naechste": "zur nächsten Seite",
+    "vorige": "zur vorigen Seite",
+    "naechste_markierte": "zur nächsten markierten Seite",
+}
+STANDARD_WEITERSPRINGEN = "naechste"
+# DE: Drehen: Vorgabe AUS -- zweimal 90° fuer 180° muss auf derselben Seite
+#     wirken.
+# EN: Rotate: default OFF -- clicking 90° twice for 180° must act on the
+#     same page.
+WEITERSPRINGEN_VORGABEN = {"drehen": "aus"}
+WEITERSPRINGEN_WERKZEUGE = {
+    "drehen": "Seiten drehen",
+    "zerteilen": "Seiten zerteilen",
+    "zuschneiden": "Seiten zuschneiden",
+    "nummerieren": "Seitenreihenfolge ändern",
+    "benennen": "Seiten benennen",
+    "bildbereinigung": "Bildbereinigung",
+    "seitenmass": "Seitenmaß normieren",
+    "lesezeichen": "Lesezeichen setzen",
+}
+
 class _Einstellungen(QObject):
     """
     DE: Singleton fuer die laufzeitweiten Einstellungen. Aenderungen
@@ -127,6 +157,23 @@ class _Einstellungen(QObject):
             return
         self._settings.setValue("masseinheit", code)
         self.masseinheitGeaendert.emit(code)
+
+    # -- Weiterspringen nach dem Bearbeiten / advance after editing ------
+
+    def weiterspringen(self, werkzeug: str) -> str:
+        """DE: Verhalten nach "Anwenden" im Werkzeug `werkzeug` (Schluessel
+            aus WEITERSPRINGEN_WERKZEUGE): "aus", "naechste", "vorige" oder
+            "naechste_markierte". Vorgabe "naechste".
+        EN: Behaviour after "Apply" in tool `werkzeug` (key from
+            WEITERSPRINGEN_WERKZEUGE): "aus", "naechste", "vorige" or
+            "naechste_markierte". Default "naechste"."""
+        vorgabe = WEITERSPRINGEN_VORGABEN.get(werkzeug, STANDARD_WEITERSPRINGEN)
+        wert = self._settings.value(f"weiterspringen/{werkzeug}", vorgabe)
+        return wert if wert in WEITERSPRINGEN_ARTEN else vorgabe
+
+    def weiterspringen_setzen(self, werkzeug: str, art: str) -> None:
+        if art in WEITERSPRINGEN_ARTEN:
+            self._settings.setValue(f"weiterspringen/{werkzeug}", art)
 
     def datumsformat(self) -> str:
         wert = self._settings.value("datumsformat", STANDARD_DATUMSFORMAT)
@@ -345,6 +392,19 @@ class _Einstellungen(QObject):
 
     def passwort_log_setzen(self, eintraege: list[dict]) -> None:
         self._settings.setValue("passwortLog", eintraege)
+
+    def ocr_sprachen(self) -> list[str]:
+        """DE: Gewaehlte Sprachen der Texterkennung (BCP-47, z. B. "de-DE"),
+            Vorgabe Deutsch + Englisch.
+        EN: Chosen languages of text recognition (BCP-47, e.g. "de-DE"),
+            default German + English."""
+        wert = self._settings.value("ocrSprachen", ["de-DE", "en-US"])
+        if isinstance(wert, str):
+            wert = [wert]  # DE: QSettings liefert Einzelwerte als str / EN: QSettings returns single values as str
+        return [str(w) for w in wert] if isinstance(wert, list) and wert else ["de-DE", "en-US"]
+
+    def ocr_sprachen_setzen(self, sprachen: list[str]) -> None:
+        self._settings.setValue("ocrSprachen", list(sprachen))
 
     def stempel_vorgaben(self) -> dict:
         """DE: Zuletzt benutzte Einstellungen des Werkzeugs "Seitenzahlen

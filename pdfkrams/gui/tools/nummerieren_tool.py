@@ -176,9 +176,9 @@ class NummerierenToolWidget(QWidget):
         self.liste.item_aktualisieren(item)
 
         self._nummer_feld.setValue(self._nummer_feld.value() + 1)
-        naechste_zeile = self.liste.row(item) + 1
-        if naechste_zeile < self.liste.count():
-            self.liste.setCurrentRow(naechste_zeile)
+        # DE: Weiterspringen nach Einstellung, ohne die Markierung aufzuheben.
+        # EN: Advance per setting, without clearing the selection.
+        self.liste.weiterspringen("nummerieren")
 
     def _entfernen(self) -> None:
         item = self.liste.currentItem()

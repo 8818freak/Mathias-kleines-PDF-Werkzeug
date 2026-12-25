@@ -37,6 +37,7 @@ from pdfkrams.core.document import SplitSpec, WorkingPage
 from pdfkrams.core.export_dateien import export_einzeldateien, materialisiere_teilung
 from pdfkrams.core.split import automatische_positionen, gleichmaessige_positionen
 from pdfkrams.core.rotate import rotiertes_bild
+from pdfkrams.gui.widgets.ausschiessen_dialog import AusschiessenDialog
 from pdfkrams.gui.widgets.export_dialog import einzelexport_abfragen
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.pdf_export import seitenliste_als_pdf_exportieren
@@ -178,6 +179,20 @@ class SplitToolWidget(QWidget):
         )
         self._btn_anwenden.clicked.connect(self._teilung_anwenden)
         gruppe_layout.addWidget(self._btn_anwenden)
+
+        # DE: Ausgeschossene Drucke: Teilstuecke logischen Seiten zuordnen
+        #     (Vorlage, Vorder-/Rueckseite, Vorschau der Lesereihenfolge).
+        # EN: Imposed prints: assign parts to logical pages (template,
+        #     front/back, preview of the reading order).
+        self._btn_ausschiessen = QPushButton(self.tr("Teilstücke zuordnen (Ausschießen) …"))
+        self._btn_ausschiessen.setToolTip(
+            self.tr("Für Drucke mit mehreren Seiten je Blatt in falscher Reihenfolge (z. B. "
+                   "Sattelheft, Schneiden und Stapeln): festlegen, welches Teilstück welche "
+                   "Seite wird, als Vorlage speichern und alle bzw. die markierten Blätter "
+                   "in einem Schritt teilen und richtig einsortieren.")
+        )
+        self._btn_ausschiessen.clicked.connect(self._ausschiessen)
+        gruppe_layout.addWidget(self._btn_ausschiessen)
 
         self._btn_export = QPushButton(self.tr("Als eine PDF exportieren …"))
         self._btn_export.clicked.connect(self._exportieren)
@@ -354,18 +369,40 @@ class SplitToolWidget(QWidget):
         # EN: Replace back to front so the row numbers of not-yet-processed
         #     entries don't shift while doing so. stapelverarbeitung()
         #     bundles all replacements into a single undo step.
+        aktuell = self.liste.currentItem()
+        teile_aktuell = 0
         anzeige = Fortschrittsanzeige(self, self.tr("Seiten werden geteilt …"), len(ziel))
         try:
             with self.liste.stapelverarbeitung():
                 for i, item in enumerate(sorted(ziel, key=self.liste.row, reverse=True), start=1):
                     wp = item.data(Qt.ItemDataRole.UserRole)
                     neue_quellen = materialisiere_teilung(wp)
+                    if item is aktuell:
+                        teile_aktuell = len(neue_quellen)
                     self.liste.ersetzen(item, neue_quellen)
                     anzeige.callback(i, len(ziel))
         except Abgebrochen:
             return
         finally:
             anzeige.schliessen()
+        # DE: Aktuelle Seite je nach Einstellung weiterruecken (nicht bei
+        #     "Alle Seiten"); die Markierung bleibt erhalten.
+        # EN: Move the current page on per setting (not for "All pages");
+        #     the selection is kept.
+        if self._geltungsbereich.currentData() != _ALLE_SEITEN:
+            self.liste.weiterspringen("zerteilen", ueberspringen=max(0, teile_aktuell - 1))
+        self._auswahl_geaendert()
+
+    def _ausschiessen(self) -> None:
+        """DE: Zuordnungs-Dialog mit dem aktuell eingestellten Raster oeffnen.
+        EN: Open the assignment dialog with the currently set grid."""
+        if self.liste.count() == 0:
+            return
+        nur_markierte = (self._geltungsbereich.currentData() == _AUSGEWAEHLTE_SEITEN
+                         and len(self.liste.selectedItems()) > 1)
+        self._ausschiess_dialog = AusschiessenDialog(
+            self.liste, (self._zeilen_feld.value(), self._spalten_feld.value()), nur_markierte, self)
+        self._ausschiess_dialog.exec()
         self._auswahl_geaendert()
 
     # -- Export -------------------------------------------------------------

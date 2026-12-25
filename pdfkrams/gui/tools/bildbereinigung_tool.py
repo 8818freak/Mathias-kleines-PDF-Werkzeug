@@ -224,6 +224,12 @@ class BildbereinigungToolWidget(QWidget):
         finally:
             anzeige.schliessen()
 
+        # DE: Aktuelle Seite je nach Einstellung weiterruecken (nicht bei
+        #     "Alle Seiten"); die Markierung bleibt erhalten.
+        # EN: Move the current page on per setting (not for "All pages");
+        #     the selection is kept.
+        if self._geltungsbereich.currentData() != _ALLE_SEITEN:
+            self.liste.weiterspringen("bildbereinigung")
         self._auswahl_geaendert()
         QMessageBox.information(
             self, self.tr("Fertig"), self.tr("{0} Seite(n) bereinigt.").format(len(ziel))

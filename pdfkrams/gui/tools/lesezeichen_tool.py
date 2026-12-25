@@ -142,9 +142,9 @@ class LesezeichenToolWidget(QWidget):
         self._uebersicht_aktualisieren()
 
         self._titel_feld.clear()
-        naechste_zeile = self.liste.row(item) + 1
-        if naechste_zeile < self.liste.count():
-            self.liste.setCurrentRow(naechste_zeile)
+        # DE: Weiterspringen nach Einstellung, ohne die Markierung aufzuheben.
+        # EN: Advance per setting, without clearing the selection.
+        self.liste.weiterspringen("lesezeichen")
 
     def _entfernen(self) -> None:
         item = self.liste.currentItem()

@@ -233,6 +233,8 @@ class SeitenbeschriftungToolWidget(QWidget):
         wp.beschriftung_start = self._start_feld.value()
         self.liste.item_aktualisieren(item)
         self._uebersicht_aktualisieren()
+        # DE: Weiterspringen nach Einstellung / EN: advance per setting.
+        self.liste.weiterspringen("benennen")
         self._auswahl_geaendert()
 
     def _entfernen(self) -> None:

@@ -420,6 +420,12 @@ class RotateToolWidget(QWidget):
             wp = item.data(Qt.ItemDataRole.UserRole)
             wp.rotation = normalisiert(wp.rotation + delta_grad)
             self.liste.item_aktualisieren(item)
+        # DE: Aktuelle Seite je nach Einstellung weiterruecken (nicht bei
+        #     "Alle Seiten"); die Markierung bleibt erhalten.
+        # EN: Move the current page on per setting (not for "All pages");
+        #     the selection is kept.
+        if self._geltungsbereich.currentData() != _ALLE_SEITEN:
+            self.liste.weiterspringen("drehen")
         self._auswahl_geaendert()
 
     def _schnelldrehung_markierung(self, delta_grad: float) -> None:

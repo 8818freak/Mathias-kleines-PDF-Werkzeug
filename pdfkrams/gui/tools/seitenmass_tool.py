@@ -523,6 +523,12 @@ class SeitenmassToolWidget(QWidget):
             self._stapel_laeuft = False
             anzeige.schliessen()
 
+        # DE: Aktuelle Seite je nach Einstellung weiterruecken (nicht bei
+        #     "Alle Seiten"); die Markierung bleibt erhalten.
+        # EN: Move the current page on per setting (not for "All pages");
+        #     the selection is kept.
+        if self._geltungsbereich.currentData() != _ALLE_SEITEN:
+            self.liste.weiterspringen("seitenmass")
         self._auswahl_geaendert()
         if automatik:
             QMessageBox.information(

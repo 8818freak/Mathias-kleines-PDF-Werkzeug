@@ -24,13 +24,22 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QFormLayout,
+    QGridLayout,
+    QGroupBox,
     QLabel,
     QLineEdit,
     QPushButton,
     QVBoxLayout,
 )
 
-from pdfkrams.einstellungen import DATUMSFORMATE, MASSEINHEITEN, SPRACHEN, einstellungen
+from pdfkrams.einstellungen import (
+    DATUMSFORMATE,
+    MASSEINHEITEN,
+    SPRACHEN,
+    WEITERSPRINGEN_ARTEN,
+    WEITERSPRINGEN_WERKZEUGE,
+    einstellungen,
+)
 
 
 class EinstellungenDialog(QDialog):
@@ -172,8 +181,34 @@ class EinstellungenDialog(QDialog):
         formular.addRow(self.tr("Updates:"), self._updates_feld)
         formular.addRow("", updates_hinweis)
 
+        # DE: Weiterspringen nach "Anwenden" je Werkzeug (seit 2.0). Die
+        #     Markierung bleibt dabei immer erhalten, nur die aktuelle
+        #     (orange umrandete) Seite wandert.
+        # EN: Advance after "Apply" per tool (since 2.0). The selection is
+        #     always kept, only the current (orange-framed) page moves.
+        sprung_gruppe = QGroupBox(self.tr("Nach dem Bearbeiten einer Seite weiterspringen"))
+        sprung_raster = QGridLayout(sprung_gruppe)
+        self._sprung_felder: dict[str, QComboBox] = {}
+        for i, (schluessel, werkzeugname) in enumerate(WEITERSPRINGEN_WERKZEUGE.items()):
+            feld = QComboBox()
+            for art, anzeige in WEITERSPRINGEN_ARTEN.items():
+                feld.addItem(self.tr(anzeige), art)
+            feld.setCurrentIndex(max(0, feld.findData(einstellungen.weiterspringen(schluessel))))
+            feld.currentIndexChanged.connect(
+                lambda _i, k=schluessel, f=feld: einstellungen.weiterspringen_setzen(k, f.currentData()))
+            self._sprung_felder[schluessel] = feld
+            zeile, spalte = divmod(i, 2)
+            sprung_raster.addWidget(QLabel(self.tr(werkzeugname) + ":"), zeile, spalte * 2)
+            sprung_raster.addWidget(feld, zeile, spalte * 2 + 1)
+        sprung_hinweis = QLabel(self.tr(
+            "Gilt, wenn auf die aktuelle oder die markierten Seiten angewendet wird (nicht bei „Alle Seiten“). "
+            "Die Markierung bleibt erhalten; nur die aktuelle, orange umrandete Seite wandert weiter."))
+        sprung_hinweis.setWordWrap(True)
+        sprung_raster.addWidget(sprung_hinweis, (len(WEITERSPRINGEN_WERKZEUGE) + 1) // 2, 0, 1, 4)
+
         layout = QVBoxLayout(self)
         layout.addLayout(formular)
+        layout.addWidget(sprung_gruppe)
 
     def _schwaerzungsfarbe_anzeige_aktualisieren(self, hex_code: str) -> None:
         self._schwaerzungsfarbe_feld.setText(hex_code.upper())

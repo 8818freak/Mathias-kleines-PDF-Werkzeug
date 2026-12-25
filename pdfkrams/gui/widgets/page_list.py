@@ -36,7 +36,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
-from PySide6.QtCore import QCoreApplication, QPointF, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QCoreApplication, QItemSelectionModel, QPointF, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QPolygonF, QTransform
 from PySide6.QtWidgets import (
     QApplication, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate, QStyleOptionViewItem,
@@ -658,11 +658,25 @@ class PageListWidget(QListWidget):
     def _zustand_setzen(self, seiten: list[WorkingPage]) -> None:
         """DE: Liste komplett aus einem gesicherten Zustand wiederherstellen.
         EN: Fully rebuild the list from a saved state."""
-        self.clear()
-        for wp in seiten:
-            item = QListWidgetItem(QIcon(_thumbnail(wp)), _text(wp))
-            item.setData(Qt.ItemDataRole.UserRole, wp)
-            self.addItem(item)
+        markiert, aktuell = self._markierung_merken()
+        self.blockSignals(True)
+        try:
+            self.clear()
+            for wp in seiten:
+                item = QListWidgetItem(QIcon(_thumbnail(wp)), _text(wp))
+                item.setData(Qt.ItemDataRole.UserRole, wp)
+                item.setFlags(item.flags() | Qt.ItemFlag.ItemIsDropEnabled)
+                self.addItem(item)
+        finally:
+            self.blockSignals(False)
+        # DE: Markierung ueber die Kennungen wiederherstellen; fehlt die
+        #     aktuelle Seite, die erste markierte bzw. die erste Seite.
+        # EN: Restore the selection via identities; if the current page is
+        #     missing, the first selected resp. the first page.
+        vorhanden = {wp.uid for wp in seiten}
+        if aktuell not in vorhanden:
+            aktuell = next((wp.uid for wp in seiten if wp.uid in markiert), seiten[0].uid if seiten else None)
+        self._markierung_wiederherstellen(markiert & vorhanden, aktuell)
         self.geaendert.emit()
 
     # -- Inhalt aendern / changing content ---------------------------------
@@ -734,6 +748,91 @@ class PageListWidget(QListWidget):
                 fortschritt(i + 1, len(sources))
         self.geaendert.emit()
 
+    # -- Markierung erhalten / keep selection ---------------------------
+
+    def _markierung_merken(self) -> tuple[set[int], int | None]:
+        """DE: Markierte Seiten und aktuelle Seite ueber ihre stabile
+            Kennung (WorkingPage.uid) merken -- QListWidgetItems ueberleben
+            Ersetzen/Rueckgaengig nicht.
+        EN: Remember selected pages and the current page by their stable
+            identity (WorkingPage.uid) -- QListWidgetItems don't survive
+            replace/undo."""
+        markiert = {it.data(Qt.ItemDataRole.UserRole).uid for it in self.selectedItems()}
+        aktuell = self.currentItem()
+        return markiert, (aktuell.data(Qt.ItemDataRole.UserRole).uid if aktuell is not None else None)
+
+    def _markierung_wiederherstellen(self, markiert: set[int], aktuell: int | None,
+                                     ersatz: dict[int, list[int]] | None = None) -> None:
+        """DE: Gemerkte Markierung wiederherstellen. `ersatz` bildet die
+            Kennung einer ersetzten Seite auf die Kennungen ihrer neuen
+            Seiten ab (z. B. Teilen: 1 -> 2 Seiten), damit auch diese
+            markiert bzw. aktuell sind.
+        EN: Restore a remembered selection. `ersatz` maps the identity of a
+            replaced page to the identities of its new pages (e.g. split:
+            1 -> 2 pages), so those are selected resp. current as well."""
+        ersatz = ersatz or {}
+        def erweitern(uids):
+            ergebnis = set()
+            for u in uids:
+                ergebnis.update(ersatz.get(u, [u]))
+            return ergebnis
+        markiert = erweitern(markiert)
+        aktuell_uids = ersatz.get(aktuell, [aktuell]) if aktuell is not None else []
+        aktuell_uid = aktuell_uids[0] if aktuell_uids else None
+        modell = self.selectionModel()
+        modell.blockSignals(True)
+        try:
+            self.clearSelection()
+            aktuell_zeile = None
+            for i in range(self.count()):
+                uid = self.item(i).data(Qt.ItemDataRole.UserRole).uid
+                if uid in markiert:
+                    self.item(i).setSelected(True)
+                if uid == aktuell_uid:
+                    aktuell_zeile = i
+            if aktuell_zeile is not None:
+                modell.setCurrentIndex(self.model().index(aktuell_zeile, 0),
+                                       QItemSelectionModel.SelectionFlag.NoUpdate)
+        finally:
+            modell.blockSignals(False)
+        # DE: Werkzeuge haengen an currentRowChanged/itemSelectionChanged --
+        #     einmal gesammelt benachrichtigen.
+        # EN: Tools listen to currentRowChanged/itemSelectionChanged --
+        #     notify once, collectively.
+        self.currentRowChanged.emit(self.currentRow())
+        self.itemSelectionChanged.emit()
+        self.viewport().update()
+
+    def weiterspringen(self, werkzeug: str, art: str | None = None, ueberspringen: int = 0) -> None:
+        """DE: Nach dem Bearbeiten einer Seite die AKTUELLE Seite weiter-
+            ruecken -- je nach Einstellung des Werkzeugs (siehe
+            einstellungen.weiterspringen): naechste, vorige oder naechste
+            markierte Seite. Die Mehrfachmarkierung bleibt dabei unberuehrt.
+        EN: After editing a page, move the CURRENT page on -- depending on
+            the tool's setting (see einstellungen.weiterspringen): next,
+            previous or next selected page. The multi-selection stays
+            untouched. `ueberspringen`: so viele Seiten zusaetzlich (z. B.
+            die weiteren Teile einer gerade geteilten Seite) / that many
+            additional pages (e.g. the further parts of a page just split)."""
+        art = art or einstellungen.weiterspringen(werkzeug)
+        zeile = self.currentRow()
+        if art == "aus" or zeile < 0 or self.count() == 0:
+            return
+        ziel = zeile
+        if art == "naechste":
+            ziel = min(self.count() - 1, zeile + 1 + ueberspringen)
+        elif art == "vorige":
+            ziel = max(0, zeile - 1)
+        elif art == "naechste_markierte":
+            markierte = sorted(self.row(it) for it in self.selectedItems())
+            spaeter = [z for z in markierte if z > zeile + ueberspringen]
+            ziel = spaeter[0] if spaeter else zeile
+        if ziel != zeile:
+            self.selectionModel().setCurrentIndex(self.model().index(ziel, 0),
+                                                  QItemSelectionModel.SelectionFlag.NoUpdate)
+            self.scrollToItem(self.item(ziel))
+            self.viewport().update()
+
     def ersetzen(self, item: QListWidgetItem, sources: list[PageSource]) -> None:
         """DE: Einen Eintrag durch eine oder mehrere neue Seiten an derselben
         Stelle ersetzen -- z. B. um eine konfigurierte Teilung tatsaechlich
@@ -758,11 +857,16 @@ class PageListWidget(QListWidget):
         if not items:
             return
         self.vor_aenderung_sichern()
+        markiert, aktuell = self._markierung_merken()
         zeilen = sorted(self.row(it) for it in items)
         alte_seiten = [self.item(z).data(Qt.ItemDataRole.UserRole) for z in zeilen]
         einfuegeposition = zeilen[0]
-        for zeile in reversed(zeilen):
-            self.takeItem(zeile)
+        self.blockSignals(True)
+        try:
+            for zeile in reversed(zeilen):
+                self.takeItem(zeile)
+        finally:
+            self.blockSignals(False)
         neue_items = [self._erzeuge_item(source) for source in sources]
         if neue_items:
             self._struktur_uebertragen(alte_seiten, neue_items[0].data(Qt.ItemDataRole.UserRole))
@@ -783,6 +887,19 @@ class PageListWidget(QListWidget):
             neue_items[0].setText(_text(neue_items[0].data(Qt.ItemDataRole.UserRole)))
         for versatz, item in enumerate(neue_items):
             self.insertItem(einfuegeposition + versatz, item)
+        # DE: Markierung und aktuelle Seite erhalten (Fehler bis 1.15: nach
+        #     "Anwenden" war die Markierung weg und die aktuelle Seite
+        #     sprang auf die vorige). Ersetzte Seiten -> ihre neuen Seiten.
+        # EN: Keep selection and current page (bug up to 1.15: after
+        #     "Apply" the selection was gone and the current page jumped to
+        #     the previous one). Replaced pages -> their new pages.
+        neue_uids = [it.data(Qt.ItemDataRole.UserRole).uid for it in neue_items]
+        ersatz = {wp.uid: [] for wp in alte_seiten}
+        if neue_uids:
+            ersatz[alte_seiten[0].uid] = neue_uids
+            for wp in alte_seiten[1:]:
+                ersatz[wp.uid] = neue_uids[:1] if wp.uid == aktuell else []
+        self._markierung_wiederherstellen(markiert, aktuell, ersatz)
         self.geaendert.emit()
 
     @staticmethod
