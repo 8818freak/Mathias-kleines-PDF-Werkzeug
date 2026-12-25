@@ -300,13 +300,21 @@ class BetrachterAnsicht(QWidget):
         self._scroll.setWidgetResizable(False)
         self._scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._scroll.viewport().installEventFilter(self)
-        self._scroll.viewport().grabGesture(Qt.GestureType.PinchGesture)
+        # DE: Kein grabGesture(Pinch): damit liefe die native Trackpad-Geste
+        #     ueber Qts Gestenverwaltung, die sie ueber dem Seitenbild verschluckt.
+        # EN: No grabGesture(Pinch): the native trackpad gesture would then go
+        #     through Qt's gesture manager, which swallows it over the page image.
         # DE: Gesten landen beim Widget unter dem Finger (dem Seitenbild) --
         #     dort ebenfalls abfangen. Rechtsklick = Uebernahme-Menue.
         # EN: Gestures arrive at the widget under the finger (the page
         #     image) -- intercept there too. Right click = take-over menu.
+        # DE: KEIN grabGesture auf dem Seitenbild: sonst findet Qts
+        #     Gestenverwaltung neben der Seite (Viewport) kein Ziel mehr und
+        #     verschluckt die Zoom-Geste. Native Gesten kommen auch ohne an.
+        # EN: NO grabGesture on the page image: otherwise Qt's gesture
+        #     manager finds no target next to the page (viewport) and
+        #     swallows the zoom gesture. Native gestures arrive without it.
         self._bild.installEventFilter(self)
-        self._bild.grabGesture(Qt.GestureType.PinchGesture)
         self._bild.kontextmenu = self._auswahl_menue
         self._scroll.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self._scroll.installEventFilter(self)
