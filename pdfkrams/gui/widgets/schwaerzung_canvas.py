@@ -29,6 +29,8 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QWidget
 
+from pdfkrams.gui.widgets.zoom import ZoomGestenMixin, ist_zoom_rad, mausrad_faktor
+
 from pdfkrams.einstellungen import einstellungen
 
 # DE: Mindestgroesse (Anteil der jeweiligen Kante), damit ein gezogenes
@@ -46,7 +48,7 @@ _GRIFF_GROESSE = 7.0
 Rechteck = tuple[float, float, float, float]  # x0, y0, x1, y1 -- Anteile 0..1
 
 
-class SchwaerzungsCanvas(QWidget):
+class SchwaerzungsCanvas(ZoomGestenMixin, QWidget):
     """
     DE: Zeigt eine Seite mit beliebig vielen ueberlagerten, deckend
         schwarzen Rechtecken, zoom- und verschiebbar.
@@ -66,6 +68,8 @@ class SchwaerzungsCanvas(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        # DE: Zwei-Finger-Zoom (siehe gui/widgets/zoom.py). EN: Two-finger zoom (see gui/widgets/zoom.py).
+        self.gesten_aktivieren()
         self.setMinimumSize(320, 320)
         self.setMouseTracking(True)
         self.setCursor(Qt.CursorShape.ArrowCursor)
@@ -166,8 +170,8 @@ class SchwaerzungsCanvas(QWidget):
         self.update()
 
     def wheelEvent(self, event) -> None:  # noqa: N802
-        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-            self._zoom_setzen(self._zoom * (1.0015 ** event.angleDelta().y()), event.position())
+        if ist_zoom_rad(event):
+            self._zoom_setzen(self._zoom * mausrad_faktor(event), event.position())
         else:
             delta = event.pixelDelta() if not event.pixelDelta().isNull() else event.angleDelta() / 8
             self._pan += QPointF(delta.x(), delta.y())

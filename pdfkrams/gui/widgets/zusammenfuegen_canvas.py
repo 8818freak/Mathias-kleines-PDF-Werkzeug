@@ -33,6 +33,8 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QWidget
 
+from pdfkrams.gui.widgets.zoom import ZoomGestenMixin, ist_zoom_rad, mausrad_faktor
+
 _ZOOM_MIN = 1.0
 _ZOOM_MAX = 40.0
 
@@ -47,7 +49,7 @@ class _KachelEintrag:
     pixmap: QPixmap
 
 
-class ZusammenfuegenCanvas(QWidget):
+class ZusammenfuegenCanvas(ZoomGestenMixin, QWidget):
     """
     DE: Zeigt mehrere frei positionierbare Kacheln auf einer gemeinsamen,
         zoom-/verschiebbaren Leinwand. `kachelAusgewaehlt` feuert mit dem
@@ -69,6 +71,8 @@ class ZusammenfuegenCanvas(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        # DE: Zwei-Finger-Zoom (siehe gui/widgets/zoom.py). EN: Two-finger zoom (see gui/widgets/zoom.py).
+        self.gesten_aktivieren()
         self.setMinimumSize(320, 320)
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
@@ -147,8 +151,8 @@ class ZusammenfuegenCanvas(QWidget):
         self.update()
 
     def wheelEvent(self, event) -> None:  # noqa: N802
-        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-            self._zoom_setzen(self._zoom * (1.0015 ** event.angleDelta().y()), event.position())
+        if ist_zoom_rad(event):
+            self._zoom_setzen(self._zoom * mausrad_faktor(event), event.position())
         else:
             delta = event.pixelDelta() if not event.pixelDelta().isNull() else event.angleDelta() / 8
             self._pan += QPointF(delta.x(), delta.y())

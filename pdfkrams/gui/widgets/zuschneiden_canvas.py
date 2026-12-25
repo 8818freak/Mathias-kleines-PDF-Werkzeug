@@ -26,6 +26,8 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QWidget
 
+from pdfkrams.gui.widgets.zoom import ZoomGestenMixin, ist_zoom_rad, mausrad_faktor
+
 # DE: Abstand in Pixeln, innerhalb dessen ein Klick eine Linie trifft.
 # EN: Distance in pixels within which a click hits a line.
 _TREFFER_ABSTAND = 12.0
@@ -40,7 +42,7 @@ _ZOOM_MAX = 40.0
 _ABDUNKELUNG_ALPHA = 150
 
 
-class ZuschneidenCanvas(QWidget):
+class ZuschneidenCanvas(ZoomGestenMixin, QWidget):
     """
     DE: Zeigt eine Seite mit ueberlagertem, verschiebbarem Beschnitt-
         Rechteck, zoom- und verschiebbar. `raenderGeaendert` feuert mit
@@ -65,6 +67,8 @@ class ZuschneidenCanvas(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        # DE: Zwei-Finger-Zoom (siehe gui/widgets/zoom.py). EN: Two-finger zoom (see gui/widgets/zoom.py).
+        self.gesten_aktivieren()
         self.setMinimumSize(320, 320)
         self.setMouseTracking(True)
         self.setCursor(Qt.CursorShape.ArrowCursor)
@@ -139,8 +143,8 @@ class ZuschneidenCanvas(QWidget):
         self.update()
 
     def wheelEvent(self, event) -> None:  # noqa: N802
-        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-            self._zoom_setzen(self._zoom * (1.0015 ** event.angleDelta().y()), event.position())
+        if ist_zoom_rad(event):
+            self._zoom_setzen(self._zoom * mausrad_faktor(event), event.position())
         else:
             delta = event.pixelDelta() if not event.pixelDelta().isNull() else event.angleDelta() / 8
             self._pan += QPointF(delta.x(), delta.y())

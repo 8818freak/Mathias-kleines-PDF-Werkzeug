@@ -292,6 +292,24 @@ class _Einstellungen(QObject):
     def passwort_log_setzen(self, eintraege: list[dict]) -> None:
         self._settings.setValue("passwortLog", eintraege)
 
+    def stempel_vorgaben(self) -> dict:
+        """DE: Zuletzt benutzte Einstellungen des Werkzeugs "Seitenzahlen
+            und Stempel" (Vorlage, Schrift, Groesse, Farbe, Lage, ...) --
+            als JSON-Text abgelegt; Fehler/leer -> leeres dict.
+        EN: Last used settings of the "Page numbers and stamps" tool
+            (template, font, size, colour, position, ...) -- stored as
+            JSON text; errors/empty -> empty dict."""
+        import json
+        try:
+            wert = json.loads(str(self._settings.value("stempelVorgaben", "") or "{}"))
+        except (TypeError, ValueError):
+            return {}
+        return wert if isinstance(wert, dict) else {}
+
+    def stempel_vorgaben_setzen(self, vorgaben: dict) -> None:
+        import json
+        self._settings.setValue("stempelVorgaben", json.dumps(vorgaben, ensure_ascii=False))
+
 
 # DE: Eine einzige, geteilte Instanz fuer die ganze App -- wie bei
 #     pdfkrams/info.py bewusst als Modul-Singleton statt Dependency

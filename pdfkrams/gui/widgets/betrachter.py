@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QPinchGesture,
     QPushButton,
     QScrollArea,
     QSpinBox,
@@ -55,6 +56,7 @@ from PySide6.QtWidgets import (
 from pdfkrams.core.document import WorkingPage, render_rgb, seitengroesse_pt
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_aus_basis
+from pdfkrams.gui.widgets.zoom import ist_zoom_rad, mausrad_faktor
 
 _ZOOM_STUFEN = (0.25, 0.33, 0.5, 0.67, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0, 6.0)
 _ZOOM_MIN, _ZOOM_MAX = 0.1, 8.0
@@ -245,6 +247,7 @@ class BetrachterAnsicht(QWidget):
         self._scroll.setWidgetResizable(False)
         self._scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._scroll.viewport().installEventFilter(self)
+        self._scroll.viewport().grabGesture(Qt.GestureType.PinchGesture)
         self._scroll.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self._scroll.installEventFilter(self)
 
@@ -339,6 +342,24 @@ class BetrachterAnsicht(QWidget):
             self._zoom = max(_ZOOM_MIN, min(_ZOOM_MAX, zoom))
         self._aktualisieren()
 
+    def _zoom_um_punkt(self, faktor: float, pos) -> None:
+        """DE: Zoomen, so dass die Stelle unter `pos` (Viewport-Koordinaten,
+            Finger- bzw. Mausposition) stehen bleibt -- fuer Zwei-Finger-Zoom
+            und Befehl/Strg+Scrollen.
+        EN: Zoom so the spot under `pos` (viewport coordinates, finger resp.
+            mouse position) stays put -- for two-finger zoom and
+            Cmd/Ctrl+scroll."""
+        alt = self._zoom
+        neu = max(_ZOOM_MIN, min(_ZOOM_MAX, alt * faktor))
+        if abs(neu - alt) < 1e-6:
+            return
+        h, v = self._scroll.horizontalScrollBar(), self._scroll.verticalScrollBar()
+        inhalt_x, inhalt_y = h.value() + pos.x(), v.value() + pos.y()
+        self._zoom_setzen(neu)
+        verhaeltnis = self._zoom / alt
+        h.setValue(round(inhalt_x * verhaeltnis - pos.x()))
+        v.setValue(round(inhalt_y * verhaeltnis - pos.y()))
+
     def _zoom_schritt(self, richtung: int) -> None:
         aktuell = self._zoom
         if richtung > 0:
@@ -371,8 +392,8 @@ class BetrachterAnsicht(QWidget):
     def eventFilter(self, obj, event) -> bool:  # noqa: N802
         typ = event.type()
         if typ == QEvent.Type.Wheel and obj is self._scroll.viewport():
-            if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-                self._zoom_setzen(self._zoom * (1.0015 ** event.angleDelta().y()))
+            if ist_zoom_rad(event):
+                self._zoom_um_punkt(mausrad_faktor(event), event.position())
                 return True
             leiste = self._scroll.verticalScrollBar()
             delta = event.angleDelta().y()
@@ -386,8 +407,23 @@ class BetrachterAnsicht(QWidget):
                 leiste.setValue(leiste.maximum())
                 return True
         if typ == QEvent.Type.NativeGesture and obj is self._scroll.viewport():
+            # DE: Zwei-Finger-Zoom um die Fingerposition; Doppeltipp mit zwei
+            #     Fingern = ganze Seite.
+            # EN: Two-finger zoom around the finger position; two-finger
+            #     double tap = whole page.
             if event.gestureType() == Qt.NativeGestureType.ZoomNativeGesture:
-                self._zoom_setzen(self._zoom * (1.0 + event.value()))
+                self._zoom_um_punkt(1.0 + event.value(), event.position())
+                return True
+            if event.gestureType() == Qt.NativeGestureType.SmartZoomNativeGesture:
+                self._zoom_setzen(None, _GANZE_SEITE)
+                return True
+        if typ == QEvent.Type.Gesture and obj is self._scroll.viewport():
+            geste = event.gesture(Qt.GestureType.PinchGesture)
+            if geste is not None:
+                if geste.changeFlags() & QPinchGesture.ChangeFlag.ScaleFactorChanged:
+                    pos = self._scroll.viewport().mapFromGlobal(geste.centerPoint().toPoint())
+                    self._zoom_um_punkt(geste.scaleFactor(), pos)
+                event.accept()
                 return True
         if typ == QEvent.Type.KeyPress and obj in (self._scroll, self._scroll.viewport()):
             taste = event.key()

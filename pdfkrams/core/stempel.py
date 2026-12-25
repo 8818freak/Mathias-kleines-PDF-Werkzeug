@@ -158,6 +158,49 @@ def stempel_zeichnen(seite: fitz.Page, stempel: Stempel, gesamt: int = 0) -> Non
                       color=farbe_rgb(stempel.farbe), rotate=seite.rotation)
 
 
+def gespiegelt(stempel: Stempel) -> Stempel:
+    """DE: Spiegelbild fuer die gegenueberliegende Buchseite: x -> 1 - x,
+        Ausrichtung links <-> rechts (mittig bleibt mittig). Die Hoehe y
+        bleibt gleich.
+    EN: Mirror image for the facing book page: x -> 1 - x, alignment
+        left <-> right (centre stays centre). The height y stays the same."""
+    tausch = {"links": "rechts", "rechts": "links"}
+    return stempel.mit(x=1.0 - stempel.x, ausrichtung=tausch.get(stempel.ausrichtung, stempel.ausrichtung))
+
+
+def stempel_fuer_bereich(vorlage: Stempel, anzahl: int, start_nummer: int, schritt: int = 1,
+                         spiegeln_gerade: bool = False) -> list[Stempel]:
+    """
+    DE: Je einen Stempel fuer `anzahl` aufeinanderfolgende Seiten erzeugen,
+        die Nummer zaehlt ab `start_nummer` in Schritten von `schritt`.
+        `vorlage` beschreibt die Lage auf Seiten mit UNGERADER Nummer
+        (rechte Buchseite). Mit `spiegeln_gerade` wird der Stempel auf
+        Seiten mit GERADER aufgedruckter Nummer gespiegelt (x -> 1 - x,
+        Ausrichtung links <-> rechts) -- entschieden nach der aufgedruckten
+        Nummer, NICHT nach der Listenposition: so steht "außen" auch dann
+        richtig, wenn der Bereich mitten im Dokument oder mit einer
+        geraden Startnummer beginnt (Buchlogik: gerade Seitenzahl = linke
+        Seite).
+    EN: Create one stamp for each of `anzahl` consecutive pages; the number
+        counts from `start_nummer` in steps of `schritt`. `vorlage`
+        describes the position on pages with an ODD number (right-hand
+        book page). With `spiegeln_gerade` the stamp is mirrored on pages
+        with an EVEN printed number (x -> 1 - x, alignment left <-> right)
+        -- decided by the printed number, NOT by the list position: this
+        way "outside" stays correct even if the range starts mid-document
+        or with an even start number (book logic: even page number = left
+        page).
+    """
+    ergebnis = []
+    for i in range(max(0, anzahl)):
+        nummer = start_nummer + i * schritt
+        stempel = vorlage.mit(nummer=nummer)
+        if spiegeln_gerade and nummer % 2 == 0:
+            stempel = gespiegelt(stempel)
+        ergebnis.append(stempel)
+    return ergebnis
+
+
 def link_setzen(seite: fitz.Page, anteil: tuple[float, float, float, float], zielseite: int) -> None:
     """DE: Setzt einen internen Sprunglink; `anteil` = Rechteck als Anteile
         0..1 der angezeigten Seite, `zielseite` 0-basiert.

@@ -42,6 +42,7 @@ from pdfkrams.core.bildbereinigung import otsu_schwellwert, seite_bereinigen
 from pdfkrams.core.export_dateien import bild_materialisieren
 from pdfkrams.core.rotate import rotiertes_bild
 from pdfkrams.gui.bildkonvertierung import pil_zu_qpixmap
+from pdfkrams.gui.widgets.zoom import ZoomBildAnsicht
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
 
@@ -74,9 +75,12 @@ class BildbereinigungToolWidget(QWidget):
         )
         hinweis.setWordWrap(True)
 
-        self._vorschau = QLabel(self.tr("Keine Seite ausgewählt"))
-        self._vorschau.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._vorschau.setStyleSheet("background: #2b2b2b; color: #aaaaaa;")
+        # DE: Zoombare Vorschau (Zwei-Finger-Zoom, Befehl/Strg+Scrollen,
+        #     Doppelklick = einpassen) -- Feinheiten der Bereinigung sehen.
+        # EN: Zoomable preview (two-finger zoom, Cmd/Ctrl+scroll, double
+        #     click = fit) -- to see the fine details of the cleanup.
+        self._vorschau = ZoomBildAnsicht()
+        self._vorschau.setText(self.tr("Keine Seite ausgewählt"))
         self._vorschau.setMinimumHeight(300)
         self._vorschau.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
@@ -187,13 +191,9 @@ class BildbereinigungToolWidget(QWidget):
         bild, _dpi = seite_bereinigen(
             wp, self._schwellwert_feld.value(), self._binarisieren_feld.isChecked(), self._despeckle_feld.value(),
         )
-        pixmap = pil_zu_qpixmap(bild)
-        self._vorschau.setPixmap(
-            pixmap.scaled(
-                max(self._vorschau.width(), _VORSCHAU_GROESSE), max(self._vorschau.height(), _VORSCHAU_GROESSE),
-                Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
-            )
-        )
+        # DE: Volle Aufloesung uebergeben, damit Vergroessern scharf bleibt.
+        # EN: Pass full resolution so zooming in stays sharp.
+        self._vorschau.setPixmap(pil_zu_qpixmap(bild))
 
     # -- Anwenden / apply ----------------------------------------------------
 
