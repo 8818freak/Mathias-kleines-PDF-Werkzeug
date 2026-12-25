@@ -96,6 +96,13 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   /Size -- die macOS-Vorschau lehnte die „reparierte“ Datei ab, obwohl eine
   Erfolgsmeldung kam. Erfolg wird nur noch gemeldet, wenn die Prüfung
   bestanden ist, sonst eine Warnung mit genauer Aufstellung.
+- **Jedes Werkzeug hat ein Tastenkürzel**, sichtbar im Menü Werkzeuge:
+  Acrobat-Kürzel, wo es je eins gab (Dokumenteigenschaften ⌘D, Seiten drehen
+  ⇧⌘R, Seiten zuschneiden ⇧⌘T, Lesezeichen ⌘B), sonst eigene mit ⌥⌘ +
+  Anfangsbuchstabe (z. B. Texterkennung ⌥⌘O, Schwärzen ⌥⌘S, Passwortschutz
+  ⌥⌘P); Befehl-1 … 9 bleiben zusätzlich. Nächstes/vorheriges Werkzeug jetzt
+  ⌥⌘↓/⌥⌘↑ (Windows Strg+Tab / Strg+Umschalt+Tab) statt des schlecht
+  lesbaren ⌘Ä/⌘Ö.
 - **Tastenkürzel auch in Kontextmenüs** sichtbar (z. B. Text kopieren im
   Betrachter); die Werkzeugliste nennt Befehl-1 … 9 im Tooltip.
 - **Eigenes Programmsymbol** (abgerundeter Rahmen mit Telefonhörer, der

@@ -26,6 +26,7 @@ EN: Main application window. Three columns: tool selection on the left, the
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QEvent, QSize, Qt, QUrl
@@ -132,6 +133,53 @@ _WERKZEUGE: list[tuple[str, type[QWidget] | None]] = [
 ]
 
 
+# DE: Hauptkuerzel je Werkzeug (Qt-Schreibweise: Ctrl = Befehl auf dem Mac,
+#     Alt = Wahl). Wo Adobe Acrobat (Mac) fuer dieselbe Funktion je ein
+#     Kuerzel hatte, wird es verwendet; sonst ein eigenes, merkbares mit
+#     Befehl-Wahl (⌥⌘) + Anfangsbuchstabe. Vermieden: macOS-Systemkuerzel
+#     (⌥⌘D Dock, ⌥⌘H, ⌥⌘M, ⌥⌘W, ⌥⌘Q, ⌥⌘Esc) und Buchstaben, die unter
+#     Windows mit Strg+Alt = AltGr Sonderzeichen ergeben (Q @, E €, M µ,
+#     Ziffern). Die ersten neun Werkzeuge behalten Befehl-1 … 9 zusaetzlich.
+#     Quelle steht in der Kuerzeltabelle der Hilfe.
+# EN: Main shortcut per tool (Qt notation: Ctrl = Command on the Mac, Alt =
+#     Option). Where Adobe Acrobat (Mac) ever had a shortcut for the same
+#     function it is used; otherwise an own memorable one with Cmd-Option +
+#     initial letter. Avoided: macOS system shortcuts and letters that give
+#     special characters with Ctrl+Alt = AltGr on Windows. The first nine
+#     tools additionally keep Cmd-1 … 9.
+WERKZEUG_KUERZEL: dict[str, str] = {
+    "Seiten drehen": "Ctrl+Shift+R",           # Acrobat bis XI: Seiten drehen
+    "Seiten zuschneiden": "Ctrl+Shift+T",      # Acrobat bis XI: Seiten beschneiden
+    "Lesezeichen setzen": "Ctrl+B",            # Acrobat: Neues Lesezeichen
+    "Dokumenteigenschaften": "Ctrl+D",         # Acrobat: Dokumenteigenschaften
+    "Seitenzahlen und Stempel": "Ctrl+Alt+Z",  # eigenes (Zahlen)
+    "Bildbereinigung": "Ctrl+Alt+G",           # eigenes (Grafik)
+    "Seiten entfernen": "Ctrl+Alt+X",          # eigenes (⇧⌘D = markierte Seiten loeschen)
+    "Seitenmaß normieren": "Ctrl+Alt+N",       # eigenes (Normieren)
+    "Texterkennung (OCR)": "Ctrl+Alt+O",       # eigenes (OCR)
+    "Verzeichniseditor": "Ctrl+Alt+V",         # eigenes (Verzeichnis)
+    "Text und Bilder Schwärzen": "Ctrl+Alt+S", # eigenes (Schwaerzen)
+    "PDF in Bilder und PDFs zerteilen": "Ctrl+Alt+J",  # eigenes (JPEG)
+    "PDF verkleinern & PDF/A": "Ctrl+Alt+K",   # eigenes (Kleiner)
+    "PDF reparieren & entsperren": "Ctrl+Alt+R",  # eigenes (Reparieren)
+    "Passwortschutz": "Ctrl+Alt+P",            # eigenes (Passwort)
+    "Metadaten bearbeiten": "Ctrl+Alt+I",      # eigenes (Info)
+}
+
+
+def werkzeug_kuerzel(i: int, name: str) -> list[QKeySequence]:
+    """DE: Kuerzel eines Werkzeugs, Hauptkuerzel zuerst (das zeigt das Menue),
+        Befehl-1 … 9 fuer die ersten neun zusaetzlich.
+    EN: Shortcuts of a tool, main one first (shown in the menu), Cmd-1 … 9
+        for the first nine additionally."""
+    liste = []
+    if name in WERKZEUG_KUERZEL:
+        liste.append(QKeySequence(WERKZEUG_KUERZEL[name]))
+    if i < 9:
+        liste.append(QKeySequence(f"Ctrl+{i + 1}"))
+    return liste
+
+
 class _WerkzeugStack(QStackedWidget):
     """
     DE: QStackedWidget berechnet seine Mindestgroesse standardmaessig aus
@@ -216,11 +264,12 @@ class MainWindow(QMainWindow):
             #     the .ts file (see uebersetzungen/README resp. the
             #     comment there).
             self._seitenleiste.addItem(self.tr(name))
-            # DE: Kuerzel Befehl-1..9 als Tooltip an der Werkzeugliste.
-            # EN: Cmd-1..9 shortcut as a tooltip on the tool list.
+            # DE: Alle Kuerzel des Werkzeugs als Tooltip an der Werkzeugliste.
+            # EN: All of the tool's shortcuts as a tooltip on the tool list.
             zeile = self._seitenleiste.count() - 1
-            if zeile < 9:
-                kuerzel = QKeySequence(f"Ctrl+{zeile + 1}").toString(QKeySequence.SequenceFormat.NativeText)
+            kuerzel = " / ".join(k.toString(QKeySequence.SequenceFormat.NativeText)
+                                 for k in werkzeug_kuerzel(zeile, name))
+            if kuerzel:
                 self._seitenleiste.item(zeile).setToolTip(f"{self.tr(name)}  ({kuerzel})")
             self._werkzeuge.addWidget(widget_klasse(self._liste) if widget_klasse else _platzhalter(name))
 
@@ -285,6 +334,28 @@ class MainWindow(QMainWindow):
     def _menu_erstellen(self) -> None:
         menu = self.menuBar()
 
+        # DE: Werkzeug-Aktionen vorab anlegen: dieselbe QAction steht im
+        #     Menue Werkzeuge UND (bei Acrobat-Entsprechung) in Datei bzw.
+        #     Dokument -- so zeigen beide Stellen das Kuerzel, ohne dass es
+        #     doppelt (mehrdeutig) belegt ist.
+        # EN: Create the tool actions up front: the same QAction sits in the
+        #     Tools menu AND (if Acrobat has it) in File resp. Document -- both
+        #     places show the shortcut without it being bound twice.
+        self._werkzeug_aktionen_menue: dict[str, QAction] = {}
+        werkzeuge_gruppe = QActionGroup(self)
+        werkzeuge_gruppe.setExclusive(True)
+        for i, (name, _widget_klasse) in enumerate(_WERKZEUGE):
+            action = QAction(self.tr(name), self)
+            action.setCheckable(True)
+            action.setChecked(i == self._seitenleiste.currentRow())
+            action.setShortcuts(werkzeug_kuerzel(i, name))
+            action.triggered.connect(lambda _checked=False, i=i: self._seitenleiste.setCurrentRow(i))
+            werkzeuge_gruppe.addAction(action)
+            self._werkzeug_aktionen_menue[name] = action
+        self._seitenleiste.currentRowChanged.connect(
+            lambda zeile: werkzeuge_gruppe.actions()[zeile].setChecked(True)
+        )
+
         datei_menu = menu.addMenu(self.tr("Datei"))
 
         action_oeffnen = QAction(self.tr("Dateien öffnen …"), self)
@@ -303,11 +374,9 @@ class MainWindow(QMainWindow):
 
         datei_menu.addSeparator()
 
-        action_eigenschaften = QAction(self.tr("Dokumenteigenschaften …"), self)
-        # DE: Befehl-D wie in Acrobat. / EN: Cmd-D as in Acrobat.
-        action_eigenschaften.setShortcut(QKeySequence("Ctrl+D"))
-        action_eigenschaften.triggered.connect(lambda: self.werkzeug_anzeigen("Dokumenteigenschaften"))
-        datei_menu.addAction(action_eigenschaften)
+        # DE: Befehl-D wie in Acrobat -- dieselbe Aktion wie im Menue Werkzeuge.
+        # EN: Cmd-D as in Acrobat -- the same action as in the Tools menu.
+        datei_menu.addAction(self._werkzeug_aktionen_menue["Dokumenteigenschaften"])
 
         datei_menu.addSeparator()
 
@@ -566,50 +635,18 @@ class MainWindow(QMainWindow):
         _aktion(dokument_menu, self.tr("Seiten löschen"), QKeySequence("Ctrl+Shift+D"),
                 self._liste.ausgewaehlte_entfernen)
         dokument_menu.addSeparator()
-        _aktion(dokument_menu, self.tr("Seiten drehen …"), QKeySequence("Ctrl+Shift+R"),
-                lambda: self.werkzeug_anzeigen("Seiten drehen"))
-        _aktion(dokument_menu, self.tr("Seiten zuschneiden …"), QKeySequence("Ctrl+Shift+T"),
-                lambda: self.werkzeug_anzeigen("Seiten zuschneiden"))
+        dokument_menu.addAction(self._werkzeug_aktionen_menue["Seiten drehen"])
+        dokument_menu.addAction(self._werkzeug_aktionen_menue["Seiten zuschneiden"])
         dokument_menu.addSeparator()
-        _aktion(dokument_menu, self.tr("Lesezeichen setzen …"), QKeySequence("Ctrl+B"),
-                lambda: self.werkzeug_anzeigen("Lesezeichen setzen"))
+        dokument_menu.addAction(self._werkzeug_aktionen_menue["Lesezeichen setzen"])
 
         werkzeuge_menu = menu.addMenu(self.tr("Werkzeuge"))
-        werkzeuge_gruppe = QActionGroup(self)
-        werkzeuge_gruppe.setExclusive(True)
-        for i, (name, _widget_klasse) in enumerate(_WERKZEUGE):
-            # DE: self.tr(name) -- dieselben Zeichenketten wie in der
-            #     Seitenleiste oben, daher bereits uebersetzt vorhanden
-            #     (siehe der Kommentar dort), keine neuen .ts-Eintraege
-            #     noetig.
-            # EN: self.tr(name) -- the same strings as in the sidebar
-            #     above, so already translated (see the comment there),
-            #     no new .ts entries needed.
-            action = QAction(self.tr(name), self)
-            action.setCheckable(True)
-            action.setChecked(i == self._seitenleiste.currentRow())
-            # DE: Befehl-1 bis Befehl-9 fuer die ersten neun Werkzeuge --
-            #     deckt bei mehr als neun Werkzeugen nicht alle ab, dafuer
-            #     gibt es die Weiterspringen-Kuerzel unten (Befehl-]/[).
-            #     Bewusst FEST statt in den Einstellungen umbelegbar --
-            #     eine echte Neubelegungs-Oberflaeche (Konfliktpruefung,
-            #     Speichern, Zuruecksetzen) waere fuer den Nutzerkreis
-            #     dieser App deutlich mehr Aufwand als der Nutzen.
-            # EN: Cmd-1 through Cmd-9 for the first nine tools -- doesn't
-            #     cover all of them with more than nine tools, that's what
-            #     the next/previous shortcuts below (Cmd-]/[) are for.
-            #     Deliberately FIXED rather than user-remappable in
-            #     Preferences -- a real rebinding UI (conflict checking,
-            #     saving, resetting) would be considerably more effort than
-            #     the benefit justifies for this app's user base.
-            if i < 9:
-                action.setShortcut(QKeySequence(f"Ctrl+{i + 1}"))
-            action.triggered.connect(lambda _checked=False, i=i: self._seitenleiste.setCurrentRow(i))
-            werkzeuge_gruppe.addAction(action)
-            werkzeuge_menu.addAction(action)
-        self._seitenleiste.currentRowChanged.connect(
-            lambda zeile: werkzeuge_gruppe.actions()[zeile].setChecked(True)
-        )
+        # DE: self.tr(name) -- dieselben Zeichenketten wie in der Seitenleiste,
+        #     daher bereits uebersetzt. Kuerzel siehe WERKZEUG_KUERZEL.
+        # EN: self.tr(name) -- same strings as the sidebar, already
+        #     translated. Shortcuts see WERKZEUG_KUERZEL.
+        for name, _widget_klasse in _WERKZEUGE:
+            werkzeuge_menu.addAction(self._werkzeug_aktionen_menue[name])
 
         werkzeuge_menu.addSeparator()
 
@@ -621,12 +658,24 @@ class MainWindow(QMainWindow):
             self._seitenleiste.setCurrentRow(neue_zeile)
 
         action_naechstes_werkzeug = QAction(self.tr("Nächstes Werkzeug"), self)
-        action_naechstes_werkzeug.setShortcut(QKeySequence("Ctrl+]"))
+        # DE: Mac: ⌥⌘↓/⌥⌘↑ (gut lesbar; Befehl-]/[ erschien auf deutscher
+        #     Tastatur als ⌘Ä/⌘Ö und bleibt nur als Zweitkuerzel). Windows:
+        #     Strg+Tab / Strg+Umschalt+Tab (Strg+Alt+Pfeil dreht bei manchen
+        #     Grafiktreibern den Bildschirm).
+        # EN: Mac: Opt-Cmd-Down/Up (readable; Cmd-]/[ showed as Cmd-Ä/Ö on a
+        #     German keyboard and stays only as a secondary shortcut).
+        #     Windows: Ctrl+Tab / Ctrl+Shift+Tab (Ctrl+Alt+arrow rotates the
+        #     screen with some graphics drivers).
+        if sys.platform == "darwin":
+            naechstes, voriges = "Ctrl+Alt+Down", "Ctrl+Alt+Up"
+        else:
+            naechstes, voriges = "Ctrl+Tab", "Ctrl+Shift+Tab"
+        action_naechstes_werkzeug.setShortcuts([QKeySequence(naechstes), QKeySequence("Ctrl+]")])
         action_naechstes_werkzeug.triggered.connect(lambda: _werkzeug_weiter(1))
         werkzeuge_menu.addAction(action_naechstes_werkzeug)
 
         action_vorheriges_werkzeug = QAction(self.tr("Vorheriges Werkzeug"), self)
-        action_vorheriges_werkzeug.setShortcut(QKeySequence("Ctrl+["))
+        action_vorheriges_werkzeug.setShortcuts([QKeySequence(voriges), QKeySequence("Ctrl+[")])
         action_vorheriges_werkzeug.triggered.connect(lambda: _werkzeug_weiter(-1))
         werkzeuge_menu.addAction(action_vorheriges_werkzeug)
 

@@ -1229,12 +1229,11 @@
 
     <section class="werkzeug" id="tastenkuerzel">
       <p class="abschnitt-titel">Keyboard shortcuts</p>
-      <p class="intro">All shortcuts are visible in the menus (File, Edit, View, Document, Tools). Where Adobe Acrobat (Mac) has or had a shortcut for the same function, that one is used. On Windows, Ctrl replaces Command (⌘) and Alt replaces Option (⌥).</p>
+      <p class="intro">All shortcuts are visible in the menus (File, Edit, View, Document, Tools). Where Adobe Acrobat (Mac) has or had a shortcut for the same function, that one is used. On Windows, Ctrl replaces Command (⌘) and Alt replaces Option (⌥). Every tool has a shortcut; where Acrobat (Mac, versions 4 to DC) had none for the same function, an own memorable one with Cmd-Option (⌥⌘) + initial letter is assigned (marked "own" in the table). The menu shows the main shortcut; Cmd-1 … 9 additionally work for the first nine tools (the tool list tooltip names all of them).</p>
       <table class="masse">
         <tr><th>Function</th><th>Mac</th><th>Windows</th><th>Origin</th></tr>
         <tr><td>Open files</td><td>⌘O</td><td>Ctrl+O</td><td>system standard</td></tr>
         <tr><td>Close file</td><td>⌘W</td><td>Ctrl+W</td><td>system standard</td></tr>
-        <tr><td>Document properties</td><td>⌘D</td><td>Ctrl+D</td><td>Acrobat (all versions)</td></tr>
         <tr><td>Save / Save as</td><td>⌘S / ⇧⌘S</td><td>Ctrl+S / Ctrl+Shift+S</td><td>system standard</td></tr>
         <tr><td>Undo / Redo</td><td>⌘Z / ⇧⌘Z</td><td>Ctrl+Z / Ctrl+Y</td><td>system standard</td></tr>
         <tr><td>Remove selected pages</td><td>⌫ / ⌦</td><td>Backspace / Del</td><td>own</td></tr>
@@ -1251,11 +1250,30 @@
         <tr><td>Toggle full screen</td><td>⌃⌘F</td><td>F11</td><td>system standard (Acrobat's Cmd-L is "rotate left" here)</td></tr>
         <tr><td>Insert pages (after the current page)</td><td>⇧⌘I</td><td>Ctrl+Shift+I</td><td>Acrobat ("Insert files")</td></tr>
         <tr><td>Delete pages (selected)</td><td>⇧⌘D</td><td>Ctrl+Shift+D</td><td>Acrobat</td></tr>
-        <tr><td>Rotate pages (tool)</td><td>⇧⌘R</td><td>Ctrl+Shift+R</td><td>Acrobat up to XI (Document menu)</td></tr>
-        <tr><td>Crop pages (tool)</td><td>⇧⌘T</td><td>Ctrl+Shift+T</td><td>Acrobat up to XI (from DC there "Insert blank pages")</td></tr>
-        <tr><td>Set bookmarks (tool)</td><td>⌘B</td><td>Ctrl+B</td><td>Acrobat ("New bookmark")</td></tr>
-        <tr><td>Tools 1 to 9</td><td>⌘1 … ⌘9</td><td>Ctrl+1 … Ctrl+9</td><td>own (Acrobat's Cmd-1/Cmd-2 actual size/fit width are tools here)</td></tr>
-        <tr><td>Next / previous tool</td><td>⌘] / ⌘[</td><td>Ctrl+] / Ctrl+[</td><td>own</td></tr>
+        <tr><td>Tool: PDF viewer</td><td>⌘1</td><td>Ctrl+1</td><td>own (Acrobat has no viewer tool; Acrobat's Cmd-1 = actual size)</td></tr>
+        <tr><td>Tool: Create PDF</td><td>⌘2</td><td>Ctrl+2</td><td>own (Acrobat "Combine files"/"Create PDF": no shortcut)</td></tr>
+        <tr><td>Tool: Rotate pages</td><td>⇧⌘R, ⌘3</td><td>Ctrl+Shift+R, Ctrl+3</td><td>Acrobat up to XI ("Rotate pages")</td></tr>
+        <tr><td>Tool: Split pages</td><td>⌘4</td><td>Ctrl+4</td><td>own (Acrobat "Split document"/"Extract pages": no shortcut)</td></tr>
+        <tr><td>Tool: Split booklet pages and reorder</td><td>⌘5</td><td>Ctrl+5</td><td>own (no Acrobat equivalent)</td></tr>
+        <tr><td>Tool: Combine pages</td><td>⌘6</td><td>Ctrl+6</td><td>own (Acrobat "Combine files": no shortcut)</td></tr>
+        <tr><td>Tool: Crop pages</td><td>⇧⌘T, ⌘7</td><td>Ctrl+Shift+T, Ctrl+7</td><td>Acrobat up to XI ("Crop pages"; from DC there "Insert blank page")</td></tr>
+        <tr><td>Tool: Change page order</td><td>⌘8</td><td>Ctrl+8</td><td>own (Acrobat "Organize pages": no shortcut)</td></tr>
+        <tr><td>Tool: Name pages</td><td>⌘9</td><td>Ctrl+9</td><td>own (Acrobat "Number pages/Page labels": no shortcut)</td></tr>
+        <tr><td>Tool: Page numbers and stamps</td><td>⌥⌘Z</td><td>Ctrl+Alt+Z</td><td>own, Z = numbers (Acrobat "Header & footer"/"Bates": no shortcut)</td></tr>
+        <tr><td>Tool: Image cleanup</td><td>⌥⌘G</td><td>Ctrl+Alt+G</td><td>own, G = graphics (no Acrobat equivalent)</td></tr>
+        <tr><td>Tool: Remove pages</td><td>⌥⌘X</td><td>Ctrl+Alt+X</td><td>own (Acrobat's Shift-Cmd-D deletes the marked pages directly here, Document menu)</td></tr>
+        <tr><td>Tool: Normalize page size</td><td>⌥⌘N</td><td>Ctrl+Alt+N</td><td>own, N = normalize (no Acrobat equivalent)</td></tr>
+        <tr><td>Tool: Set bookmarks</td><td>⌘B</td><td>Ctrl+B</td><td>Acrobat ("New bookmark", all versions)</td></tr>
+        <tr><td>Tool: Text recognition (OCR)</td><td>⌥⌘O</td><td>Ctrl+Alt+O</td><td>own, O = OCR (Acrobat "Recognize text": no shortcut)</td></tr>
+        <tr><td>Tool: Table of contents editor</td><td>⌥⌘V</td><td>Ctrl+Alt+V</td><td>own, V = contents (no Acrobat equivalent)</td></tr>
+        <tr><td>Tool: Redact text and images</td><td>⌥⌘S</td><td>Ctrl+Alt+S</td><td>own, S = redact/„schwärzen“ (Acrobat "Redact": no shortcut)</td></tr>
+        <tr><td>Tool: Split PDF into images and PDFs</td><td>⌥⌘J</td><td>Ctrl+Alt+J</td><td>own, J = JPEG (Acrobat "Export PDF": no shortcut)</td></tr>
+        <tr><td>Tool: Shrink PDF & PDF/A</td><td>⌥⌘K</td><td>Ctrl+Alt+K</td><td>own, K = smaller/„kleiner“ (Acrobat "Optimize/Reduce size": no shortcut)</td></tr>
+        <tr><td>Tool: Repair & unlock PDF</td><td>⌥⌘R</td><td>Ctrl+Alt+R</td><td>own, R = repair (no Acrobat equivalent)</td></tr>
+        <tr><td>Tool: Password protection</td><td>⌥⌘P</td><td>Ctrl+Alt+P</td><td>own, P = password (Acrobat "Protect"/"Security": no shortcut)</td></tr>
+        <tr><td>Tool: Edit metadata</td><td>⌥⌘I</td><td>Ctrl+Alt+I</td><td>own, I = info (in Acrobat part of Cmd-D document properties)</td></tr>
+        <tr><td>Tool: Document properties</td><td>⌘D</td><td>Ctrl+D</td><td>Acrobat (all versions; also in the File menu)</td></tr>
+        <tr><td>Next / previous tool</td><td>⌥⌘↓ / ⌥⌘↑ (also ⌘] / ⌘[)</td><td>Ctrl+Tab / Ctrl+Shift+Tab</td><td>own</td></tr>
         <tr><td>In the rotate tool: rotate left / right</td><td>⌘L / ⌘R</td><td>Ctrl+L / Ctrl+R</td><td>own</td></tr>
         <tr><td>User manual</td><td>⌘?</td><td>F1</td><td>system standard</td></tr>
       </table>

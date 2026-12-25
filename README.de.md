@@ -302,13 +302,14 @@ Struktur für unverändert übernommene Seiten.
 
 Tastenkürzel im Überblick -- alle stehen sichtbar in den Menüs; wo Adobe
 Acrobat (Mac) für dieselbe Funktion ein Kürzel hat oder hatte, wird dieses
-verwendet. Unter Windows gilt Strg statt Befehl und Alt statt Wahl:
+verwendet; jedes Werkzeug hat eins (eigene mit Befehl-Wahl + Anfangsbuchstabe,
+wo Acrobat 4 bis DC keins hatte). Unter Windows gilt Strg statt Befehl und
+Alt statt Wahl:
 
 | Funktion | Mac | Windows | Herkunft |
 |---|---|---|---|
 | Dateien öffnen | ⌘O | Strg+O | System-Standard |
 | Datei schließen | ⌘W | Strg+W | System-Standard |
-| Dokumenteigenschaften | ⌘D | Strg+D | Acrobat (alle Versionen) |
 | Speichern / Speichern unter | ⌘S / ⇧⌘S | Strg+S / Strg+Umschalt+S | System-Standard |
 | Rückgängig / Wiederholen | ⌘Z / ⇧⌘Z | Strg+Z / Strg+Y | System-Standard |
 | Markierte Seiten entfernen | ⌫ / ⌦ | Rücktaste / Entf | eigenes |
@@ -325,11 +326,30 @@ verwendet. Unter Windows gilt Strg statt Befehl und Alt statt Wahl:
 | Vollbild ein/aus | ⌃⌘F | F11 | System-Standard (Acrobats ⌘L ist hier „links drehen“) |
 | Seiten einfügen (hinter der aktuellen Seite) | ⇧⌘I | Strg+Umschalt+I | Acrobat („Dateien einfügen“) |
 | Seiten löschen (markierte) | ⇧⌘D | Strg+Umschalt+D | Acrobat |
-| Seiten drehen (Werkzeug) | ⇧⌘R | Strg+Umschalt+R | Acrobat bis XI (Menü Dokument) |
-| Seiten zuschneiden (Werkzeug) | ⇧⌘T | Strg+Umschalt+T | Acrobat bis XI (ab DC dort „Leere Seiten einfügen“) |
-| Lesezeichen setzen (Werkzeug) | ⌘B | Strg+B | Acrobat („Neues Lesezeichen“) |
-| Werkzeuge 1 bis 9 | ⌘1 … ⌘9 | Strg+1 … Strg+9 | eigenes (Acrobats ⌘1/⌘2 Originalgröße/Seitenbreite sind hier Werkzeuge) |
-| Nächstes / vorheriges Werkzeug | ⌘] / ⌘[ | Strg+] / Strg+[ | eigenes |
+| Werkzeug: PDF-Betrachter | ⌘1 | Strg+1 | eigenes (Acrobat hat kein Betrachter-Werkzeug; Acrobats ⌘1 = Originalgröße) |
+| Werkzeug: PDF erstellen | ⌘2 | Strg+2 | eigenes (Acrobat „Dateien kombinieren“/„PDF erstellen“: kein Kürzel) |
+| Werkzeug: Seiten drehen | ⇧⌘R, ⌘3 | Strg+Umschalt+R, Strg+3 | Acrobat bis XI („Seiten drehen“) |
+| Werkzeug: Seiten zerteilen | ⌘4 | Strg+4 | eigenes (Acrobat „Dokument teilen“/„Seiten extrahieren“: kein Kürzel) |
+| Werkzeug: Heftseiten teilen und neu sortieren | ⌘5 | Strg+5 | eigenes (keine Acrobat-Entsprechung) |
+| Werkzeug: Seiten zusammenfügen | ⌘6 | Strg+6 | eigenes (Acrobat „Dateien kombinieren“: kein Kürzel) |
+| Werkzeug: Seiten zuschneiden | ⇧⌘T, ⌘7 | Strg+Umschalt+T, Strg+7 | Acrobat bis XI („Seiten beschneiden“; ab DC dort „Leere Seite einfügen“) |
+| Werkzeug: Seitenreihenfolge ändern | ⌘8 | Strg+8 | eigenes (Acrobat „Seiten verwalten“: kein Kürzel) |
+| Werkzeug: Seiten benennen | ⌘9 | Strg+9 | eigenes (Acrobat „Seitenbeschriftung“: kein Kürzel) |
+| Werkzeug: Seitenzahlen und Stempel | ⌥⌘Z | Strg+Alt+Z | eigenes, Z = Zahlen (Acrobat „Kopf- und Fußzeile“/„Bates“: kein Kürzel) |
+| Werkzeug: Bildbereinigung | ⌥⌘G | Strg+Alt+G | eigenes, G = Grafik (keine Acrobat-Entsprechung) |
+| Werkzeug: Seiten entfernen | ⌥⌘X | Strg+Alt+X | eigenes (Acrobats ⇧⌘D löscht hier direkt die markierten Seiten, Menü Dokument) |
+| Werkzeug: Seitenmaß normieren | ⌥⌘N | Strg+Alt+N | eigenes, N = Normieren (keine Acrobat-Entsprechung) |
+| Werkzeug: Lesezeichen setzen | ⌘B | Strg+B | Acrobat („Neues Lesezeichen“, alle Versionen) |
+| Werkzeug: Texterkennung (OCR) | ⌥⌘O | Strg+Alt+O | eigenes, O = OCR (Acrobat „Text erkennen“: kein Kürzel) |
+| Werkzeug: Verzeichniseditor | ⌥⌘V | Strg+Alt+V | eigenes, V = Verzeichnis (keine Acrobat-Entsprechung) |
+| Werkzeug: Text und Bilder Schwärzen | ⌥⌘S | Strg+Alt+S | eigenes, S = Schwärzen (Acrobat „Schwärzen“: kein Kürzel) |
+| Werkzeug: PDF in Bilder und PDFs zerteilen | ⌥⌘J | Strg+Alt+J | eigenes, J = JPEG (Acrobat „PDF exportieren“: kein Kürzel) |
+| Werkzeug: PDF verkleinern & PDF/A | ⌥⌘K | Strg+Alt+K | eigenes, K = kleiner (Acrobat „PDF optimieren“/„Verkleinern“: kein Kürzel) |
+| Werkzeug: PDF reparieren & entsperren | ⌥⌘R | Strg+Alt+R | eigenes, R = Reparieren (keine Acrobat-Entsprechung) |
+| Werkzeug: Passwortschutz | ⌥⌘P | Strg+Alt+P | eigenes, P = Passwort (Acrobat „Schützen“/„Sicherheit“: kein Kürzel) |
+| Werkzeug: Metadaten bearbeiten | ⌥⌘I | Strg+Alt+I | eigenes, I = Info (in Acrobat Teil von ⌘D Dokumenteigenschaften) |
+| Werkzeug: Dokumenteigenschaften | ⌘D | Strg+D | Acrobat (alle Versionen; auch im Menü Datei) |
+| Nächstes / vorheriges Werkzeug | ⌥⌘↓ / ⌥⌘↑ (zusätzlich ⌘] / ⌘[) | Strg+Tab / Strg+Umschalt+Tab | eigenes |
 | Im Drehen-Werkzeug: links / rechts drehen | ⌘L / ⌘R | Strg+L / Strg+R | eigenes |
 | Bedienungsanleitung | ⌘? | F1 | System-Standard |
 

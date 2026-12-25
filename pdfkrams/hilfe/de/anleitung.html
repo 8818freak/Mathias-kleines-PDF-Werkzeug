@@ -1326,12 +1326,11 @@
 
     <section class="werkzeug" id="tastenkuerzel">
       <p class="abschnitt-titel">Tastenkürzel</p>
-      <p class="intro">Alle Kürzel stehen sichtbar in den Menüs (Datei, Bearbeiten, Ansicht, Dokument, Werkzeuge). Wo Adobe Acrobat (Mac) für dieselbe Funktion ein Kürzel hat oder hatte, wird dieses verwendet. Unter Windows gilt Strg statt Befehl (⌘) und Alt statt Wahl (⌥).</p>
+      <p class="intro">Alle Kürzel stehen sichtbar in den Menüs (Datei, Bearbeiten, Ansicht, Dokument, Werkzeuge). Wo Adobe Acrobat (Mac) für dieselbe Funktion ein Kürzel hat oder hatte, wird dieses verwendet. Unter Windows gilt Strg statt Befehl (⌘) und Alt statt Wahl (⌥). Jedes Werkzeug hat ein Kürzel; hatte Acrobat (Mac, Versionen 4 bis DC) für die gleiche Funktion keins, ist ein eigenes, merkbares mit Befehl-Wahl (⌥⌘) + Anfangsbuchstabe vergeben (in der Tabelle „eigenes“). Im Menü steht jeweils das Hauptkürzel; Befehl-1 … 9 wirken für die ersten neun Werkzeuge zusätzlich (der Tooltip in der Werkzeugliste nennt alle).</p>
       <table class="masse">
         <tr><th>Funktion</th><th>Mac</th><th>Windows</th><th>Herkunft</th></tr>
         <tr><td>Dateien öffnen</td><td>⌘O</td><td>Strg+O</td><td>System-Standard</td></tr>
         <tr><td>Datei schließen</td><td>⌘W</td><td>Strg+W</td><td>System-Standard</td></tr>
-        <tr><td>Dokumenteigenschaften</td><td>⌘D</td><td>Strg+D</td><td>Acrobat (alle Versionen)</td></tr>
         <tr><td>Speichern / Speichern unter</td><td>⌘S / ⇧⌘S</td><td>Strg+S / Strg+Umschalt+S</td><td>System-Standard</td></tr>
         <tr><td>Rückgängig / Wiederholen</td><td>⌘Z / ⇧⌘Z</td><td>Strg+Z / Strg+Y</td><td>System-Standard</td></tr>
         <tr><td>Markierte Seiten entfernen</td><td>⌫ / ⌦</td><td>Rücktaste / Entf</td><td>eigenes</td></tr>
@@ -1348,11 +1347,30 @@
         <tr><td>Vollbild ein/aus</td><td>⌃⌘F</td><td>F11</td><td>System-Standard (Acrobats ⌘L ist hier „links drehen“)</td></tr>
         <tr><td>Seiten einfügen (hinter der aktuellen Seite)</td><td>⇧⌘I</td><td>Strg+Umschalt+I</td><td>Acrobat („Dateien einfügen“)</td></tr>
         <tr><td>Seiten löschen (markierte)</td><td>⇧⌘D</td><td>Strg+Umschalt+D</td><td>Acrobat</td></tr>
-        <tr><td>Seiten drehen (Werkzeug)</td><td>⇧⌘R</td><td>Strg+Umschalt+R</td><td>Acrobat bis XI (Menü Dokument)</td></tr>
-        <tr><td>Seiten zuschneiden (Werkzeug)</td><td>⇧⌘T</td><td>Strg+Umschalt+T</td><td>Acrobat bis XI (ab DC dort „Leere Seiten einfügen“)</td></tr>
-        <tr><td>Lesezeichen setzen (Werkzeug)</td><td>⌘B</td><td>Strg+B</td><td>Acrobat („Neues Lesezeichen“)</td></tr>
-        <tr><td>Werkzeuge 1 bis 9</td><td>⌘1 … ⌘9</td><td>Strg+1 … Strg+9</td><td>eigenes (Acrobats ⌘1/⌘2 Originalgröße/Seitenbreite sind hier Werkzeuge)</td></tr>
-        <tr><td>Nächstes / vorheriges Werkzeug</td><td>⌘] / ⌘[</td><td>Strg+] / Strg+[</td><td>eigenes</td></tr>
+        <tr><td>Werkzeug: PDF-Betrachter</td><td>⌘1</td><td>Strg+1</td><td>eigenes (Acrobat hat kein Betrachter-Werkzeug; Acrobats ⌘1 = Originalgröße)</td></tr>
+        <tr><td>Werkzeug: PDF erstellen</td><td>⌘2</td><td>Strg+2</td><td>eigenes (Acrobat „Dateien kombinieren“/„PDF erstellen“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Seiten drehen</td><td>⇧⌘R, ⌘3</td><td>Strg+Umschalt+R, Strg+3</td><td>Acrobat bis XI („Seiten drehen“)</td></tr>
+        <tr><td>Werkzeug: Seiten zerteilen</td><td>⌘4</td><td>Strg+4</td><td>eigenes (Acrobat „Dokument teilen“/„Seiten extrahieren“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Heftseiten teilen und neu sortieren</td><td>⌘5</td><td>Strg+5</td><td>eigenes (keine Acrobat-Entsprechung)</td></tr>
+        <tr><td>Werkzeug: Seiten zusammenfügen</td><td>⌘6</td><td>Strg+6</td><td>eigenes (Acrobat „Dateien kombinieren“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Seiten zuschneiden</td><td>⇧⌘T, ⌘7</td><td>Strg+Umschalt+T, Strg+7</td><td>Acrobat bis XI („Seiten beschneiden“; ab DC dort „Leere Seite einfügen“)</td></tr>
+        <tr><td>Werkzeug: Seitenreihenfolge ändern</td><td>⌘8</td><td>Strg+8</td><td>eigenes (Acrobat „Seiten verwalten“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Seiten benennen</td><td>⌘9</td><td>Strg+9</td><td>eigenes (Acrobat „Seitenbeschriftung“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Seitenzahlen und Stempel</td><td>⌥⌘Z</td><td>Strg+Alt+Z</td><td>eigenes, Z = Zahlen (Acrobat „Kopf- und Fußzeile“/„Bates“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Bildbereinigung</td><td>⌥⌘G</td><td>Strg+Alt+G</td><td>eigenes, G = Grafik (keine Acrobat-Entsprechung)</td></tr>
+        <tr><td>Werkzeug: Seiten entfernen</td><td>⌥⌘X</td><td>Strg+Alt+X</td><td>eigenes (Acrobats ⇧⌘D löscht hier direkt die markierten Seiten, Menü Dokument)</td></tr>
+        <tr><td>Werkzeug: Seitenmaß normieren</td><td>⌥⌘N</td><td>Strg+Alt+N</td><td>eigenes, N = Normieren (keine Acrobat-Entsprechung)</td></tr>
+        <tr><td>Werkzeug: Lesezeichen setzen</td><td>⌘B</td><td>Strg+B</td><td>Acrobat („Neues Lesezeichen“, alle Versionen)</td></tr>
+        <tr><td>Werkzeug: Texterkennung (OCR)</td><td>⌥⌘O</td><td>Strg+Alt+O</td><td>eigenes, O = OCR (Acrobat „Text erkennen“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Verzeichniseditor</td><td>⌥⌘V</td><td>Strg+Alt+V</td><td>eigenes, V = Verzeichnis (keine Acrobat-Entsprechung)</td></tr>
+        <tr><td>Werkzeug: Text und Bilder Schwärzen</td><td>⌥⌘S</td><td>Strg+Alt+S</td><td>eigenes, S = Schwärzen (Acrobat „Schwärzen“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: PDF in Bilder und PDFs zerteilen</td><td>⌥⌘J</td><td>Strg+Alt+J</td><td>eigenes, J = JPEG (Acrobat „PDF exportieren“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: PDF verkleinern & PDF/A</td><td>⌥⌘K</td><td>Strg+Alt+K</td><td>eigenes, K = kleiner (Acrobat „PDF optimieren“/„Verkleinern“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: PDF reparieren & entsperren</td><td>⌥⌘R</td><td>Strg+Alt+R</td><td>eigenes, R = Reparieren (keine Acrobat-Entsprechung)</td></tr>
+        <tr><td>Werkzeug: Passwortschutz</td><td>⌥⌘P</td><td>Strg+Alt+P</td><td>eigenes, P = Passwort (Acrobat „Schützen“/„Sicherheit“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Metadaten bearbeiten</td><td>⌥⌘I</td><td>Strg+Alt+I</td><td>eigenes, I = Info (in Acrobat Teil von ⌘D Dokumenteigenschaften)</td></tr>
+        <tr><td>Werkzeug: Dokumenteigenschaften</td><td>⌘D</td><td>Strg+D</td><td>Acrobat (alle Versionen; auch im Menü Datei)</td></tr>
+        <tr><td>Nächstes / vorheriges Werkzeug</td><td>⌥⌘↓ / ⌥⌘↑ (zusätzlich ⌘] / ⌘[)</td><td>Strg+Tab / Strg+Umschalt+Tab</td><td>eigenes</td></tr>
         <tr><td>Im Drehen-Werkzeug: links / rechts drehen</td><td>⌘L / ⌘R</td><td>Strg+L / Strg+R</td><td>eigenes</td></tr>
         <tr><td>Bedienungsanleitung</td><td>⌘?</td><td>F1</td><td>System-Standard</td></tr>
       </table>

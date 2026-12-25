@@ -281,13 +281,14 @@ saving for pages taken over unchanged.
 
 Keyboard shortcuts at a glance -- all are visible in the menus; where Adobe
 Acrobat (Mac) has or had a shortcut for the same function, that one is
-used. On Windows, use Ctrl instead of Cmd and Alt instead of Option:
+used; every tool has one (own ones with Cmd-Option + initial letter where
+Acrobat 4 to DC had none). On Windows, use Ctrl instead of Cmd and Alt
+instead of Option:
 
 | Function | Mac | Windows | Origin |
 |---|---|---|---|
 | Open files | ⌘O | Ctrl+O | system standard |
 | Close file | ⌘W | Ctrl+W | system standard |
-| Document properties | ⌘D | Ctrl+D | Acrobat (all versions) |
 | Save / Save as | ⌘S / ⇧⌘S | Ctrl+S / Ctrl+Shift+S | system standard |
 | Undo / Redo | ⌘Z / ⇧⌘Z | Ctrl+Z / Ctrl+Y | system standard |
 | Remove selected pages | ⌫ / ⌦ | Backspace / Del | own |
@@ -304,11 +305,30 @@ used. On Windows, use Ctrl instead of Cmd and Alt instead of Option:
 | Toggle full screen | ⌃⌘F | F11 | system standard (Acrobat's Cmd-L is "rotate left" here) |
 | Insert pages (after the current page) | ⇧⌘I | Ctrl+Shift+I | Acrobat ("Insert files") |
 | Delete pages (selected) | ⇧⌘D | Ctrl+Shift+D | Acrobat |
-| Rotate pages (tool) | ⇧⌘R | Ctrl+Shift+R | Acrobat up to XI (Document menu) |
-| Crop pages (tool) | ⇧⌘T | Ctrl+Shift+T | Acrobat up to XI (from DC there "Insert blank pages") |
-| Set bookmarks (tool) | ⌘B | Ctrl+B | Acrobat ("New bookmark") |
-| Tools 1 to 9 | ⌘1 … ⌘9 | Ctrl+1 … Ctrl+9 | own (Acrobat's Cmd-1/Cmd-2 actual size/fit width are tools here) |
-| Next / previous tool | ⌘] / ⌘[ | Ctrl+] / Ctrl+[ | own |
+| Tool: PDF viewer | ⌘1 | Ctrl+1 | own (Acrobat has no viewer tool; Acrobat's Cmd-1 = actual size) |
+| Tool: Create PDF | ⌘2 | Ctrl+2 | own (Acrobat "Combine files"/"Create PDF": no shortcut) |
+| Tool: Rotate pages | ⇧⌘R, ⌘3 | Ctrl+Shift+R, Ctrl+3 | Acrobat up to XI ("Rotate pages") |
+| Tool: Split pages | ⌘4 | Ctrl+4 | own (Acrobat "Split document"/"Extract pages": no shortcut) |
+| Tool: Split booklet pages and reorder | ⌘5 | Ctrl+5 | own (no Acrobat equivalent) |
+| Tool: Combine pages | ⌘6 | Ctrl+6 | own (Acrobat "Combine files": no shortcut) |
+| Tool: Crop pages | ⇧⌘T, ⌘7 | Ctrl+Shift+T, Ctrl+7 | Acrobat up to XI ("Crop pages"; from DC there "Insert blank page") |
+| Tool: Change page order | ⌘8 | Ctrl+8 | own (Acrobat "Organize pages": no shortcut) |
+| Tool: Name pages | ⌘9 | Ctrl+9 | own (Acrobat "Number pages/Page labels": no shortcut) |
+| Tool: Page numbers and stamps | ⌥⌘Z | Ctrl+Alt+Z | own, Z = numbers (Acrobat "Header & footer"/"Bates": no shortcut) |
+| Tool: Image cleanup | ⌥⌘G | Ctrl+Alt+G | own, G = graphics (no Acrobat equivalent) |
+| Tool: Remove pages | ⌥⌘X | Ctrl+Alt+X | own (Acrobat's Shift-Cmd-D deletes the marked pages directly here, Document menu) |
+| Tool: Normalize page size | ⌥⌘N | Ctrl+Alt+N | own, N = normalize (no Acrobat equivalent) |
+| Tool: Set bookmarks | ⌘B | Ctrl+B | Acrobat ("New bookmark", all versions) |
+| Tool: Text recognition (OCR) | ⌥⌘O | Ctrl+Alt+O | own, O = OCR (Acrobat "Recognize text": no shortcut) |
+| Tool: Table of contents editor | ⌥⌘V | Ctrl+Alt+V | own, V = contents (no Acrobat equivalent) |
+| Tool: Redact text and images | ⌥⌘S | Ctrl+Alt+S | own, S = redact/„schwärzen“ (Acrobat "Redact": no shortcut) |
+| Tool: Split PDF into images and PDFs | ⌥⌘J | Ctrl+Alt+J | own, J = JPEG (Acrobat "Export PDF": no shortcut) |
+| Tool: Shrink PDF & PDF/A | ⌥⌘K | Ctrl+Alt+K | own, K = smaller/„kleiner“ (Acrobat "Optimize/Reduce size": no shortcut) |
+| Tool: Repair & unlock PDF | ⌥⌘R | Ctrl+Alt+R | own, R = repair (no Acrobat equivalent) |
+| Tool: Password protection | ⌥⌘P | Ctrl+Alt+P | own, P = password (Acrobat "Protect"/"Security": no shortcut) |
+| Tool: Edit metadata | ⌥⌘I | Ctrl+Alt+I | own, I = info (in Acrobat part of Cmd-D document properties) |
+| Tool: Document properties | ⌘D | Ctrl+D | Acrobat (all versions; also in the File menu) |
+| Next / previous tool | ⌥⌘↓ / ⌥⌘↑ (also ⌘] / ⌘[) | Ctrl+Tab / Ctrl+Shift+Tab | own |
 | In the rotate tool: rotate left / right | ⌘L / ⌘R | Ctrl+L / Ctrl+R | own |
 | User manual | ⌘? | F1 | system standard |
 

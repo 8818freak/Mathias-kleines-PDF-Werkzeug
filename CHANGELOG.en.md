@@ -88,6 +88,12 @@ All notable changes to this project are documented here.
   truncated files the trailer lacked /Size -- macOS Preview refused the
   "repaired" file although success was reported. Success is now only
   reported when the check passes, otherwise a warning with a detailed list.
+- **Every tool has a keyboard shortcut**, visible in the Tools menu: the
+  Acrobat shortcut where there ever was one (document properties ⌘D, rotate
+  pages ⇧⌘R, crop pages ⇧⌘T, bookmarks ⌘B), otherwise own ones with ⌥⌘ +
+  initial letter (e.g. OCR ⌥⌘O, redact ⌥⌘S, password protection ⌥⌘P);
+  Cmd-1 … 9 remain in addition. Next/previous tool now ⌥⌘↓/⌥⌘↑ (Windows
+  Ctrl+Tab / Ctrl+Shift+Tab) instead of the hard-to-read ⌘Ä/⌘Ö.
 - **Shortcuts also shown in context menus** (e.g. copy text in the viewer);
   the tool list shows Cmd-1 … 9 in the tooltip.
 - **Own program icon** (rounded frame with a telephone handset, the
