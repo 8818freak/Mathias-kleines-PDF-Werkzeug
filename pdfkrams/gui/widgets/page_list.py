@@ -36,10 +36,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
-from PySide6.QtCore import QCoreApplication, QItemSelectionModel, QPointF, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QPolygonF, QTransform
+from PySide6.QtCore import QCoreApplication, QEvent, QItemSelectionModel, QPointF, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QPolygonF, QTransform
 from PySide6.QtWidgets import (
-    QApplication, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate, QStyleOptionViewItem,
+    QApplication, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate, QStyleOptionViewItem, QToolTip,
 )
 
 from pdfkrams.core.dokumenteigenschaften import Dokumenteigenschaften, DokumentInfo, info_felder
@@ -375,8 +375,39 @@ class _GestapelteDarstellung(QStyledItemDelegate):
         schrift = QFont(option.font)
         schrift.setBold(aktuell)
         painter.setFont(schrift)
-        painter.drawText(text_rect, Qt.AlignmentFlag.AlignHCenter | Qt.TextFlag.TextWordWrap, text)
+        painter.drawText(text_rect, Qt.AlignmentFlag.AlignHCenter | Qt.TextFlag.TextWordWrap,
+                         self._mittig_kuerzen(text, QFontMetrics(schrift), text_rect.width()))
         painter.restore()
+
+    @staticmethod
+    def _mittig_kuerzen(text: str, metrik: QFontMetrics, breite: int) -> str:
+        """DE: Woerter, die nicht in eine Zeile passen (lange Dateinamen wie
+            "zugeschnitten_42a95d03.png"), MITTIG mit "…" kuerzen -- bisher
+            schnitt Qt sie vorne ab. Der volle Text steht im Tooltip.
+        EN: Shorten words that don't fit on one line (long file names like
+            "zugeschnitten_42a95d03.png") in the MIDDLE with "…" -- Qt used
+            to cut them off at the front. The full text is in the tooltip."""
+        zeilen = []
+        for zeile in text.split("\n"):
+            woerter = [metrik.elidedText(w, Qt.TextElideMode.ElideMiddle, breite)
+                       if metrik.horizontalAdvance(w) > breite else w for w in zeile.split(" ")]
+            zeilen.append(" ".join(woerter))
+        return "\n".join(zeilen)
+
+    def helpEvent(self, event, view, option, index) -> bool:  # noqa: N802
+        """DE: Tooltip: voller Beschriftungstext plus Quelldatei und Seite.
+        EN: Tooltip: full caption text plus source file and page."""
+        if event.type() == QEvent.Type.ToolTip and index.isValid():
+            wp = index.data(Qt.ItemDataRole.UserRole)
+            text = index.data(Qt.ItemDataRole.DisplayRole) or ""
+            if wp is not None:
+                quelle = QCoreApplication.translate("PageListWidget", "{0}, Seite {1}").format(
+                    wp.source.path.name, wp.source.index + 1) if wp.source.kind == "pdf" else wp.source.path.name
+                if quelle not in text:
+                    text = f"{text}\n{quelle}" if text else quelle
+            QToolTip.showText(event.globalPos(), text, view)
+            return True
+        return super().helpEvent(event, view, option, index)
 
     def sizeHint(self, option: QStyleOptionViewItem, index) -> QSize:
         text = index.data(Qt.ItemDataRole.DisplayRole) or ""

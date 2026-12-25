@@ -72,6 +72,8 @@ from pdfkrams.gui.tools.verkleinern_tool import VerkleinernToolWidget
 from pdfkrams.gui.tools.zuschneiden_tool import ZuschneidenToolWidget
 from pdfkrams.gui.tools.zusammenfuegen_tool import ZusammenfuegenToolWidget
 from pdfkrams.gui.widgets.betrachter import BetrachterFenster, BetrachterToolWidget
+from pdfkrams.gui.tools.stempel_tool import StempelToolWidget
+from pdfkrams.gui.tools.verzeichnis_tool import VerzeichnisToolWidget
 from pdfkrams.gui.widgets.datei_dialoge import speichern_dialog
 from pdfkrams.gui.widgets.file_tool_base import DateiListenPanel
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
@@ -79,6 +81,7 @@ from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren, im_hinte
 from pdfkrams.gui.widgets.page_list import PageListWidget, basis_pixmap
 from pdfkrams.gui.widgets import sicherheit_speichern
 from pdfkrams.info import ANBIETER, VERSION, WEBSITE, copyright_zeile, voller_programmname
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 # DE: Logo des Anbieters (Telefonanleitungen.de) -- im Ueber-Dialog
 #     gezeigt, damit direkt erkennbar ist, wer dieses Programm
@@ -110,10 +113,12 @@ _WERKZEUGE: list[tuple[str, type[QWidget] | None]] = [
     ("Seiten zuschneiden", ZuschneidenToolWidget),
     ("Seitenreihenfolge ändern", NummerierenToolWidget),
     ("Seiten benennen", SeitenbeschriftungToolWidget),
+    ("Seitenzahlen und Stempel", StempelToolWidget),
     ("Bildbereinigung", BildbereinigungToolWidget),
     ("Seiten entfernen", LeerseitenToolWidget),
     ("Seitenmaß normieren", SeitenmassToolWidget),
     ("Lesezeichen setzen", LesezeichenToolWidget),
+    ("Verzeichniseditor", VerzeichnisToolWidget),
     ("Text und Bilder Schwärzen", SchwaerzungToolWidget),
     ("PDF in Bilder und PDFs zerteilen", PdfZuBildernToolWidget),
     ("PDF verkleinern & PDF/A", VerkleinernToolWidget),
@@ -597,7 +602,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, self.tr("Prüfung fehlgeschlagen"), str(exc))
             return
         if info is None:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Kein Update verfügbar"),
                 self.tr("Keine neuere Version gefunden (aktuelle Version: {0}). Falls keine "
                        "Internetverbindung besteht, lässt sich das nicht von „bereits aktuell“ "
@@ -940,7 +945,7 @@ class MainWindow(QMainWindow):
     def _pdf_schreiben(self, ziel: Path) -> None:
         seiten = self._liste.seiten()
         if not seiten:
-            QMessageBox.information(self, self.tr("Keine Seiten"), self.tr("Die Dateiliste ist leer."))
+            hinweis(self, self.tr("Keine Seiten"), self.tr("Die Dateiliste ist leer."))
             return
         # DE: Sicherheit (Reiter "Sicherheit"): Rueckfragen VOR der
         #     Fortschrittsanzeige; bei Verschluesselung schreibt export_pdf
@@ -1075,4 +1080,6 @@ class MainWindow(QMainWindow):
             # DE: Text aus core/pdf_tags.py (HINWEIS_*), handgepflegt uebersetzt.
             # EN: Text from core/pdf_tags.py (HINWEIS_*), translated by hand.
             meldung += "\n\n" + self.tr(tag_hinweis)
-        QMessageBox.information(self, self.tr("Gespeichert"), meldung)
+        # DE: Bei verlorener Barrierefreiheits-Struktur als Warnung zeigen.
+        # EN: Show as a warning when accessibility structure was lost.
+        hinweis(self, self.tr("Gespeichert"), meldung, art="warnung" if tag_hinweis else None)

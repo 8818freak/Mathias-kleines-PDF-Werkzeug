@@ -28,6 +28,7 @@ EN: Persistent application settings (language, measurement unit, date
 from __future__ import annotations
 
 import json
+import os
 from datetime import date
 
 from PySide6.QtCore import QObject, QSettings, Signal
@@ -131,7 +132,15 @@ class _Einstellungen(QObject):
 
     def __init__(self) -> None:
         super().__init__()
-        self._settings = QSettings(_ORGANISATION, _ANWENDUNG)
+        # DE: Fuer Tests: eigene INI-Datei per Umgebungsvariable, damit die
+        #     echten Einstellungen unberuehrt bleiben.
+        # EN: For tests: own INI file via environment variable, so the real
+        #     settings stay untouched.
+        test_datei = os.environ.get("PDFKRAMS_EINSTELLUNGEN_DATEI")
+        if test_datei:
+            self._settings = QSettings(test_datei, QSettings.Format.IniFormat)
+        else:
+            self._settings = QSettings(_ORGANISATION, _ANWENDUNG)
         # DE: core/schwaerzung.py bei Start auf die zuletzt gespeicherte
         #     Farbe bringen (das core-Modul selbst kennt QSettings nicht).
         # EN: Bring core/schwaerzung.py up to the last saved color on

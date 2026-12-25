@@ -41,6 +41,7 @@ import pikepdf
 from pikepdf import Array, Dictionary, Name, String
 
 from . import archivangaben
+from .passwortschutz import SicherheitsEinstellung, sicherheit_aus_pdf
 
 # DE: Auswahllisten (PDF-Wert -> deutscher Anzeigename). Leerer Wert =
 #     "Standard" = Eintrag wird nicht gesetzt bzw. entfernt.
@@ -140,6 +141,16 @@ class Dokumenteigenschaften:
     # EN: Archive details (device, document type, languages, issue date
     #     ...), see core/archivangaben.py -- own Info keys + XMP.
     archiv: dict[str, str] = field(default_factory=archivangaben.leere_angaben)
+    # DE: Sicherheit beim Speichern (Reiter "Sicherheit", siehe
+    #     core/passwortschutz.py SicherheitsEinstellung). None = nie
+    #     festgelegt = ohne Schutz speichern. Wird NICHT von anwenden()
+    #     geschrieben, sondern danach von der GUI (gui/widgets/
+    #     sicherheit_speichern.py).
+    # EN: Security on saving ("Security" tab, see core/passwortschutz.py
+    #     SicherheitsEinstellung). None = never set = save unprotected. NOT
+    #     written by anwenden(), but afterwards by the GUI (gui/widgets/
+    #     sicherheit_speichern.py).
+    sicherheit: SicherheitsEinstellung | None = None
 
     def kopie(self) -> "Dokumenteigenschaften":
         return copy.deepcopy(self)
@@ -269,8 +280,12 @@ def lesen(pfad: Path, passwort: str = "") -> tuple[Dokumenteigenschaften, Dokume
         info.verschluesselt = pdf.is_encrypted
         if pdf.is_encrypted:
             enc = pdf.encryption
-            info.verschluesselung = f"{enc.stream.name if hasattr(enc.stream, 'name') else enc.stream}, " \
-                                    f"{enc.bits} Bit, R{enc.R}"
+            # DE: pikepdf 10 kennt kein `enc.stream` mehr (warf AttributeError).
+            # EN: pikepdf 10 no longer has `enc.stream` (raised AttributeError).
+            methode = str(getattr(enc, "stream_method", "")).rsplit(".", 1)[-1]
+            art = "AES" if "aes" in methode.lower() else "RC4"
+            info.verschluesselung = f"{art}, {enc.bits} Bit, R{enc.R}"
+            eig.sicherheit = sicherheit_aus_pdf(pdf)
         erlaubt = pdf.allow
         info.rechte = {
             "Drucken": bool(erlaubt.print_lowres),

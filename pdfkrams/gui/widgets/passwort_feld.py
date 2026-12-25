@@ -28,6 +28,9 @@ class PasswortFeld(QWidget):
             self._feld.setPlaceholderText(platzhalter)
         self._anzeigen_feld = QCheckBox(self.tr("anzeigen"))
         self._anzeigen_feld.toggled.connect(self._echo_umschalten)
+        # DE: Signal des inneren Feldes nach aussen reichen.
+        # EN: Pass the inner field's signal on to the outside.
+        self.textChanged = self._feld.textChanged
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)

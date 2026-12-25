@@ -27,12 +27,14 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDateTimeEdit,
     QFormLayout,
+    QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
     QLineEdit,
     QPushButton,
+    QScrollArea,
     QSpinBox,
     QTableWidget,
     QTableWidgetItem,
@@ -44,7 +46,10 @@ from PySide6.QtWidgets import (
 from pdfkrams.core import dokumenteigenschaften as de
 from pdfkrams.core.document import seitengroesse_pt
 from pdfkrams.einstellungen import einstellungen
+from pdfkrams.core.passwortschutz import RECHTE, STANDARD_VERFAHREN, SicherheitsEinstellung
+from pdfkrams.gui.tools.passwortschutz_tool import _VERFAHREN_ANZEIGE
 from pdfkrams.gui.widgets.page_list import PageListWidget
+from pdfkrams.gui.widgets.passwort_feld import PasswortFeld
 
 
 def _groesse_text(byte: int) -> str:
@@ -167,24 +172,155 @@ class EigenschaftenToolWidget(QWidget):
         self._rechte_tabelle.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self._rechte_tabelle.verticalHeader().setVisible(False)
         self._rechte_tabelle.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        knopf = QPushButton(self.tr("Sicherheit ändern … (Werkzeug „Passwortschutz“)"))
-        knopf.clicked.connect(lambda: self._werkzeug_wechseln("Passwortschutz"))
-        knopf2 = QPushButton(self.tr("Schutz entfernen … (Werkzeug „PDF reparieren & entsperren“)"))
+        self._rechte_tabelle.setMinimumHeight(120)
+        knopf2 = QPushButton(self.tr("Datei mit Öffnungspasswort entsperren … (Werkzeug „PDF reparieren & entsperren“)"))
         knopf2.clicked.connect(lambda: self._werkzeug_wechseln("PDF reparieren & entsperren"))
-        erklaerung = QLabel(
-            self.tr("Zeigt Verschlüsselung und Rechte der geöffneten Datei. Gespeichert wird immer "
-                   "ohne Schutz -- Passwort und Rechte vergibt das Werkzeug „Passwortschutz“ "
-                   "(danach nichts mehr ändern, sonst ist der Schutz beim nächsten Speichern weg).")
-        )
-        erklaerung.setWordWrap(True)
-        erklaerung.setStyleSheet("color: gray;")
-        layout = QVBoxLayout(seite)
+
+        # DE: Bearbeiten-Bereich: wirkt beim naechsten Speichern (siehe
+        #     gui/widgets/sicherheit_speichern.py), gleiche Kernlogik wie
+        #     das Werkzeug "Passwortschutz".
+        # EN: Editing area: takes effect on the next save (see
+        #     gui/widgets/sicherheit_speichern.py), same core logic as the
+        #     "Password protection" tool.
+        self._sich_gruppe = QGroupBox(self.tr("Beim Speichern mit Passwort schützen"))
+        self._sich_gruppe.setCheckable(True)
+        self._sich_gruppe.setChecked(False)
+        self._sich_gruppe.toggled.connect(self._sicherheit_uebernehmen)
+        self._sich_verfahren = QComboBox()
+        for anzeige, schluessel in _VERFAHREN_ANZEIGE.items():
+            self._sich_verfahren.addItem(self.tr(anzeige), schluessel)
+        self._sich_verfahren.currentIndexChanged.connect(self._sicherheit_uebernehmen)
+        self._sich_nutzer = PasswortFeld(self.tr("leer = Öffnen ohne Passwort"))
+        self._sich_nutzer_wdh = PasswortFeld(self.tr("Öffnungspasswort wiederholen"))
+        self._sich_rechte = PasswortFeld(self.tr("leer = zufällig (wird im Passwort-Log gemerkt)"))
+        self._sich_rechte_wdh = PasswortFeld(self.tr("Rechte-Passwort wiederholen"))
+        for feld in (self._sich_nutzer, self._sich_nutzer_wdh, self._sich_rechte, self._sich_rechte_wdh):
+            feld.textChanged.connect(self._sicherheit_uebernehmen)
+        self._sich_rechte_felder: dict[str, QCheckBox] = {}
+        rechte_raster = QGridLayout()
+        for i, (schluessel, anzeige) in enumerate(RECHTE):
+            feld = QCheckBox(self.tr(anzeige))
+            feld.toggled.connect(self._sicherheit_uebernehmen)
+            self._sich_rechte_felder[schluessel] = feld
+            rechte_raster.addWidget(feld, i // 2, i % 2)
+        sich_formular = QFormLayout()
+        sich_formular.addRow(self.tr("Verfahren:"), self._sich_verfahren)
+        sich_formular.addRow(self.tr("Öffnungspasswort:"), self._sich_nutzer)
+        sich_formular.addRow("", self._sich_nutzer_wdh)
+        sich_formular.addRow(self.tr("Rechte-Passwort:"), self._sich_rechte)
+        sich_formular.addRow("", self._sich_rechte_wdh)
+        rechte_titel = QLabel(self.tr("Erlaubt ohne Rechte-Passwort:"))
+        g = QVBoxLayout(self._sich_gruppe)
+        g.addLayout(sich_formular)
+        g.addWidget(rechte_titel)
+        g.addLayout(rechte_raster)
+
+        self._sich_entfernen = QPushButton(self.tr("Verschlüsselung entfernen"))
+        self._sich_entfernen.clicked.connect(lambda: self._sich_gruppe.setChecked(False))
+        self._sich_status = QLabel()
+        self._sich_status.setWordWrap(True)
+
+        inhalt = QWidget()
+        layout = QVBoxLayout(inhalt)
         layout.addWidget(self._sicherheit_text)
-        layout.addWidget(self._rechte_tabelle, 1)
-        layout.addWidget(erklaerung)
-        layout.addWidget(knopf)
+        layout.addWidget(self._rechte_tabelle)
+        layout.addWidget(self._sich_status)
+        layout.addWidget(self._sich_gruppe)
+        layout.addWidget(self._sich_entfernen)
         layout.addWidget(knopf2)
+        layout.addStretch(1)
+        rollbereich = QScrollArea()
+        rollbereich.setWidgetResizable(True)
+        rollbereich.setWidget(inhalt)
+        aussen = QVBoxLayout(seite)
+        aussen.setContentsMargins(0, 0, 0, 0)
+        aussen.addWidget(rollbereich)
         return seite
+
+    def _sicherheit_laden(self) -> None:
+        """DE: Bearbeiten-Bereich aus `dokument_eigenschaften.sicherheit`
+            fuellen (innerhalb von laden(), also mit self._laedt=True).
+        EN: Fill the editing area from `dokument_eigenschaften.sicherheit`
+            (inside laden(), i.e. with self._laedt=True)."""
+        s = self.liste.dokument_eigenschaften.sicherheit or SicherheitsEinstellung()
+        self._sich_gruppe.setChecked(s.verschluesseln)
+        index = self._sich_verfahren.findData(s.verfahren)
+        self._sich_verfahren.setCurrentIndex(index if index >= 0 else self._sich_verfahren.findData(STANDARD_VERFAHREN))
+        for feld, wert in ((self._sich_nutzer, s.nutzer_passwort), (self._sich_nutzer_wdh, s.nutzer_passwort),
+                           (self._sich_rechte, s.rechte_passwort), (self._sich_rechte_wdh, s.rechte_passwort)):
+            feld.setText(wert)
+        for schluessel, feld in self._sich_rechte_felder.items():
+            feld.setChecked(bool(s.rechte.get(schluessel, True)))
+        self._sich_status_zeigen()
+
+    def _sicherheit_uebernehmen(self, *_args) -> None:
+        """DE: Felder -> Modell. Jede Bearbeitung hebt "aus Datei
+            uebernommen" auf (dann keine Rueckfrage beim Speichern mehr).
+        EN: Fields -> model. Any edit clears "taken over from file" (then
+            no more question on saving)."""
+        if self._laedt:
+            return
+        eig = self.liste.dokument_eigenschaften
+        s = eig.sicherheit if eig.sicherheit is not None else SicherheitsEinstellung()
+        s.verschluesseln = self._sich_gruppe.isChecked()
+        s.verfahren = self._sich_verfahren.currentData() or STANDARD_VERFAHREN
+        s.nutzer_passwort = self._sich_nutzer.text()
+        s.rechte_passwort = self._sich_rechte.text()
+        s.rechte = {schluessel: feld.isChecked() for schluessel, feld in self._sich_rechte_felder.items()}
+        s.aus_datei = False
+        fehler = []
+        if s.verschluesseln and self._sich_nutzer.text() != self._sich_nutzer_wdh.text():
+            fehler.append(self.tr("Die Wiederholung des Öffnungspassworts stimmt nicht überein."))
+        if s.verschluesseln and self._sich_rechte.text() != self._sich_rechte_wdh.text():
+            fehler.append(self.tr("Die Wiederholung des Rechte-Passworts stimmt nicht überein."))
+        if s.verschluesseln and s.nutzer_passwort and s.nutzer_passwort == s.rechte_passwort:
+            fehler.append(self.tr("Öffnungs- und Rechte-Passwort müssen sich unterscheiden."))
+        s.eingabe_fehler = " ".join(fehler)
+        eig.sicherheit = s
+        self._sich_status_zeigen()
+        self.liste.geaendert_ohne_neuaufbau()
+
+    def _sich_status_zeigen(self) -> None:
+        """DE: Deutlich anzeigen, was beim naechsten Speichern passiert.
+        EN: Clearly show what happens on the next save."""
+        s = self.liste.dokument_eigenschaften.sicherheit
+        info = self.liste.dokument_info
+        war_geschuetzt = bool(info is not None and info.verschluesselt and not info.fehler)
+        farbe = "#a05a00"
+        self._sich_entfernen.setEnabled(bool(s and s.verschluesseln))
+        if s is None or not s.verschluesseln:
+            if war_geschuetzt:
+                text = self.tr("Beim Speichern wird die Verschlüsselung ENTFERNT -- die Datei ist danach ungeschützt.")
+            else:
+                text = self.tr("Beim Speichern: ohne Passwortschutz.")
+                farbe = ""
+        elif s.eingabe_fehler:
+            text = self.tr("So wird nicht gespeichert: {0}").format(s.eingabe_fehler)
+            farbe = "#c00000"
+        elif s.aus_datei:
+            text = self.tr("Beim Speichern wird nachgefragt: den Schutz der Datei (Verfahren und Rechte wie "
+                           "unten) beibehalten -- ihr Rechte-Passwort ist unbekannt, deshalb wird ein neues, "
+                           "zufälliges vergeben (steht dann im Passwort-Log) -- oder ohne Schutz speichern.")
+        elif s.wirkungslos():
+            text = self.tr("Weder Öffnungspasswort noch Einschränkung -- so hätte der Schutz keine Wirkung "
+                           "und es wird nicht gespeichert.")
+            farbe = "#c00000"
+        else:
+            verboten = [self.tr(anzeige) for schluessel, anzeige in RECHTE if not s.rechte.get(schluessel, True)]
+            teile = [self.tr("Beim Speichern verschlüsselt mit {0}.").format(self._sich_verfahren.currentText())]
+            teile.append(self.tr("Öffnen nur mit Öffnungspasswort.") if s.nutzer_passwort
+                         else self.tr("Öffnen ohne Passwort."))
+            if verboten:
+                teile.append(self.tr("Eingeschränkt: {0}.").format(", ".join(verboten)))
+                teile.append(self.tr("Rechte-Passwort: eigenes.") if s.rechte_passwort
+                             else self.tr("Rechte-Passwort: wird zufällig vergeben und im Passwort-Log gemerkt."))
+            else:
+                teile.append(self.tr("Keine Einschränkungen."))
+            teile.append(self.tr("Passwörter kommen ins Passwort-Log (Werkzeug „Passwortschutz“)."))
+            text = " ".join(teile)
+            farbe = "#006400"
+        self._sich_status.setText(text)
+        self._sich_status.setStyleSheet(f"font-weight: bold; color: {farbe};" if farbe else "font-weight: bold;")
 
     def _schriften_bauen(self) -> QWidget:
         seite = QWidget()
@@ -363,9 +499,11 @@ class EigenschaftenToolWidget(QWidget):
                 self._benutzer_tabelle.insertRow(zeile)
                 self._benutzer_tabelle.setItem(zeile, 0, QTableWidgetItem(name))
                 self._benutzer_tabelle.setItem(zeile, 1, QTableWidgetItem(wert))
+            self._sicherheit_laden()
         finally:
             self._laedt = False
         self._info_anzeigen()
+        self._sich_status_zeigen()
 
     def _info_anzeigen(self) -> None:
         info = self.liste.dokument_info
