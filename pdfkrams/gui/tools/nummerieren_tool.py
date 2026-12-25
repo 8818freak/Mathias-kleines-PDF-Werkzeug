@@ -33,7 +33,7 @@ from pdfkrams.core.document import WorkingPage
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_pixmap
 from pdfkrams.gui.widgets.pdf_export import seitenliste_als_pdf_exportieren
 from pdfkrams.gui.widgets.umbenennen_dialog import umbenennen_dialog_oeffnen
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 _VORSCHAU_GROESSE = 900
 
@@ -207,7 +207,7 @@ class NummerierenToolWidget(QWidget):
         hinweis = self.tr("{0} von {1} Seiten hatten eine Zielnummer.").format(zugewiesen, anzahl)
         if zugewiesen < anzahl:
             hinweis += " " + self.tr("Die übrigen bleiben in ihrer bisherigen Reihenfolge am Ende.")
-        hinweis(self, self.tr("Neu angeordnet"), hinweis)
+        einblenden(self, self.tr("Neu angeordnet"), hinweis)
 
     def _nach_datum_sortieren(self) -> None:
         anzahl = self.liste.count()
@@ -228,7 +228,7 @@ class NummerierenToolWidget(QWidget):
         self.liste.neu_anordnen(neue_reihenfolge)
 
         quellen_verwendet = sorted({quelle for _, _, quelle in bewertet})
-        hinweis(
+        einblenden(
             self, self.tr("Sortiert"),
             self.tr("{0} Seiten nach Datum sortiert. Verwendete Zeitquelle(n): {1}.").format(
                 anzahl, ", ".join(quellen_verwendet)

@@ -38,7 +38,7 @@ from PySide6.QtWidgets import (
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_pixmap
 from pdfkrams.gui.widgets.schwaerzung_canvas import SchwaerzungsCanvas
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 _VORSCHAU_GROESSE = 1000
 
@@ -210,7 +210,7 @@ class SchwaerzungToolWidget(QWidget):
             return
         quelle_wp = quelle_item.data(Qt.ItemDataRole.UserRole)
         if not quelle_wp.schwaerzungen:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Rechtecke"),
                 self.tr("Die aktuelle Seite hat noch keine Schwärzungen zum Übertragen."),
             )
@@ -218,7 +218,7 @@ class SchwaerzungToolWidget(QWidget):
 
         ziel = [item for item in self._ziel_elemente() if item is not quelle_item]
         if not ziel:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen.")
             )
             return
@@ -236,6 +236,6 @@ class SchwaerzungToolWidget(QWidget):
         finally:
             anzeige.schliessen()
 
-        hinweis(
+        einblenden(
             self, self.tr("Fertig"), self.tr("Auf {0} Seite(n) übertragen.").format(len(ziel))
         )

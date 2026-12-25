@@ -56,7 +56,7 @@ from pdfkrams.gui.bildkonvertierung import pil_zu_qpixmap
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
 from pdfkrams.gui.widgets.zusammenfuegen_canvas import ZusammenfuegenCanvas
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 
 def _kachel_eintrag(seite: WorkingPage, kachel: Kachel) -> tuple[int, float, float, float, float, object]:
@@ -187,7 +187,7 @@ class ZusammenfuegenToolWidget(QWidget):
     def _anordnung_erzeugen(self) -> None:
         items = sorted(self.liste.selectedItems(), key=self.liste.row)
         if len(items) < 2:
-            hinweis(
+            einblenden(
                 self, self.tr("Zu wenig ausgewählt"),
                 self.tr("Bitte mindestens zwei Seiten in der Liste links auswählen "
                        "(in der gewünschten Reihenfolge)."),
@@ -267,7 +267,7 @@ class ZusammenfuegenToolWidget(QWidget):
         #     remembered items may already be deleted after undo.
         items = self.liste.items_fuer(self._seiten)
         if len(items) != len(self._seiten):
-            hinweis(
+            einblenden(
                 self, self.tr("Liste geändert"),
                 self.tr("Die Seitenliste wurde seit dem Erzeugen der Anordnung verändert -- bitte "
                        "die Anordnung neu erzeugen."),
@@ -283,4 +283,4 @@ class ZusammenfuegenToolWidget(QWidget):
         self._btn_uebernehmen.setEnabled(False)
         self._feineinstellung_gruppe.setEnabled(False)
 
-        hinweis(self, self.tr("Fertig"), self.tr("Die Teile wurden zu einer Seite zusammengefügt."))
+        einblenden(self, self.tr("Fertig"), self.tr("Die Teile wurden zu einer Seite zusammengefügt."))

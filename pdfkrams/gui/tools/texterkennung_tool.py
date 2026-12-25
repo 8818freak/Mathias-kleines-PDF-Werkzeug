@@ -56,7 +56,7 @@ from PySide6.QtWidgets import (
 from pdfkrams.core import ocr
 from pdfkrams.core.textebene import seite_mit_textebene, textebene_art
 from pdfkrams.einstellungen import einstellungen
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
 
@@ -198,12 +198,12 @@ class TexterkennungToolWidget(QWidget):
             return
         ziel = self._ziel_elemente()
         if not ziel:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen."))
             return
         sprachen = self.gewaehlte_sprachen()
         if not sprachen:
-            hinweis(self, self.tr("Texterkennung"),
+            einblenden(self, self.tr("Texterkennung"),
                                     self.tr("Bitte mindestens eine Sprache ankreuzen."))
             return
 
@@ -226,7 +226,7 @@ class TexterkennungToolWidget(QWidget):
         auftrag = [wp for wp, art in zip(seiten, arten)
                    if art == "" or (art == "unsichtbar" and neu_erkennen)]
         if not auftrag:
-            hinweis(self, self.tr("Texterkennung"),
+            einblenden(self, self.tr("Texterkennung"),
                                     self.tr("Alle gewählten Seiten haben schon Text – nichts zu tun."))
             return
 
@@ -300,4 +300,4 @@ class TexterkennungToolWidget(QWidget):
             teile.append(self.tr("{0} Seite(n) mit sichtbarem Text wurden übersprungen.").format(sichtbar))
         if unsichtbar and not neu_erkennen:
             teile.append(self.tr("{0} schon erkannte Seite(n) wurden übersprungen.").format(unsichtbar))
-        hinweis(self, self.tr("Fertig"), "\n".join(teile))
+        einblenden(self, self.tr("Fertig"), "\n".join(teile))

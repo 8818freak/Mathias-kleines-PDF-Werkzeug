@@ -51,7 +51,7 @@ from pdfkrams.core.datei_umbenennen import (
 )
 from pdfkrams.einstellungen import DATUMSFORMATE, einstellungen
 from pdfkrams.gui.widgets.namensbaukasten_dialog import NamensbaukastenWidget
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Sortierart -> (unuebersetzter) Anzeigename -- Auswahl per
 #     currentData() statt currentText(), damit sie sprachunabhaengig funktioniert.
@@ -267,7 +267,7 @@ class _UmbenennenDialog(QDialog):
 
         if not self._ordner_feld.text():
             if not still:
-                hinweis(self, self.tr("Kein Ordner"), self.tr("Bitte zuerst einen Ordner wählen."))
+                einblenden(self, self.tr("Kein Ordner"), self.tr("Bitte zuerst einen Ordner wählen."))
             return
 
         ordner = Path(self._ordner_feld.text())
@@ -282,7 +282,7 @@ class _UmbenennenDialog(QDialog):
         sortiert = self._dateien_cache[schluessel]
         if not sortiert:
             if not still:
-                hinweis(
+                einblenden(
                     self, self.tr("Keine Dateien"), self.tr("Keine passenden Dateien in diesem Ordner gefunden.")
                 )
             return
@@ -339,7 +339,7 @@ class _UmbenennenDialog(QDialog):
             QMessageBox.critical(self, self.tr("Fehlgeschlagen"), str(exc))
             return
 
-        hinweis(self, self.tr("Fertig"), self.tr("{0} Dateien {1}.").format(len(self._plan), aktion))
+        einblenden(self, self.tr("Fertig"), self.tr("{0} Dateien {1}.").format(len(self._plan), aktion))
         self.accept()
 
 

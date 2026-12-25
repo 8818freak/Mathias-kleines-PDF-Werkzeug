@@ -53,7 +53,7 @@ from pdfkrams.gui.widgets.datei_dialoge import einzeln_oeffnen_dialog, oeffnen_d
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren
 from pdfkrams.gui.widgets.page_list import PageListWidget
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 
 def _lesbare_groesse(bytes_anzahl: int) -> str:
@@ -212,7 +212,7 @@ class VerkleinernToolWidget(QWidget):
     def _analysieren(self) -> None:
         seiten = self.liste.seiten()
         if not seiten:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Seiten"), self.tr("Die Dateiliste ist leer.")
             )
             return
@@ -302,7 +302,7 @@ class VerkleinernToolWidget(QWidget):
                 "Versuchen Sie eine niedrigere JPEG-Qualität oder eine geringere "
                 "Höchstauflösung."
             )
-        hinweis(self, self.tr("Fertig"), text)
+        einblenden(self, self.tr("Fertig"), text)
         # DE: Bewusst NICHT als Speicherziel uebernehmen (alsExportiertMarkiert)
         #     -- sonst ueberschrieb ein spaeteres Befehl-S die kleine Datei
         #     wieder mit der unkomprimierten Fassung.
@@ -329,7 +329,7 @@ class VerkleinernToolWidget(QWidget):
         except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
             QMessageBox.critical(self, self.tr("Fehlgeschlagen"), str(exc))
             return
-        hinweis(self, self.tr("Fertig"), self.tr("PDF/A-2b-Kennzeichnung gespeichert unter:\n{0}").format(ziel_pfad))
+        einblenden(self, self.tr("Fertig"), self.tr("PDF/A-2b-Kennzeichnung gespeichert unter:\n{0}").format(ziel_pfad))
 
     # -- Struktur-Kompression eigenstaendig / structural compression standalone --
 
@@ -352,7 +352,7 @@ class VerkleinernToolWidget(QWidget):
             QMessageBox.critical(self, self.tr("Fehlgeschlagen"), str(exc))
             return
         ersparnis = (1 - nachher / vorher) * 100 if vorher else 0
-        hinweis(
+        einblenden(
             self, self.tr("Fertig"),
             self.tr("Gespeichert unter:\n{0}\n\n{1} → {2} ({3} % kleiner)").format(
                 ziel_pfad, _lesbare_groesse(vorher), _lesbare_groesse(nachher), f"{ersparnis:.0f}"
@@ -437,7 +437,7 @@ class VerkleinernToolWidget(QWidget):
             )
             QMessageBox.warning(self, self.tr("Fertig mit Fehlern"), text)
         else:
-            hinweis(self, self.tr("Fertig"), text)
+            einblenden(self, self.tr("Fertig"), text)
 
     def _mehrere_verkleinern(self) -> None:
         qualitaet = self._qualitaet_feld.value()

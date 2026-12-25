@@ -82,7 +82,7 @@ from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren, im_hinte
 from pdfkrams.gui.widgets.page_list import PageListWidget, basis_pixmap
 from pdfkrams.gui.widgets import sicherheit_speichern
 from pdfkrams.info import ANBIETER, VERSION, WEBSITE, copyright_zeile, voller_programmname
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Logo des Anbieters (Telefonanleitungen.de) -- im Ueber-Dialog
 #     gezeigt, damit direkt erkennbar ist, wer dieses Programm
@@ -604,7 +604,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, self.tr("Prüfung fehlgeschlagen"), str(exc))
             return
         if info is None:
-            hinweis(
+            einblenden(
                 self, self.tr("Kein Update verfügbar"),
                 self.tr("Keine neuere Version gefunden (aktuelle Version: {0}). Falls keine "
                        "Internetverbindung besteht, lässt sich das nicht von „bereits aktuell“ "
@@ -947,7 +947,7 @@ class MainWindow(QMainWindow):
     def _pdf_schreiben(self, ziel: Path) -> None:
         seiten = self._liste.seiten()
         if not seiten:
-            hinweis(self, self.tr("Keine Seiten"), self.tr("Die Dateiliste ist leer."))
+            einblenden(self, self.tr("Keine Seiten"), self.tr("Die Dateiliste ist leer."))
             return
         # DE: Sicherheit (Reiter "Sicherheit"): Rueckfragen VOR der
         #     Fortschrittsanzeige; bei Verschluesselung schreibt export_pdf
@@ -1084,4 +1084,4 @@ class MainWindow(QMainWindow):
             meldung += "\n\n" + self.tr(tag_hinweis)
         # DE: Bei verlorener Barrierefreiheits-Struktur als Warnung zeigen.
         # EN: Show as a warning when accessibility structure was lost.
-        hinweis(self, self.tr("Gespeichert"), meldung, art="warnung" if tag_hinweis else None)
+        einblenden(self, self.tr("Gespeichert"), meldung, art="warnung" if tag_hinweis else None)

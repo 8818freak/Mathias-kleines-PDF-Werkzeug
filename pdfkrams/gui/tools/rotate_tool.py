@@ -36,7 +36,7 @@ from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, basis_pixmap
 from pdfkrams.gui.widgets.pdf_export import seitenliste_als_pdf_exportieren
 from pdfkrams.gui.widgets.rotate_canvas import RotateCanvas
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Groesse, in der die aktuelle Seite in der grossen Vorschau gerendert wird.
 # EN: Size at which the current page is rendered in the large preview.
@@ -504,7 +504,7 @@ class RotateToolWidget(QWidget):
             at the end, it's reported for how many that was the case."""
         ziel = self._ziel_elemente()
         if not ziel:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen.")
             )
             return
@@ -528,7 +528,7 @@ class RotateToolWidget(QWidget):
             anzeige.schliessen()
         self._auswahl_geaendert()
         if unsicher:
-            hinweis(
+            einblenden(
                 self, self.tr("Teilweise kein Vorschlag"),
                 self.tr("Für {0} von {1} Seite(n) wurde keine zuverlässige Schräglage erkannt "
                        "(unverändert gelassen):\n{2}").format(
@@ -539,7 +539,7 @@ class RotateToolWidget(QWidget):
     def _abwechselnd_drehen(self) -> None:
         elemente = self._ziel_elemente()
         if len(elemente) < 2:
-            hinweis(
+            einblenden(
                 self, self.tr("Zu wenige Seiten"),
                 self.tr("Dafür müssen mindestens zwei Seiten im gewählten Bereich liegen."),
             )

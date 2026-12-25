@@ -35,6 +35,7 @@ from ..info import pdf_metadaten, pdf_metadaten_eintrag
 from .dokumenteigenschaften import anwenden, eigenschaften_mit_metadaten
 from .document import WorkingPage, _exif_ausrichtung, bild_als_rgb, seitengroesse_pt
 from .lesezeichen import toc_erzeugen
+from .pdf_tags import als_artefakt_markieren, quellen_sichern, struktur_uebertragen
 from .rotate import ist_rechter_winkel, normalisiert, rotiertes_bild
 from .schwaerzung import pdf_seite_schwaerzen, schwaerzungen_anwenden
 from .split import teile_bild
@@ -97,7 +98,7 @@ def interne_links_wiederherstellen(ausgabe: fitz.Document,
 def export_pdf(seiten: list[WorkingPage], ziel: Path,
                fortschritt: Callable[[int, int], None] | None = None,
                dokument_metadaten: dict[str, str] | None = None,
-               eigenschaften=None) -> None:
+               eigenschaften=None) -> str:
     """
     DE: Seiten in der gegebenen Reihenfolge (mit ihren jeweiligen
         Drehungen/Spiegelungen/Teilungen) zu einer PDF-Datei zusammenfuegen
@@ -119,6 +120,11 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
         subject/keywords from the "Edit metadata" tool. Pages with a
         `lesezeichen_titel` set (see the bookmarks tool) automatically end
         up as an outline/table of contents in the output file.
+
+    DE: Rueckgabe: Hinweistext zur Barrierefreiheits-Struktur (siehe
+        core/pdf_tags.py) oder "" -- frueher None.
+    EN: Returns: notice about the accessibility structure (see
+        core/pdf_tags.py) or "" -- formerly None.
     """
     if not seiten:
         raise ValueError("Keine Seiten zum Exportieren.")
@@ -274,8 +280,13 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
         for von, bis, wp in vorgemerkt:
             for seitennr in range(von, bis):
                 seite = ausgabe[seitennr]
+                vorher = seite.get_contents()
                 for stempel in wp.stempel:
                     stempel_zeichnen(seite, stempel, gesamt)
+                if wp.stempel:
+                    # DE: Aufdrucke als Artefakt kennzeichnen (getaggte PDFs).
+                    # EN: Mark imprints as artifacts (tagged PDFs).
+                    als_artefakt_markieren(ausgabe, seite, vorher)
                 if seitennr == von:
                     for anteil, ziel_uid in wp.links:
                         zielseite = uid_zu_seite.get(ziel_uid)
@@ -309,11 +320,23 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
         #     (demonstrated in testing). garbage=1 only removes unused
         #     objects -- no re-encoding.
         hat_schwaerzungen = any(wp.schwaerzungen for wp in seiten)
+        # DE: Getaggte Quellen VOR dem Speichern sichern -- "Speichern"
+        #     ueberschreibt oft genau die Quelldatei (siehe core/pdf_tags.py).
+        # EN: Secure tagged sources BEFORE saving -- "Save" often
+        #     overwrites exactly the source file (see core/pdf_tags.py).
+        getaggte_quellen = quellen_sichern(seiten)
         ausgabe.save(ziel, deflate=True, garbage=1 if hat_schwaerzungen else 0)
     finally:
         ausgabe.close()
         for doc in offene_pdfs.values():
             doc.close()
+    # DE: Barrierefreiheits-Struktur (Tags) der unveraendert uebernommenen
+    #     Seiten uebertragen; liefert ggf. einen Hinweis fuer den Nutzer.
+    # EN: Transfer the accessibility structure (tags) of the pages taken
+    #     over unchanged; returns a notice for the user if needed.
+    hinweis = struktur_uebertragen(
+        ziel, seiten, vektor_zuordnung, getaggte_quellen,
+        lebenszeichen=(lambda: fortschritt(len(seiten), len(seiten))) if fortschritt else None)
     if eigenschaften is not None:
         # DE: Dokumenteigenschaften (Ansicht beim Oeffnen, Sprache,
         #     benutzerdefinierte Felder, XMP, schnelle Webanzeige, ...)
@@ -322,3 +345,4 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
         #     fields, XMP, fast web view, ...) into the finished file via
         #     pikepdf.
         anwenden(ziel, eigenschaften_mit_metadaten(eigenschaften, dokument_metadaten), pdf_metadaten_eintrag())
+    return hinweis

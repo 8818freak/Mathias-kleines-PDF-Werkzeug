@@ -40,7 +40,7 @@ from pdfkrams.core import verzeichnis as vz
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_pixmap
 from pdfkrams.gui.widgets.zoom import ZoomBildAnsicht
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 _VORSCHAU_GROESSE = 1400
 
@@ -463,7 +463,7 @@ class VerzeichnisToolWidget(QWidget):
 
     def _anwenden(self) -> None:
         if not self._eintraege:
-            hinweis(self, self.tr("Verzeichniseditor"),
+            einblenden(self, self.tr("Verzeichniseditor"),
                                     self.tr("Es gibt noch keine Einträge – erst „Verzeichnis suchen“."))
             return
         lesezeichen = self._lz_feld.isChecked()

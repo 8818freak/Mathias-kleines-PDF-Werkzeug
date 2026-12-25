@@ -58,7 +58,7 @@ from pdfkrams.gui.bildkonvertierung import pil_zu_qpixmap as _als_qpixmap
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
 from pdfkrams.gui.widgets.ueberbreite_dialog import ueberbreite_seite_teilen_abfragen
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Ab welchem Vielfachen der ueblichen Breite ein Scan als "ueberbreit" gilt.
 # EN: From what multiple of the usual width a scan counts as "overwide".
@@ -112,7 +112,7 @@ class HeftseitenToolWidget(QWidget):
     def _verarbeiten(self) -> None:
         items = sorted(self.liste.selectedItems(), key=self.liste.row)
         if not items:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Auswahl"),
                 self.tr("Bitte zuerst die Doppelseiten-Scans in der Liste auswählen."),
             )
@@ -313,7 +313,7 @@ class HeftseitenToolWidget(QWidget):
         neue_quellen = [quelle for paar in volle_reihenfolge for quelle in slot_inhalt[paar]]
         self.liste.mehrere_ersetzen(items, neue_quellen)
 
-        hinweis(
+        einblenden(
             self, self.tr("Fertig"),
             self.tr("{0} Scans zu {1} Einzelseiten geteilt und einsortiert "
                    "({2} davon überbreit, individuell geteilt).").format(

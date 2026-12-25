@@ -121,6 +121,37 @@ echo
 echo "Baue die App ..."
 "$PY" -m PyInstaller --noconfirm "$APPNAME.spec"
 
+# DE: Signieren (seit 2.0). Mit ad-hoc-Signatur merkt sich macOS (TCC) die
+#     Zugriffsfreigabe fuer externe Laufwerke nicht dauerhaft und fragt bei
+#     jedem Start erneut. Ist im Schluesselbund die selbstsignierte
+#     Identitaet "Mathias Codesign" vorhanden, wird damit signiert --
+#     dann bleibt die Designated Requirement (Bundle-ID + Zertifikat) von
+#     Version zu Version gleich und die Freigabe gilt dauerhaft. Ohne
+#     gehaertete Laufzeit (--options runtime): ohne Apple-Notarisierung
+#     bringt sie nichts, und PyInstaller braucht dafuer Zusatz-Entitlements.
+#     Ohne die Identitaet bleibt es bei ad-hoc (mit Hinweis).
+# EN: Signing (since 2.0). With an ad-hoc signature macOS (TCC) does not
+#     permanently remember the access permission for external drives and
+#     asks again on every launch. If the self-signed identity "Mathias
+#     Codesign" exists in the keychain, it is used -- the designated
+#     requirement (bundle ID + certificate) then stays the same from
+#     version to version and the permission sticks. No hardened runtime
+#     (--options runtime): without Apple notarization it brings nothing,
+#     and PyInstaller would need extra entitlements for it. Without the
+#     identity it stays ad-hoc (with a notice).
+IDENTITAET="${PDFKRAMS_CODESIGN_IDENTITAET:-Mathias Codesign}"
+if security find-certificate -c "$IDENTITAET" >/dev/null 2>&1; then
+  echo
+  echo "Signiere mit \"$IDENTITAET\" ..."
+  codesign --force --deep --sign "$IDENTITAET" --identifier de.telefonanleitungen.pdfkrams "dist/$APPNAME.app"
+  codesign --verify --deep --strict "dist/$APPNAME.app" && echo "Signatur geprueft."
+  codesign -d -r- "dist/$APPNAME.app" 2>&1 | grep designated || true
+else
+  echo
+  echo "HINWEIS: Signier-Identitaet \"$IDENTITAET\" nicht gefunden -- die App bleibt ad-hoc signiert;"
+  echo "         macOS fragt dann ggf. bei jedem Start erneut nach Zugriffsrechten (externe Laufwerke)."
+fi
+
 # DE: Versionsnummer fuer den dmg-Namen (Mathias 25.12.2026: immer als dmg,
 #     Name "Mathias kleines PDF-Werkzeug Ver. <x.y bzw. x.y.z> Mac.dmg").
 # EN: Version number for the dmg name (always a dmg, named

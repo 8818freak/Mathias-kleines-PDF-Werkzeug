@@ -34,6 +34,8 @@ EN: Short, non-modal overlays ("toasts") instead of message boxes that must
 
 from __future__ import annotations
 
+import os
+
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
 from PySide6.QtWidgets import QDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QWidget
 
@@ -61,6 +63,10 @@ _ERFOLGS_TITEL = {
 }
 
 _MAX_GLEICHZEITIG = 4
+
+# DE: Rueckrufe (titel, text, art) fuer Tests, die Meldungen mitschneiden.
+# EN: Callbacks (title, text, kind) for tests recording messages.
+BEOBACHTER: list = []
 
 
 def _art_aus_titel(titel: str) -> str:
@@ -190,6 +196,16 @@ def hinweis(parent: QWidget | None, titel: str, text: str = "", art: str | None 
         text length (4-12 s)."""
     art = art or _art_aus_titel(titel)
     inhalt = text.strip() or titel
+    for beobachter in list(BEOBACHTER):
+        beobachter(titel, inhalt, art)
+    if os.environ.get("PDFKRAMS_MELDUNGEN_ALS_DIALOG"):
+        # DE: Nur fuer die aelteren Pruefskripte (sie fangen
+        #     QMessageBox.information ab): Meldung wie bis 1.15 als Dialog.
+        # EN: Only for the older test scripts (they intercept
+        #     QMessageBox.information): message as a dialog like up to 1.15.
+        from PySide6.QtWidgets import QMessageBox
+        (QMessageBox.warning if art == WARNUNG else QMessageBox.information)(parent, titel, inhalt)
+        return
     fenster = _zielfenster(parent)
     if dauer_ms is None:
         dauer_ms = max(4000, min(12000, 2500 + 45 * len(inhalt)))

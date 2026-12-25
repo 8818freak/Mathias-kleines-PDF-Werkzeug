@@ -45,7 +45,7 @@ from PySide6.QtWidgets import (
 from pdfkrams.core.leerseiten import STANDARD_HOECHSTANTEIL, STANDARD_SCHWELLWERT, ist_wahrscheinlich_leer
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 _AKTUELLE_SEITE = "Aktuelle Seite"
 _AUSGEWAEHLTE_SEITEN = "Ausgewählte Seiten"
@@ -172,7 +172,7 @@ class LeerseitenToolWidget(QWidget):
     def _suchen(self) -> None:
         ziel = self._ziel_elemente()
         if not ziel:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen.")
             )
             return
@@ -235,7 +235,7 @@ class LeerseitenToolWidget(QWidget):
             #     ask for a new search.
             self._ergebnis_liste.clear()
             self._btn_entfernen.setEnabled(False)
-            hinweis(
+            einblenden(
                 self, self.tr("Liste geändert"),
                 self.tr("Die Seitenliste wurde seit der Suche verändert -- bitte erneut suchen."),
             )

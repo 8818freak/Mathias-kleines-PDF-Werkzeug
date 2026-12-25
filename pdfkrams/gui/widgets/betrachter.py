@@ -61,7 +61,7 @@ from pdfkrams.core.document import WorkingPage, render_rgb, seitengroesse_pt
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_aus_basis
 from pdfkrams.gui.widgets.zoom import ist_zoom_rad, mausrad_faktor
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 _ZOOM_STUFEN = (0.25, 0.33, 0.5, 0.67, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0, 6.0)
 _ZOOM_MIN, _ZOOM_MAX = 0.1, 8.0
@@ -406,7 +406,7 @@ class BetrachterAnsicht(QWidget):
         text, quelle = self.auswahl_text()
         text = " ".join(text.split())
         if not text:
-            hinweis(
+            einblenden(
                 self, self.tr("Kein Text gefunden"),
                 self.tr("Im markierten Bereich wurde kein Text gefunden.") + ("\n\n" + quelle if quelle else ""))
             return

@@ -49,7 +49,7 @@ from pdfkrams.core.document import SplitSpec, WorkingPage
 from pdfkrams.core.export_dateien import materialisiere_teilung
 from pdfkrams.core.split import gleichmaessige_positionen
 from pdfkrams.einstellungen import einstellungen
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_pixmap
 from pdfkrams.gui.widgets.zoom import ZOOM_MAX, ZOOM_MIN, ZoomGestenMixin, ist_zoom_rad, mausrad_faktor
@@ -567,7 +567,7 @@ class AusschiessenDialog(QDialog):
     def _vorlage_loeschen(self) -> None:
         daten = self._vorlagen_feld.currentData()
         if not daten or daten[0] != "u":
-            hinweis(self, self.tr("Vorlage löschen"),
+            einblenden(self, self.tr("Vorlage löschen"),
                                     self.tr("Bitte oben eine eigene Vorlage auswählen -- mitgelieferte "
                                             "Vorgaben lassen sich nicht löschen."))
             return
@@ -781,7 +781,7 @@ class AusschiessenDialog(QDialog):
         elemente = self.ziel_elemente()
         vorlage, fehler = self.aktuelle_vorlage()
         if not elemente:
-            hinweis(self, self.tr("Keine Blätter"),
+            einblenden(self, self.tr("Keine Blätter"),
                                     self.tr("Im gewählten Bereich sind keine Blätter -- bitte Seiten "
                                             "markieren oder „Alle Blätter der Liste“ wählen."))
             return False
@@ -820,7 +820,7 @@ class AusschiessenDialog(QDialog):
         # EN: mehrere_ersetzen() itself saves exactly ONE undo step.
         self.liste.mehrere_ersetzen(elemente, neue)
         self.ergebnis_anzahl = len(neue)
-        hinweis(
+        einblenden(
             self, self.tr("Fertig"),
             self.tr("{0} Blattseiten in {1} Seiten geteilt und in Lesereihenfolge einsortiert.").format(
                 len(elemente), len(neue)))

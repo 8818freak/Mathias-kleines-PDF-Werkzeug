@@ -41,7 +41,7 @@ from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren
 from pdfkrams.gui.widgets.page_list import PageListWidget
 from pdfkrams.gui.widgets.passwort_feld import passwort_abfragen
 from pdfkrams.gui.widgets.wiederherstellung_dialog import dauer_text, wiederherstellung_ausfuehren
-from pdfkrams.gui.widgets.hinweis import hinweis
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Anzeigename -> interner Schluessel (siehe core/passwort_wiederherstellung.py's ZEICHENSAETZE).
 # EN: Display name -> internal key (see core/passwort_wiederherstellung.py's ZEICHENSAETZE).
@@ -128,7 +128,7 @@ class ReparaturToolWidget(QWidget):
         except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
             QMessageBox.critical(self, self.tr("Reparatur fehlgeschlagen"), str(exc))
             return
-        hinweis(
+        einblenden(
             self, self.tr("Fertig"),
             self.tr("{0} Seiten gerettet, gespeichert unter:\n{1}").format(anzahl, ziel),
         )
@@ -140,7 +140,7 @@ class ReparaturToolWidget(QWidget):
         if quelle is None:
             return
         if not ist_verschluesselt(quelle):
-            hinweis(
+            einblenden(
                 self, self.tr("Kein Passwort"),
                 self.tr("Diese Datei ist nicht passwortgeschützt -- es gibt nichts zu entfernen."),
             )
@@ -164,7 +164,7 @@ class ReparaturToolWidget(QWidget):
         except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
             QMessageBox.critical(self, self.tr("Fehlgeschlagen"), str(exc))
             return
-        hinweis(self, self.tr("Fertig"), self.tr("Entsperrte PDF gespeichert unter:\n{0}").format(ziel))
+        einblenden(self, self.tr("Fertig"), self.tr("Entsperrte PDF gespeichert unter:\n{0}").format(ziel))
 
     # -- Passwort wiederherstellen / recover password ------------------------
 
@@ -256,7 +256,7 @@ class ReparaturToolWidget(QWidget):
 
     def _wh_datei_pruefen(self) -> Path | None:
         if self._wh_datei is None:
-            hinweis(self, self.tr("Keine Datei"), self.tr("Bitte zuerst eine PDF-Datei wählen."))
+            einblenden(self, self.tr("Keine Datei"), self.tr("Bitte zuerst eine PDF-Datei wählen."))
             return None
         return self._wh_datei
 
@@ -288,7 +288,7 @@ class ReparaturToolWidget(QWidget):
             kandidaten.extend(e.eigentuemerpasswort for e in dicts_zu_log(einstellungen.passwort_log()))
         kandidaten = [k for k in dict.fromkeys(kandidaten) if k]
         if not kandidaten:
-            hinweis(
+            einblenden(
                 self, self.tr("Keine Kandidaten"),
                 self.tr("Weder eine Wortliste noch (angehakte) Log-Einträge mit Passwörtern vorhanden."),
             )
@@ -314,11 +314,11 @@ class ReparaturToolWidget(QWidget):
             return
         vorrat = self._brute_force_zeichenvorrat()
         if not vorrat:
-            hinweis(self, self.tr("Keine Zeichenart"), self.tr("Bitte mindestens eine Zeichenart auswählen."))
+            einblenden(self, self.tr("Keine Zeichenart"), self.tr("Bitte mindestens eine Zeichenart auswählen."))
             return
         min_laenge, max_laenge = self._bf_min_feld.value(), self._bf_max_feld.value()
         if min_laenge > max_laenge:
-            hinweis(self, self.tr("Ungültiger Bereich"), self.tr("Die Mindestlänge darf nicht größer als die Höchstlänge sein."))
+            einblenden(self, self.tr("Ungültiger Bereich"), self.tr("Die Mindestlänge darf nicht größer als die Höchstlänge sein."))
             return
         anzahl = kombinationsanzahl(vorrat, min_laenge, max_laenge)
         rate = im_hintergrund_ausfuehren(self, self.tr("Geschwindigkeit wird gemessen …"), lambda _f: geschwindigkeit_messen(datei))
@@ -335,11 +335,11 @@ class ReparaturToolWidget(QWidget):
             return
         vorrat = self._brute_force_zeichenvorrat()
         if not vorrat:
-            hinweis(self, self.tr("Keine Zeichenart"), self.tr("Bitte mindestens eine Zeichenart auswählen."))
+            einblenden(self, self.tr("Keine Zeichenart"), self.tr("Bitte mindestens eine Zeichenart auswählen."))
             return
         min_laenge, max_laenge = self._bf_min_feld.value(), self._bf_max_feld.value()
         if min_laenge > max_laenge:
-            hinweis(self, self.tr("Ungültiger Bereich"), self.tr("Die Mindestlänge darf nicht größer als die Höchstlänge sein."))
+            einblenden(self, self.tr("Ungültiger Bereich"), self.tr("Die Mindestlänge darf nicht größer als die Höchstlänge sein."))
             return
         anzahl = kombinationsanzahl(vorrat, min_laenge, max_laenge)
         antwort = QMessageBox.question(
