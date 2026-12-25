@@ -763,7 +763,7 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   nicht nur den Balken.
 - Hinweis zu Windows im Über-Dialog, README und allen Anleitungen: die
   Windows-Version wird vom Autor nicht selbst getestet, Fehlerberichte
-  bitte an telefonmann@telefonanleitungen.de.
+  bitte an den Autor (Adresse in der PDF-Anleitung).
 
 ### Behoben
 

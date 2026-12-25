@@ -705,7 +705,7 @@ All notable changes to this project are documented here.
   just the bar.
 - Note about Windows in the About dialog, README, and all manuals: the
   Windows version is not tested by the author, please report bugs to
-  telefonmann@telefonanleitungen.de.
+  the author (address in the PDF manual).
 
 ### Fixed
 

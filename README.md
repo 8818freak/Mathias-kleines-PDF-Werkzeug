@@ -370,9 +370,8 @@ from any country.
 
 Developed and tested exclusively on macOS -- the Windows version is not
 tested by the author, but hopefully works correctly. If you run into a bug,
-please report it with a precise, reproducible description to
-[telefonmann@telefonanleitungen.de](mailto:telefonmann@telefonanleitungen.de),
-and it will be fixed as soon as possible.
+please report it with a precise, reproducible description as a [GitHub issue](https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug/issues)
+or to the address given in the PDF manual, and it will be fixed as soon as possible.
 
 ## Installation
 
