@@ -250,7 +250,7 @@ Windows exe, if available. Recommended for anyone who just wants to use
 the app without dealing with Python etc. -- everything is already
 included (see System requirements above). The ready-to-run versions and
 the manuals as PDF are also available in the
-[Telefonanleitungen.de download area](https://telefonanleitungen.de/php/downloadbereich.php?objekt=Verschiedenes/Mathias%20kleines%20PDF-Werkzeug)
+[Telefonanleitungen.de download area](https://www.telefonanleitungen.de/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug)
 (login required).
 
 ### Via PyPI
@@ -293,11 +293,11 @@ for details.)
 A detailed, searchable user manual is built right into the app (Help menu
 resp. Cmd+?/F1), in German and English. It is also available online:
 
-- **Product page:** <https://telefonanleitungen.de/php/page.php?87> (German)
-- **Manual (online):** <https://telefonanleitungen.de/php/page.php?88> (German)
+- **Product page:** <https://www.telefonanleitungen.de/mathias-kleines-pdf-werkzeug> (German)
+- **Manual (online):** <https://www.telefonanleitungen.de/mathias-kleines-pdf-werkzeug-anleitung> (German)
 - **Download area with the manuals as PDF (German and English) and the
   ready-to-run versions** (login required):
-  <https://telefonanleitungen.de/php/downloadbereich.php?objekt=Verschiedenes/Mathias%20kleines%20PDF-Werkzeug>
+  <https://www.telefonanleitungen.de/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug>
 
 All changes per version are listed in the [changelog](CHANGELOG.en.md)
 ([Deutsch](CHANGELOG.md)).

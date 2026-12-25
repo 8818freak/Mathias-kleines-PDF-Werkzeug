@@ -261,7 +261,7 @@ Windows-exe, falls vorhanden. Empfohlen für alle, die einfach nur die App
 benutzen möchten, ohne sich um Python o. ä. zu kümmern -- alles ist
 bereits enthalten (siehe Systemvoraussetzungen oben). Die fertigen
 Programmversionen und die Anleitungen als PDF gibt es außerdem im
-[Downloadbereich von Telefonanleitungen.de](https://telefonanleitungen.de/php/downloadbereich.php?objekt=Verschiedenes/Mathias%20kleines%20PDF-Werkzeug)
+[Downloadbereich von Telefonanleitungen.de](https://www.telefonanleitungen.de/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug)
 (nach Anmeldung).
 
 ### Über PyPI
@@ -305,11 +305,11 @@ selbst getestet, siehe Skript-Kommentar für Details.)
 Eine ausführliche, durchsuchbare Bedienungsanleitung ist direkt in der App
 eingebaut (Menü „Hilfe“ bzw. Befehl-?/F1). Online zusätzlich hier:
 
-- **Produktseite:** <https://telefonanleitungen.de/php/page.php?87>
-- **Anleitung (online):** <https://telefonanleitungen.de/php/page.php?88>
+- **Produktseite:** <https://www.telefonanleitungen.de/mathias-kleines-pdf-werkzeug>
+- **Anleitung (online):** <https://www.telefonanleitungen.de/mathias-kleines-pdf-werkzeug-anleitung>
 - **Downloadbereich mit den Anleitungen als PDF (Deutsch und Englisch)
   und den fertigen Programmversionen** (nach Anmeldung):
-  <https://telefonanleitungen.de/php/downloadbereich.php?objekt=Verschiedenes/Mathias%20kleines%20PDF-Werkzeug>
+  <https://www.telefonanleitungen.de/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug>
 
 Alle Änderungen je Version stehen im [Änderungsprotokoll](CHANGELOG.md)
 ([English](CHANGELOG.en.md)).

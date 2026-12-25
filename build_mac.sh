@@ -113,6 +113,13 @@ echo
 echo "Baue die App ..."
 "$PY" -m PyInstaller --noconfirm "$APPNAME.spec"
 
+# DE: Versionsnummer fuer den dmg-Namen (Mathias 25.12.2026: immer als dmg,
+#     Name "Mathias kleines PDF-Werkzeug Ver. <x.y.z> Mac.dmg").
+# EN: Version number for the dmg name (always a dmg, named
+#     "Mathias kleines PDF-Werkzeug Ver. <x.y.z> Mac.dmg").
+VERSION=$(sed -n 's/^VERSION *= *"\([^"]*\)".*/\1/p' pdfkrams/info.py)
+DMGNAME="$APPNAME Ver. $VERSION Mac.dmg"
+
 echo
 echo "Baue das .dmg ..."
 rm -rf "dist/dmg_tmp"
@@ -122,10 +129,10 @@ ln -s /Applications "dist/dmg_tmp/Applications"
 hdiutil create -volname "$APPNAME" \
   -srcfolder "dist/dmg_tmp" \
   -ov -format UDZO \
-  "dist/$APPNAME.dmg"
+  "dist/$DMGNAME"
 rm -rf "dist/dmg_tmp"
 
 echo
 echo "Fertig! Die App liegt in:"
 echo "dist/$APPNAME.app"
-echo "dist/$APPNAME.dmg"
+echo "dist/$DMGNAME"
