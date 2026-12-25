@@ -30,6 +30,7 @@ from pdfkrams.gui.widgets.export_dialog import einzelexport_abfragen
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
 from pdfkrams.gui.widgets.pdf_export import ausgewaehlte_als_pdf_exportieren
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 
 class PdfZuBildernToolWidget(QWidget):
@@ -120,7 +121,7 @@ class PdfZuBildernToolWidget(QWidget):
             return
         finally:
             anzeige.schliessen()
-        QMessageBox.information(
+        hinweis(
             self, self.tr("Fertig"), self.tr("{0} Dateien gespeichert in:\n{1}").format(len(pfade), einstellungen.zielordner)
         )
 
@@ -141,7 +142,7 @@ class PdfZuBildernToolWidget(QWidget):
             return
         finally:
             anzeige.schliessen()
-        QMessageBox.information(self, self.tr("Fertig"), self.tr("{0} Seiten gespeichert in:\n{1}").format(anzahl, ziel))
+        hinweis(self, self.tr("Fertig"), self.tr("{0} Seiten gespeichert in:\n{1}").format(anzahl, ziel))
 
     def _auswahl_exportieren(self, entfernen: bool) -> None:
         ausgewaehlte_als_pdf_exportieren(

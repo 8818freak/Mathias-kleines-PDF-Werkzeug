@@ -53,6 +53,7 @@ from pdfkrams.core import archivangaben, namensbaukasten
 from pdfkrams.core.metadaten import pdf_felder
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.page_list import PageListWidget
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 # DE: Archivfelder, die zusaetzlich die alten Rohfelder spiegeln
 #     (Thema/Stichwoerter wie bis 1.15).
@@ -332,7 +333,7 @@ class MetadatenToolWidget(QWidget):
                 doc.close()
         codes = archivangaben.sprachen_erkennen(texte)
         if not codes:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Sprache erkennen"),
                 self.tr("In der Textebene wurde keine Sprache sicher erkannt. Hat das Dokument noch keine "
                         "Textebene, zuerst das Werkzeug „Texterkennung (OCR)“ ausführen."))
@@ -342,7 +343,7 @@ class MetadatenToolWidget(QWidget):
     def _aeltestes_datum(self) -> None:
         daten = [d for d in (archivangaben.aeltestes_datum(p) for p in self._pdf_quellen()) if d is not None]
         if not daten:
-            QMessageBox.information(self, self.tr("Ausgabedatum"),
+            hinweis(self, self.tr("Ausgabedatum"),
                                     self.tr("In den PDF-Dateien der Liste wurde kein Erstellungsdatum gefunden."))
             return
         self._archiv_felder["ausgabedatum"].setText(archivangaben.datum_als_iso(min(daten)))

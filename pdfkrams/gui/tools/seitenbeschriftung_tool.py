@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 from pdfkrams.core.document import WorkingPage
 from pdfkrams.core.seitenbeschriftung import STILE, Beschriftungsgruppe, gruppen_berechnen
 from pdfkrams.gui.widgets.page_list import PageListWidget
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 
 class SeitenbeschriftungToolWidget(QWidget):
@@ -252,7 +253,7 @@ class SeitenbeschriftungToolWidget(QWidget):
 
     def _fortsetzen(self) -> None:
         if self._vorlage_gruppe is None:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Keine Vorlage gewählt"),
                 self.tr("Zuerst unten in der Übersicht eine Gruppe anklicken, die "
                        "fortgesetzt werden soll.")

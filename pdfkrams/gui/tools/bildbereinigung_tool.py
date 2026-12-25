@@ -45,6 +45,7 @@ from pdfkrams.gui.bildkonvertierung import pil_zu_qpixmap
 from pdfkrams.gui.widgets.zoom import ZoomBildAnsicht
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 _VORSCHAU_GROESSE = 900
 
@@ -200,7 +201,7 @@ class BildbereinigungToolWidget(QWidget):
     def _anwenden(self) -> None:
         ziel = self._ziel_elemente()
         if not ziel:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen.")
             )
             return
@@ -231,6 +232,6 @@ class BildbereinigungToolWidget(QWidget):
         if self._geltungsbereich.currentData() != _ALLE_SEITEN:
             self.liste.weiterspringen("bildbereinigung")
         self._auswahl_geaendert()
-        QMessageBox.information(
+        hinweis(
             self, self.tr("Fertig"), self.tr("{0} Seite(n) bereinigt.").format(len(ziel))
         )

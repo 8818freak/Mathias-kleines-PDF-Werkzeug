@@ -50,6 +50,7 @@ from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_pixmap
 from pdfkrams.gui.widgets.zuschneiden_canvas import ZuschneidenCanvas
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 _VORSCHAU_GROESSE = 1000
 
@@ -334,7 +335,7 @@ class ZuschneidenToolWidget(QWidget):
     def _anwenden(self) -> None:
         ziel = self._ziel_elemente()
         if not ziel:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen.")
             )
             return
@@ -364,6 +365,6 @@ class ZuschneidenToolWidget(QWidget):
         if self._geltungsbereich.currentData() != _ALLE_SEITEN:
             self.liste.weiterspringen("zuschneiden")
         self._auswahl_geaendert()
-        QMessageBox.information(
+        hinweis(
             self, self.tr("Fertig"), self.tr("{0} Seite(n) zugeschnitten.").format(len(ziel))
         )

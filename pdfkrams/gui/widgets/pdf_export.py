@@ -34,6 +34,7 @@ from pdfkrams.core.combine import export_pdf
 from pdfkrams.gui.widgets.datei_dialoge import speichern_dialog
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 
 def seitenliste_als_pdf_exportieren(
@@ -70,7 +71,7 @@ def seitenliste_als_pdf_exportieren(
         return
     finally:
         anzeige.schliessen()
-    QMessageBox.information(parent, erfolg_titel, erfolg_text_vorlage.format(ziel))
+    hinweis(parent, erfolg_titel, erfolg_text_vorlage.format(ziel))
     liste.alsExportiertMarkiert.emit(ziel)
 
 
@@ -110,7 +111,7 @@ def ausgewaehlte_als_pdf_exportieren(
     """
     items = sorted(liste.selectedItems(), key=liste.row)
     if not items:
-        QMessageBox.information(parent, keine_auswahl_titel, keine_auswahl_text)
+        hinweis(parent, keine_auswahl_titel, keine_auswahl_text)
         return
     ziel = speichern_dialog(parent, dialog_titel, dateiname_vorschlag, dialog_filter)
     if ziel is None:
@@ -130,4 +131,4 @@ def ausgewaehlte_als_pdf_exportieren(
         anzeige.schliessen()
     if entfernen:
         liste.ausgewaehlte_entfernen()
-    QMessageBox.information(parent, erfolg_titel, erfolg_text_vorlage.format(ziel))
+    hinweis(parent, erfolg_titel, erfolg_text_vorlage.format(ziel))

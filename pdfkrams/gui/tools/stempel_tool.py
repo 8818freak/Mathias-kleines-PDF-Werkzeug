@@ -61,6 +61,7 @@ from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import _QT_SCHRIFT, PageListWidget, vorschau_pixmap
 from pdfkrams.gui.widgets.zoom import ZOOM_MAX, ZOOM_MIN, ZoomGestenMixin, ist_zoom_rad, mausrad_faktor
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 _VORSCHAU_GROESSE = 1200
 
@@ -617,11 +618,11 @@ class StempelToolWidget(QWidget):
         EN: Put the imprint on all pages in the range -- ONE undo step."""
         vorlage = self.vorlage_stempel()
         if not stempel_text(vorlage.vorlage, vorlage.nummer, 1).strip():
-            QMessageBox.information(self, self.tr("Kein Text"), self.tr("Bitte zuerst einen Text bzw. ein Format angeben."))
+            hinweis(self, self.tr("Kein Text"), self.tr("Bitte zuerst einen Text bzw. ein Format angeben."))
             return
         items = self.bereich_items()
         if not items:
-            QMessageBox.information(self, self.tr("Keine Seiten"),
+            hinweis(self, self.tr("Keine Seiten"),
                                     self.tr("Im gewählten Bereich liegen keine Seiten."))
             return
         self._vorgaben_speichern()
@@ -646,7 +647,7 @@ class StempelToolWidget(QWidget):
         EN: Remove all imprints in the range -- ONE undo step."""
         items = [it for it in self.bereich_items() if it.data(Qt.ItemDataRole.UserRole).stempel]
         if not items:
-            QMessageBox.information(self, self.tr("Keine Aufdrucke"),
+            hinweis(self, self.tr("Keine Aufdrucke"),
                                     self.tr("Im gewählten Bereich gibt es keine Aufdrucke."))
             return
         with self.liste.stapelverarbeitung():

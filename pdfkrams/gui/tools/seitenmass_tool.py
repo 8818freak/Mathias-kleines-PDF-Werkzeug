@@ -58,6 +58,7 @@ from pdfkrams.core.seitenmass import (
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget
+from pdfkrams.gui.widgets.hinweis import hinweis
 
 _AKTUELLE_SEITE = "Aktuelle Seite"
 _AUSGEWAEHLTE_SEITEN = "Ausgewählte Seiten"
@@ -470,7 +471,7 @@ class SeitenmassToolWidget(QWidget):
     def _anwenden(self) -> None:
         ziel = self._ziel_elemente()
         if not ziel:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Keine Auswahl"), self.tr("Bitte zuerst Seiten in der Liste links auswählen.")
             )
             return
@@ -531,12 +532,12 @@ class SeitenmassToolWidget(QWidget):
             self.liste.weiterspringen("seitenmass")
         self._auswahl_geaendert()
         if automatik:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Fertig"),
                 self.tr("{0} Seite(n) je auf ihr eigenes erkanntes Format normiert.").format(len(ziel))
             )
         else:
-            QMessageBox.information(
+            hinweis(
                 self, self.tr("Fertig"),
                 self.tr("{0} Seite(n) auf {1} normiert.").format(len(ziel), self._groesse_anzeigen(breite_mm, hoehe_mm))
             )
