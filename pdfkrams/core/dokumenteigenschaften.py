@@ -40,6 +40,8 @@ from pathlib import Path
 import pikepdf
 from pikepdf import Array, Dictionary, Name, String
 
+from . import archivangaben
+
 # DE: Auswahllisten (PDF-Wert -> deutscher Anzeigename). Leerer Wert =
 #     "Standard" = Eintrag wird nicht gesetzt bzw. entfernt.
 # EN: Choice lists (PDF value -> German display name). Empty value =
@@ -133,6 +135,11 @@ class Dokumenteigenschaften:
     schnelle_webanzeige: bool = False
     # Benutzerdefiniert / custom
     benutzerdefiniert: dict[str, str] = field(default_factory=dict)
+    # DE: Archivangaben (Geraet, Dokumentart, Sprachen, Ausgabedatum ...),
+    #     siehe core/archivangaben.py -- eigene Info-Schluessel + XMP.
+    # EN: Archive details (device, document type, languages, issue date
+    #     ...), see core/archivangaben.py -- own Info keys + XMP.
+    archiv: dict[str, str] = field(default_factory=archivangaben.leere_angaben)
 
     def kopie(self) -> "Dokumenteigenschaften":
         return copy.deepcopy(self)
@@ -214,8 +221,10 @@ def lesen(pfad: Path, passwort: str = "") -> tuple[Dokumenteigenschaften, Dokume
         eig.geaendert = _datum_lesen(di.get("/ModDate"))
         info.erzeuger = _text(di.get("/Producer", ""))
         for schluessel, wert in di.items():
-            if schluessel not in _STANDARD_INFO:
+            if schluessel not in _STANDARD_INFO and schluessel not in archivangaben.INFO_SCHLUESSEL:
                 eig.benutzerdefiniert[schluessel.lstrip("/")] = _text(wert)
+
+        eig.archiv = archivangaben.aus_pdf_lesen(pdf)
 
         root = pdf.Root
         eig.seitenlayout = _name(root.get("/PageLayout", ""))
@@ -351,8 +360,17 @@ def anwenden(pfad: Path, eig: Dokumenteigenschaften, erzeuger: str) -> None:
             del di[schluessel]
         for schluessel, wert in eig.benutzerdefiniert.items():
             schluessel = schluessel.strip().lstrip("/").replace(" ", "_")
-            if schluessel and ("/" + schluessel) not in _STANDARD_INFO:
+            if (schluessel and ("/" + schluessel) not in _STANDARD_INFO
+                    and ("/" + schluessel) not in archivangaben.INFO_SCHLUESSEL):
                 di["/" + schluessel] = String(wert)
+        archivangaben.in_pdf_schreiben(pdf, eig.archiv)
+        # DE: Ohne eigene Dokumentsprache die erste Archivsprache als /Lang.
+        # EN: Without an own document language, the first archive language as /Lang.
+        if not eig.sprache:
+            codes = archivangaben.sprachen_liste(eig.archiv.get("sprachen", ""))
+            if codes:
+                eig = eig.kopie()
+                eig.sprache = codes[0]
 
         root = pdf.Root
         _setzen_oder_loeschen(root, "/PageLayout", Name("/" + eig.seitenlayout) if eig.seitenlayout else "")
@@ -411,6 +429,7 @@ def anwenden(pfad: Path, eig: Dokumenteigenschaften, erzeuger: str) -> None:
                 meta["dc:language"] = [eig.sprache]
             meta["xmp:CreatorTool"] = eig.anwendung or erzeuger
             meta["pdf:Producer"] = erzeuger
+            archivangaben.xmp_schreiben(meta, eig.archiv)
         pdf.save(pfad, linearize=eig.schnelle_webanzeige)
 
 

@@ -12,6 +12,7 @@ EN: Source-independent page model. A "page" is either a page inside a PDF
 
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -56,6 +57,10 @@ class PageSource:
 # EN: Word "page" in display names -- core/ knows no Qt, so main.py sets
 #     the translated version after loading the translation.
 SEITE_WORT = "Seite"
+
+# DE: Fortlaufende Kennungen fuer WorkingPage.uid.
+# EN: Running identifiers for WorkingPage.uid.
+_UID_ZAEHLER = itertools.count(1)
 
 
 @dataclass
@@ -169,6 +174,32 @@ class WorkingPage:
     beschriftung_stil: str | None = None
     beschriftung_praefix: str = ""
     beschriftung_start: int = 1
+    # DE: Sichtbare Aufdrucke (Seitenzahl/Stempeltext) als Liste von
+    #     core.stempel.Stempel -- werden beim Export als echter, durch-
+    #     suchbarer Vektortext auf die Ausgabeseite(n) geschrieben. Wie bei
+    #     `schwaerzungen` gilt: Liste nie an Ort und Stelle veraendern,
+    #     sondern immer eine neue zuweisen (Rueckgaengig arbeitet mit
+    #     flachen Kopien).
+    # EN: Visible imprints (page number/stamp text) as a list of
+    #     core.stempel.Stempel -- written onto the output page(s) on export
+    #     as real, searchable vector text. As with `schwaerzungen`: never
+    #     modify the list in place, always assign a new one (undo works
+    #     with shallow copies).
+    stempel: list = field(default_factory=list)
+    # DE: Neue klickbare Sprunglinks auf dieser Seite (Verzeichniseditor):
+    #     ((x0, y0, x1, y1) als Anteile 0..1 der angezeigten Seite, uid der
+    #     Zielseite). Das Ziel wird ueber `uid` gefunden, damit der Link
+    #     auch nach Umsortieren noch auf die richtige Seite zeigt.
+    # EN: New clickable jump links on this page (TOC editor): ((x0, y0,
+    #     x1, y1) as fractions 0..1 of the displayed page, uid of the target
+    #     page). The target is found via `uid` so the link still points at
+    #     the right page after reordering.
+    links: list = field(default_factory=list)
+    # DE: Dauerhafte Kennung dieser Arbeitsseite (bleibt bei Rueckgaengig-
+    #     Kopien und 1:1-Ersetzungen wie Zuschneiden/Texterkennung gleich).
+    # EN: Persistent identity of this working page (stays the same across
+    #     undo copies and 1:1 replacements such as crop/text recognition).
+    uid: int = field(default_factory=lambda: next(_UID_ZAEHLER))
 
     @property
     def unveraendert(self) -> bool:

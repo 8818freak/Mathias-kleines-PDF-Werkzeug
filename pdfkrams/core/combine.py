@@ -38,6 +38,7 @@ from .lesezeichen import toc_erzeugen
 from .rotate import ist_rechter_winkel, normalisiert, rotiertes_bild
 from .schwaerzung import pdf_seite_schwaerzen, schwaerzungen_anwenden
 from .split import teile_bild
+from .stempel import link_setzen, stempel_zeichnen
 
 
 def _bild_einfuegen(ausgabe: fitz.Document, bild: Image.Image, dpi: float) -> None:
@@ -131,6 +132,14 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
     toc_rohdaten: list[tuple[int, str, int]] = []
     beschriftungs_eintraege: list[dict] = []
     vektor_zuordnung: dict[tuple[Path, int], int] = {}
+    # DE: uid der Arbeitsseite -> erste Ausgabeseite (Ziel neuer Links) und
+    #     vorgemerkte Aufdrucke/Links (erst nach der Schleife, weil dann die
+    #     Gesamtseitenzahl und alle Zielseiten feststehen).
+    # EN: uid of the working page -> first output page (target of new
+    #     links) and queued imprints/links (only after the loop, since the
+    #     total page count and all target pages are known by then).
+    uid_zu_seite: dict[int, int] = {}
+    vorgemerkt: list[tuple[int, int, WorkingPage]] = []
     try:
         for nummer, wp in enumerate(seiten, start=1):
             source = wp.source
@@ -242,6 +251,10 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
                 bild = schwaerzungen_anwenden(bild, wp.schwaerzungen)
                 _bild_einfuegen(ausgabe, bild, dpi)
 
+            uid_zu_seite.setdefault(wp.uid, erste_ausgabeseite)
+            if wp.stempel or wp.links:
+                vorgemerkt.append((erste_ausgabeseite, ausgabe.page_count, wp))
+
             if wp.lesezeichen_titel:
                 toc_rohdaten.append((wp.lesezeichen_ebene, wp.lesezeichen_titel, erste_ausgabeseite + 1))
             for ebene, titel in wp.weitere_lesezeichen:
@@ -257,6 +270,17 @@ def export_pdf(seiten: list[WorkingPage], ziel: Path,
                 fortschritt(nummer, len(seiten))
 
         interne_links_wiederherstellen(ausgabe, vektor_zuordnung, offene_pdfs)
+        gesamt = ausgabe.page_count
+        for von, bis, wp in vorgemerkt:
+            for seitennr in range(von, bis):
+                seite = ausgabe[seitennr]
+                for stempel in wp.stempel:
+                    stempel_zeichnen(seite, stempel, gesamt)
+                if seitennr == von:
+                    for anteil, ziel_uid in wp.links:
+                        zielseite = uid_zu_seite.get(ziel_uid)
+                        if zielseite is not None:
+                            link_setzen(seite, anteil, zielseite)
         if toc_rohdaten:
             ausgabe.set_toc(toc_erzeugen(toc_rohdaten))
         if beschriftungs_eintraege:

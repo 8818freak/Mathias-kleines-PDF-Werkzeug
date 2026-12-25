@@ -36,15 +36,15 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
-from PySide6.QtCore import QCoreApplication, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPixmap, QTransform
+from PySide6.QtCore import QCoreApplication, QPointF, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPixmap, QTransform
 from PySide6.QtWidgets import (
     QApplication, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate, QStyleOptionViewItem,
 )
 
 from pdfkrams.core.dokumenteigenschaften import Dokumenteigenschaften, DokumentInfo, info_felder
 from pdfkrams.core.pdf_struktur import struktur_uebernehmen
-from pdfkrams.core.document import PageSource, WorkingPage, render_rgb
+from pdfkrams.core.document import PageSource, WorkingPage, render_rgb, seitengroesse_pt
 from pdfkrams.core.metadaten import dateiname_vorschlagen, leere_rohdaten, pdf_felder
 from pdfkrams.einstellungen import einstellungen
 
@@ -134,7 +134,7 @@ def vorschau_aus_basis(pixmap: QPixmap, wp: WorkingPage) -> QPixmap:
         #     this branch used to return early, so thumbnails and the
         #     viewer showed no redaction at all for unrotated pages (the
         #     normal case!), making it look as if redaction didn't work.
-        return _schwaerzungen_zeichnen(pixmap, wp.schwaerzungen)
+        return _stempel_zeichnen(_schwaerzungen_zeichnen(pixmap, wp.schwaerzungen), wp)
     transform = QTransform()
     # DE: Reihenfolge passt zu core.rotate.bild_transformieren: erst spiegeln, dann drehen.
     # EN: Order matches core.rotate.bild_transformieren: mirror first, then rotate.
@@ -145,7 +145,48 @@ def vorschau_aus_basis(pixmap: QPixmap, wp: WorkingPage) -> QPixmap:
     if wp.rotation:
         transform.rotate(wp.rotation)
     pixmap = pixmap.transformed(transform, Qt.TransformationMode.SmoothTransformation)
-    return _schwaerzungen_zeichnen(pixmap, wp.schwaerzungen)
+    return _stempel_zeichnen(_schwaerzungen_zeichnen(pixmap, wp.schwaerzungen), wp)
+
+
+_QT_SCHRIFT = {"helv": ("Helvetica", False), "hebo": ("Helvetica", True), "tiro": ("Times", False),
+               "tibo": ("Times", True), "cour": ("Courier", False), "cobo": ("Courier", True)}
+
+
+def _stempel_zeichnen(pixmap: QPixmap, wp: WorkingPage) -> QPixmap:
+    """DE: Aufdrucke (Seitenzahl/Stempel) ungefaehr so in die Vorschau
+        zeichnen, wie sie beim Export als Vektortext erscheinen (siehe
+        core/stempel.py) -- Groesse relativ zur Seitenhoehe in Punkt.
+    EN: Draw imprints (page number/stamp) into the preview roughly as they
+        will appear as vector text on export (see core/stempel.py) -- size
+        relative to the page height in points."""
+    if not wp.stempel:
+        return pixmap
+    from pdfkrams.core.stempel import stempel_text
+    breite_pt, hoehe_pt = seitengroesse_pt(wp.source)
+    if round(wp.rotation / 90) % 2:
+        breite_pt, hoehe_pt = hoehe_pt, breite_pt
+    ergebnis = QPixmap(pixmap)
+    painter = QPainter(ergebnis)
+    painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
+    skala = ergebnis.height() / max(1.0, hoehe_pt)
+    for st in wp.stempel:
+        text = stempel_text(st.vorlage, st.nummer, 0).replace("  ", " ")
+        familie, fett = _QT_SCHRIFT.get(st.schrift, ("Helvetica", False))
+        schrift = QFont(familie)
+        schrift.setBold(fett)
+        schrift.setPixelSize(max(1, round(st.groesse * skala)))
+        painter.setFont(schrift)
+        painter.setPen(QColor(st.farbe))
+        breite = painter.fontMetrics().horizontalAdvance(text)
+        x = st.x * ergebnis.width()
+        if st.ausrichtung == "mitte":
+            x -= breite / 2
+        elif st.ausrichtung == "rechts":
+            x -= breite
+        y = st.y * ergebnis.height() + st.groesse * skala * 0.35
+        painter.drawText(QPointF(x, y), text)
+    painter.end()
+    return ergebnis
 
 
 def _schwaerzungen_zeichnen(pixmap: QPixmap, schwaerzungen: list[tuple[float, float, float, float]]) -> QPixmap:
@@ -677,6 +718,20 @@ class PageListWidget(QListWidget):
         neue_items = [self._erzeuge_item(source) for source in sources]
         if neue_items:
             self._struktur_uebertragen(alte_seiten, neue_items[0].data(Qt.ItemDataRole.UserRole))
+            if len(alte_seiten) == 1 and len(neue_items) == 1:
+                # DE: 1:1-Ersetzung (Zuschneiden, Bildbereinigung,
+                #     Texterkennung ...): Kennung, Aufdrucke und Links
+                #     bleiben an der Seite -- sonst zeigten Links anderer
+                #     Seiten danach ins Leere.
+                # EN: 1:1 replacement (crop, image cleanup, text
+                #     recognition ...): identity, imprints and links stay
+                #     with the page -- otherwise links from other pages
+                #     would point nowhere afterwards.
+                neu = neue_items[0].data(Qt.ItemDataRole.UserRole)
+                alt = alte_seiten[0]
+                neu.uid = alt.uid
+                neu.stempel = list(alt.stempel)
+                neu.links = list(alt.links)
             neue_items[0].setText(_text(neue_items[0].data(Qt.ItemDataRole.UserRole)))
         for versatz, item in enumerate(neue_items):
             self.insertItem(einfuegeposition + versatz, item)
