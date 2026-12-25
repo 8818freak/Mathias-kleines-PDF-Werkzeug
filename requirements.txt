@@ -7,3 +7,15 @@ PySide6==6.11.2
 PySide6_Addons==6.11.2
 PySide6_Essentials==6.11.2
 shiboken6==6.11.2
+pyobjc-core==13.1; sys_platform == "darwin"
+pyobjc-framework-Cocoa==13.1; sys_platform == "darwin"
+pyobjc-framework-CoreML==13.1; sys_platform == "darwin"
+pyobjc-framework-Quartz==13.1; sys_platform == "darwin"
+pyobjc-framework-Vision==13.1; sys_platform == "darwin"
+winrt-runtime==4.2.1; sys_platform == "win32"
+winrt-Windows.Foundation==4!10.0.28000.3231; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231; sys_platform == "win32"
+winrt-Windows.Globalization==4!10.0.28000.3231; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging==4!10.0.28000.3231; sys_platform == "win32"
+winrt-Windows.Media.Ocr==4!10.0.28000.3231; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.3231; sys_platform == "win32"

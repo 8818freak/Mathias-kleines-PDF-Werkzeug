@@ -104,7 +104,13 @@ if errorlevel 1 (
 
 echo.
 echo Baue die exe ...
-pyinstaller --onefile --windowed --name "%APPNAME%" --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
+rem DE: Texterkennung (Windows.Media.Ocr ueber PyWinRT): winrt bringt einen eigenen
+rem     PyInstaller-Hook mit (sammelt die _table.pywinrt-Dateien); die Module hier
+rem     zusaetzlich ausdruecklich nennen.
+rem EN: Text recognition (Windows.Media.Ocr via PyWinRT): winrt ships its own
+rem     PyInstaller hook (collects the _table.pywinrt files); name the modules
+rem     explicitly here as well.
+pyinstaller --onefile --windowed --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
 if errorlevel 1 (
     echo.
     echo FEHLER: PyInstaller-Build fehlgeschlagen -- siehe Meldungen oben.

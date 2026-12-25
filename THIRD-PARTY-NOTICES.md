@@ -58,6 +58,29 @@ separate, replaceable shared libraries inside the app bundle; additionally the
 full source of this application is available, so it can be rebuilt against a
 different PySide6 version. This satisfies the LGPL requirement.
 
+## Texterkennung / Text recognition – MIT
+
+**DE:** Für die Texterkennung mit Bordmitteln des Betriebssystems werden
+plattformabhängig eingebunden: unter macOS **PyObjC** (`pyobjc-core`,
+`pyobjc-framework-Cocoa/-Quartz/-CoreML/-Vision`, © Ronald Oussoren u. a.,
+MIT-Lizenz), unter Windows **PyWinRT** (`winrt-runtime` und
+`winrt-Windows.*`, © Microsoft Corporation und PyWinRT-Mitwirkende,
+MIT-Lizenz). Die MIT-Lizenz ist mit der GPLv3 kombinierbar. Die eigentliche
+Erkennung leisten Apple Vision bzw. Windows.Media.Ocr, die Bestandteil des
+Betriebssystems sind und nicht mitgeliefert werden. Unter Linux wird ein
+eventuell installiertes Tesseract (Apache-2.0) als eigenes Programm
+aufgerufen, aber nicht mitgeliefert.
+
+**EN:** For text recognition with the operating system's built-in means the
+following are included per platform: on macOS **PyObjC** (`pyobjc-core`,
+`pyobjc-framework-Cocoa/-Quartz/-CoreML/-Vision`, © Ronald Oussoren et al.,
+MIT license), on Windows **PyWinRT** (`winrt-runtime` and `winrt-Windows.*`,
+© Microsoft Corporation and PyWinRT contributors, MIT license). The MIT license
+is compatible with the GPLv3. The actual recognition is done by Apple Vision
+resp. Windows.Media.Ocr, which are part of the operating system and are not
+bundled. On Linux an installed Tesseract (Apache-2.0), if present, is called as
+a separate program but not bundled.
+
 ## MPL-2.0 / BSD / HPND
 
 **DE:** pikepdf und certifi (MPL-2.0), NumPy (BSD-3-Clause) und Pillow (HPND)

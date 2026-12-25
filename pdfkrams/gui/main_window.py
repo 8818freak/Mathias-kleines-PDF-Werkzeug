@@ -73,6 +73,7 @@ from pdfkrams.gui.tools.zuschneiden_tool import ZuschneidenToolWidget
 from pdfkrams.gui.tools.zusammenfuegen_tool import ZusammenfuegenToolWidget
 from pdfkrams.gui.widgets.betrachter import BetrachterFenster, BetrachterToolWidget
 from pdfkrams.gui.tools.stempel_tool import StempelToolWidget
+from pdfkrams.gui.tools.texterkennung_tool import TexterkennungToolWidget
 from pdfkrams.gui.tools.verzeichnis_tool import VerzeichnisToolWidget
 from pdfkrams.gui.widgets.datei_dialoge import speichern_dialog
 from pdfkrams.gui.widgets.file_tool_base import DateiListenPanel
@@ -118,6 +119,7 @@ _WERKZEUGE: list[tuple[str, type[QWidget] | None]] = [
     ("Seiten entfernen", LeerseitenToolWidget),
     ("Seitenmaß normieren", SeitenmassToolWidget),
     ("Lesezeichen setzen", LesezeichenToolWidget),
+    ("Texterkennung (OCR)", TexterkennungToolWidget),
     ("Verzeichniseditor", VerzeichnisToolWidget),
     ("Text und Bilder Schwärzen", SchwaerzungToolWidget),
     ("PDF in Bilder und PDFs zerteilen", PdfZuBildernToolWidget),

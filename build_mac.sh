@@ -58,8 +58,16 @@ echo "Erzeuge .spec-Datei ..."
 #     stays remembered there) -- LSHandlerRank "Alternate" deliberately
 #     does NOT claim the default-app role automatically, that stays the
 #     user's own choice in Finder's settings.
+# DE: Texterkennung (core/ocr.py) nutzt Apple Vision ueber pyobjc -- dessen
+#     Framework-Module laden sich teils dynamisch nach, daher ausdruecklich
+#     mitnehmen (sonst "Texterkennung nicht verfuegbar" in der fertigen App).
+# EN: Text recognition (core/ocr.py) uses Apple Vision via pyobjc -- its
+#     framework modules partly load lazily, so include them explicitly
+#     (otherwise "text recognition unavailable" in the finished app).
 "$PY" -m PyInstaller.utils.cliutils.makespec --windowed --name "$APPNAME" \
   --osx-bundle-identifier de.telefonanleitungen.pdfkrams \
+  --hidden-import objc --hidden-import Foundation --hidden-import CoreML \
+  --collect-submodules Vision --collect-submodules Quartz \
   --add-data "pdfkrams/uebersetzungen:pdfkrams/uebersetzungen" \
   --add-data "pdfkrams/hilfe:pdfkrams/hilfe" \
   --add-data "pdfkrams/logo:pdfkrams/logo" \
