@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from . import archivangaben, namensbaukasten
 from .datumssortierung import natuerlich, seiten_zeitstempel
 from .document import UNTERSTUETZTE_ENDUNGEN, PageSource
 
@@ -38,9 +39,20 @@ NACH_NAME = "name"
 DATUM_KEINS = ""
 DATUM_ERSTELLT = "erstellt"   # DE: Aufnahme-/PDF-/Erstellungsdatum / EN: capture/PDF/creation date
 DATUM_GEAENDERT = "geaendert"  # DE: Aenderungsdatum (mtime) / EN: modification date (mtime)
+# DE: Seit 2.0: aeltestes in der PDF gespeichertes Erstellungsdatum (auch
+#     aus zusammengesetzten Teilen, siehe core/archivangaben.aeltestes_datum);
+#     Bilder wie DATUM_ERSTELLT.
+# EN: Since 2.0: oldest creation date stored in the PDF (also from combined
+#     parts, see core/archivangaben.aeltestes_datum); images as DATUM_ERSTELLT.
+DATUM_AELTESTES = "aeltestes"
 DATUMSFORMAT = "%y-%m"
+# DE: Vorgabe-Formatcode (core/namensbaukasten.DATUMSFORMATE) -- wie bis 1.15.
+# EN: Default format code (core/namensbaukasten.DATUMSFORMATE) -- as up to 1.15.
+DATUMSFORMAT_CODE = "jj-mm"
 
-_NUMMER_MIT_DATUM = re.compile(r"^(\d+)(?: \d\d-\d\d)?$")
+# DE: Nummer, optional gefolgt von einem Datum in beliebigem Format.
+# EN: Number, optionally followed by a date in any format.
+_NUMMER_MIT_DATUM = re.compile(r"^(\d+)(?: [\w.\- ]+)?$")
 
 
 def datum_zeitstempel(pfad: Path, quelle: str) -> float | None:
@@ -56,15 +68,27 @@ def datum_zeitstempel(pfad: Path, quelle: str) -> float | None:
         return seiten_zeitstempel(_quelle_fuer(pfad))[0]
     if quelle == DATUM_GEAENDERT:
         return pfad.stat().st_mtime
+    if quelle == DATUM_AELTESTES:
+        if pfad.suffix.lower() == ".pdf":
+            dt = archivangaben.aeltestes_datum(pfad)
+            if dt is not None:
+                return dt.timestamp()
+        return seiten_zeitstempel(_quelle_fuer(pfad))[0]
     return None
 
 
-def datum_text(zeitstempel: float | None) -> str:
-    """DE: Zeitstempel als "JJ-MM" (z. B. "26-10"), leer bei None.
-    EN: Timestamp as "YY-MM" (e.g. "26-10"), empty for None."""
+def datum_text(zeitstempel: float | None, format_code: str = DATUMSFORMAT_CODE, muster: str = "",
+               sprache: str = "de") -> str:
+    """DE: Zeitstempel als Text im Format `format_code` (Vorgabe "JJ-MM",
+        z. B. "26-10"; seit 2.0 alle Formate aus core/namensbaukasten.py),
+        leer bei None.
+    EN: Timestamp as text in format `format_code` (default "YY-MM", e.g.
+        "26-10"; since 2.0 every format from core/namensbaukasten.py),
+        empty for None."""
     if zeitstempel is None:
         return ""
-    return datetime.fromtimestamp(zeitstempel).strftime(DATUMSFORMAT)
+    iso = datetime.fromtimestamp(zeitstempel).strftime("%Y-%m-%d")
+    return namensbaukasten.datum_formatieren(iso, format_code, muster, sprache)
 
 
 @dataclass
@@ -134,7 +158,8 @@ def hoechste_nummer(ordner: Path, basis: str, stellen: int) -> int:
 
 def umbenennungsplan(dateien: list[Path], basis: str, start: int, stellen: int,
                      zielordner: Path | None, datum_quelle: str = DATUM_KEINS,
-                     zeitstempel_cache: dict | None = None) -> list[UmbenennungsEintrag]:
+                     zeitstempel_cache: dict | None = None, datumsformat: str = DATUMSFORMAT_CODE,
+                     datumsmuster: str = "", sprache: str = "de") -> list[UmbenennungsEintrag]:
     """
     DE: Fuer eine bereits sortierte Dateiliste den Umbenennungsplan
         aufstellen (alte -> neue Pfade), ohne etwas auf der Platte zu
@@ -163,10 +188,77 @@ def umbenennungsplan(dateien: list[Path], basis: str, start: int, stellen: int,
                 zeit = datum_zeitstempel(datei, datum_quelle)
                 if zeitstempel_cache is not None:
                     zeitstempel_cache[schluessel] = zeit
-            datum = datum_text(zeit)
+            datum = datum_text(zeit, datumsformat, datumsmuster, sprache)
         neu = ziel / (dateiname(basis, nummer, stellen, datum) + datei.suffix.lower())
         plan.append(UmbenennungsEintrag(alt=datei, neu=neu))
         nummer += 1
+    return plan
+
+
+def _zeit(datei: Path, quelle: str, cache: dict | None) -> float | None:
+    schluessel = (datei, quelle)
+    if cache is not None and schluessel in cache:
+        return cache[schluessel]
+    zeit = datum_zeitstempel(datei, quelle)
+    if cache is not None:
+        cache[schluessel] = zeit
+    return zeit
+
+
+def baukasten_plan(dateien: list[Path], voreinstellung, start: int, stellen: int,
+                   zielordner: Path | None, datum_quelle: str = DATUM_AELTESTES,
+                   datumsformat: str = "jjjj-mm", datumsmuster: str = "", sprache: str = "de",
+                   cache: dict | None = None) -> list[UmbenennungsEintrag]:
+    """
+    DE: Umbenennungsplan nach dem Namensbaukasten (seit 2.0): je Datei
+        werden ihre Archivangaben gelesen (PDF, siehe core/archivangaben.py)
+        und nach `voreinstellung` (core/namensbaukasten.Voreinstellung)
+        zusammengesetzt. Fehlt das Ausgabedatum, kommt es aus
+        `datum_quelle` (Vorgabe: aeltestes Erstellungsdatum der PDF). Teil
+        "Laufende Nummer" = Startnummer + Position mit `stellen` Stellen,
+        "Bisheriger Dateiname" = alter Name. Leerer Name -> alter Name;
+        gleiche Namen im Plan bekommen " (2)", " (3)" ... angehaengt.
+    EN: Rename plan following the name builder (since 2.0): every file's
+        archive details are read (PDF, see core/archivangaben.py) and
+        assembled per `voreinstellung` (core/namensbaukasten.Voreinstellung).
+        If the issue date is missing it comes from `datum_quelle` (default:
+        the PDF's oldest creation date). Part "running number" = start
+        number + position with `stellen` digits, "previous file name" = old
+        name. Empty name -> old name; identical names in the plan get
+        " (2)", " (3)" ... appended.
+    """
+    plan: list[UmbenennungsEintrag] = []
+    vergeben: set[tuple[str, str]] = set()
+    for i, datei in enumerate(dateien):
+        ziel = zielordner if zielordner is not None else datei.parent
+        schluessel = (datei, "archiv")
+        if cache is not None and schluessel in cache:
+            werte = dict(cache[schluessel])
+        else:
+            werte = archivangaben.lesen(datei) if datei.suffix.lower() == ".pdf" else archivangaben.leere_angaben()
+            if cache is not None:
+                cache[schluessel] = dict(werte)
+        # DE: Datei ganz ohne Archivangaben: Namen nicht nur aus dem Datum
+        #     bauen, sondern den bisherigen behalten.
+        # EN: File without any archive details: don't build a name from the
+        #     date alone, keep the previous one.
+        ohne_angaben = not any(werte.get(k) for k in archivangaben.SCHLUESSEL if k != "ausgabedatum")
+        werte["originalname"] = datei.stem
+        werte["nummer"] = f"{start + i:0{stellen}d}"
+        if not werte.get("ausgabedatum") and datum_quelle:
+            zeit = _zeit(datei, datum_quelle, cache)
+            if zeit is not None:
+                werte["ausgabedatum"] = datetime.fromtimestamp(zeit).strftime("%Y-%m-%d")
+        name = namensbaukasten.name_bauen(voreinstellung, werte, datumsformat, datumsmuster, sprache) or datei.stem
+        benutzt = {t.feld for t in voreinstellung.teile if t.position > 0}
+        if ohne_angaben and not benutzt & {"originalname", "nummer", "freitext"}:
+            name = datei.stem
+        kandidat, n = name, 2
+        while (str(ziel), kandidat.lower()) in vergeben:
+            kandidat = f"{name} ({n})"
+            n += 1
+        vergeben.add((str(ziel), kandidat.lower()))
+        plan.append(UmbenennungsEintrag(alt=datei, neu=ziel / (kandidat + datei.suffix.lower())))
     return plan
 
 

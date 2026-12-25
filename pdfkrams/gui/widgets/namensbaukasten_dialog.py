@@ -91,6 +91,7 @@ class NamensbaukastenWidget(QWidget):
         kopfzeile.setSectionResizeMode(_SP_TEIL, QHeaderView.ResizeMode.ResizeToContents)
         kopfzeile.setSectionResizeMode(_SP_WERT, QHeaderView.ResizeMode.Stretch)
         self._tabelle.setColumnHidden(_SP_WERT, not mit_werten)
+        self._tabelle.itemChanged.connect(self._zelle_geaendert)
         if not mit_werten:
             kopfzeile.setSectionResizeMode(_SP_TEIL, QHeaderView.ResizeMode.Stretch)
 
@@ -189,11 +190,6 @@ class NamensbaukastenWidget(QWidget):
         trenner = QTableWidgetItem(teil.trenner.replace(" ", "␣"))
         trenner.setToolTip(self.tr("␣ steht für ein Leerzeichen"))
         self._tabelle.setItem(zeile, _SP_TRENNER, trenner)
-        try:
-            self._tabelle.itemChanged.disconnect(self._zelle_geaendert)
-        except (RuntimeError, TypeError):
-            pass
-        self._tabelle.itemChanged.connect(self._zelle_geaendert)
 
     def _haken(self, zeile: int) -> QCheckBox:
         return self._tabelle.cellWidget(zeile, _SP_VERWENDEN).findChild(QCheckBox)

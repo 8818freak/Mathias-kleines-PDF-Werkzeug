@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 
 from pdfkrams.gui.widgets.datei_dialoge import ordner_dialog
 from pdfkrams.core.datei_umbenennen import (
+    DATUM_AELTESTES,
     DATUM_ERSTELLT,
     DATUM_GEAENDERT,
     DATUM_KEINS,
@@ -45,8 +46,11 @@ from pdfkrams.core.datei_umbenennen import (
     kollisionen,
     plan_ausfuehren,
     sortieren,
+    baukasten_plan,
     umbenennungsplan,
 )
+from pdfkrams.einstellungen import DATUMSFORMATE, einstellungen
+from pdfkrams.gui.widgets.namensbaukasten_dialog import NamensbaukastenWidget
 
 # DE: Sortierart -> (unuebersetzter) Anzeigename -- Auswahl per
 #     currentData() statt currentText(), damit sie sprachunabhaengig funktioniert.
@@ -61,9 +65,15 @@ _SORTIERUNG_ANZEIGE = {
 # EN: Date source for the " YY-MM" suffix -> display name.
 _DATUM_ANZEIGE = {
     DATUM_KEINS: "kein Datum anhängen",
-    DATUM_ERSTELLT: "Erstellungs-/Aufnahmedatum anhängen („ JJ-MM“)",
-    DATUM_GEAENDERT: "Änderungsdatum anhängen („ JJ-MM“)",
+    DATUM_ERSTELLT: "Erstellungs-/Aufnahmedatum anhängen",
+    DATUM_AELTESTES: "ältestes Erstellungsdatum der PDF anhängen (auch aus Teilen)",
+    DATUM_GEAENDERT: "Änderungsdatum anhängen",
 }
+
+# DE: Benennungsart (seit 2.0): klassisch nummerieren oder Namensbaukasten.
+# EN: Naming mode (since 2.0): classic numbering or name builder.
+_ART_NUMMER = "nummer"
+_ART_BAUKASTEN = "baukasten"
 
 
 class _UmbenennenDialog(QDialog):
@@ -142,6 +152,23 @@ class _UmbenennenDialog(QDialog):
         # DE: Live-Vorschau: jede Aenderung stoesst (verzoegert) eine neue
         #     Vorschau an.
         # EN: Live preview: every change (debounced) triggers a new preview.
+        # DE: Datumsformat (Vorgabe aus den Einstellungen).
+        # EN: Date format (default from the settings).
+        self._datumsformat_feld = QComboBox()
+        for code, name in DATUMSFORMATE.items():
+            if code != "eigen" or einstellungen.datumsformat() == "eigen":
+                self._datumsformat_feld.addItem(self.tr(name), code)
+        self._datumsformat_feld.setCurrentIndex(max(0, self._datumsformat_feld.findData(einstellungen.datumsformat())))
+        self._datumsformat_feld.currentIndexChanged.connect(self._live_anstossen)
+
+        self._art_feld = QComboBox()
+        self._art_feld.addItem(self.tr("Basisname + laufende Nummer (+ Datum)"), _ART_NUMMER)
+        self._art_feld.addItem(self.tr("Namensbaukasten (aus den Archivangaben der PDFs)"), _ART_BAUKASTEN)
+        self._art_feld.currentIndexChanged.connect(self._art_umgeschaltet)
+        self._baukasten = NamensbaukastenWidget(mit_werten=False)
+        self._baukasten.geaendert.connect(self._live_anstossen)
+        self._baukasten.setVisible(False)
+
         self._sortierung_feld.currentIndexChanged.connect(self._live_anstossen)
         self._basis_feld.textChanged.connect(self._live_anstossen)
         self._start_feld.valueChanged.connect(self._live_anstossen)
@@ -152,10 +179,13 @@ class _UmbenennenDialog(QDialog):
         formular = QFormLayout()
         formular.addRow(self.tr("Ordner:"), ordner_zeile)
         formular.addRow(self.tr("Sortierung:"), self._sortierung_feld)
+        formular.addRow(self.tr("Benennung:"), self._art_feld)
+        formular.addRow(self._baukasten)
         formular.addRow(self.tr("Basisname:"), self._basis_feld)
         formular.addRow(self.tr("Startnummer:"), self._start_feld)
         formular.addRow(self.tr("Stellen:"), self._stellen_feld)
         formular.addRow(self.tr("Datum:"), self._datum_feld)
+        formular.addRow(self.tr("Datumsformat:"), self._datumsformat_feld)
         formular.addRow(self._an_ort_feld)
         formular.addRow(self.tr("Zielordner:"), zielordner_zeile)
         formular.addRow(self._kopieren_feld)
@@ -184,6 +214,21 @@ class _UmbenennenDialog(QDialog):
         layout.addWidget(btn_vorschau)
         layout.addWidget(self._vorschau_liste, 1)
         layout.addWidget(knoepfe)
+
+    def _art_umgeschaltet(self, _index: int) -> None:
+        """DE: Namensbaukasten ein-/ausblenden; im Baukasten-Modus ist das
+            Datum der Ersatz fuer ein fehlendes Ausgabedatum.
+        EN: Show/hide the name builder; in builder mode the date is the
+            fallback for a missing issue date."""
+        baukasten = self._art_feld.currentData() == _ART_BAUKASTEN
+        self._baukasten.setVisible(baukasten)
+        self._basis_feld.setEnabled(not baukasten)
+        self._datumsformat_feld.setEnabled(not baukasten)
+        if baukasten and self._datum_feld.currentData() == DATUM_KEINS:
+            self._datum_feld.setCurrentIndex(self._datum_feld.findData(DATUM_AELTESTES))
+        if baukasten:
+            self.resize(max(self.width(), 820), max(self.height(), 820))
+        self._live_anstossen()
 
     def _an_ort_umgeschaltet(self, an: bool) -> None:
         self._zielordner_feld.setEnabled(not an)
@@ -244,11 +289,21 @@ class _UmbenennenDialog(QDialog):
         zielordner = None if self._an_ort_feld.isChecked() else (
             Path(self._zielordner_feld.text()) if self._zielordner_feld.text() else None
         )
-        self._plan = umbenennungsplan(
-            sortiert, self._basis_feld.text().strip(), self._start_feld.value(),
-            self._stellen_feld.value(), zielordner,
-            datum_quelle=self._datum_feld.currentData(), zeitstempel_cache=self._zeit_cache,
-        )
+        if self._art_feld.currentData() == _ART_BAUKASTEN:
+            v = self._baukasten.voreinstellung()
+            self._plan = baukasten_plan(
+                sortiert, v, self._start_feld.value(), self._stellen_feld.value(), zielordner,
+                datum_quelle=self._datum_feld.currentData(), datumsformat=einstellungen.datumsformat(),
+                datumsmuster=einstellungen.datumsmuster(), sprache=einstellungen.sprache(), cache=self._zeit_cache,
+            )
+        else:
+            self._plan = umbenennungsplan(
+                sortiert, self._basis_feld.text().strip(), self._start_feld.value(),
+                self._stellen_feld.value(), zielordner,
+                datum_quelle=self._datum_feld.currentData(), zeitstempel_cache=self._zeit_cache,
+                datumsformat=self._datumsformat_feld.currentData(), datumsmuster=einstellungen.datumsmuster(),
+                sprache=einstellungen.sprache(),
+            )
 
         for eintrag in self._plan:
             self._vorschau_liste.addItem(self.tr("{0}  →  {1}").format(eintrag.alt.name, eintrag.neu.name))
