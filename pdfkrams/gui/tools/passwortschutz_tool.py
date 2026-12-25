@@ -55,6 +55,7 @@ from pdfkrams.gui.widgets.datei_dialoge import einzeln_oeffnen_dialog, ordner_di
 from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren
 from pdfkrams.gui.widgets.page_list import PageListWidget
 from pdfkrams.gui.widgets.passwort_feld import PasswortFeld
+from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Anzeigename -> interner Schluessel (siehe core/passwortschutz.py's VERFAHREN).
 # EN: Display name -> internal key (see core/passwortschutz.py's VERFAHREN).
@@ -169,7 +170,7 @@ class PasswortschutzToolWidget(QWidget):
     def _einzeldatei_schuetzen(self) -> None:
         passwort = self._einzel_passwort_feld.text()
         if not passwort:
-            QMessageBox.information(self, self.tr("Passwort fehlt"), self.tr("Bitte ein Nutzerpasswort eingeben."))
+            einblenden(self, self.tr("Passwort fehlt"), self.tr("Bitte ein Nutzerpasswort eingeben."))
             return
         quelle = einzeln_oeffnen_dialog(self, self.tr("PDF-Datei wählen"), self.tr("PDF-Datei (*.pdf)"))
         if quelle is None:
@@ -190,7 +191,7 @@ class PasswortschutzToolWidget(QWidget):
             QMessageBox.critical(self, self.tr("Fehlgeschlagen"), str(exc))
             return
         self._log_ergaenzen([LogEintrag.jetzt(ziel, passwort, einstellungen_wert.owner_passwort, einstellungen_wert.verfahren)])
-        QMessageBox.information(self, self.tr("Fertig"), self.tr("Geschützte PDF gespeichert unter:\n{0}").format(ziel))
+        einblenden(self, self.tr("Fertig"), self.tr("Geschützte PDF gespeichert unter:\n{0}").format(ziel))
 
     # -- Ordner / folder ------------------------------------------------------
 
@@ -215,14 +216,14 @@ class PasswortschutzToolWidget(QWidget):
     def _ordner_verschluesseln(self) -> None:
         passwort = self._ordner_passwort_feld.text()
         if not passwort:
-            QMessageBox.information(self, self.tr("Passwort fehlt"), self.tr("Bitte ein Passwort eingeben."))
+            einblenden(self, self.tr("Passwort fehlt"), self.tr("Bitte ein Passwort eingeben."))
             return
         ordner = ordner_dialog(self, self.tr("Ordner wählen"))
         if ordner is None:
             return
         anzahl = len(list(ordner.rglob("*.pdf")))
         if anzahl == 0:
-            QMessageBox.information(self, self.tr("Keine PDF-Dateien"), self.tr("In diesem Ordner (und Unterordnern) liegen keine PDF-Dateien."))
+            einblenden(self, self.tr("Keine PDF-Dateien"), self.tr("In diesem Ordner (und Unterordnern) liegen keine PDF-Dateien."))
             return
         antwort = QMessageBox.question(
             self, self.tr("Wirklich verschlüsseln?"),
@@ -268,7 +269,7 @@ class PasswortschutzToolWidget(QWidget):
             return
         eintraege = liste_aus_csv(listendatei.read_text(encoding="utf-8"))
         if not eintraege:
-            QMessageBox.information(self, self.tr("Leere Liste"), self.tr("In dieser Datei stehen keine gültigen Zeilen."))
+            einblenden(self, self.tr("Leere Liste"), self.tr("In dieser Datei stehen keine gültigen Zeilen."))
             return
         antwort = QMessageBox.question(
             self, self.tr("Wirklich verschlüsseln?"),
@@ -366,13 +367,13 @@ class PasswortschutzToolWidget(QWidget):
     def _log_exportieren(self) -> None:
         eintraege = self._log_eintraege()
         if not eintraege:
-            QMessageBox.information(self, self.tr("Leeres Log"), self.tr("Es gibt noch keine Log-Einträge."))
+            einblenden(self, self.tr("Leeres Log"), self.tr("Es gibt noch keine Log-Einträge."))
             return
         ziel = speichern_dialog(self, self.tr("Log exportieren als"), "passwort_log.csv", self.tr("CSV-Datei (*.csv)"))
         if ziel is None:
             return
         ziel.write_text(log_als_csv(eintraege), encoding="utf-8")
-        QMessageBox.information(self, self.tr("Fertig"), self.tr("Log exportiert nach:\n{0}").format(ziel))
+        einblenden(self, self.tr("Fertig"), self.tr("Log exportiert nach:\n{0}").format(ziel))
 
     def _log_importieren(self) -> None:
         quelle = einzeln_oeffnen_dialog(self, self.tr("Log importieren"), self.tr("CSV-Datei (*.csv)"))
@@ -380,10 +381,10 @@ class PasswortschutzToolWidget(QWidget):
             return
         neue = csv_als_log(quelle.read_text(encoding="utf-8"))
         if not neue:
-            QMessageBox.information(self, self.tr("Leere Datei"), self.tr("In dieser Datei stehen keine gültigen Zeilen."))
+            einblenden(self, self.tr("Leere Datei"), self.tr("In dieser Datei stehen keine gültigen Zeilen."))
             return
         self._log_ergaenzen(neue)
-        QMessageBox.information(self, self.tr("Fertig"), self.tr("{0} Einträge importiert.").format(len(neue)))
+        einblenden(self, self.tr("Fertig"), self.tr("{0} Einträge importiert.").format(len(neue)))
 
     def _log_leeren(self) -> None:
         if not self._log_eintraege():
