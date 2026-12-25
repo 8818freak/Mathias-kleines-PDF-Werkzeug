@@ -82,8 +82,11 @@ All notable changes to this project are documented here.
   confidence, pages are only rotated after asking. The imposition dialog
   also gets rotate buttons for the shown sheet and the option "Back sides
   are upside down" (default off).
-- **Own program icon** (handset from the Telefonanleitungen.de logo with
-  "PDF") for the Dock, the Cmd-Tab switcher, windows and the Windows exe.
+- **Own program icon** (document sheet with a telephone handset and a red
+  "PDF" band, in the Telefonanleitungen.de colours) for the Dock, the Cmd-Tab
+  switcher, windows and the Windows exe; every size drawn separately,
+  recognisable even at 16 pixels. The manual PDFs show icon and lettering on
+  the first page.
 - **About dialog:** names the author and links Telefonanleitungen.de
   clickably.
 

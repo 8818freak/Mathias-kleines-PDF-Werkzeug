@@ -89,8 +89,11 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   Liste mit Begründung und Sicherheit, gedreht wird erst nach Rückfrage.
   Im Ausschießen-Dialog außerdem Drehknöpfe für das gezeigte Blatt und
   die Option „Rückseiten liegen auf dem Kopf“ (Vorgabe aus).
-- **Eigenes Programmsymbol** (Hörer aus dem Telefonanleitungen.de-Logo mit
-  „PDF“) für Dock, Befehl-Tab-Umschalter, Fenster und Windows-exe.
+- **Eigenes Programmsymbol** (Dokumentblatt mit Telefonhörer und rotem
+  „PDF“-Band, in den Farben von Telefonanleitungen.de) für Dock,
+  Befehl-Tab-Umschalter, Fenster und Windows-exe; jede Größe eigens
+  gezeichnet, auch bei 16 Pixeln erkennbar. Die Handbuch-PDFs tragen auf der
+  ersten Seite Symbol und Schriftzug.
 - **Über-Dialog:** nennt den Autor und verlinkt Telefonanleitungen.de
   klickbar.
 
