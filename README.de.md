@@ -16,11 +16,14 @@ Weil dieses Werkzeug Scans zerstörungsfrei begradigt, schwarze Ränder
 abschneidet, vertauschte Broschürenseiten zurücksortiert und Text-/
 Strichseiten säubert -- **ohne dabei die native Auflösung der Scans zu
 verändern** --, eignet es sich gut als Vorstufe für eine anschließende
-Texterkennung (OCR). Der eigentliche OCR-Schritt bleibt einer darauf
-spezialisierten Software überlassen (z. B. ABBYY FineReader oder dem
-quelloffenen Tesseract); dieses Programm liefert dafür sauber ausgerichtetes,
-korrekt beschnittenes Bildmaterial in unveränderter Auflösung. Eine
-OCR-/Texterkennung ist derzeit **nicht** eingebaut.
+Texterkennung (OCR). Seit Version 2.0
+ist zusätzlich eine einfache Texterkennung eingebaut (Werkzeug
+„Texterkennung (OCR)“) -- sie nutzt die Bordmittel des Betriebssystems:
+Apple Vision unter macOS, die Windows-Texterkennung unter Windows, Tesseract
+unter Linux, falls installiert. Für anspruchsvolle Vorlagen bleibt eine
+spezialisierte Software (z. B. ABBYY FineReader) die bessere Wahl; dieses
+Programm liefert dafür sauber ausgerichtetes, korrekt beschnittenes
+Bildmaterial in unveränderter Auflösung.
 
 ![Seite mit der Maus geraderücken](docs/pdf-werkzeug-drehen.gif)
 
@@ -39,9 +42,14 @@ zusammen, bringt gescannte Doppelseiten aus gehefteten Broschüren
 automatisch in die richtige Lesereihenfolge, ordnet eine
 durcheinandergeratene Seitenfolge neu, bringt Seiten auf ein exaktes
 DIN-Format oder Maß in mm (inkl. automatischem Abschneiden schwarzer
-Scan-Ränder), schwärzt Text und Bilder echt und dauerhaft, bearbeitet die
-Dokumenteigenschaften wie in Acrobat, zerlegt eine PDF in einzelne
-Bilddateien und verkleinert die Dateigröße großer Scans deutlich. Alles in
+Scan-Ränder), schwärzt Text und Bilder echt und dauerhaft, druckt
+Seitenzahlen und Stempel auf, macht Scans mit der Texterkennung des
+Betriebssystems durchsuchbar, macht aus einem gedruckten
+Inhaltsverzeichnis Lesezeichen und Links, erfasst Archivangaben (Gerät,
+Dokumentart, Version, Sprachen, Ausgabedatum …) und bildet daraus
+einheitliche Dateinamen, bearbeitet die Dokumenteigenschaften wie in
+Acrobat (auch Verschlüsselung), zerlegt eine PDF in einzelne Bilddateien
+und verkleinert die Dateigröße großer Scans deutlich. Alles in
 einer einzigen App, ohne Internetverbindung und ohne zusätzliche Software.
 
 ![PDF-Betrachter](docs/pdf-werkzeug-betrachter.jpg)
@@ -83,6 +91,10 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   zweiten Monitor -- es bleibt offen und zeichnet jede Bearbeitung live
   nach, während man im Hauptfenster weiterarbeitet. „Mit Liste koppeln“
   hält Betrachter und Dateiliste auf derselben Seite.
+  Seit 2.0: einen Bereich mit der Maus markieren und per Rechtsklick
+  seinen Text kopieren oder in ein Metadatenfeld übernehmen -- bei Scans
+  ohne Textebene wird der Bereich mit der Texterkennung des Systems
+  gelesen.
 - **PDF erstellen** -- PDF/JPG/BMP/TIF(F) (auch mehrseitige TIFFs) zu einer
   PDF-Datei zusammenfügen. Auch nur markierte Seiten als eigene, neue Datei
   entnehmen (kopiert oder verschoben). Beim Speichern einer geöffneten PDF
@@ -95,6 +107,10 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   farbigen Vorlagen, auf denen die Standardfarbe schlecht zu erkennen ist.
 - **Seiten zerteilen** -- beliebiges Raster aus Zeilen × Spalten, Schnittlinien
   mit der Maus ziehen, automatische Ausrichtung auf ruhige Bildbereiche.
+  Neu in 2.0: **Ausschießen** -- jedem Teilstück eines ausgeschossenen
+  Blattes seine logische Seitenzahl geben, als Vorlage speichern,
+  Lesereihenfolge prüfen und alle Blätter in einem Rutsch teilen und
+  einsortieren.
 - **Heftseiten teilen und neu sortieren** -- gescannte Doppelseiten aus
   gehefteten Broschüren automatisch in die richtige Reihenfolge bringen
   (inkl. überbreiter Umschlag-/Aufklappseiten).
@@ -104,17 +120,28 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
 - **Seiten zuschneiden** -- Seiten von allen vier Rändern aus um ein frei
   wählbares Maß beschneiden (z. B. einen Lochrandstreifen oder Heftrand
   entfernen), mit ziehbaren Linien in der Vorschau und Live-Anzeige der
-  Ergebnisgröße inkl. Formatvorschlag.
+  Ergebnisgröße inkl. Formatvorschlag. Neu in 2.0: **Ränder automatisch
+  erkennen** -- trennt das Motiv vom schwarzen, weißen oder gemischten
+  Scannerhintergrund, mit Sicherheitsabstand 0--3 mm, als Vorschlag in den
+  Randfeldern, auf Wunsch mit Geraderücken der Schieflage und je Seite
+  einzeln.
 - **Seitenreihenfolge ändern** -- eine durcheinandergeratene Seitenfolge per
   Zielnummer neu anordnen, plus automatische Sortierung nach Aufnahmedatum.
   Dazu ein Dialog, der Dateien auf der Platte durchlaufend umbenennt
-  (sortiert nach Datum oder Name) -- seit 1.15 auf Wunsch mit angehängtem
-  Datum „ JJ-MM“ (Erstellungs-/Aufnahmedatum oder Änderungsdatum), mit
-  Live-Vorschau; die Zeitstempel der Dateien bleiben dabei unverändert.
+  (sortiert nach Datum oder Name), auf Wunsch mit angehängtem Datum
+  (Erstellungs-/Aufnahmedatum, Änderungsdatum oder -- neu in 2.0 -- das
+  älteste Erstellungsdatum der PDF) in frei wählbarem Format, oder -- neu
+  in 2.0 -- benannt per **Namensbaukasten** aus den Archivangaben jeder
+  PDF; mit Live-Vorschau, die Zeitstempel der Dateien bleiben unverändert.
 - **Seiten benennen** -- vergibt PDF-native Seitenbeschriftungen (wie in
   Acrobats Seiten-Navigator), unabhängig von der tatsächlichen
   Blattreihenfolge -- z. B. Umschlagseiten in römischen Ziffern vor und
   nach einem in arabischen Ziffern durchnummerierten Buchblock.
+- **Seitenzahlen und Stempel** (neu in 2.0) -- per Klick in die Vorschau
+  eine Seitenzahl oder einen Stempeltext („12“, „Seite 12“, „- 12 -“,
+  „Seite 12 von 40“, römisch, eigener Text mit Platzhaltern) auf einen
+  Seitenbereich drucken; Schrift, Größe, Farbe, Startnummer, gerade Seiten
+  gespiegelt. Wird als echter, durchsuchbarer Vektortext geschrieben.
 - **Bildbereinigung** -- für gescannte Schwarzweiß-/Textvorlagen:
   Binarisieren (Schwellwert, auf Wunsch automatisch per Otsu-Verfahren
   vorgeschlagen) und Despeckle (kleine dunkle Flecken/Staub entfernen),
@@ -133,6 +160,16 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
 - **Lesezeichen setzen** -- für Broschüren/Bücher jeder Seite optional
   einen Kapitel- oder Unterkapitel-Titel geben, wird beim Speichern
   automatisch zu einem Lesezeichen/Inhaltsverzeichnis in der PDF-Datei.
+- **Texterkennung (OCR)** (neu in 2.0) -- legt mit den Bordmitteln des
+  Betriebssystems (macOS Apple Vision, Windows-Texterkennung, unter Linux
+  Tesseract, falls installiert) eine unsichtbare Textebene auf gescannte
+  Seiten, damit sie durchsuchbar und kopierbar werden. Seiten mit
+  sichtbarem Text werden übersprungen.
+- **Verzeichniseditor** (neu in 2.0) -- erkennt gedruckte
+  Inhaltsverzeichnisse (auch auf reinen Scans per Texterkennung), ordnet
+  die gedruckten Seitenzahlen den PDF-Seiten zu und erzeugt daraus
+  Lesezeichen und/oder klickbare Links auf den Verzeichnisseiten; alle
+  Einträge in einer Tabelle bearbeitbar.
 - **Text und Bilder Schwärzen** -- beliebig viele Bereiche einer Seite
   dauerhaft unkenntlich machen (frei gezeichnete, verschiebbare
   Rechtecke), mit wählbarer Farbe und einem Knopf zum Übertragen auf
@@ -165,9 +202,16 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   samt Unterordnern verschlüsseln, Dateien nach einer CSV-Liste
   verschlüsseln, sowie ein exportierbares Log der vergebenen Passwörter.
 - **Metadaten bearbeiten** -- dokumentweite PDF-Metadaten (Titel, Autor,
-  Anbieter, Produkt, Version, Releasedatum, Stichwörter) statt pro
-  Seite; wird beim Speichern automatisch übernommen, inkl. automatischem
-  Dateinamen-Vorschlag beim Speichern unter.
+  Anbieter, Stichwörter) statt pro Seite, und seit 2.0 die
+  **Archivangaben** Gerät/Produkt, Dokumentart, SW-/FW-Version,
+  Sprache(n) (aus der Textebene erkennbar), Ausgabedatum (auf Wunsch das
+  älteste Datum aus der PDF), Ausgabestand, Hersteller, Vertriebsmarke und
+  übergeordnetes Produkt -- gespeichert im Info-Wörterbuch und im XMP. Sie
+  sind die Bausteine des **Namensbaukastens**, der beim „Speichern unter“
+  den Dateinamen zusammensetzt (z. B.
+  `Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05.pdf` mit der
+  eingebauten Voreinstellung „Telefonanleitungen-Archiv“); mehrere
+  benannte Voreinstellungen, frei wählbares Datumsformat, abschaltbar.
 - **Dokumenteigenschaften** (neu in 1.15) -- alles, was Acrobat unter
   Datei > Dokumenteigenschaften (Befehl-D) zeigt, in denselben Reitern
   ansehen und bearbeiten: Beschreibung (Titel, Autor, Thema, Stichwörter,
@@ -177,9 +221,39 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   Vergrößerung, Startseite, Fensteroptionen), Benutzerdefiniert (eigene
   Info-Felder) und Erweitert (Sprache, Basis-URL, Leserichtung, schnelle
   Webanzeige/linearisiert, Druckvorgaben: Seitenanpassung, Duplex,
-  Papierquelle, Exemplare). Auch über das Datei-Menü bzw. Befehl-D
+  Papierquelle, Exemplare). Seit 2.0 ist der Reiter Sicherheit
+  bearbeitbar: beim Speichern verschlüsseln (Verfahren, Öffnungs- und
+  Rechte-Passwort, Rechte) oder die Verschlüsselung entfernen. Auch über
+  das Datei-Menü bzw. Befehl-D
   (Strg-D) erreichbar; die XMP-Metadaten werden synchron gehalten, beim
   Öffnen einer einzelnen PDF werden ihre Angaben übernommen.
+
+![Metadaten bearbeiten mit Archivangaben](docs/pdf-werkzeug-archivangaben.jpg)
+
+*„Metadaten bearbeiten“: die Archivangaben und der daraus gebildete Dateiname.*
+
+![Namensbaukasten](docs/pdf-werkzeug-namensbaukasten.jpg)
+
+*Der Namensbaukasten vor „Speichern unter“: Namensteile wählen, per Ziffer
+ordnen, Vorsatz und Trenner je Teil, benannte Voreinstellungen.*
+
+![Seitenzahlen und Stempel](docs/pdf-werkzeug-stempel.jpg)
+
+*„Seitenzahlen und Stempel“: dorthin klicken, wo die Zahl stehen soll.*
+
+![Texterkennung](docs/pdf-werkzeug-texterkennung.jpg)
+
+*„Texterkennung (OCR)“ mit den Bordmitteln des Betriebssystems.*
+
+![Verzeichniseditor](docs/pdf-werkzeug-verzeichnis.jpg)
+
+*„Verzeichniseditor“: aus einem gedruckten Inhaltsverzeichnis werden
+Lesezeichen und Links.*
+
+![Zuschneiden mit automatischer Randerkennung](docs/pdf-werkzeug-zuschneiden-autorand.jpg)
+
+*„Seiten zuschneiden“ mit „Ränder automatisch erkennen“ bei einem Scan mit
+dunklem Scannerhintergrund.*
 
 ![Dokumenteigenschaften](docs/pdf-werkzeug-dokumenteigenschaften.jpg)
 
@@ -210,6 +284,17 @@ längeren Vorgängen. macOS merkt sich außerdem, dass das Programm PDF- und
 Bilddateien öffnen kann (Finder-Menü „Öffnen mit“) -- unter Windows
 entsprechend über die Registry.
 
+In allen Werkzeugen ist die gerade bearbeitete Seite in der Dateiliste
+deutlich markiert (oranger Rahmen, Eckdreieck, fette Schrift), und die
+Markierung bleibt nach „Anwenden“ und Rückgängig erhalten. Nach dem
+Bearbeiten einer Seite springt die Liste auf Wunsch selbst weiter -- je
+Werkzeug zur nächsten, zur vorigen oder zur nächsten markierten Seite oder
+gar nicht (Einstellungen). Erfolgs- und Infomeldungen erscheinen als kurze
+Einblendung unten im Fenster statt als Meldungsfenster zum Wegklicken.
+Alle vergrößerbaren Ansichten können Zwei-Finger-Zoom auf dem Trackpad.
+Getaggte PDFs (Barrierefreiheits-Struktur) behalten beim Speichern ihre
+Struktur für unverändert übernommene Seiten.
+
 Tastenkürzel im Überblick: Befehl-1 bis Befehl-9 springen zu den ersten
 neun Werkzeugen (Befehl-1 = PDF-Betrachter), Befehl-] / Befehl-[ zum
 nächsten bzw. vorherigen Werkzeug, Befehl-D öffnet die
@@ -238,6 +323,12 @@ jedem Land stammen können.
   (siehe [Technik](#technik) unten) bereits fest eingebaut mit --
   eigenständig lauffähig, ohne dass auf dem Zielrechner vorher Python oder
   externe Programme wie ImageMagick/Ghostscript vorhanden sein müssen.
+- Die Texterkennung nutzt, was das Betriebssystem mitbringt: Apple Vision
+  unter macOS, die Windows-Texterkennung unter Windows (für jede Sprache
+  muss in den Windows-Einstellungen ein OCR-Sprachpaket installiert sein),
+  unter Linux das Programm `tesseract`, falls installiert (z. B.
+  `sudo apt install tesseract-ocr tesseract-ocr-deu`) -- ohne es geht
+  alles andere, nur die Texterkennung nicht.
 - Optionale Update-Prüfung (standardmäßig **aus**): einmal beim
   Programmstart eine einzelne, anonyme Anfrage an GitHub, ob eine
   neuere Version vorliegt -- ein-/ausschaltbar in den Einstellungen,
@@ -320,10 +411,13 @@ Alle Änderungen je Version stehen im [Änderungsprotokoll](CHANGELOG.md)
 - [PyMuPDF](https://pypi.org/project/pymupdf/) -- PDF lesen/schreiben/rendern, Schwärzung
 - [Pillow](https://pypi.org/project/pillow/) -- Bildverarbeitung inkl. TIFF
 - [pikepdf](https://pypi.org/project/pikepdf/) -- PDF/A-Metadaten, Dokumenteigenschaften, XMP
-- [numpy](https://pypi.org/project/numpy/) -- Bildanalyse (Schräglagenerkennung, Bildbereinigung)
+- [numpy](https://pypi.org/project/numpy/) -- Bildanalyse (Schräglagenerkennung, Bildbereinigung, Randerkennung)
+- [pyobjc](https://pypi.org/project/pyobjc/) (`pyobjc-framework-Vision` u. a., nur macOS) -- Texterkennung über Apple Vision
+- [PyWinRT](https://pypi.org/project/winrt-runtime/) (Pakete `winrt-*`, nur Windows) -- Texterkennung über die Windows-Texterkennung
 
 Bewusst ohne jede externe Kommandozeilen-Abhängigkeit (kein ImageMagick,
-kein Ghostscript) -- alles reine Python-Bibliotheken, damit sich eine
+kein Ghostscript; einzige Ausnahme ist ein optionales, bereits
+installiertes Tesseract unter Linux) -- alles reine Python-Bibliotheken, damit sich eine
 vollständig eigenständige App/exe bauen lässt.
 
 ## Lizenz

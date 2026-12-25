@@ -317,7 +317,7 @@
 <div class="schema" lang="en">
   <nav class="werkzeugliste">
     <p class="marke">Mathias' kleines<br>PDF-Werkzeug
-      <small>Manual · Version 1.15</small>
+      <small>Manual · Version 2.0</small>
     </p>
     <ol>
       <li><a href="#pdf-betrachter">PDF viewer</a></li>
@@ -329,10 +329,13 @@
       <li><a href="#seiten-zuschneiden">Crop pages</a></li>
       <li><a href="#seiten-nummerieren">Change page order</a></li>
       <li><a href="#seiten-benennen">Name pages</a></li>
+      <li><a href="#seitenzahlen-stempel">Page numbers and stamps</a></li>
       <li><a href="#bildbereinigung">Image cleanup</a></li>
       <li><a href="#seiten-entfernen">Remove pages</a></li>
       <li><a href="#seitenmass-normieren">Normalize page size</a></li>
       <li><a href="#lesezeichen-setzen">Set bookmarks</a></li>
+      <li><a href="#texterkennung">Text recognition (OCR)</a></li>
+      <li><a href="#verzeichniseditor">Table of contents editor</a></li>
       <li><a href="#schwaerzen">Redact text and images</a></li>
       <li><a href="#pdf-in-bilder">Split PDF into images and PDFs</a></li>
       <li><a href="#pdf-verkleinern">Shrink PDF &amp; PDF/A</a></li>
@@ -342,6 +345,8 @@
       <li><a href="#dokumenteigenschaften">Document properties</a></li>
     </ol>
     <div class="stufe">
+      <a href="#namensbaukasten">Save As &amp; name builder</a>
+      <a href="#bedienung">Page list, messages &amp; zoom</a>
       <a href="#einstellungen">Preferences</a>
       <a href="#voraussetzungen">System requirements</a>
       <a href="#bezug">Source &amp; license</a>
@@ -352,34 +357,49 @@
     <div class="deckblatt">
       <p class="eyebrow">User manual · English</p>
       <h1 class="titel">Mathias' kleines PDF-Werkzeug</h1>
-      <p class="lead">Twenty tools for one recurring problem: turning scanned documents into a
+      <p class="lead">Twenty-three tools for one recurring problem: turning scanned documents into a
         clean, correctly formatted PDF file after the fact — view, straighten, split apart,
-        reassemble, bring to a standard size, shrink. This manual walks through every tool
-        using a real example.</p>
+        reassemble, bring to a standard size, make searchable, name consistently and shrink.
+        This manual walks through every tool using an example.</p>
       <div class="kennzahlen">
-        <div><strong>20</strong><span>Tools</span></div>
+        <div><strong>23</strong><span>Tools</span></div>
         <div><strong>1</strong><span>Shared file list</span></div>
         <div><strong>DE / EN</strong><span>Switchable language</span></div>
         <div><strong>GPL-3.0</strong><span>Free software</span></div>
       </div>
       <div class="hinweis" style="margin-top: 1.8rem;">
+        <span class="label">New in version 2.0</span>
+        <a href="#metadaten-bearbeiten">Archive details</a> (device, document type, version,
+        languages, issue date …) in the "Edit metadata" tool; the
+        <a href="#namensbaukasten">name builder</a> assembles the file name from them on "Save As"
+        and in batch renaming; select text in the <a href="#pdf-betrachter">PDF viewer</a> and take
+        it over into the metadata; the new tools <a href="#seitenzahlen-stempel">Page numbers and
+        stamps</a>, <a href="#texterkennung">Text recognition (OCR)</a> and
+        <a href="#verzeichniseditor">Table of contents editor</a>; <a href="#ausschiessen">imposition</a> when
+        splitting; automatic border detection when <a href="#seiten-zuschneiden">cropping</a>;
+        encryption in the "Security" tab of the <a href="#dokumenteigenschaften">document
+        properties</a>; tagged PDFs keep their structure; pinch-to-zoom everywhere; a clearly
+        marked current page, configurable advancing and short notifications instead of message
+        boxes (see <a href="#bedienung">Page list, messages &amp; zoom</a>).
+      </div>
+      <div class="hinweis">
         <span class="label">Tools also reachable via menu</span>
-        All tools are also available from the <b class="ui">Tools</b> menu, in addition
-        to the sidebar, including via keyboard: <b class="ui">Cmd+1</b> through <b class="ui">Cmd+9
-        (⌘1–⌘9)</b> jump straight to the first nine tools (since version 1.15, <b class="ui">Cmd+1</b> is the
-        <a href="#pdf-betrachter">PDF viewer</a>, so all other shortcuts have moved down by
-        one), <b class="ui">Cmd+]</b> and
-        <b class="ui">Cmd+[ (⌘] / ⌘[)</b> move to the next resp. previous one. The sidebar itself
-        can be shown/hidden via <b class="ui">View → Show tool list</b> resp.
-        <b class="ui">Cmd+Alt+L (⌘⌥L)</b> -- handy for gaining more room for the file list and
-        tool area on smaller screens. The <b class="ui">Edit</b> menu additionally shows the
-        currently visible tool's own quick actions (e.g. <b class="ui">Cmd+L</b>/<b class="ui">
-        Cmd+R</b> to rotate all marked pages), plus <b class="ui">Backspace</b>/<b class="ui">
-        Delete</b> to remove marked pages, regardless of which tool is currently open.
-        New in 1.15: <b class="ui">File → Document properties …</b> with
-        <b class="ui">Cmd+D (⌘D)</b> resp. <b class="ui">Ctrl+D</b>, just like in Acrobat, and
-        <b class="ui">View → PDF viewer in separate window</b> with
-        <b class="ui">Cmd+Alt+B (⌘⌥B)</b>.
+        All tools are also available from the <b class="ui">Tools</b> menu, in addition to the
+        sidebar. <b class="ui">Cmd+1</b> through <b class="ui">Cmd+9 (⌘1–⌘9)</b> resp.
+        <b class="ui">Ctrl+1</b> through <b class="ui">Ctrl+9</b> jump straight to the first nine
+        tools of the list: 1 PDF viewer, 2 Create PDF, 3 Rotate pages, 4 Split pages, 5 Split
+        booklet pages and reorder, 6 Combine pages, 7 Crop pages, 8 Change page order, 9 Name
+        pages. <b class="ui">Cmd+]</b> and <b class="ui">Cmd+[ (⌘] / ⌘[)</b> move to the next resp.
+        previous tool. The sidebar itself can be shown/hidden via <b class="ui">View → Show tool
+        list</b> resp. <b class="ui">Cmd+Alt+L (⌘⌥L)</b> — handy for gaining more room for the file
+        list and tool area on smaller screens. The <b class="ui">Edit</b> menu additionally shows
+        the currently visible tool's own quick actions (e.g. <b class="ui">Cmd+L</b>/<b class="ui">Cmd+R</b>
+        to rotate all marked pages), plus <b class="ui">Backspace</b>/<b class="ui">Delete</b> to
+        remove marked pages, regardless of which tool is currently open.
+        <b class="ui">File → Document properties …</b> opens with <b class="ui">Cmd+D (⌘D)</b>
+        resp. <b class="ui">Ctrl+D</b>, just like in Acrobat, <b class="ui">View → PDF viewer in
+        separate window</b> with <b class="ui">Cmd+Alt+B (⌘⌥B)</b>. On Windows and Linux use
+        <b class="ui">Ctrl</b> instead of <b class="ui">Cmd</b>.
       </div>
     </div>
 
@@ -400,11 +420,12 @@
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Paging:</b> with the arrow buttons ◀ ▶, <b class="ui">Page Up/Page Down</b>, the arrow keys <b class="ui">←/→</b> or the <b class="ui">space bar</b>; <b class="ui">Home/End</b> jump to the first resp. last page. Scrolling past the edge of a page continues to the next resp. previous page.</span></li>
         <li><span class="txt"><b class="ui">Jump to page:</b> type the page number into the number field next to the arrows and press Return.</span></li>
-        <li><span class="txt"><b class="ui">Zoom:</b> choose <b class="ui">Whole page</b>, <b class="ui">Page width</b> or a percentage in the drop-down (it can also be typed freely), use the − and + buttons resp. <b class="ui">Cmd+Plus/Cmd+Minus (⌘+ / ⌘−)</b>, <b class="ui">Cmd (⌘)</b>+scroll wheel or pinch-to-zoom on the trackpad. 100 % equals actual size.</span></li>
+        <li><span class="txt"><b class="ui">Zoom:</b> choose <b class="ui">Whole page</b>, <b class="ui">Page width</b> or a percentage in the drop-down (it can also be typed freely), use the − and + buttons resp. <b class="ui">Cmd+Plus/Cmd+Minus (⌘+ / ⌘−)</b>, <b class="ui">Cmd (⌘)</b>+scroll wheel resp. <b class="ui">Ctrl</b>+mouse wheel, or pinch-to-zoom on the trackpad (centred on your fingers). 100 % equals actual size.</span></li>
         <li><span class="txt"><b class="ui">Bookmarks:</b> the button of the same name shows and hides the bookmarks pane. Clicking an entry jumps to its page. It lists the bookmarks from the opened PDF plus all those assigned with <a href="#lesezeichen-setzen">Set bookmarks</a>.</span></li>
         <li><span class="txt"><b class="ui">Search:</b> type a term into the search field (<b class="ui">Cmd+F (⌘F)</b> puts the cursor there) and press Return; ‹ and › jump to the previous resp. next match. Matches are highlighted in yellow, the status line names the page and the number of matches. Searching works in PDF pages with a text layer (e.g. after OCR), not in plain images.</span></li>
         <li><span class="txt"><b class="ui">Follow list</b> (on by default): the viewer always shows the page selected in the file list, and paging in the viewer in turn selects the page in the list. When switched off, the viewer stays on its page no matter what is clicked in the list.</span></li>
         <li><span class="txt"><b class="ui">Separate window</b> additionally opens the viewer as a window of its own (alternatively <b class="ui">View → PDF viewer in separate window</b>, <b class="ui">Cmd+Alt+B (⌘⌥B)</b>). The window remembers its size and position, also on a second monitor, and is closed again with <b class="ui">Cmd+W (⌘W)</b>.</span></li>
+        <li><span class="txt"><b class="ui">Take over text:</b> drag with the mouse button held down to select an area of the page, then right-click it: <b class="ui">Copy text</b> puts the text on the clipboard, <b class="ui">Take over into metadata as …</b> writes it into a field of the <a href="#metadaten-bearbeiten">Edit metadata</a> tool (e.g. device, document type, version, issue date, title). Before it is taken over, the text appears in a small window where it can be corrected. <b class="ui">Clear selection</b> removes the rectangle again.</span></li>
       </ol>
       <figure class="platte">
         <img src="bilder_en/20_betrachter_fenster.jpg" alt="The PDF viewer as a separate window with the bookmarks pane and a page of the sample document">
@@ -416,6 +437,18 @@
         viewer immediately. For pages marked for splitting with
         <a href="#seiten-teilen">Split pages</a>, it shows the planned cuts as <strong>red
         lines</strong>; the status line then says "will be split on saving".
+      </div>
+      <figure class="platte">
+        <img src="bilder_en/26_betrachter_textuebernahme.jpg" alt="PDF viewer with a selected area and the context menu Take over into metadata as …">
+        <figcaption><b>Fig. 3</b> — An area is selected; a right-click copies its text or takes it over into a metadata field.</figcaption>
+      </figure>
+      <div class="hinweis">
+        <span class="label">Works for scans without a text layer too</span>
+        If the page has a text layer, the text is read directly from it. Without one (a plain
+        scan), the program reads just the selected area using the operating system's text
+        recognition (macOS: Apple Vision, Windows: Windows OCR, Linux: Tesseract if installed).
+        The take-over window says where the text came from — with text recognition, a quick
+        check is worthwhile.
       </div>
     </section>
 
@@ -429,7 +462,7 @@
         the same list, without needing to export and reload in between.</p>
       <figure class="platte">
         <img src="bilder_en/0_pdf_erstellen.jpg" alt="Create PDF tool window with four loaded scans in the file list">
-        <figcaption><b>Fig. 3</b> — Four scans in the file list, ready to be combined.</figcaption>
+        <figcaption><b>Fig. 4</b> — Four scans in the file list, ready to be combined.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Load files via <b class="ui">Add files …</b> or drag &amp; drop into the middle list.</span></li>
@@ -448,6 +481,15 @@
         <a href="#dokumenteigenschaften">document properties</a> (title, author, initial view,
         etc.) are preserved. Since version 1.15 this also applies to the individual tools'
         <b class="ui">Export as PDF …</b> buttons.
+      </div>
+      <div class="hinweis">
+        <span class="label">Tagged PDFs (accessibility)</span>
+        Since version 2.0 the structure of tagged PDFs (the markup for screen readers) is kept on
+        saving — for all pages taken over unchanged; reordering, deleting and rotating in 90°
+        steps are fine. For rasterized, mirrored, split or redacted pages the structure is
+        removed; the "Saved" notification then points this out as a warning. Imprints from
+        <a href="#seitenzahlen-stempel">Page numbers and stamps</a> are marked as artifacts and
+        don't disturb screen readers.
       </div>
       <div class="hinweis">
         <span class="label">Take out pages</span>
@@ -469,7 +511,7 @@
         alternating directions.</p>
       <figure class="platte">
         <img src="bilder_en/1_seiten_drehen.jpg" alt="Rotate pages tool: a crooked page is rotated by 4.5° with red reference lines">
-        <figcaption><b>Fig. 4</b> — Free-hand straightening by mouse drag; the field below shows the exact angle (here 4.5°).</figcaption>
+        <figcaption><b>Fig. 5</b> — Free-hand straightening by mouse drag; the field below shows the exact angle (here 4.5°).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Click a page in the list, then drag with the mouse button held down in the preview until the content lines up with the reference lines.</span></li>
@@ -496,7 +538,7 @@
         zoom for pixel-precise placement.</p>
       <figure class="platte">
         <img src="bilder_en/2_seiten_teilen.jpg" alt="Split pages tool: a double-page spread with a yellow vertical cut line in the middle">
-        <figcaption><b>Fig. 5</b> — Two columns, cut line placed in the middle; "Apply split now" actually cuts it.</figcaption>
+        <figcaption><b>Fig. 6</b> — Two columns, cut line placed in the middle; "Apply split now" actually cuts it.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Set the number of columns and/or rows, click <b class="ui">Apply</b> — the lines appear evenly distributed.</span></li>
@@ -509,6 +551,21 @@
         Until applied, the split is only a setting — until then the page can still be
         exported normally (then split automatically) or the split removed again.
       </div>
+      <h3 id="ausschiessen">Imposition: assigning parts to logical pages</h3>
+      <p class="intro">In imposed prints, several pages sit on one sheet but not in reading order
+        — e.g. a saddle-stitched booklet where page 8 is next to page 1, or a sheet that is cut and
+        stacked. The button <b class="ui">Assign pieces (imposition) …</b> opens a dialog for this.</p>
+      <figure class="platte">
+        <img src="bilder_en/30_ausschiessen.jpg" alt="Dialog Assign parts to logical pages (imposition) with grid, entered page numbers and reading-order preview">
+        <figcaption><b>Fig. 7</b> — Every part of the sheet gets its page number; on the right the resulting reading order.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Set the <b class="ui">rows</b> and <b class="ui">columns</b> of the grid (or use the page's own cut lines).</span></li>
+        <li><span class="txt">Click each part in the preview and enter its printed page number for sheet 1; for front and back, also the numbers for sheet 2 (empty = calculated automatically).</span></li>
+        <li><span class="txt">Save recurring layouts with <b class="ui">Save as template …</b> and pick them again later under <b class="ui">Template:</b>.</span></li>
+        <li><span class="txt">The <b class="ui">reading-order preview</b> shows which page comes from which sheet and part; a check mark confirms a gap-free sequence.</span></li>
+        <li><span class="txt">Under <b class="ui">Apply to:</b> choose all or only the marked sheets, plus <b class="ui">All sheets the same</b> or <b class="ui">Alternate front/back</b>, then <b class="ui">Split and sort into reading order</b>. All of it is a single undo step.</span></li>
+      </ol>
     </section>
 
     <section class="werkzeug" id="heftseiten-teilen">
@@ -521,7 +578,7 @@
         order — following the classic saddle-stitch formula.</p>
       <figure class="platte">
         <img src="bilder_en/4_heftseiten_teilen.jpg" alt="Split booklet pages tool with four selected double-page scans in the file list">
-        <figcaption><b>Fig. 6</b> — Four double-page scans selected, ready for automatic splitting and placement.</figcaption>
+        <figcaption><b>Fig. 8</b> — Four double-page scans selected, ready for automatic splitting and placement.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Select all double-page scans of the booklet in their physically stacked order.</span></li>
@@ -547,7 +604,7 @@
         dragged, fine-rotated, and cropped at the edges.</p>
       <figure class="platte">
         <img src="bilder_en/3_seiten_zusammenfuegen.jpg" alt="Combine pages tool: four colored tiles in a 2×2 grid, one tile is selected and slightly rotated/cropped">
-        <figcaption><b>Fig. 7</b> — Four parts in a 2×2 grid; the top-left tile is selected, fine-rotated by 3°, and cropped on the left/top.</figcaption>
+        <figcaption><b>Fig. 9</b> — Four parts in a 2×2 grid; the top-left tile is selected, fine-rotated by 3°, and cropped on the left/top.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Select the parts in the file list in the desired reading order (<b class="ui">Cmd (⌘)</b>/<b class="ui">Shift (⇧)</b>-click).</span></li>
@@ -573,13 +630,17 @@
         resulting size follows from that and is displayed live.</p>
       <figure class="platte">
         <img src="bilder_en/10_seiten_zuschneiden.jpg" alt="Crop pages tool: a page with a punch-hole strip on the left, the cropped-away area is shown darkened">
-        <figcaption><b>Fig. 8</b> — The area to be cut away is shown darkened; here the punch-hole strip on the left disappears into the dark area.</figcaption>
+        <figcaption><b>Fig. 10</b> — A scan with a dark scanner background: "Detect margins automatically" has suggested the four margin fields, the area to be cut away is darkened.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Enter the four margins as number fields (Left, Top, Right, Bottom) — or drag the yellow lines directly in the preview with the mouse.</span></li>
         <li><span class="txt">To hit precisely with small margins: zoom in with <b class="ui">Ctrl/Cmd (⌃/⌘)</b>+scroll resp. a pinch gesture.</span></li>
         <li><span class="txt">The resulting size is shown live below the margin fields, including a format suggestion if one fits.</span></li>
         <li><span class="txt">Choose the scope and click <b class="ui">Apply</b> — the same margins are applied to every page within the selected scope.</span></li>
+        <li><span class="txt"><b class="ui">Detect margins automatically</b> (since 2.0): separates the content from a black, white or mixed scanner background — even grainy or with shadow and edge stripes, as happens when the scanner's size detection didn't work. The result goes into the four margin fields and the preview lines as a <strong>suggestion</strong>; nothing is applied until you click <b class="ui">Apply</b>.</span></li>
+        <li><span class="txt"><b class="ui">Safety margin</b> (0 to 3 mm): this much is left standing around the content at every detected edge.</span></li>
+        <li><span class="txt"><b class="ui">Also detect and straighten skew:</b> measures the skew at the content's edges and straightens the page first, as in the <a href="#seiten-drehen">Rotate pages</a> tool (undoable).</span></li>
+        <li><span class="txt"><b class="ui">Borders automatically per page (on Apply):</b> on Apply, detects the border of every page in the scope individually instead of using the four fields; pages without a detectable border stay unchanged. If the scope covers several pages, the detect button switches this option on by itself.</span></li>
       </ol>
       <div class="hinweis">
         <span class="label">Fixed margins persist</span>
@@ -598,7 +659,7 @@
         date, including renaming the files on disk.</p>
       <figure class="platte">
         <img src="bilder_en/5_seiten_nummerieren.jpg" alt="Number pages tool: four pages with assigned target numbers 1 to 4 in the file list">
-        <figcaption><b>Fig. 9</b> — Each thumbnail shows its assigned target number; "Rearrange now" sorts the list accordingly.</figcaption>
+        <figcaption><b>Fig. 11</b> — Each thumbnail shows its assigned target number; "Rearrange now" sorts the list accordingly.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Click a page, enter the target number, click <b class="ui">Assign &amp; next</b> — automatically jumps to the next page.</span></li>
@@ -615,11 +676,13 @@
         <b class="ui">SEL_UNIMAT4070_0001 25-11.jpg</b>.</p>
       <figure class="platte">
         <img src="bilder_en/24_umbenennen_datum.jpg" alt="Rename files on disk dialog with the date option &quot;append modification date&quot; and a preview old name → new name">
-        <figcaption><b>Fig. 10</b> — Six image files sorted by name, with the modification date appended; the preview reflects every change immediately.</figcaption>
+        <figcaption><b>Fig. 12</b> — Six image files sorted by name, with the modification date appended; the preview reflects every change immediately.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Pick the folder with <b class="ui">Choose …</b>, then set <b class="ui">Sort order</b> (capture/creation date or name in natural order), <b class="ui">Base name</b>, <b class="ui">Start number</b> and <b class="ui">Digits</b>.</span></li>
         <li><span class="txt">In the <b class="ui">Date</b> field choose: <b class="ui">don't append a date</b>, <b class="ui">append creation/capture date</b> (capture time from the image, otherwise the creation date inside the PDF, otherwise the file's creation date) or <b class="ui">append modification date</b> (the file's last modification).</span></li>
+        <li><span class="txt">New in 2.0: <b class="ui">append the PDF's oldest creation date (also from parts)</b> — the oldest date stored in the PDF, including inserted parts — and a freely selectable <b class="ui">date format</b> (e.g. YYYY-MM, DD.MM.YY, "May 1998").</span></li>
+        <li><span class="txt">Under <b class="ui">Naming</b>, the <a href="#namensbaukasten">name builder</a> can be chosen instead of "base name + running number": each PDF name is then assembled from that PDF's own archive details, e.g. <b class="ui">Tiptel 195 Bedienungsanleitung V 2.1 1998-05.pdf</b>.</span></li>
         <li><span class="txt">The preview <b class="ui">old name → new name</b> updates immediately on every change; <b class="ui">Update preview</b> re-reads the folder.</span></li>
         <li><span class="txt">Choose <b class="ui">Rename in place</b> or a <b class="ui">Target folder</b>, optionally <b class="ui">Copy instead of move</b>, then <b class="ui">Rename now</b>.</span></li>
       </ol>
@@ -630,6 +693,10 @@
         stops with a warning; when copying, this also covers source files in the same folder
         that haven't been copied yet.
       </div>
+      <figure class="platte">
+        <img src="bilder_en/33_umbenennen_baukasten.jpg" alt="Rename files on disk dialog with naming set to name builder and a preview of the new names">
+        <figcaption><b>Fig. 13</b> — Batch renaming with the name builder: every PDF gets its name from its own archive details.</figcaption>
+      </figure>
     </section>
 
     <section class="werkzeug" id="seiten-benennen">
@@ -640,7 +707,7 @@
         (I, II, …) before and after a book block numbered in arabic numerals (1, 2, …).</p>
       <figure class="platte">
         <img src="bilder_en/18_seiten_benennen.jpg" alt="Name pages tool: cover pages in roman numerals before and after a book block numbered in arabic numerals">
-        <figcaption><b>Fig. 11</b> — Three defined groups: pages 1–2 as cover (i–ii), pages 3–6 as book block (1–4), pages 7–8 as cover continuation (iii–iv).</figcaption>
+        <figcaption><b>Fig. 14</b> — Three defined groups: pages 1–2 as cover (i–ii), pages 3–6 as book block (1–4), pages 7–8 as cover continuation (iii–iv).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Select a page on the left that should start a new group (or use "Select range in the list" for a longer from-to range).</span></li>
@@ -657,15 +724,41 @@
       </div>
     </section>
 
-    <section class="werkzeug" id="bildbereinigung">
+    <section class="werkzeug" id="seitenzahlen-stempel">
       <p class="nr">Tool 10</p>
+      <h2>Page numbers and stamps</h2>
+      <p class="intro">Prints page numbers or a stamp text visibly onto the pages — wherever you
+        click in the preview. On saving, the imprint is written as real vector text: crisp and
+        searchable, and the page itself is not rasterized.</p>
+      <figure class="platte">
+        <img src="bilder_en/27_seitenzahlen_stempel.jpg" alt="Page numbers and stamps tool with an imprinted page number in the preview">
+        <figcaption><b>Fig. 15</b> — A click into the preview sets the position; format, font, size and colour are below.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Choose a <b class="ui">format</b>: "12", "Page 12", "- 12 -", "12 / 40", "Page 12 of 40", Roman lower or upper case — or <b>custom text</b> with placeholders: <b class="ui">{n}</b> number, <b class="ui">{roem}</b>/<b class="ui">{ROEM}</b> Roman, <b class="ui">{gesamt}</b> total page count (e.g. "Archive – sheet {n}").</span></li>
+        <li><span class="txt">Choose the <b class="ui">font</b> (Helvetica, Times, Courier, each regular or bold), size and colour.</span></li>
+        <li><span class="txt">Click (or drag) at the desired spot in the preview — or pick the alignment and a <b class="ui">quick position …</b> (e.g. bottom centre) under <b class="ui">Position</b>.</span></li>
+        <li><span class="txt">Set the <b class="ui">start number</b> and <b class="ui">range</b>; <b class="ui">Mirror on even pages (book: outside stays outside)</b> puts the number on left-hand pages in the mirrored position.</span></li>
+        <li><span class="txt"><b class="ui">Imprint</b> — with <b class="ui">Replace existing imprints</b>, earlier imprints in the range are replaced, otherwise one is added. <b class="ui">Remove imprints</b> deletes them again.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Fixed only on saving</span>
+        Until saving, the imprint is only attached to the page in the list: the thumbnail and the
+        <a href="#pdf-betrachter">PDF viewer</a> already show it, it can be undone, removed or
+        replaced and moves along when reordering. The preview can be enlarged with pinch-to-zoom
+        resp. <b class="ui">Cmd/Ctrl</b>+scroll.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="bildbereinigung">
+      <p class="nr">Tool 11</p>
       <h2>Image cleanup</h2>
       <p class="intro">For scanned black-and-white/text originals: converts to pure black and
         white (threshold, optionally auto-suggested via Otsu's method) and/or removes small
         dark specks (dust, print artifacts). Both steps can be toggled independently.</p>
       <figure class="platte">
         <img src="bilder_en/11_bildbereinigung.jpg" alt="Image cleanup tool: a scanned page binarized in the preview using an Otsu threshold">
-        <figcaption><b>Fig. 12</b> — Preview of the "Image cleanup" tool: a scanned page with an automatically suggested threshold, shown binarized.</figcaption>
+        <figcaption><b>Fig. 16</b> — Preview of the "Image cleanup" tool: a scanned page with an automatically suggested threshold, shown binarized.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Select a page — the preview immediately shows how threshold, binarizing, and despeckling affect exactly this page.</span></li>
@@ -681,7 +774,7 @@
     </section>
 
     <section class="werkzeug" id="seiten-entfernen">
-      <p class="nr">Tool 11</p>
+      <p class="nr">Tool 12</p>
       <h2>Remove pages</h2>
       <p class="intro">Two ways to remove pages from the list: <b class="ui">manual</b> —
         immediately delete the pages marked on the left, no search involved, for when you
@@ -693,7 +786,7 @@
         pages can be deselected before actually removing them.</p>
       <figure class="platte">
         <img src="bilder_en/14_leerseiten_entfernen.jpg" alt="Remove pages tool with two found, checked blank-page suggestions in the overview">
-        <figcaption><b>Fig. 13</b> — Two likely blank pages found, both checked for removal; the measured ink share is shown for each.</figcaption>
+        <figcaption><b>Fig. 17</b> — Two likely blank pages found, both checked for removal; the measured ink share is shown for each.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">Manual removal</span>
@@ -717,7 +810,7 @@
     </section>
 
     <section class="werkzeug" id="seitenmass-normieren">
-      <p class="nr">Tool 12</p>
+      <p class="nr">Tool 13</p>
       <h2>Normalize page size</h2>
       <p class="intro">Brings pages to an exact physical size — a DIN A format, a US format
         (Letter, Legal, …), or a custom size. Portrait and landscape orientation are detected
@@ -726,7 +819,7 @@
         cropped away; without a detectable border, the page is scaled directly.</p>
       <figure class="platte">
         <img src="bilder_en/6_seitenmass_normieren.jpg" alt="Normalize page size tool: the measured size of a page (approx. A4) is shown, with an apply button">
-        <figcaption><b>Fig. 14</b> — Measured size of the current page with an automatic format suggestion and a use-size button.</figcaption>
+        <figcaption><b>Fig. 18</b> — Measured size of the current page with an automatic format suggestion and a use-size button.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Click a page — the tool automatically measures the current (content) size and suggests a matching format, if one is close enough (DIN A or US).</span></li>
@@ -743,7 +836,7 @@
       </table>
       <figure class="platte">
         <img src="bilder_en/9_seitenmass_us_zoll.jpg" alt="Normalize page size tool with format “US Letter” and measurement unit “inch” set">
-        <figcaption><b>Fig. 15</b> — The same page with format <b class="ui">US Letter</b> and the measurement unit switched to <b class="ui">inches</b>: the number fields show 8.50 × 11.00 in.</figcaption>
+        <figcaption><b>Fig. 19</b> — The same page with format <b class="ui">US Letter</b> and the measurement unit switched to <b class="ui">inches</b>: the number fields show 8.50 × 11.00 in.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">Portrait/landscape detected automatically</span>
@@ -773,7 +866,7 @@
     </section>
 
     <section class="werkzeug" id="lesezeichen-setzen">
-      <p class="nr">Tool 13</p>
+      <p class="nr">Tool 14</p>
       <h2>Set bookmarks</h2>
       <p class="intro">For booklets and books one already goes through page by page anyway:
         optionally give each page a chapter or sub-chapter title. Automatically becomes a
@@ -781,7 +874,7 @@
         export step.</p>
       <figure class="platte">
         <img src="bilder_en/12_lesezeichen_setzen.jpg" alt="Set bookmarks tool with three bookmarks set in the overview">
-        <figcaption><b>Fig. 16</b> — Three bookmarks set (two chapters, one sub-chapter); the overview below shows all of them in page order.</figcaption>
+        <figcaption><b>Fig. 20</b> — Three bookmarks set (two chapters, one sub-chapter); the overview below shows all of them in page order.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Select the page that starts a chapter or sub-chapter, enter a title.</span></li>
@@ -797,8 +890,65 @@
       </div>
     </section>
 
+    <section class="werkzeug" id="texterkennung">
+      <p class="nr">Tool 15</p>
+      <h2>Text recognition (OCR)</h2>
+      <p class="intro">Puts an invisible text layer onto scanned pages so they can be searched,
+        selected and copied in Acrobat and other viewers. Recognition uses the
+        <strong>operating system's built-in means</strong>, without extra software: Apple Vision on
+        macOS, Windows OCR on Windows, Tesseract on Linux if installed. The page image stays
+        unchanged.</p>
+      <figure class="platte">
+        <img src="bilder_en/28_texterkennung.jpg" alt="Text recognition tool with scope selection, language list and Recognize text button">
+        <figcaption><b>Fig. 21</b> — Choose the scope and the document's languages, then "Recognize text".</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Choose the scope: all pages or the selected pages.</span></li>
+        <li><span class="txt">Under <b class="ui">Languages of the document</b>, tick the languages the document is written in — this improves accented characters and word recognition.</span></li>
+        <li><span class="txt">Click <b class="ui">Recognize text</b>. The whole run is a single undo step.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Pages that already have text</span>
+        Pages with visible text (e.g. PDFs created from a word processor) are always skipped — a
+        second layer would only produce duplicate hits. If a page already has an invisible text
+        layer from an earlier recognition, the program asks: <b class="ui">Skip</b>,
+        <b class="ui">Recognize again</b> (the old layer is replaced) or <b class="ui">Cancel</b>.
+      </div>
+      <div class="hinweis">
+        <span class="label">Rotation and redaction are burned in</span>
+        The page's rotation, mirroring and redactions are fixed during recognition — redactions
+        before recognition, so redacted text never ends up in the text layer. Imprints, links and
+        bookmarks stay with the page.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="verzeichniseditor">
+      <p class="nr">Tool 16</p>
+      <h2>Table of contents editor</h2>
+      <p class="intro">Many manuals have a printed table of contents but no bookmarks. The
+        contents editor detects such contents pages (lines like "Title ...... page number", also
+        with outline numbers 1., 1.1 …), maps the printed page numbers to the pages of the list and
+        creates bookmarks and/or clickable links on the contents pages from them.</p>
+      <figure class="platte">
+        <img src="bilder_en/29_verzeichniseditor.jpg" alt="Table of contents editor with detected entries in a table: title, level, printed page, target page">
+        <figcaption><b>Fig. 22</b> — Detected entries with level, printed page number and assigned target page; everything can be changed in the table.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Find contents</b> searches the document for contents pages — or <b class="ui">Use current page(s) as contents</b> takes the selected pages. With <b class="ui">Read pages without text using text recognition</b> this also works for plain scans.</span></li>
+        <li><span class="txt">The mapping "PDF page = printed page number + offset" follows from the page labels or is found with <b class="ui">Determine offset automatically</b>; a different <b class="ui">offset</b> can be entered and applied with <b class="ui">Map with this offset</b>.</span></li>
+        <li><span class="txt">Correct title, level, printed page and target page in the table; <b class="ui">Indent</b>/<b class="ui">Outdent</b> change the level, <b class="ui">Up</b>/<b class="ui">Down</b> the order, plus <b class="ui">Add row</b> and <b class="ui">Delete</b>. Target page 0 means: no target page.</span></li>
+        <li><span class="txt">Tick <b class="ui">Create bookmarks</b> (replace or add to existing ones) and/or <b class="ui">Links on the contents pages</b>, then <b class="ui">Apply</b>.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Links move along</span>
+        The links are attached to the pages themselves, not to their position — if pages are
+        reordered later, they still point to the right page. Links can only be set on contents
+        pages with a known line layout (rotation by right angles, not split).
+      </div>
+    </section>
+
     <section class="werkzeug" id="schwaerzen">
-      <p class="nr">Tool 14</p>
+      <p class="nr">Tool 17</p>
       <h2>Redact text and images</h2>
       <p class="intro">Permanently obscure any number of areas on a page: fully filled
         rectangles, freely drawn, moved, and resized with the mouse. Unlike a plain black box,
@@ -809,7 +959,7 @@
         redacted areas.</p>
       <figure class="platte">
         <img src="bilder_en/15_schwaerzen.jpg" alt="Redact tool with a drawn black rectangle over lines of text, marked blue as selected">
-        <figcaption><b>Fig. 17</b> — Two areas redacted; the thumbnail in the file list shows the redactions too and states how many there are.</figcaption>
+        <figcaption><b>Fig. 23</b> — Two areas redacted; the thumbnail in the file list shows the redactions too and states how many there are.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Dragging on empty space draws a new rectangle; clicking an existing one selects it.</span></li>
@@ -836,7 +986,7 @@
     </section>
 
     <section class="werkzeug" id="pdf-in-bilder">
-      <p class="nr">Tool 15</p>
+      <p class="nr">Tool 18</p>
       <h2>Split PDF into images and PDFs</h2>
       <p class="intro">The way back out of a PDF: save the shared file list as individual,
         sequentially numbered image files (PDF, JPEG, TIFF, or BMP per page) or as one
@@ -844,7 +994,7 @@
         files instead of a PDF.</p>
       <figure class="platte">
         <img src="bilder_en/7_pdf_in_bilder.jpg" alt="Split PDF into images tool with three loaded pages in the file list">
-        <figcaption><b>Fig. 18</b> — Three pages ready for export as individual files or a multi-page TIFF.</figcaption>
+        <figcaption><b>Fig. 24</b> — Three pages ready for export as individual files or a multi-page TIFF.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Export as individual numbered files …</b> for separate files — choose format, base name, start number, and digit count in the following dialog.</span></li>
@@ -859,7 +1009,7 @@
     </section>
 
     <section class="werkzeug" id="pdf-verkleinern">
-      <p class="nr">Tool 16</p>
+      <p class="nr">Tool 19</p>
       <h2>Shrink PDF &amp; PDF/A</h2>
       <p class="intro">Three separate, independently usable functions: significantly reduce
         the file size of large scans via JPEG encoding (quality and maximum resolution
@@ -869,7 +1019,7 @@
         markers for the PDF/A-2b archival format.</p>
       <figure class="platte">
         <img src="bilder_en/8_pdf_verkleinern.jpg" alt="Shrink PDF & PDF/A tool with the three sections Reduce file size, Mark as PDF/A, and Compress structure">
-        <figcaption><b>Fig. 19</b> — The three independent functions: shrinking, PDF/A marking, lossless structural compression.</figcaption>
+        <figcaption><b>Fig. 25</b> — The three independent functions: shrinking, PDF/A marking, lossless structural compression.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">For smaller files: set JPEG quality and maximum resolution, <b class="ui">Export as smaller PDF …</b>.</span></li>
@@ -896,7 +1046,7 @@
     </section>
 
     <section class="werkzeug" id="pdf-reparieren-entsperren">
-      <p class="nr">Tool 17</p>
+      <p class="nr">Tool 20</p>
       <h2>Repair &amp; unlock PDF</h2>
       <p class="intro"><strong>Three separate, independently usable functions</strong> that only
         belong together thematically (damaged resp. locked files): repair a PDF file that can no
@@ -905,7 +1055,7 @@
         force).</p>
       <figure class="platte">
         <img src="bilder_en/16_pdf_reparieren_entsperren.jpg" alt="Repair & unlock PDF tool with the three sections Repair, Remove password, and Recover password">
-        <figcaption><b>Fig. 20</b> — The three independent sections: repair, remove password, recover password (dictionary attack and brute force).</figcaption>
+        <figcaption><b>Fig. 26</b> — The three independent sections: repair, remove password, recover password (dictionary attack and brute force).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Repair PDF:</b> choose the damaged file, choose a target location, <b class="ui">Repair damaged PDF file …</b> — reconstructs a broken cross-reference table or a faulty file ending, the most common causes of "PDF won't open".</span></li>
@@ -927,7 +1077,7 @@
     </section>
 
     <section class="werkzeug" id="passwortschutz">
-      <p class="nr">Tool 18</p>
+      <p class="nr">Tool 21</p>
       <h2>Password protection</h2>
       <p class="intro"><strong>Four separate functions</strong> that share one set of encryption
         settings (method, permissions password, permissions): add a password to a single file,
@@ -935,7 +1085,7 @@
         log of passwords that have been set.</p>
       <figure class="platte">
         <img src="bilder_en/17_passwortschutz.jpg" alt="Password protection tool with encryption settings, the three encryption actions, and the password log">
-        <figcaption><b>Fig. 21</b> — Encryption settings on top, shared by all three actions below, plus the password log.</figcaption>
+        <figcaption><b>Fig. 27</b> — Encryption settings on top, shared by all three actions below, plus the password log.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Encryption settings</b> (top, apply to all three actions): method (RC4 40/128-bit or AES 128/256-bit — AES 256-bit is the default), an optional permissions password (if left blank, the user password also acts as the permissions password), plus individually allowing or blocking printing/copying/editing.</span></li>
@@ -959,38 +1109,42 @@
     </section>
 
     <section class="werkzeug" id="metadaten-bearbeiten">
-      <p class="nr">Tool 19</p>
+      <p class="nr">Tool 22</p>
       <h2>Edit metadata</h2>
       <p class="intro">Unlike every other tool, a single set of values applies to the whole
-        document here, not per page: title, author, provider, product, version, release
-        date, and keywords. PDF only has a fixed number of standard fields — the preview
-        shows exactly how these values actually flow into them.</p>
+        document here, not per page. Since version 2.0 there are two areas: the
+        <strong>archive details</strong>, which describe the document precisely and are the
+        building blocks of the <a href="#namensbaukasten">name builder</a>, and the classic
+        <strong>standard PDF fields</strong> title, author, provider and keywords.</p>
       <figure class="platte">
-        <img src="bilder_en/13_metadaten_bearbeiten.jpg" alt="Edit metadata tool with fields filled in and a text preview">
-        <figcaption><b>Fig. 22</b> — All fields filled in; the preview below shows how they map onto title/author/subject/keywords in the PDF.</figcaption>
+        <img src="bilder_en/13_metadaten_bearbeiten.jpg" alt="Edit metadata tool with archive details filled in, file name preview and standard PDF fields">
+        <figcaption><b>Fig. 28</b> — Archive details filled in; below, the resulting file name and the standard PDF fields.</figcaption>
       </figure>
       <ol class="schritte">
-        <li><span class="txt">Enter title, author, and provider — provider is prefilled with the default set in Preferences (otherwise with the one most recently used).</span></li>
-        <li><span class="txt">Add product, version, and optionally a release date — PDF doesn't have a dedicated field for these, so they automatically flow into the keywords instead (see the preview further down in the tool).</span></li>
-        <li><span class="txt">Applied automatically on every save — no separate Apply button needed.</span></li>
-        <li><span class="txt">"Save As" automatically suggests a filename from these, e.g. "Product - Title vVersion (Date).pdf".</span></li>
+        <li><span class="txt"><b class="ui">Archive details:</b> device/product, document type (suggestions such as user manual, service manual, data sheet … or free text), SW/FW version, language(s), issue date of the original document, revision, manufacturer, brand and parent product (e.g. the PBX a telephone belongs to).</span></li>
+        <li><span class="txt"><b class="ui">Detect</b> next to "Language(s)" determines the languages from the document's text layer (language codes such as de, en, fr).</span></li>
+        <li><span class="txt"><b class="ui">Oldest from PDF</b> next to "Issue date" suggests the oldest creation date stored in the PDF, also from assembled parts. The date may be written freely (1998-05, 05/98, May 1998); below it you see how it was understood.</span></li>
+        <li><span class="txt"><b class="ui">File name:</b> shows the name the name builder forms from it with the current preset.</span></li>
+        <li><span class="txt"><b class="ui">Standard PDF fields:</b> title, author, provider (prefilled with the default from Preferences) and keywords. Device, version and issue date additionally flow into subject and keywords — the preview at the bottom shows exactly what ends up in the PDF fields.</span></li>
+        <li><span class="txt">Everything is applied automatically on every save — no separate Apply button needed.</span></li>
       </ol>
       <div class="hinweis">
-        <span class="label">Provider &amp; date format configurable</span>
-        Under <a href="#einstellungen">Preferences</a>, a default provider can be set, along
-        with the date format for the release date (e.g. YY-MM or YYYY-MM-DD).
+        <span class="label">Text straight from the document</span>
+        Device names, versions or dates don't need to be typed: select the area in the
+        <a href="#pdf-betrachter">PDF viewer</a>, right-click, <b class="ui">Take over into metadata
+        as …</b> and choose the field.
       </div>
       <div class="hinweis">
-        <span class="label">Working together with document properties</span>
-        Title, author, subject and keywords also appear in the
-        <a href="#dokumenteigenschaften">Document properties</a> tool. Whatever was entered
-        last wins — typing a title here therefore also replaces a title taken over from the
-        file when it was opened.
+        <span class="label">Where the details are stored</span>
+        The archive details are stored as dedicated fields in the PDF's Info dictionary and in the
+        XMP metadata and are read again the next time the file is opened. Title, author, subject
+        and keywords also appear in the <a href="#dokumenteigenschaften">Document properties</a>
+        tool; whatever was entered last wins.
       </div>
     </section>
 
     <section class="werkzeug" id="dokumenteigenschaften">
-      <p class="nr">Tool 20</p>
+      <p class="nr">Tool 23</p>
       <h2>Document properties</h2>
       <p class="intro">Everything Acrobat shows under <b class="ui">File → Document
         Properties</b> (<b class="ui">Cmd+D</b>), here in the same tabs — for viewing and for
@@ -1001,11 +1155,11 @@
         file on the next save.</p>
       <figure class="platte">
         <img src="bilder_en/21_dokumenteigenschaften.jpg" alt="Document properties tool, Description tab with title, author, subject, keywords, date fields and read-only facts">
-        <figcaption><b>Fig. 23</b> — <b class="ui">Description</b> tab: editable fields at the top, read-only facts such as PDF version, page size and number of pages below.</figcaption>
+        <figcaption><b>Fig. 29</b> — <b class="ui">Description</b> tab: editable fields at the top, read-only facts such as PDF version, page size and number of pages below.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Description:</b> title, author, subject, keywords, application; creation and modification date can be fixed via <b class="ui">set</b> (otherwise saving sets the modification date to "now"). Below, display only: file, PDF producer, PDF version, file size, page size, number of pages, tagged PDF, fast web view.</span></li>
-        <li><span class="txt"><b class="ui">Security:</b> shows encryption and permissions (printing, changing, copying …) of the opened file. Saving always writes without protection; buttons lead straight to <a href="#passwortschutz">Password protection</a> resp. <a href="#pdf-reparieren-entsperren">Repair &amp; unlock PDF</a>.</span></li>
+        <li><span class="txt"><b class="ui">Security</b> (editable since 2.0): shows encryption and permissions of the opened file and determines how it is saved. <b class="ui">Protect with password on saving</b> encrypts the saved file: method (AES 256-bit preset), open password (empty = opens without password), permissions password (empty = random, remembered in the password log) and the individual permissions without permissions password (printing, changing, copying …). <b class="ui">Remove encryption</b> saves a protected file without protection. Passwords go into the password log of the <a href="#passwortschutz">Password protection</a> tool; for a file with an open password, a button leads to <a href="#pdf-reparieren-entsperren">Repair &amp; unlock PDF</a>.</span></li>
         <li><span class="txt"><b class="ui">Fonts:</b> <b class="ui">Determine fonts</b> lists all fonts used in the PDF pages with type, encoding and whether they are embedded.</span></li>
         <li><span class="txt"><b class="ui">Initial View:</b> navigation tab (e.g. Bookmarks Panel and Page), page layout (Single Page, Two-Up …), magnification, open to page, plus window options such as "Show document title instead of file name" or "Hide menu bar" — this is how the file will later open in Acrobat and other viewers.</span></li>
         <li><span class="txt"><b class="ui">Custom:</b> your own fields (name/value) in the PDF's Info dictionary, e.g. archive number or source — via <b class="ui">Add</b> and <b class="ui">Delete</b>; names without spaces.</span></li>
@@ -1013,7 +1167,11 @@
       </ol>
       <figure class="platte">
         <img src="bilder_en/22_eigenschaften_ansicht.jpg" alt="Initial View tab with navigation tab, page layout, magnification and window options">
-        <figcaption><b>Fig. 24</b> — <b class="ui">Initial View</b> tab: determines how the saved file opens in a PDF viewer.</figcaption>
+        <figcaption><b>Fig. 30</b> — <b class="ui">Initial View</b> tab: determines how the saved file opens in a PDF viewer.</figcaption>
+      </figure>
+      <figure class="platte">
+        <img src="bilder_en/31_eigenschaften_sicherheit.jpg" alt="Security tab of the document properties with password protection on saving switched on">
+        <figcaption><b>Fig. 31</b> — <b class="ui">Security</b> tab: the saved file is encrypted with AES 256-bit, printing stays allowed.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">No Apply button</span>
@@ -1024,23 +1182,67 @@
       </div>
     </section>
 
+    <section class="werkzeug" id="namensbaukasten">
+      <p class="abschnitt-titel">Save As &amp; name builder</p>
+      <p class="intro">Anyone archiving many manuals wants consistent file names. The name builder
+        assembles the name from the <a href="#metadaten-bearbeiten">archive details</a>. It appears
+        on <b class="ui">File → Save as …</b> before the usual save window and can be switched off in
+        the <a href="#einstellungen">Preferences</a>. In batch renaming
+        (<a href="#umbenennen-datum">Rename files on disk</a>) it is available as a naming option.</p>
+      <figure class="platte">
+        <img src="bilder_en/25_namensbaukasten.jpg" alt="Assemble file name dialog with the preset Telefonanleitungen-Archiv, name parts with positions and the result">
+        <figcaption><b>Fig. 32</b> — Preset "Telefonanleitungen-Archiv": device, document type, version, languages and issue date make up the name.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Choose a <b class="ui">preset</b>. Built in are "Telefonanleitungen-Archiv" following the pattern <b class="ui">&lt;device&gt; &lt;doc type&gt; [V x.y] [EN FR …] YYYY-MM</b> — the language tags come before the date, a purely German document gets no tag — and "Manufacturer – device – doc type – date".</span></li>
+        <li><span class="txt">Select or deselect name parts with a click on <b class="ui">use</b>; the digit under <b class="ui">Pos.</b> sets the order. Each part has a <b class="ui">prefix</b> (e.g. "V " before the version) and a <b class="ui">separator after</b> it (e.g. " - "). Empty parts disappear together with prefix and separator.</span></li>
+        <li><span class="txt">Besides the archive details, title, free text, previous file name and running number are available.</span></li>
+        <li><span class="txt">Choose a <b class="ui">date format</b> — or a custom pattern made of the tokens <b class="ui">YYYY</b>, <b class="ui">YY</b>, <b class="ui">MMMM</b> (month written out), <b class="ui">MMM</b> (three-letter abbreviation), <b class="ui">MM</b> and <b class="ui">DD</b> (the German tokens JJJJ, JJ and TT work too); everything else is kept literally. If the issue date has no day, that token disappears together with its separator.</span></li>
+        <li><span class="txt">Check the <b class="ui">result</b>, save it as your own preset with <b class="ui">Save as …</b> if you like, then <b class="ui">Continue to saving …</b> — the save window suggests the name.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Example</span>
+        Device "Tiptel 195", document type "Bedienungsanleitung", version "2.1", languages
+        "de, en", issue date "May 1998" yields with the archive scheme
+        <b class="ui">Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05.pdf</b>.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="bedienung">
+      <p class="abschnitt-titel">Page list, messages &amp; zoom</p>
+      <p class="intro">A few things work the same in every tool.</p>
+      <figure class="platte">
+        <img src="bilder_en/32_seitenleiste_einblendung.jpg" alt="Main window with the highlighted current page in the page list and a green success notification at the bottom">
+        <figcaption><b>Fig. 33</b> — The current page with an orange frame and corner triangle, further marked pages next to it; a success notification at the bottom.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Current page:</b> the page the tool is currently working on has an <strong>orange frame</strong>, a triangle in the corner and bold text in the file list. Further marked pages keep their coloured background. Both stay visible even when the list doesn't have the focus, and also after <b class="ui">Apply</b> and undo.</span></li>
+        <li><span class="txt"><b class="ui">Long file names</b> are shortened in the middle with "…", so beginning and end stay readable; the full name is in the tooltip.</span></li>
+        <li><span class="txt"><b class="ui">Advancing:</b> after a page has been edited, the list can move on by itself — selectable per tool in the <a href="#einstellungen">Preferences</a>: don't advance, to the next, to the previous or to the next marked page. The default is "to the next page", for rotating "don't advance" (clicking 90° twice for 180° should act on the same page).</span></li>
+        <li><span class="txt"><b class="ui">Notifications instead of message boxes:</b> success and info messages (after Apply, saving, export, renaming …) appear briefly at the bottom of the window and disappear on their own; a click closes them at once. Green with ✓ means success, blue with i a note, orange with ! a warning. The latest message is also shown in the status bar. Windows that need confirming only come up for questions, unsaved changes, overwriting or deleting and real errors.</span></li>
+        <li><span class="txt"><b class="ui">Pinch-to-zoom:</b> in all zoomable views (viewer, previews of rotate, split, crop, combine, redact, page size, image cleanup, stamps, imposition …) the two-finger gesture on the trackpad zooms in and out, centred on your fingers. <b class="ui">Cmd (⌘)</b>+scroll resp. <b class="ui">Ctrl</b>+mouse wheel still works.</span></li>
+      </ol>
+    </section>
+
     <section class="werkzeug" id="einstellungen">
       <p class="abschnitt-titel">Preferences</p>
       <p class="intro">The menu <b class="ui">Edit → Preferences …</b> (on macOS
         automatically moved into the application menu, keyboard shortcut <b class="ui">Cmd+, (⌘,)</b>
         resp. <b class="ui">Ctrl+, (⌃,)</b>) lets you set the interface language, measurement unit,
-        date format, default provider, and redaction color. Language and measurement unit stay
+        date format, default provider, redaction color, name builder and advancing. Language and measurement unit stay
         deliberately switched <strong>by hand</strong> instead of being taken automatically
         from the system settings, since the PDFs being edited can come from any country,
         regardless of how this computer is set up.</p>
       <figure class="platte">
         <img src="bilder_en/9_einstellungen.jpg" alt="Preferences dialog with the Language and Measurement unit fields">
-        <figcaption><b>Fig. 25</b> — The Preferences dialog with all six fields.</figcaption>
+        <figcaption><b>Fig. 34</b> — The Preferences dialog, advancing per tool at the bottom.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Language:</b> German (default) or English — takes effect only after restarting the program.</span></li>
         <li><span class="txt"><b class="ui">Measurement unit:</b> Millimeter (default) or Inch — takes effect immediately, even while "Normalize page size" is already open.</span></li>
-        <li><span class="txt"><b class="ui">Date format:</b> for the release date in the "Edit metadata" tool (filename suggestion and keywords) — YY-MM, YYYY-MM-DD, or DD.MM.YYYY.</span></li>
+        <li><span class="txt"><b class="ui">Date format:</b> for the issue date in the file name and keywords — one of the presets (e.g. YYYY-MM, YY-MM, DD.MM.YYYY, "May 1998") or a <b class="ui">custom pattern</b> made of YYYY/YY/MMMM/MMM/MM/DD; an example shows the result immediately. A name builder preset can bring its own format.</span></li>
+        <li><span class="txt"><b class="ui">File name:</b> <b class="ui">Show the name builder first on "Save As"</b> — switch off to go straight to the normal save window.</span></li>
+        <li><span class="txt"><b class="ui">Advance after editing a page:</b> per tool (rotate pages, split, crop, change page order, name pages, image cleanup, normalize page size, set bookmarks) don't advance / to the next / to the previous / to the next marked page.</span></li>
         <li><span class="txt"><b class="ui">Provider (default):</b> prefill for "Provider" in the "Edit metadata" tool — leave blank to always suggest the provider most recently entered there instead.</span></li>
         <li><span class="txt"><b class="ui">Redaction color:</b> color for newly burned-in redactions in the "Redact" tool — clicking it opens the system's own color picker (a color wheel on macOS).</span></li>
         <li><span class="txt"><b class="ui">Updates:</b> check for new versions on startup — <b>off</b> by default; with this off, the app makes no internet connection whatsoever. Enabled: once on startup, a single, anonymous request to GitHub to check whether a newer version is available.</span></li>
@@ -1072,6 +1274,10 @@
         files while working (roughly 2 to 3 times the size of the PDFs being processed).
         No internet connection and no additional software needed (no Python, no
         ImageMagick/Ghostscript) — both program versions are fully self-contained.
+        <a href="#texterkennung">Text recognition</a> uses the system's built-in means: Apple
+        Vision on macOS (available from macOS 11), Windows OCR on Windows (the language pack for
+        each desired language must be installed in the Windows settings), Tesseract on Linux if
+        installed.
       </p>
       <div class="hinweis">
         <span class="label">Note on Windows</span>
@@ -1094,7 +1300,7 @@
     </section>
 
     <div class="fussleiste">
-      <span>Mathias' kleines PDF-Werkzeug · Version 1.15</span>
+      <span>Mathias' kleines PDF-Werkzeug · Version 2.0</span>
       <span>Provided free of charge by <a href="https://www.telefonanleitungen.de">Telefonanleitungen.de</a></span>
     </div>
   </main>

@@ -395,7 +395,7 @@
 <div class="schema" lang="de">
   <nav class="werkzeugliste">
     <p class="marke">Mathias' kleines<br>PDF-Werkzeug
-      <small>Anleitung · Version 1.15</small>
+      <small>Anleitung · Version 2.0</small>
     </p>
     <ol>
       <li><a href="#pdf-betrachter">PDF-Betrachter</a></li>
@@ -407,10 +407,13 @@
       <li><a href="#seiten-zuschneiden">Seiten zuschneiden</a></li>
       <li><a href="#seiten-nummerieren">Seitenreihenfolge ändern</a></li>
       <li><a href="#seiten-benennen">Seiten benennen</a></li>
+      <li><a href="#seitenzahlen-stempel">Seitenzahlen und Stempel</a></li>
       <li><a href="#bildbereinigung">Bildbereinigung</a></li>
       <li><a href="#seiten-entfernen">Seiten entfernen</a></li>
       <li><a href="#seitenmass-normieren">Seitenmaß normieren</a></li>
       <li><a href="#lesezeichen-setzen">Lesezeichen setzen</a></li>
+      <li><a href="#texterkennung">Texterkennung (OCR)</a></li>
+      <li><a href="#verzeichniseditor">Verzeichniseditor</a></li>
       <li><a href="#schwaerzen">Text und Bilder Schwärzen</a></li>
       <li><a href="#pdf-in-bilder">PDF in Bilder und PDFs zerteilen</a></li>
       <li><a href="#pdf-verkleinern">PDF verkleinern &amp; PDF/A</a></li>
@@ -420,6 +423,8 @@
       <li><a href="#dokumenteigenschaften">Dokumenteigenschaften</a></li>
     </ol>
     <div class="stufe">
+      <a href="#namensbaukasten">Speichern unter &amp; Namensbaukasten</a>
+      <a href="#bedienung">Seitenleiste, Meldungen &amp; Zoom</a>
       <a href="#einstellungen">Einstellungen</a>
       <a href="#voraussetzungen">Systemvoraussetzungen</a>
       <a href="#bezug">Bezugsquelle &amp; Lizenz</a>
@@ -430,35 +435,53 @@
     <div class="deckblatt">
       <p class="eyebrow">Bedienungsanleitung · Deutsch</p>
       <h1 class="titel">Mathias' kleines PDF-Werkzeug</h1>
-      <p class="lead">Zwanzig Werkzeuge für ein wiederkehrendes Problem: gescannte Unterlagen
+      <p class="lead">Dreiundzwanzig Werkzeuge für ein wiederkehrendes Problem: gescannte Unterlagen
         nachträglich in eine ordentliche, korrekt formatierte PDF-Datei verwandeln — ansehen,
-        gerade ziehen, zerlegen, wieder zusammensetzen, auf Normmaß bringen, verkleinern. Diese
-        Anleitung zeigt jedes Werkzeug an einem echten Beispiel.</p>
+        gerade ziehen, zerlegen, wieder zusammensetzen, auf Normmaß bringen, durchsuchbar machen,
+        sauber benennen und verkleinern. Diese Anleitung zeigt jedes Werkzeug an einem Beispiel.</p>
       <div class="kennzahlen">
-        <div><strong>20</strong><span>Werkzeuge</span></div>
+        <div><strong>23</strong><span>Werkzeuge</span></div>
         <div><strong>1</strong><span>Gemeinsame Dateiliste</span></div>
         <div><strong>DE / EN</strong><span>Sprache umstellbar</span></div>
         <div><strong>GPL-3.0</strong><span>Freie Software</span></div>
       </div>
       <div class="hinweis" style="margin-top: 1.8rem;">
+        <span class="label">Neu in Version 2.0</span>
+        <a href="#metadaten-bearbeiten">Archivangaben</a> (Gerät, Dokumentart, Version, Sprachen,
+        Ausgabedatum …) im Werkzeug „Metadaten bearbeiten“; der
+        <a href="#namensbaukasten">Namensbaukasten</a> setzt daraus beim „Speichern unter“ und beim
+        Batch-Umbenennen den Dateinamen zusammen; im <a href="#pdf-betrachter">PDF-Betrachter</a>
+        Text markieren und in die Metadaten übernehmen; die neuen Werkzeuge
+        <a href="#seitenzahlen-stempel">Seitenzahlen und Stempel</a>,
+        <a href="#texterkennung">Texterkennung (OCR)</a> und
+        <a href="#verzeichniseditor">Verzeichniseditor</a>; <a href="#ausschiessen">Ausschießen</a>
+        beim Zerteilen; automatische Randerkennung beim <a href="#seiten-zuschneiden">Zuschneiden</a>;
+        Verschlüsseln im Reiter „Sicherheit“ der <a href="#dokumenteigenschaften">Dokumenteigenschaften</a>;
+        getaggte PDFs behalten ihre Struktur; Zwei-Finger-Zoom überall; eine deutlich markierte
+        aktuelle Seite, einstellbares Weiterspringen und kurze Einblendungen statt Meldungsfenstern
+        (siehe <a href="#bedienung">Seitenleiste, Meldungen &amp; Zoom</a>).
+      </div>
+      <div class="hinweis">
         <span class="label">Werkzeuge auch per Menü erreichbar</span>
         Alle Werkzeuge stehen zusätzlich zur Seitenleiste im Menü <b class="ui">Werkzeuge</b>
-        zur Auswahl, dort auch per Tastenkürzel: <b class="ui">Cmd+1</b> bis <b class="ui">Cmd+9
-        (⌘1–⌘9)</b> springen direkt zu den ersten neun Werkzeugen (<b class="ui">Cmd+1</b> ist seit Version 1.15
-        der <a href="#pdf-betrachter">PDF-Betrachter</a>, alle übrigen Kürzel sind dadurch um eins
-        nach hinten gerückt), <b class="ui">Cmd+]</b> und
-        <b class="ui">Cmd+[ (⌘] / ⌘[)</b> zum jeweils nächsten bzw. vorherigen. Die Seitenleiste
-        selbst lässt sich über <b class="ui">Ansicht → Werkzeugliste einblenden</b> bzw. mit
-        <b class="ui">Cmd+Alt+L (⌘⌥L)</b> aus- und wieder einblenden — praktisch, um auf kleineren
+        zur Auswahl. <b class="ui">Cmd+1</b> bis <b class="ui">Cmd+9 (⌘1–⌘9)</b> bzw.
+        <b class="ui">Strg+1</b> bis <b class="ui">Strg+9</b> springen direkt zu den ersten neun
+        Werkzeugen der Liste: 1 PDF-Betrachter, 2 PDF erstellen, 3 Seiten drehen, 4 Seiten
+        zerteilen, 5 Heftseiten teilen und neu sortieren, 6 Seiten zusammenfügen, 7 Seiten
+        zuschneiden, 8 Seitenreihenfolge ändern, 9 Seiten benennen. <b class="ui">Cmd+]</b> und
+        <b class="ui">Cmd+[ (⌘] / ⌘[)</b> wechseln zum nächsten bzw. vorherigen Werkzeug. Die
+        Seitenleiste selbst lässt sich über <b class="ui">Ansicht → Werkzeugliste einblenden</b> bzw.
+        mit <b class="ui">Cmd+Alt+L (⌘⌥L)</b> aus- und wieder einblenden — praktisch, um auf kleineren
         Bildschirmen mehr Platz für Dateiliste und Werkzeugbereich zu gewinnen. Das
         <b class="ui">Bearbeiten</b>-Menü zeigt zusätzlich die Schnellaktionen des jeweils
         sichtbaren Werkzeugs (z. B. <b class="ui">Cmd+L</b>/<b class="ui">Cmd+R</b> zum Drehen
         aller markierten Seiten) sowie <b class="ui">Rückschritt</b>/<b class="ui">Entfernen</b>
         zum Löschen markierter Seiten, unabhängig davon, welches Werkzeug gerade offen ist.
-        Neu in 1.15: <b class="ui">Datei → Dokumenteigenschaften …</b> mit
-        <b class="ui">Cmd+D (⌘D)</b> bzw. <b class="ui">Strg+D</b> wie in Acrobat, und
+        <b class="ui">Datei → Dokumenteigenschaften …</b> öffnet sich mit
+        <b class="ui">Cmd+D (⌘D)</b> bzw. <b class="ui">Strg+D</b> wie in Acrobat,
         <b class="ui">Ansicht → PDF-Betrachter in eigenem Fenster</b> mit
-        <b class="ui">Cmd+Alt+B (⌘⌥B)</b>.
+        <b class="ui">Cmd+Alt+B (⌘⌥B)</b>. Unter Windows und Linux steht jeweils
+        <b class="ui">Strg</b> statt <b class="ui">Cmd</b>.
       </div>
     </div>
 
@@ -479,11 +502,12 @@
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Blättern:</b> mit den Pfeilknöpfen ◀ ▶, mit <b class="ui">Bild auf/Bild ab</b>, den Pfeiltasten <b class="ui">←/→</b> oder der <b class="ui">Leertaste</b>; <b class="ui">Pos1/Ende</b> springen zur ersten bzw. letzten Seite. Scrollt man über den Seitenrand hinaus, geht es zur nächsten bzw. vorherigen Seite weiter.</span></li>
         <li><span class="txt"><b class="ui">Seitenzahl-Sprung:</b> gewünschte Seitenzahl ins Zahlenfeld neben den Pfeilen eintippen und mit der Eingabetaste bestätigen.</span></li>
-        <li><span class="txt"><b class="ui">Zoom:</b> im Auswahlfeld <b class="ui">Ganze Seite</b>, <b class="ui">Seitenbreite</b> oder einen Prozentwert wählen (auch frei eintippbar), mit den Knöpfen − und + bzw. <b class="ui">Cmd+Plus/Cmd+Minus (⌘+ / ⌘−)</b>, mit <b class="ui">Cmd (⌘)</b>+Scrollrad oder per Zwei-Finger-Zoom auf dem Trackpad. 100 % entspricht der Originalgröße.</span></li>
+        <li><span class="txt"><b class="ui">Zoom:</b> im Auswahlfeld <b class="ui">Ganze Seite</b>, <b class="ui">Seitenbreite</b> oder einen Prozentwert wählen (auch frei eintippbar), mit den Knöpfen − und + bzw. <b class="ui">Cmd+Plus/Cmd+Minus (⌘+ / ⌘−)</b>, mit <b class="ui">Cmd (⌘)</b>+Scrollrad bzw. <b class="ui">Strg</b>+Mausrad oder per Zwei-Finger-Zoom auf dem Trackpad (zentriert um die Finger). 100 % entspricht der Originalgröße.</span></li>
         <li><span class="txt"><b class="ui">Lesezeichen:</b> der gleichnamige Knopf blendet die Lesezeichenleiste ein und aus. Ein Klick auf einen Eintrag springt zur Seite. Angezeigt werden die Lesezeichen aus der geöffneten PDF und alle, die mit <a href="#lesezeichen-setzen">Lesezeichen setzen</a> vergeben wurden.</span></li>
         <li><span class="txt"><b class="ui">Suchen:</b> Begriff ins Suchfeld tippen (<b class="ui">Cmd+F (⌘F)</b> setzt den Cursor dorthin) und Eingabetaste drücken; ‹ und › springen zum vorherigen bzw. nächsten Treffer. Treffer werden gelb markiert, die Statuszeile nennt Seite und Anzahl. Gesucht wird in PDF-Seiten mit Textebene (z. B. nach einer Texterkennung), nicht in reinen Bildern.</span></li>
         <li><span class="txt"><b class="ui">Mit Liste koppeln</b> (Vorgabe: an): der Betrachter zeigt immer die in der Dateiliste gewählte Seite, und Blättern im Betrachter wählt umgekehrt die Seite in der Liste. Ausgeschaltet bleibt der Betrachter auf seiner Seite stehen, egal was in der Liste angeklickt wird.</span></li>
         <li><span class="txt"><b class="ui">In eigenem Fenster</b> öffnet den Betrachter zusätzlich als eigenes Fenster (alternativ <b class="ui">Ansicht → PDF-Betrachter in eigenem Fenster</b>, <b class="ui">Cmd+Alt+B (⌘⌥B)</b>). Das Fenster merkt sich Größe und Position, auch auf einem zweiten Monitor, und wird mit <b class="ui">Cmd+W (⌘W)</b> wieder geschlossen.</span></li>
+        <li><span class="txt"><b class="ui">Text übernehmen:</b> mit gedrückter Maustaste einen Bereich der Seite markieren, dann Rechtsklick darauf: <b class="ui">Text kopieren</b> legt den Text in die Zwischenablage, <b class="ui">In Metadaten übernehmen als …</b> schreibt ihn in ein Feld des Werkzeugs <a href="#metadaten-bearbeiten">Metadaten bearbeiten</a> (z. B. Gerät, Dokumentart, Version, Ausgabedatum, Titel). Vor der Übernahme erscheint der gelesene Text in einem kleinen Fenster und lässt sich dort korrigieren. <b class="ui">Markierung aufheben</b> entfernt das Rechteck wieder.</span></li>
       </ol>
       <figure class="platte">
         <img src="bilder/20_betrachter_fenster.jpg" alt="Der PDF-Betrachter als eigenes Fenster mit Lesezeichenleiste und einer Seite des Beispieldokuments">
@@ -495,6 +519,18 @@
         sofort im Betrachter. Bei Seiten, die mit <a href="#seiten-teilen">Seiten zerteilen</a>
         für eine Teilung vorgemerkt sind, zeigt er die geplanten Schnitte als <strong>rote
         Linien</strong>; die Statuszeile meldet dann „wird beim Speichern zerteilt“.
+      </div>
+      <figure class="platte">
+        <img src="bilder/26_betrachter_textuebernahme.jpg" alt="PDF-Betrachter mit markiertem Bereich und Kontextmenü „In Metadaten übernehmen als …“">
+        <figcaption><b>Abb. 3</b> — Ein Bereich ist markiert; per Rechtsklick wird sein Text kopiert oder in ein Metadatenfeld übernommen.</figcaption>
+      </figure>
+      <div class="hinweis">
+        <span class="label">Auch bei Scans ohne Textebene</span>
+        Hat die Seite eine Textebene, wird der Text direkt daraus gelesen. Fehlt sie (reiner Scan),
+        liest das Programm nur den markierten Bereich mit der Texterkennung des Betriebssystems
+        (macOS: Apple Vision, Windows: Windows-OCR, Linux: Tesseract, falls installiert). Das
+        Fenster zur Übernahme nennt, woher der Text stammt — bei Texterkennung lohnt ein
+        prüfender Blick.
       </div>
     </section>
 
@@ -509,7 +545,7 @@
         neu geladen werden muss.</p>
       <figure class="platte">
         <img src="bilder/0_pdf_erstellen.jpg" alt="Fenster des Werkzeugs „PDF erstellen“ mit vier geladenen Scans in der Dateiliste">
-        <figcaption><b>Abb. 3</b> — Vier Scans in der Dateiliste, bereit zum Zusammenfügen.</figcaption>
+        <figcaption><b>Abb. 4</b> — Vier Scans in der Dateiliste, bereit zum Zusammenfügen.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Dateien per <b class="ui">Dateien hinzufügen …</b> oder Drag&amp;Drop in die mittlere Liste laden.</span></li>
@@ -529,6 +565,16 @@
         Seitenbeschriftungen und <a href="#dokumenteigenschaften">Dokumenteigenschaften</a>
         (Titel, Autor, Ansicht beim Öffnen usw.) erhalten. Seit Version 1.15 gilt das auch für
         die <b class="ui">Als PDF exportieren …</b>-Knöpfe der einzelnen Werkzeuge.
+      </div>
+      <div class="hinweis">
+        <span class="label">Getaggte PDFs (Barrierefreiheit)</span>
+        Seit Version 2.0 bleibt die Struktur getaggter PDFs (die Auszeichnung für Bildschirmleser)
+        beim Speichern erhalten — für alle Seiten, die unverändert übernommen werden; Umsortieren,
+        Löschen und Drehen in 90°-Schritten sind dabei erlaubt. Für gerasterte, gespiegelte,
+        geteilte oder geschwärzte Seiten wird die Struktur entfernt; die Einblendung „Gespeichert“
+        weist dann als Warnung darauf hin. Aufdrucke aus
+        <a href="#seitenzahlen-stempel">Seitenzahlen und Stempel</a> werden als Artefakt markiert und
+        stören Bildschirmleser nicht.
       </div>
       <div class="hinweis">
         <span class="label">Seiten entnehmen</span>
@@ -551,7 +597,7 @@
         Richtungen quer eingescannt wurden.</p>
       <figure class="platte">
         <img src="bilder/1_seiten_drehen.jpg" alt="Seiten-drehen-Werkzeug: eine schräge Seite wird mit roten Referenzlinien um 4,5° gedreht">
-        <figcaption><b>Abb. 4</b> — Freies Geraderichten per Maus-Zug; das Feld unten zeigt den exakten Winkel (hier 4,5°).</figcaption>
+        <figcaption><b>Abb. 5</b> — Freies Geraderichten per Maus-Zug; das Feld unten zeigt den exakten Winkel (hier 4,5°).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Seite in der Liste anklicken, dann in der Vorschau mit gedrückter Maustaste ziehen, bis der Inhalt an den Referenzlinien ausgerichtet ist.</span></li>
@@ -578,7 +624,7 @@
         Schnittlinien werden mit der Maus gezogen, mit Zoom für punktgenaues Treffen.</p>
       <figure class="platte">
         <img src="bilder/2_seiten_teilen.jpg" alt="Seiten-teilen-Werkzeug: eine Doppelseite mit einer gelben senkrechten Schnittlinie in der Mitte">
-        <figcaption><b>Abb. 5</b> — Zwei Spalten, Schnittlinie mittig platziert; „Teilung jetzt anwenden“ zerschneidet wirklich.</figcaption>
+        <figcaption><b>Abb. 6</b> — Zwei Spalten, Schnittlinie mittig platziert; „Teilung jetzt anwenden“ zerschneidet wirklich.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Spalten- und/oder Zeilenzahl festlegen, <b class="ui">Übernehmen</b> klicken — die Linien erscheinen gleichmäßig verteilt.</span></li>
@@ -591,6 +637,22 @@
         Bis zum Anwenden ist die Teilung nur eine Einstellung — die Seite lässt sich bis dahin
         noch normal exportieren (dann automatisch geteilt) oder die Teilung wieder entfernen.
       </div>
+      <h3 id="ausschiessen">Ausschießen: Teilstücke logischen Seiten zuordnen</h3>
+      <p class="intro">Bei ausgeschossenen Drucken liegen mehrere Seiten auf einem Blatt, aber nicht
+        in Lesereihenfolge — etwa ein Sattelheft, bei dem Seite 8 neben Seite 1 steht, oder ein
+        Bogen, der erst geschnitten und gestapelt wird. Der Knopf
+        <b class="ui">Teilstücke zuordnen (Ausschießen) …</b> öffnet dafür einen eigenen Dialog.</p>
+      <figure class="platte">
+        <img src="bilder/30_ausschiessen.jpg" alt="Dialog „Teilstücke logischen Seiten zuordnen (Ausschießen)“ mit Raster, eingetragenen Seitenzahlen und Vorschau der Lesereihenfolge">
+        <figcaption><b>Abb. 7</b> — Jedes Teilstück des Blattes bekommt seine Seitenzahl; rechts die daraus berechnete Lesereihenfolge.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Zeilen</b> und <b class="ui">Spalten</b> des Rasters festlegen (oder die eigenen Schnittlinien der Seite übernehmen).</span></li>
+        <li><span class="txt">In der Vorschau jedes Teilstück anklicken und seine gedruckte Seitenzahl für Blatt 1 eintragen; bei Vorder- und Rückseite zusätzlich die Zahlen für Blatt 2 (leer = automatisch weitergerechnet).</span></li>
+        <li><span class="txt">Wiederkehrende Anordnungen mit <b class="ui">Als Vorlage speichern …</b> sichern und später unter <b class="ui">Vorlage:</b> wieder wählen.</span></li>
+        <li><span class="txt">Die <b class="ui">Vorschau der Lesereihenfolge</b> zeigt, welche Seite aus welchem Blatt und Teil entsteht; ein Haken meldet eine lückenlose Folge.</span></li>
+        <li><span class="txt">Unter <b class="ui">Anwenden auf:</b> alle oder nur die markierten Blätter wählen, dazu <b class="ui">Alle Blätter gleich</b> oder <b class="ui">Vorder-/Rückseite abwechselnd</b>, dann <b class="ui">Teilen und in Lesereihenfolge einsortieren</b>. Das Ganze ist ein einziger Rückgängig-Schritt.</span></li>
+      </ol>
     </section>
 
     <section class="werkzeug" id="heftseiten-teilen">
@@ -603,7 +665,7 @@
         klassischen Sattelheft-Formel.</p>
       <figure class="platte">
         <img src="bilder/4_heftseiten_teilen.jpg" alt="Heftseiten-teilen-Werkzeug mit vier ausgewählten Doppelseiten-Scans in der Dateiliste">
-        <figcaption><b>Abb. 6</b> — Vier Doppelseiten-Scans ausgewählt, bereit zum automatischen Teilen und Einsortieren.</figcaption>
+        <figcaption><b>Abb. 8</b> — Vier Doppelseiten-Scans ausgewählt, bereit zum automatischen Teilen und Einsortieren.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Alle Doppelseiten-Scans des Hefts in ihrer physisch gestapelten Reihenfolge auswählen.</span></li>
@@ -628,7 +690,7 @@
         sich jedes Teil frei verschieben, fein nachdrehen und an den Rändern beschneiden.</p>
       <figure class="platte">
         <img src="bilder/3_seiten_zusammenfuegen.jpg" alt="Seiten-zusammenfügen-Werkzeug: vier farbige Kacheln im 2×2-Raster, eine Kachel ist ausgewählt und leicht gedreht/beschnitten">
-        <figcaption><b>Abb. 7</b> — Vier Teile im 2×2-Raster; die rote Kachel ist ausgewählt, um 3° feingedreht und links/oben beschnitten.</figcaption>
+        <figcaption><b>Abb. 9</b> — Vier Teile im 2×2-Raster; die rote Kachel ist ausgewählt, um 3° feingedreht und links/oben beschnitten.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Die Teile in der Dateiliste in der gewünschten Lesereihenfolge auswählen (<b class="ui">Cmd (⌘)</b>/<b class="ui">Shift (⇧)</b>-Klick).</span></li>
@@ -655,13 +717,17 @@
         angezeigt.</p>
       <figure class="platte">
         <img src="bilder/10_seiten_zuschneiden.jpg" alt="Seiten-zuschneiden-Werkzeug: eine Seite mit Lochrandstreifen links, der abgeschnittene Bereich ist abgedunkelt dargestellt">
-        <figcaption><b>Abb. 8</b> — Der abzuschneidende Bereich wird abgedunkelt dargestellt; hier verschwindet der Lochrandstreifen links im dunklen Bereich.</figcaption>
+        <figcaption><b>Abb. 10</b> — Ein Scan mit dunklem Scannerhintergrund: „Ränder automatisch erkennen“ hat die vier Randfelder vorgeschlagen, der abzuschneidende Bereich ist abgedunkelt.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Die vier Randmaße als Zahlenfelder eintragen (Links, Oben, Rechts, Unten) — oder die gelben Linien direkt in der Vorschau mit der Maus ziehen.</span></li>
         <li><span class="txt">Zum genauen Treffen bei kleinen Randmaßen: mit <b class="ui">Strg/Cmd (⌃/⌘)</b>+Scrollen bzw. Pinch-Geste vergrößern.</span></li>
         <li><span class="txt">Die Ergebnisgröße wird unterhalb der Randfelder live angezeigt, inklusive Formatvorschlag, falls einer passt.</span></li>
         <li><span class="txt">Geltungsbereich wählen und <b class="ui">Anwenden</b> klicken — dieselben Randmaße werden auf jede Seite im gewählten Bereich angewendet.</span></li>
+        <li><span class="txt"><b class="ui">Ränder automatisch erkennen</b> (seit 2.0): trennt das Motiv vom schwarzen, weißen oder gemischten Scannerhintergrund — auch körnig oder mit Schatten- und Kantenstreifen, wie er entsteht, wenn die Formaterkennung des Scanners nicht gegriffen hat. Das Ergebnis landet als <strong>Vorschlag</strong> in den vier Randfeldern und als Linien in der Vorschau; angewendet wird erst mit <b class="ui">Anwenden</b>.</span></li>
+        <li><span class="txt"><b class="ui">Sicherheitsabstand</b> (0 bis 3 mm): so viel bleibt an jeder erkannten Kante um das Motiv herum stehen.</span></li>
+        <li><span class="txt"><b class="ui">Schieflage mit erkennen und geraderücken:</b> misst die Schieflage an den Kanten des Motivs und dreht die Seite vorher gerade, wie im Werkzeug <a href="#seiten-drehen">Seiten drehen</a> (rückgängig machbar).</span></li>
+        <li><span class="txt"><b class="ui">Ränder je Seite automatisch (beim Anwenden):</b> erkennt beim Anwenden für jede Seite im Bereich den Rand einzeln, statt die vier Felder zu verwenden; Seiten ohne erkennbaren Rand bleiben unverändert. Umfasst der Bereich mehrere Seiten, schaltet der Erkennen-Knopf diese Option selbst ein.</span></li>
       </ol>
       <div class="hinweis">
         <span class="label">Feste Randmaße bleiben erhalten</span>
@@ -681,7 +747,7 @@
         Festplatte.</p>
       <figure class="platte">
         <img src="bilder/5_seiten_nummerieren.jpg" alt="Seiten-nummerieren-Werkzeug: vier Seiten mit zugewiesenen Zielnummern 1 bis 4 in der Dateiliste">
-        <figcaption><b>Abb. 9</b> — Jede Miniatur zeigt ihre zugewiesene Zielnummer; „Jetzt neu anordnen“ sortiert die Liste entsprechend.</figcaption>
+        <figcaption><b>Abb. 11</b> — Jede Miniatur zeigt ihre zugewiesene Zielnummer; „Jetzt neu anordnen“ sortiert die Liste entsprechend.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Seite anklicken, Zielnummer eintragen, <b class="ui">Zuweisen &amp; weiter</b> klicken — springt automatisch zur nächsten Seite.</span></li>
@@ -698,11 +764,13 @@
         z. B. <b class="ui">SEL_UNIMAT4070_0001 25-11.jpg</b>.</p>
       <figure class="platte">
         <img src="bilder/24_umbenennen_datum.jpg" alt="Dialog „Dateien auf der Platte umbenennen“ mit Datum „Änderungsdatum anhängen“ und Vorschau alter Name → neuer Name">
-        <figcaption><b>Abb. 10</b> — Sechs Bilddateien, nach Namen sortiert, mit angehängtem Änderungsdatum; die Vorschau zeigt jede Änderung sofort.</figcaption>
+        <figcaption><b>Abb. 12</b> — Sechs Bilddateien, nach Namen sortiert, mit angehängtem Änderungsdatum; die Vorschau zeigt jede Änderung sofort.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Mit <b class="ui">Wählen …</b> den Ordner bestimmen, dann <b class="ui">Sortierung</b> (Datum der Aufnahme/Erstellung oder Name in natürlicher Reihenfolge), <b class="ui">Basisname</b>, <b class="ui">Startnummer</b> und <b class="ui">Stellen</b> festlegen.</span></li>
         <li><span class="txt">Im Feld <b class="ui">Datum</b> wählen: <b class="ui">kein Datum anhängen</b>, <b class="ui">Erstellungs-/Aufnahmedatum anhängen</b> (Aufnahmezeit aus dem Bild, sonst das Erstelldatum in der PDF, sonst das Erstelldatum der Datei) oder <b class="ui">Änderungsdatum anhängen</b> (letzte Änderung der Datei).</span></li>
+        <li><span class="txt">Seit 2.0 zusätzlich: <b class="ui">ältestes Erstellungsdatum der PDF anhängen (auch aus Teilen)</b> — das älteste in der PDF gespeicherte Datum, auch aus eingefügten Teilen — und ein frei wählbares <b class="ui">Datumsformat</b> (z. B. JJJJ-MM, TT.MM.JJ, „Mai 1998“).</span></li>
+        <li><span class="txt">Unter <b class="ui">Benennung</b> lässt sich statt „Basisname + laufende Nummer“ der <a href="#namensbaukasten">Namensbaukasten</a> wählen: jeder PDF-Name wird dann aus ihren eigenen Archivangaben zusammengesetzt, z. B. <b class="ui">Tiptel 195 Bedienungsanleitung V 2.1 1998-05.pdf</b>.</span></li>
         <li><span class="txt">Die Vorschau <b class="ui">alter Name → neuer Name</b> aktualisiert sich bei jeder Änderung sofort; <b class="ui">Vorschau aktualisieren</b> liest den Ordner neu ein.</span></li>
         <li><span class="txt"><b class="ui">An Ort und Stelle umbenennen</b> oder einen <b class="ui">Zielordner</b> wählen, optional <b class="ui">Kopieren statt verschieben</b>, dann <b class="ui">Jetzt umbenennen</b>.</span></li>
       </ol>
@@ -713,6 +781,10 @@
         überschrieben würde, bricht der Dialog mit einer Warnung ab; beim Kopieren gilt das
         auch für noch nicht kopierte Quelldateien im selben Ordner.
       </div>
+      <figure class="platte">
+        <img src="bilder/33_umbenennen_baukasten.jpg" alt="Dialog „Dateien auf der Platte umbenennen“ mit Benennung „Namensbaukasten“ und Vorschau der neuen Namen">
+        <figcaption><b>Abb. 13</b> — Batch-Umbenennen mit dem Namensbaukasten: jede PDF bekommt ihren Namen aus den eigenen Archivangaben.</figcaption>
+      </figure>
     </section>
 
     <section class="werkzeug" id="seiten-benennen">
@@ -724,7 +796,7 @@
         Ziffern (1, 2, …) durchnummerierten Buchblock.</p>
       <figure class="platte">
         <img src="bilder/18_seiten_benennen.jpg" alt="Seiten-benennen-Werkzeug: Umschlagseiten in römischen Ziffern vor und nach einem in arabischen Ziffern nummerierten Buchblock">
-        <figcaption><b>Abb. 11</b> — Drei definierte Gruppen: Seiten 1–2 als Umschlag (i–ii), Seiten 3–6 als Buchblock (1–4), Seiten 7–8 als Umschlag-Fortsetzung (iii–iv).</figcaption>
+        <figcaption><b>Abb. 14</b> — Drei definierte Gruppen: Seiten 1–2 als Umschlag (i–ii), Seiten 3–6 als Buchblock (1–4), Seiten 7–8 als Umschlag-Fortsetzung (iii–iv).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Seite links auswählen, die eine neue Gruppe beginnen soll (oder „Bereich in der Liste markieren“ für einen längeren Von-bis-Bereich nutzen).</span></li>
@@ -741,8 +813,34 @@
       </div>
     </section>
 
-    <section class="werkzeug" id="bildbereinigung">
+    <section class="werkzeug" id="seitenzahlen-stempel">
       <p class="nr">Werkzeug 10</p>
+      <h2>Seitenzahlen und Stempel</h2>
+      <p class="intro">Druckt Seitenzahlen oder einen Stempeltext sichtbar auf die Seiten — dorthin,
+        wo man in der Vorschau klickt. Der Aufdruck wird beim Speichern als echter Vektortext
+        geschrieben: gestochen scharf und durchsuchbar, die Seite selbst wird nicht gerastert.</p>
+      <figure class="platte">
+        <img src="bilder/27_seitenzahlen_stempel.jpg" alt="Werkzeug Seitenzahlen und Stempel mit einer aufgedruckten Seitenzahl in der Vorschau">
+        <figcaption><b>Abb. 15</b> — Ein Klick in die Vorschau setzt die Lage; Format, Schrift, Größe und Farbe stehen darunter.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Format</b> wählen: „12“, „Seite 12“, „- 12 -“, „12 / 40“, „Seite 12 von 40“, römisch klein oder groß — oder <b>eigener Text</b> mit Platzhaltern: <b class="ui">{n}</b> Nummer, <b class="ui">{roem}</b>/<b class="ui">{ROEM}</b> römisch, <b class="ui">{gesamt}</b> Seitenzahl gesamt (z. B. „Archiv – Blatt {n}“).</span></li>
+        <li><span class="txt"><b class="ui">Schrift</b> (Helvetica, Times, Courier, je normal oder fett), Größe und Farbe wählen.</span></li>
+        <li><span class="txt">In der Vorschau auf die gewünschte Stelle klicken (oder ziehen) — oder unter <b class="ui">Lage</b> die Ausrichtung und eine <b class="ui">Schnellposition …</b> (z. B. unten mittig) wählen.</span></li>
+        <li><span class="txt"><b class="ui">Startnummer</b> und <b class="ui">Bereich</b> festlegen; <b class="ui">Gerade Seiten gespiegelt (Buch: außen bleibt außen)</b> setzt die Zahl auf linken Seiten spiegelbildlich.</span></li>
+        <li><span class="txt"><b class="ui">Aufdrucken</b> — mit <b class="ui">Vorhandene Aufdrucke ersetzen</b> werden frühere Aufdrucke im Bereich ersetzt, sonst kommt einer hinzu. <b class="ui">Aufdrucke entfernen</b> löscht sie wieder.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Erst beim Speichern fest</span>
+        Bis zum Speichern hängt der Aufdruck nur an der Seite in der Liste: Miniatur und
+        <a href="#pdf-betrachter">PDF-Betrachter</a> zeigen ihn schon, er lässt sich rückgängig
+        machen, entfernen oder ersetzen und wandert beim Umsortieren mit. Die Vorschau lässt sich mit
+        Zwei-Finger-Zoom bzw. <b class="ui">Cmd/Strg</b>+Scrollen vergrößern.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="bildbereinigung">
+      <p class="nr">Werkzeug 11</p>
       <h2>Bildbereinigung</h2>
       <p class="intro">Für gescannte Schwarzweiß-/Textvorlagen: wandelt in reines Schwarzweiß
         um (Schwellwert, auf Wunsch automatisch per Otsu-Verfahren vorgeschlagen) und/oder
@@ -750,7 +848,7 @@
         voneinander zuschaltbar.</p>
       <figure class="platte">
         <img src="bilder/11_bildbereinigung.jpg" alt="Bildbereinigung-Werkzeug: eine gescannte Seite mit Otsu-Schwellwert binarisiert in der Vorschau">
-        <figcaption><b>Abb. 12</b> — Vorschau des Werkzeugs „Bildbereinigung“: eine gescannte Seite mit automatisch vorgeschlagenem Schwellwert, binarisiert dargestellt.</figcaption>
+        <figcaption><b>Abb. 16</b> — Vorschau des Werkzeugs „Bildbereinigung“: eine gescannte Seite mit automatisch vorgeschlagenem Schwellwert, binarisiert dargestellt.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Seite auswählen — die Vorschau zeigt sofort, wie sich Schwellwert, Binarisieren und Entflecken auf genau diese Seite auswirken.</span></li>
@@ -767,7 +865,7 @@
     </section>
 
     <section class="werkzeug" id="seiten-entfernen">
-      <p class="nr">Werkzeug 11</p>
+      <p class="nr">Werkzeug 12</p>
       <h2>Seiten entfernen</h2>
       <p class="intro">Zwei Wege, Seiten aus der Liste zu entfernen: <b class="ui">manuell</b> —
         die links markierten Seiten sofort löschen, ganz ohne Suche, für den Fall, dass man
@@ -779,7 +877,7 @@
         zum Abwählen einzelner Seiten vor dem tatsächlichen Entfernen.</p>
       <figure class="platte">
         <img src="bilder/14_leerseiten_entfernen.jpg" alt="Seiten-entfernen-Werkzeug mit zwei gefundenen, angehakten Leerseiten-Vorschlägen in der Übersicht">
-        <figcaption><b>Abb. 13</b> — Zwei wahrscheinlich leere Seiten gefunden, beide zum Entfernen angehakt; der gemessene Tinte-Anteil steht jeweils dabei.</figcaption>
+        <figcaption><b>Abb. 17</b> — Zwei wahrscheinlich leere Seiten gefunden, beide zum Entfernen angehakt; der gemessene Tinte-Anteil steht jeweils dabei.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">Manuell entfernen</span>
@@ -803,7 +901,7 @@
     </section>
 
     <section class="werkzeug" id="seitenmass-normieren">
-      <p class="nr">Werkzeug 12</p>
+      <p class="nr">Werkzeug 13</p>
       <h2>Seitenmaß normieren</h2>
       <p class="intro">Bringt Seiten auf ein exaktes physisches Maß — ein DIN-A-Format, ein
         US-Format (Letter, Legal, …) oder ein freies Maß. Hoch- und Querformat werden dabei
@@ -812,7 +910,7 @@
         automatisch erkannt und abgeschnitten; ohne erkennbaren Rand wird direkt skaliert.</p>
       <figure class="platte">
         <img src="bilder/6_seitenmass_normieren.jpg" alt="Seitenmaß-normieren-Werkzeug: die gemessene Größe einer Seite (ca. A4) wird angezeigt, mit Übernehmen-Knopf">
-        <figcaption><b>Abb. 14</b> — Gemessene Größe der aktuellen Seite mit automatischem Formatvorschlag und Übernehmen-Knopf.</figcaption>
+        <figcaption><b>Abb. 18</b> — Gemessene Größe der aktuellen Seite mit automatischem Formatvorschlag und Übernehmen-Knopf.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Seite anklicken — das Werkzeug misst automatisch die aktuelle (Inhalts-)Größe und schlägt ein passendes Format vor, falls eines nahe genug liegt (DIN A oder US).</span></li>
@@ -829,7 +927,7 @@
       </table>
       <figure class="platte">
         <img src="bilder/9_seitenmass_us_zoll.jpg" alt="Seitenmaß-normieren-Werkzeug mit Format „US Letter“ und Maßeinheit „Zoll“ eingestellt">
-        <figcaption><b>Abb. 15</b> — Dieselbe Seite mit Format <b class="ui">US Letter</b> und auf <b class="ui">Zoll</b> umgestellter Maßeinheit: die Zahlenfelder zeigen 8,50 × 11,00 in.</figcaption>
+        <figcaption><b>Abb. 19</b> — Dieselbe Seite mit Format <b class="ui">US Letter</b> und auf <b class="ui">Zoll</b> umgestellter Maßeinheit: die Zahlenfelder zeigen 8,50 × 11,00 in.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">Hoch- und Querformat automatisch erkannt</span>
@@ -858,7 +956,7 @@
     </section>
 
     <section class="werkzeug" id="lesezeichen-setzen">
-      <p class="nr">Werkzeug 13</p>
+      <p class="nr">Werkzeug 14</p>
       <h2>Lesezeichen setzen</h2>
       <p class="intro">Für Broschüren und Bücher, die man ohnehin schon Seite für Seite
         durchgeht: jeder Seite optional einen Kapitel- oder Unterkapitel-Titel geben. Wird
@@ -866,7 +964,7 @@
         PDF-Datei — ganz ohne separaten Exportschritt.</p>
       <figure class="platte">
         <img src="bilder/12_lesezeichen_setzen.jpg" alt="Lesezeichen-setzen-Werkzeug mit drei gesetzten Lesezeichen in der Übersicht">
-        <figcaption><b>Abb. 16</b> — Drei Lesezeichen gesetzt (zwei Kapitel, ein Unterkapitel); die Übersicht unten zeigt alle in Seitenreihenfolge.</figcaption>
+        <figcaption><b>Abb. 20</b> — Drei Lesezeichen gesetzt (zwei Kapitel, ein Unterkapitel); die Übersicht unten zeigt alle in Seitenreihenfolge.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Seite auswählen, die ein Kapitel oder Unterkapitel beginnt, Titel eintragen.</span></li>
@@ -882,8 +980,67 @@
       </div>
     </section>
 
+    <section class="werkzeug" id="texterkennung">
+      <p class="nr">Werkzeug 15</p>
+      <h2>Texterkennung (OCR)</h2>
+      <p class="intro">Legt auf gescannte Seiten eine unsichtbare Textebene, damit sie sich in
+        Acrobat und anderen Betrachtern durchsuchen, markieren und kopieren lassen. Erkannt wird mit
+        den <strong>Bordmitteln des Betriebssystems</strong>, ohne Zusatzsoftware: unter macOS mit
+        Apple Vision, unter Windows mit der Windows-Texterkennung, unter Linux mit Tesseract, falls
+        es installiert ist. Das Seitenbild bleibt unverändert.</p>
+      <figure class="platte">
+        <img src="bilder/28_texterkennung.jpg" alt="Werkzeug Texterkennung mit Bereichsauswahl, Sprachliste und Knopf Text erkennen">
+        <figcaption><b>Abb. 21</b> — Bereich und Sprachen der Vorlage wählen, dann „Text erkennen“.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Bereich wählen: alle Seiten oder die markierten Seiten.</span></li>
+        <li><span class="txt">Unter <b class="ui">Sprachen der Vorlage</b> die Sprachen ankreuzen, in denen das Dokument geschrieben ist — das verbessert Umlaute und Wortbildung.</span></li>
+        <li><span class="txt"><b class="ui">Text erkennen</b> klicken. Der ganze Lauf ist ein einziger Rückgängig-Schritt.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Seiten mit vorhandenem Text</span>
+        Seiten mit sichtbarem Text (z. B. aus einem Textprogramm erzeugte PDFs) werden immer
+        übersprungen — eine zweite Ebene brächte nur doppelte Treffer. Hat eine Seite schon eine
+        unsichtbare Textebene aus einer früheren Erkennung, fragt das Programm nach:
+        <b class="ui">Überspringen</b>, <b class="ui">Neu erkennen</b> (die alte Ebene wird ersetzt)
+        oder <b class="ui">Abbrechen</b>.
+      </div>
+      <div class="hinweis">
+        <span class="label">Drehung und Schwärzung werden eingebrannt</span>
+        Drehung, Spiegelung und Schwärzungen der Seite werden bei der Erkennung fest übernommen —
+        Schwärzungen vor der Erkennung, damit geschwärzter Text nicht in der Textebene landet.
+        Aufdrucke, Links und Lesezeichen bleiben an der Seite.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="verzeichniseditor">
+      <p class="nr">Werkzeug 16</p>
+      <h2>Verzeichniseditor</h2>
+      <p class="intro">Viele Anleitungen haben ein gedrucktes Inhaltsverzeichnis, aber keine
+        Lesezeichen. Der Verzeichniseditor erkennt solche Verzeichnisseiten (Zeilen wie
+        „Titel ...... Seitenzahl“, auch mit Gliederungsnummern 1., 1.1 …), ordnet die gedruckten
+        Seitenzahlen den Seiten der Liste zu und erzeugt daraus Lesezeichen und/oder klickbare
+        Links auf den Verzeichnisseiten.</p>
+      <figure class="platte">
+        <img src="bilder/29_verzeichniseditor.jpg" alt="Verzeichniseditor mit erkannten Einträgen in einer Tabelle: Titel, Ebene, gedruckte Seite, Zielseite">
+        <figcaption><b>Abb. 22</b> — Erkannte Einträge mit Ebene, gedruckter Seitenzahl und zugeordneter Zielseite; alles lässt sich in der Tabelle ändern.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Verzeichnis suchen</b> durchsucht das Dokument nach Verzeichnisseiten — oder <b class="ui">Aktuelle Seite(n) als Verzeichnis</b> nimmt die markierten Seiten. Mit <b class="ui">Seiten ohne Text per Texterkennung lesen</b> klappt das auch bei reinen Scans.</span></li>
+        <li><span class="txt">Die Zuordnung „PDF-Seite = gedruckte Seitenzahl + Versatz“ ergibt sich aus den Seitenbeschriftungen oder wird mit <b class="ui">Versatz automatisch bestimmen</b> ermittelt; ein abweichender <b class="ui">Versatz</b> lässt sich eintragen und mit <b class="ui">Mit diesem Versatz zuordnen</b> übernehmen.</span></li>
+        <li><span class="txt">In der Tabelle Titel, Ebene, gedruckte Seite und Zielseite korrigieren; <b class="ui">Einrücken</b>/<b class="ui">Ausrücken</b> ändern die Ebene, <b class="ui">Hoch</b>/<b class="ui">Runter</b> die Reihenfolge, dazu <b class="ui">Zeile hinzufügen</b> und <b class="ui">Löschen</b>. Zielseite 0 bedeutet: keine Zielseite.</span></li>
+        <li><span class="txt"><b class="ui">Lesezeichen erzeugen</b> (vorhandene ersetzen oder ergänzen) und/oder <b class="ui">Links auf den Verzeichnisseiten</b> ankreuzen, dann <b class="ui">Anwenden</b>.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Links wandern mit</span>
+        Die Links hängen an den Seiten selbst, nicht an ihrer Position — wird später umsortiert,
+        zeigen sie weiter auf die richtige Seite. Links lassen sich nur auf Verzeichnisseiten mit
+        bekannter Zeilenlage setzen (Drehung im rechten Winkel, nicht geteilt).
+      </div>
+    </section>
+
     <section class="werkzeug" id="schwaerzen">
-      <p class="nr">Werkzeug 14</p>
+      <p class="nr">Werkzeug 17</p>
       <h2>Text und Bilder Schwärzen</h2>
       <p class="intro">Beliebig viele Bereiche einer Seite dauerhaft unkenntlich machen:
         deckende Rechtecke, frei mit der Maus gezeichnet, verschoben und in der Größe
@@ -895,7 +1052,7 @@
         geschwärzten Bereiche durchsuchbar.</p>
       <figure class="platte">
         <img src="bilder/15_schwaerzen.jpg" alt="Schwärzen-Werkzeug mit einem gezeichneten schwarzen Rechteck über Textzeilen, blau markiert als ausgewählt">
-        <figcaption><b>Abb. 17</b> — Zwei Bereiche geschwärzt; die Miniatur in der Dateiliste zeigt die Schwärzungen ebenfalls und nennt ihre Anzahl.</figcaption>
+        <figcaption><b>Abb. 23</b> — Zwei Bereiche geschwärzt; die Miniatur in der Dateiliste zeigt die Schwärzungen ebenfalls und nennt ihre Anzahl.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Auf leerer Fläche ziehen zeichnet ein neues Rechteck; ein bestehendes anklicken wählt es aus.</span></li>
@@ -923,7 +1080,7 @@
     </section>
 
     <section class="werkzeug" id="pdf-in-bilder">
-      <p class="nr">Werkzeug 15</p>
+      <p class="nr">Werkzeug 18</p>
       <h2>PDF in Bilder und PDFs zerteilen</h2>
       <p class="intro">Der Rückweg aus der PDF heraus: die gemeinsame Dateiliste als
         einzelne, durchnummerierte Bilddateien speichern (PDF, JPEG, TIFF oder BMP je Seite)
@@ -931,7 +1088,7 @@
         Bilddateien statt einer PDF erwartet.</p>
       <figure class="platte">
         <img src="bilder/7_pdf_in_bilder.jpg" alt="PDF-in-Bilder-teilen-Werkzeug mit drei geladenen Seiten in der Dateiliste">
-        <figcaption><b>Abb. 18</b> — Drei Seiten bereit für den Export als Einzeldateien oder mehrseitige TIFF.</figcaption>
+        <figcaption><b>Abb. 24</b> — Drei Seiten bereit für den Export als Einzeldateien oder mehrseitige TIFF.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Als einzelne nummerierte Dateien exportieren …</b> für getrennte Dateien — Format, Basisname, Startnummer und Stellenzahl im folgenden Dialog wählen.</span></li>
@@ -947,7 +1104,7 @@
     </section>
 
     <section class="werkzeug" id="pdf-verkleinern">
-      <p class="nr">Werkzeug 16</p>
+      <p class="nr">Werkzeug 19</p>
       <h2>PDF verkleinern &amp; PDF/A</h2>
       <p class="intro">Drei getrennte, unabhängig nutzbare Funktionen: die Dateigröße
         großer Scans durch JPEG-Kodierung deutlich verkleinern (Qualität und Höchstauflösung
@@ -957,7 +1114,7 @@
         Kennzeichen für das Archivformat PDF/A-2b versehen.</p>
       <figure class="platte">
         <img src="bilder/8_pdf_verkleinern.jpg" alt="Werkzeug PDF verkleinern & PDF/A mit den drei Abschnitten Dateigröße verringern, PDF/A kennzeichnen und Struktur komprimieren">
-        <figcaption><b>Abb. 19</b> — Die drei unabhängigen Funktionen: Verkleinern, PDF/A-Kennzeichnung, verlustfreie Struktur-Komprimierung.</figcaption>
+        <figcaption><b>Abb. 25</b> — Die drei unabhängigen Funktionen: Verkleinern, PDF/A-Kennzeichnung, verlustfreie Struktur-Komprimierung.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Für kleinere Dateien: JPEG-Qualität und Höchstauflösung einstellen, <b class="ui">Als kleinere PDF exportieren …</b>.</span></li>
@@ -983,7 +1140,7 @@
     </section>
 
     <section class="werkzeug" id="pdf-reparieren-entsperren">
-      <p class="nr">Werkzeug 17</p>
+      <p class="nr">Werkzeug 20</p>
       <h2>PDF reparieren &amp; entsperren</h2>
       <p class="intro"><strong>Drei getrennte, unabhängig nutzbare Funktionen</strong>, die nur
         thematisch zusammengehören (beschädigte bzw. gesperrte Dateien): eine PDF-Datei
@@ -992,7 +1149,7 @@
         wiederherstellen (Wörterbuch-Angriff oder Brute-Force).</p>
       <figure class="platte">
         <img src="bilder/16_pdf_reparieren_entsperren.jpg" alt="Werkzeug PDF reparieren & entsperren mit den drei Abschnitten Reparieren, Passwort entfernen und Passwort wiederherstellen">
-        <figcaption><b>Abb. 20</b> — Die drei unabhängigen Abschnitte: Reparieren, Passwort entfernen, Passwort wiederherstellen (Wörterbuch-Angriff und Brute-Force).</figcaption>
+        <figcaption><b>Abb. 26</b> — Die drei unabhängigen Abschnitte: Reparieren, Passwort entfernen, Passwort wiederherstellen (Wörterbuch-Angriff und Brute-Force).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">PDF reparieren:</b> beschädigte Datei wählen, Zielort wählen, <b class="ui">Beschädigte PDF-Datei reparieren …</b> — rekonstruiert eine defekte Querverweistabelle bzw. einen fehlerhaften Dateiabschluss, die häufigsten Ursachen für "PDF lässt sich nicht öffnen".</span></li>
@@ -1014,7 +1171,7 @@
     </section>
 
     <section class="werkzeug" id="passwortschutz">
-      <p class="nr">Werkzeug 18</p>
+      <p class="nr">Werkzeug 21</p>
       <h2>Passwortschutz</h2>
       <p class="intro"><strong>Vier getrennte Funktionen</strong>, die sich eine gemeinsame
         Verschlüsselungseinstellung (Verfahren, Rechte-Passwort, Berechtigungen) teilen: eine
@@ -1023,7 +1180,7 @@
         Passwörter führen.</p>
       <figure class="platte">
         <img src="bilder/17_passwortschutz.jpg" alt="Werkzeug Passwortschutz mit Verschlüsselungseinstellungen, den drei Verschlüsselungs-Aktionen und dem Passwort-Log">
-        <figcaption><b>Abb. 21</b> — Oben die gemeinsamen Verschlüsselungseinstellungen, darunter die drei Aktionen und das Passwort-Log.</figcaption>
+        <figcaption><b>Abb. 27</b> — Oben die gemeinsamen Verschlüsselungseinstellungen, darunter die drei Aktionen und das Passwort-Log.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Verschlüsselungseinstellungen</b> (oben, gelten für alle drei Aktionen): Verfahren (RC4 40/128-Bit oder AES 128/256-Bit — AES 256-Bit voreingestellt), optionales Rechte-Passwort (bleibt es leer, gilt das Nutzerpasswort auch als Rechte-Passwort), sowie Drucken/Kopieren/Bearbeiten einzeln erlauben oder sperren.</span></li>
@@ -1047,39 +1204,42 @@
     </section>
 
     <section class="werkzeug" id="metadaten-bearbeiten">
-      <p class="nr">Werkzeug 19</p>
+      <p class="nr">Werkzeug 22</p>
       <h2>Metadaten bearbeiten</h2>
       <p class="intro">Anders als alle anderen Werkzeuge gilt hier ein einziger Satz Angaben
-        für das gesamte Dokument, nicht pro Seite: Titel, Autor, Anbieter, Produkt, Version,
-        Releasedatum und Stichwörter. PDF kennt nur eine feste Anzahl Standardfelder — die
-        Vorschau zeigt genau, wie diese Angaben tatsächlich hineinfließen.</p>
+        für das gesamte Dokument, nicht pro Seite. Seit Version 2.0 gibt es zwei Bereiche: die
+        <strong>Archivangaben</strong>, die das Dokument genau beschreiben und die Bausteine für den
+        <a href="#namensbaukasten">Namensbaukasten</a> sind, und die klassischen
+        <strong>PDF-Standardfelder</strong> Titel, Autor, Anbieter und Stichwörter.</p>
       <figure class="platte">
-        <img src="bilder/13_metadaten_bearbeiten.jpg" alt="Metadaten-bearbeiten-Werkzeug mit ausgefüllten Feldern und Textvorschau">
-        <figcaption><b>Abb. 22</b> — Alle Felder ausgefüllt; die Vorschau unten zeigt, wie sie sich auf Titel/Autor/Thema/Stichwörter im PDF verteilen.</figcaption>
+        <img src="bilder/13_metadaten_bearbeiten.jpg" alt="Metadaten-bearbeiten-Werkzeug mit ausgefüllten Archivangaben, Dateinamen-Vorschau und PDF-Standardfeldern">
+        <figcaption><b>Abb. 28</b> — Archivangaben ausgefüllt; darunter der daraus gebildete Dateiname und die PDF-Standardfelder.</figcaption>
       </figure>
       <ol class="schritte">
-        <li><span class="txt">Titel, Autor und Anbieter eintragen — Anbieter ist mit dem in den Einstellungen hinterlegten Standard vorbelegt (sonst mit dem zuletzt verwendeten).</span></li>
-        <li><span class="txt">Produkt, Version und optional ein Releasedatum ergänzen — beides gibt es in PDF nicht als eigenes Feld, fließt deshalb automatisch mit in die Stichwörter ein (siehe Vorschau unten im Werkzeug).</span></li>
-        <li><span class="txt">Wird automatisch bei jedem Speichern übernommen — kein eigener Anwenden-Knopf nötig.</span></li>
-        <li><span class="txt">„Speichern unter“ schlägt daraus automatisch einen Dateinamen vor, z. B. „Produkt - Titel vVersion (Datum).pdf“.</span></li>
+        <li><span class="txt"><b class="ui">Archivangaben:</b> Gerät/Produkt, Dokumentart (Vorschläge wie Bedienungsanleitung, Servicehandbuch, Datenblatt … oder frei), SW-/FW-Version, Sprache(n), Ausgabedatum des Originaldokuments, Ausgabestand, Hersteller, Vertriebsmarke und übergeordnetes Produkt (z. B. die TK-Anlage zu einem Telefon).</span></li>
+        <li><span class="txt"><b class="ui">Erkennen</b> neben „Sprache(n)“ bestimmt die Sprachen aus der Textebene des Dokuments (Sprachcodes wie de, en, fr).</span></li>
+        <li><span class="txt"><b class="ui">Ältestes aus PDF</b> neben „Ausgabedatum“ schlägt das älteste in der PDF gespeicherte Erstellungsdatum vor, auch aus zusammengesetzten Teilen. Das Datum darf frei geschrieben werden (1998-05, 05/98, Mai 1998); darunter steht, wie es verstanden wurde.</span></li>
+        <li><span class="txt"><b class="ui">Dateiname:</b> zeigt, welchen Namen der Namensbaukasten mit der aktuellen Voreinstellung daraus bildet.</span></li>
+        <li><span class="txt"><b class="ui">PDF-Standardfelder:</b> Titel, Autor, Anbieter (mit dem Standard aus den Einstellungen vorbelegt) und Stichwörter. Gerät, Version und Ausgabedatum fließen zusätzlich in Thema und Stichwörter ein — die Vorschau unten zeigt genau, was in den PDF-Feldern landet.</span></li>
+        <li><span class="txt">Alles wird automatisch bei jedem Speichern übernommen — kein eigener Anwenden-Knopf nötig.</span></li>
       </ol>
       <div class="hinweis">
-        <span class="label">Anbieter &amp; Datumsformat einstellbar</span>
-        Unter <a href="#einstellungen">Einstellungen</a> lässt sich ein Standard-Anbieter
-        hinterlegen sowie das Datumsformat fürs Releasedatum wählen (z. B. JJ-MM oder
-        JJJJ-MM-TT).
+        <span class="label">Text direkt aus dem Dokument</span>
+        Gerätenamen, Versionen oder Daten muss man nicht abtippen: im
+        <a href="#pdf-betrachter">PDF-Betrachter</a> den Bereich markieren, Rechtsklick,
+        <b class="ui">In Metadaten übernehmen als …</b> und das Feld wählen.
       </div>
       <div class="hinweis">
-        <span class="label">Zusammenspiel mit den Dokumenteigenschaften</span>
-        Titel, Autor, Thema und Stichwörter erscheinen auch im Werkzeug
-        <a href="#dokumenteigenschaften">Dokumenteigenschaften</a>. Es gilt jeweils die zuletzt
-        vorgenommene Eingabe — wer hier einen Titel eintippt, überschreibt also auch einen
-        beim Öffnen aus der Datei übernommenen Titel.
+        <span class="label">Wo die Angaben landen</span>
+        Die Archivangaben werden als eigene Felder im Info-Wörterbuch der PDF und in den
+        XMP-Metadaten gespeichert und beim nächsten Öffnen wieder gelesen. Titel, Autor, Thema und
+        Stichwörter erscheinen auch im Werkzeug <a href="#dokumenteigenschaften">Dokumenteigenschaften</a>;
+        es gilt jeweils die zuletzt vorgenommene Eingabe.
       </div>
     </section>
 
     <section class="werkzeug" id="dokumenteigenschaften">
-      <p class="nr">Werkzeug 20</p>
+      <p class="nr">Werkzeug 23</p>
       <h2>Dokumenteigenschaften</h2>
       <p class="intro">Alles, was Acrobat unter <b class="ui">Datei → Dokumenteigenschaften</b>
         (<b class="ui">Cmd+D</b>) anzeigt, hier in denselben Reitern — zum Ansehen und zum
@@ -1090,11 +1250,11 @@
         nächsten Speichern in der Datei.</p>
       <figure class="platte">
         <img src="bilder/21_dokumenteigenschaften.jpg" alt="Werkzeug Dokumenteigenschaften, Reiter Beschreibung mit Titel, Autor, Thema, Stichwörtern, Datumsfeldern und nur lesbaren Angaben">
-        <figcaption><b>Abb. 23</b> — Reiter <b class="ui">Beschreibung</b>: oben die bearbeitbaren Felder, darunter nur lesbare Angaben wie PDF-Version, Seitengröße und Seitenzahl.</figcaption>
+        <figcaption><b>Abb. 29</b> — Reiter <b class="ui">Beschreibung</b>: oben die bearbeitbaren Felder, darunter nur lesbare Angaben wie PDF-Version, Seitengröße und Seitenzahl.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Beschreibung:</b> Titel, Autor, Thema, Stichwörter, Anwendung; Erstellungs- und Änderungsdatum lassen sich über <b class="ui">festlegen</b> fest vorgeben (sonst setzt das Speichern das Änderungsdatum auf „jetzt“). Darunter nur zur Anzeige: Datei, PDF erstellt mit, PDF-Version, Dateigröße, Seitengröße, Seitenzahl, getaggte PDF, schnelle Webanzeige.</span></li>
-        <li><span class="txt"><b class="ui">Sicherheit:</b> zeigt Verschlüsselung und Rechte (Drucken, Ändern, Kopieren …) der geöffneten Datei. Gespeichert wird immer ohne Schutz; Knöpfe führen direkt zu <a href="#passwortschutz">Passwortschutz</a> bzw. <a href="#pdf-reparieren-entsperren">PDF reparieren &amp; entsperren</a>.</span></li>
+        <li><span class="txt"><b class="ui">Sicherheit</b> (seit 2.0 bearbeitbar): zeigt Verschlüsselung und Rechte der geöffneten Datei und legt fest, wie gespeichert wird. <b class="ui">Beim Speichern mit Passwort schützen</b> verschlüsselt die gespeicherte Datei: Verfahren (AES 256-Bit voreingestellt), Öffnungspasswort (leer = Öffnen ohne Passwort), Rechte-Passwort (leer = zufällig, wird im Passwort-Log gemerkt) und die einzelnen Rechte ohne Rechte-Passwort (Drucken, Ändern, Kopieren …). <b class="ui">Verschlüsselung entfernen</b> speichert eine geschützte Datei ungeschützt. Passwörter kommen ins Passwort-Log des Werkzeugs <a href="#passwortschutz">Passwortschutz</a>; für eine Datei mit Öffnungspasswort führt ein Knopf zu <a href="#pdf-reparieren-entsperren">PDF reparieren &amp; entsperren</a>.</span></li>
         <li><span class="txt"><b class="ui">Schriften:</b> <b class="ui">Schriften ermitteln</b> listet alle in den PDF-Seiten verwendeten Schriften mit Typ, Kodierung und ob sie eingebettet sind.</span></li>
         <li><span class="txt"><b class="ui">Ansicht beim Öffnen:</b> Navigationsregisterkarte (z. B. Lesezeichen-Fenster und Seite), Seitenlayout (Einzelne Seite, Doppelseite …), Vergrößerung, Öffnen auf Seite sowie Fensteroptionen wie „Dokumenttitel statt Dateiname anzeigen“ oder „Menüleiste ausblenden“ — so öffnet sich die Datei später in Acrobat und anderen Betrachtern.</span></li>
         <li><span class="txt"><b class="ui">Benutzerdefiniert:</b> eigene Felder (Name/Wert) im Info-Wörterbuch der PDF, z. B. Archivnummer oder Quelle — über <b class="ui">Hinzufügen</b> und <b class="ui">Löschen</b>; Namen ohne Leerzeichen.</span></li>
@@ -1102,7 +1262,11 @@
       </ol>
       <figure class="platte">
         <img src="bilder/22_eigenschaften_ansicht.jpg" alt="Reiter Ansicht beim Öffnen mit Navigationsregisterkarte, Seitenlayout, Vergrößerung und Fensteroptionen">
-        <figcaption><b>Abb. 24</b> — Reiter <b class="ui">Ansicht beim Öffnen</b>: legt fest, wie sich die gespeicherte Datei in einem PDF-Betrachter öffnet.</figcaption>
+        <figcaption><b>Abb. 30</b> — Reiter <b class="ui">Ansicht beim Öffnen</b>: legt fest, wie sich die gespeicherte Datei in einem PDF-Betrachter öffnet.</figcaption>
+      </figure>
+      <figure class="platte">
+        <img src="bilder/31_eigenschaften_sicherheit.jpg" alt="Reiter Sicherheit der Dokumenteigenschaften mit eingeschaltetem Passwortschutz beim Speichern">
+        <figcaption><b>Abb. 31</b> — Reiter <b class="ui">Sicherheit</b>: die gespeicherte Datei wird mit AES 256-Bit verschlüsselt, Drucken bleibt erlaubt.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">Kein Anwenden-Knopf</span>
@@ -1114,25 +1278,70 @@
       </div>
     </section>
 
+    <section class="werkzeug" id="namensbaukasten">
+      <p class="abschnitt-titel">Speichern unter &amp; Namensbaukasten</p>
+      <p class="intro">Wer viele Anleitungen archiviert, will einheitliche Dateinamen. Der
+        Namensbaukasten setzt den Namen aus den <a href="#metadaten-bearbeiten">Archivangaben</a>
+        zusammen. Er erscheint bei <b class="ui">Datei → Speichern unter …</b> vor dem üblichen
+        Speichern-Fenster und lässt sich in den <a href="#einstellungen">Einstellungen</a>
+        abschalten. Im Batch-Umbenennen (<a href="#umbenennen-datum">Dateien auf der Platte
+        umbenennen</a>) steht er als Benennung zur Wahl.</p>
+      <figure class="platte">
+        <img src="bilder/25_namensbaukasten.jpg" alt="Dialog Dateiname zusammenstellen mit Voreinstellung Telefonanleitungen-Archiv, Namensteilen mit Positionen und Ergebnis">
+        <figcaption><b>Abb. 32</b> — Voreinstellung „Telefonanleitungen-Archiv“: Gerät, Dokumentart, Version, Sprachen und Ausgabedatum ergeben den Namen.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Voreinstellung</b> wählen. Eingebaut sind „Telefonanleitungen-Archiv“ nach dem Muster <b class="ui">&lt;Gerät&gt; &lt;Dokumentart&gt; [V x.y] [EN FR …] JJJJ-MM</b> — die Sprachkennungen stehen vor dem Datum, ein rein deutsches Dokument bekommt keine Kennung — und „Hersteller – Gerät – Dokumentart – Datum“.</span></li>
+        <li><span class="txt">Namensteile per Klick auf <b class="ui">verwenden</b> an- oder abwählen; die Ziffer unter <b class="ui">Pos.</b> legt die Reihenfolge fest. Zu jedem Teil gibt es einen <b class="ui">Vorsatz</b> (z. B. „V “ vor der Version) und einen <b class="ui">Trenner danach</b> (z. B. „ - “). Leere Teile fallen samt Vorsatz und Trenner weg.</span></li>
+        <li><span class="txt">Neben den Archivangaben stehen Titel, freier Text, bisheriger Dateiname und laufende Nummer zur Verfügung.</span></li>
+        <li><span class="txt"><b class="ui">Datumsformat</b> wählen — oder ein eigenes Muster aus den Bausteinen <b class="ui">JJJJ</b>, <b class="ui">JJ</b>, <b class="ui">MMMM</b> (Monat ausgeschrieben), <b class="ui">MMM</b> (Dreibuchstabenkürzel), <b class="ui">MM</b> und <b class="ui">TT</b>; alles andere bleibt wörtlich stehen. Fehlt im Ausgabedatum der Tag, fällt dieser Baustein mitsamt Trennzeichen weg.</span></li>
+        <li><span class="txt"><b class="ui">Ergebnis</b> prüfen, bei Bedarf mit <b class="ui">Speichern als …</b> als eigene Voreinstellung sichern, dann <b class="ui">Weiter zum Speichern …</b> — das Speichern-Fenster schlägt den Namen vor.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Beispiel</span>
+        Gerät „Tiptel 195“, Dokumentart „Bedienungsanleitung“, Version „2.1“, Sprachen „de, en“,
+        Ausgabedatum „Mai 1998“ ergibt mit dem Archivschema
+        <b class="ui">Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05.pdf</b>.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="bedienung">
+      <p class="abschnitt-titel">Seitenleiste, Meldungen &amp; Zoom</p>
+      <p class="intro">Ein paar Dinge gelten in allen Werkzeugen gleich.</p>
+      <figure class="platte">
+        <img src="bilder/32_seitenleiste_einblendung.jpg" alt="Hauptfenster mit hervorgehobener aktueller Seite in der Seitenleiste und einer grünen Erfolgs-Einblendung unten">
+        <figcaption><b>Abb. 33</b> — Die aktuelle Seite mit orangem Rahmen und Eckdreieck, daneben weitere markierte Seiten; unten eine Erfolgs-Einblendung.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Aktuelle Seite:</b> Die Seite, die das Werkzeug gerade bearbeitet, hat in der Dateiliste einen <strong>orangen Rahmen</strong>, ein Dreieck in der Ecke und fette Schrift. Weitere markierte Seiten bleiben farbig hinterlegt. Beides bleibt sichtbar, auch wenn die Liste nicht den Fokus hat, und auch nach <b class="ui">Anwenden</b> und Rückgängig.</span></li>
+        <li><span class="txt"><b class="ui">Lange Dateinamen</b> werden in der Mitte mit „…“ gekürzt, Anfang und Ende bleiben lesbar; der volle Name steht im Tooltip.</span></li>
+        <li><span class="txt"><b class="ui">Weiterspringen:</b> Nach dem Bearbeiten einer Seite springt die Liste auf Wunsch selbst weiter — je Werkzeug in den <a href="#einstellungen">Einstellungen</a> wählbar: nicht weiterspringen, zur nächsten, zur vorigen oder zur nächsten markierten Seite. Vorgabe ist „zur nächsten Seite“, beim Drehen „nicht weiterspringen“ (zweimal 90° für 180° soll auf derselben Seite wirken).</span></li>
+        <li><span class="txt"><b class="ui">Einblendungen statt Meldungsfenstern:</b> Erfolgs- und Infomeldungen (nach Anwenden, Speichern, Export, Umbenennen …) erscheinen kurz unten im Fenster und verschwinden von selbst; ein Klick schließt sie sofort. Grün mit ✓ heißt Erfolg, blau mit i Hinweis, orange mit ! Warnung. Die letzte Meldung steht zusätzlich in der Statusleiste. Fenster zum Bestätigen kommen nur noch bei Fragen, ungesicherten Änderungen, Überschreiben oder Löschen und echten Fehlern.</span></li>
+        <li><span class="txt"><b class="ui">Zwei-Finger-Zoom:</b> In allen vergrößerbaren Ansichten (Betrachter, Vorschauen von Drehen, Zerteilen, Zuschneiden, Zusammenfügen, Schwärzen, Seitenmaß, Bildbereinigung, Stempel, Ausschießen …) vergrößert und verkleinert die Zwei-Finger-Geste auf dem Trackpad, zentriert um die Finger. <b class="ui">Cmd (⌘)</b>+Scrollen bzw. <b class="ui">Strg</b>+Mausrad geht weiterhin.</span></li>
+      </ol>
+    </section>
+
     <section class="werkzeug" id="einstellungen">
       <p class="abschnitt-titel">Einstellungen</p>
       <p class="intro">Über das Menü <b class="ui">Bearbeiten → Einstellungen …</b> (unter
         macOS automatisch im Programmmenü, Tastenkürzel <b class="ui">Cmd+, (⌘,)</b> bzw.
         <b class="ui">Strg+, (⌃,)</b>) lassen sich Oberflächensprache, Maßeinheit, Datumsformat,
-        Standard-Anbieter und Schwärzungsfarbe einstellen. Sprache und Maßeinheit bleiben dabei
+        Standard-Anbieter, Schwärzungsfarbe, Namensbaukasten und Weiterspringen einstellen. Sprache und Maßeinheit bleiben dabei
         bewusst <strong>von Hand</strong> gewählt statt automatisch aus den
         Systemeinstellungen übernommen, da die bearbeiteten PDFs aus jedem Land stammen
         können, unabhängig davon, wie dieser Rechner eingestellt ist.</p>
       <figure class="platte">
         <img src="bilder/9_einstellungen.jpg" alt="Einstellungen-Dialog mit den Auswahlfeldern Sprache und Maßeinheit">
-        <figcaption><b>Abb. 25</b> — Der Einstellungen-Dialog mit allen sechs Feldern.</figcaption>
+        <figcaption><b>Abb. 34</b> — Der Einstellungen-Dialog, unten das Weiterspringen je Werkzeug.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Sprache:</b> Deutsch (Vorgabe) oder Englisch — wirkt sich erst nach einem Neustart des Programms aus.</span></li>
         <li><span class="txt"><b class="ui">Maßeinheit:</b> Millimeter (Vorgabe) oder Zoll — wirkt sich sofort aus, auch während „Seitenmaß normieren“ bereits offen ist.</span></li>
-        <li><span class="txt"><b class="ui">Datumsformat:</b> für das Releasedatum im Werkzeug „Metadaten bearbeiten“ (Dateiname-Vorschlag und Stichwörter) — JJ-MM, JJJJ-MM-TT oder TT.MM.JJJJ.</span></li>
+        <li><span class="txt"><b class="ui">Datumsformat:</b> für das Ausgabedatum im Dateinamen und in den Stichwörtern — eine der Vorgaben (z. B. JJJJ-MM, JJ-MM, TT.MM.JJJJ, „Mai 1998“) oder ein <b class="ui">eigenes Muster</b> aus JJJJ/JJ/MMMM/MMM/MM/TT; ein Beispiel zeigt sofort das Ergebnis. Eine Voreinstellung des Namensbaukastens kann ein eigenes Format mitbringen.</span></li>
+        <li><span class="txt"><b class="ui">Dateiname:</b> <b class="ui">Bei „Speichern unter“ zuerst den Namensbaukasten zeigen</b> — ausschalten, wenn gleich das normale Speichern-Fenster kommen soll.</span></li>
         <li><span class="txt"><b class="ui">Anbieter (Standard):</b> Vorbelegung für „Anbieter“ im Werkzeug „Metadaten bearbeiten“ — leer lassen, um stattdessen immer den zuletzt dort eingetragenen Anbieter vorzuschlagen.</span></li>
         <li><span class="txt"><b class="ui">Schwärzungsfarbe:</b> Farbe für neu eingebrannte Schwärzungen im Werkzeug „Schwärzen“ — Klick öffnet den systemeigenen Farbwähler (unter macOS mit Farbkreis).</span></li>
+        <li><span class="txt"><b class="ui">Nach dem Bearbeiten einer Seite weiterspringen:</b> je Werkzeug (Seiten drehen, zerteilen, zuschneiden, Seitenreihenfolge ändern, Seiten benennen, Bildbereinigung, Seitenmaß normieren, Lesezeichen setzen) nicht / zur nächsten / zur vorigen / zur nächsten markierten Seite.</span></li>
         <li><span class="txt"><b class="ui">Updates:</b> Beim Start nach neuen Versionen suchen — standardmäßig <b>aus</b>; ist diese Einstellung aus, stellt die App überhaupt keine Internetverbindung her. Eingeschaltet: einmal beim Start eine einzelne, anonyme Anfrage an GitHub, ob eine neuere Version vorliegt.</span></li>
       </ol>
       <div class="hinweis">
@@ -1162,7 +1371,10 @@
         Zwischendateien während der Bearbeitung (grob das 2- bis 3-fache der Größe der
         bearbeiteten PDFs). Keine Internetverbindung und keine zusätzliche Software nötig
         (kein Python, kein ImageMagick/Ghostscript) — beide Programmversionen sind vollständig
-        eigenständig.
+        eigenständig. Die <a href="#texterkennung">Texterkennung</a> nutzt die Bordmittel des
+        Systems: unter macOS Apple Vision (ab macOS 11 vorhanden), unter Windows die
+        Windows-Texterkennung (für jede gewünschte Sprache muss in den Windows-Einstellungen das
+        Sprachpaket installiert sein), unter Linux Tesseract, falls installiert.
       </p>
       <div class="hinweis">
         <span class="label">Hinweis zu Windows</span>
@@ -1185,7 +1397,7 @@
     </section>
 
     <div class="fussleiste">
-      <span>Mathias' kleines PDF-Werkzeug · Version 1.15</span>
+      <span>Mathias' kleines PDF-Werkzeug · Version 2.0</span>
       <span>Kostenlos bereitgestellt von <a href="https://www.telefonanleitungen.de">Telefonanleitungen.de</a></span>
     </div>
   </main>

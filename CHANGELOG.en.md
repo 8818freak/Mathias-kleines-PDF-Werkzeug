@@ -4,6 +4,92 @@
 
 All notable changes to this project are documented here.
 
+## [2.0.0] – 2026-12-25
+
+### Added
+
+- **Archive details** in the "Edit metadata" tool: device/product,
+  document type, SW/FW version, language(s), issue date of the original
+  document, revision, manufacturer, brand and parent product. Stored in
+  the PDF's Info dictionary and XMP metadata, read again on opening.
+  "Detect" determines the languages from the text layer, "Oldest from PDF"
+  suggests the oldest stored creation date (also from inserted parts).
+  The issue date may be written freely (1998-05, 05/98, May 1998).
+- **Name builder** before "Save As" (can be switched off in the
+  preferences): assembles the file name from the archive details, title,
+  free text, previous name or running number – order by digit, prefix
+  and separator per part, empty parts vanish together with their
+  separator. Several named presets, built in "Telefonanleitungen-Archiv"
+  following the pattern `<device> <doc type> [V x.y] [EN FR …] YYYY-MM`
+  (purely German documents without tag).
+- **Freely selectable date format** (preferences and per preset): presets
+  such as YYYY-MM, YY-MM, DD.MM.YYYY, "May 1998", "Oct 98" or a custom
+  pattern from the tokens YYYY/YY/MMMM/MMM/MM/DD.
+- **Batch renaming** with the naming option "name builder" (each PDF by
+  its own archive details), the date option "oldest creation date of the
+  PDF" and a selectable date format.
+- **PDF viewer:** drag to select an area, then right-click "Copy text" or
+  "Take over into metadata as …". Without a text layer the area is read
+  with the operating system's text recognition; the text can be
+  corrected before it is taken over.
+- New tool **"Page numbers and stamps"**: place a page number or stamp
+  text by clicking into the preview, formats "12", "Page 12", "- 12 -",
+  "12 / 40", "Page 12 of 40", Roman or custom text with placeholders;
+  font, size, colour, start number, range, mirrored on even pages.
+  Written as real, searchable vector text.
+- New tool **"Text recognition (OCR)"**: invisible text layer using the
+  operating system's built-in means – Apple Vision on macOS, Windows OCR,
+  Tesseract on Linux if installed. Pages with visible text are skipped,
+  for existing recognition the tool asks.
+- New tool **"Table of contents editor"**: detects printed tables of contents
+  (also via text recognition), maps the printed page numbers to the
+  pages (page labels or offset) and creates bookmarks and/or clickable
+  links from them; entries editable in a table.
+- **Imposition** in the "Split pages" tool: button "Assign parts
+  (imposition) …" – give every part of a sheet its page number, save as a
+  template, check the reading order, split and sort all sheets in one go.
+- **Crop: "Detect margins automatically"** – separates the content from
+  a black, white or mixed scanner background, with a safety margin of
+  0–3 mm; result as a suggestion in the margin fields, optionally also
+  detect and straighten skew, optionally borders per page on Apply.
+- **Document properties, "Security" tab editable:** encrypt on saving
+  (method, open and permissions password, individual permissions) or
+  remove the encryption; passwords go into the password log.
+- **Pinch-to-zoom** on the trackpad in all zoomable views, centred on
+  the fingers; Cmd/Ctrl+scroll still works.
+- **Advance after editing** selectable per tool in the preferences:
+  don't advance, to the next, to the previous or to the next marked page.
+  Default "to the next page", for rotating "don't advance".
+
+### Changed
+
+- **Short notifications instead of message boxes to click away:** success
+  and info messages appear at the bottom of the window (success green ✓,
+  note blue i, warning orange !), disappear on their own and are also
+  shown in the status bar. Dialogs only remain for questions, unsaved
+  changes, overwriting/deleting and real errors.
+- **Page list:** the current page has an orange frame, a corner triangle
+  and bold text; the marking stays visible without focus. Long file names
+  are shortened in the middle with "…", the full name is in the tooltip.
+- **Tagged PDFs** keep their structure (accessibility) on saving for
+  pages taken over unchanged, also when reordering, deleting and rotating
+  in 90° steps. For rasterized, mirrored, split or redacted pages it is
+  removed, and the "Saved" notification says so. Imprints are marked as
+  artifacts.
+- Tool list: "Page numbers and stamps" comes after "Name pages", "Text
+  recognition (OCR)" and "Table of contents editor" after "Set bookmarks". The
+  shortcuts Cmd/Ctrl+1…9 are unchanged.
+- The Mac app is signed with a fixed identifier; macOS therefore no
+  longer asks for access to external drives on every start.
+- New dependencies: pyobjc-framework-Vision and others (macOS) and PyWinRT
+  (`winrt-*`, Windows) for text recognition.
+
+### Fixed
+
+- After "Apply" (e.g. when cropping) and after undo, the marking in the
+  page list was gone and the list jumped to the previous instead of the
+  next page. The marking is now kept in all tools.
+
 ## [1.15.0] – 2026-12-24
 
 ### Added

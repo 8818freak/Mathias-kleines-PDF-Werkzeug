@@ -4,6 +4,104 @@
 
 Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
 
+## [2.0.0] – 2026-12-25
+
+### Neu
+
+- **Archivangaben** im Werkzeug „Metadaten bearbeiten“: Gerät/Produkt,
+  Dokumentart, SW-/FW-Version, Sprache(n), Ausgabedatum des
+  Originaldokuments, Ausgabestand, Hersteller, Vertriebsmarke und
+  übergeordnetes Produkt. Gespeichert im Info-Wörterbuch und in den
+  XMP-Metadaten der PDF, beim Öffnen wieder gelesen. Knopf „Erkennen“
+  bestimmt die Sprachen aus der Textebene, „Ältestes aus PDF“ schlägt das
+  älteste gespeicherte Erstellungsdatum vor (auch aus eingefügten Teilen).
+  Das Ausgabedatum darf frei geschrieben werden (1998-05, 05/98, Mai 1998).
+- **Namensbaukasten** vor „Speichern unter“ (in den Einstellungen
+  abschaltbar): setzt den Dateinamen aus den Archivangaben, Titel, freiem
+  Text, bisherigem Namen oder laufender Nummer zusammen – Reihenfolge per
+  Ziffer, Vorsatz und Trenner je Teil, leere Teile fallen samt Trenner
+  weg. Mehrere benannte Voreinstellungen, eingebaut
+  „Telefonanleitungen-Archiv“ nach dem Muster
+  `<Gerät> <Dokumentart> [V x.y] [EN FR …] JJJJ-MM` (rein deutsche
+  Dokumente ohne Kennung).
+- **Datumsformat frei wählbar** (Einstellungen und je Voreinstellung):
+  Vorgaben wie JJJJ-MM, JJ-MM, TT.MM.JJJJ, „Mai 1998“, „Okt 98“ oder ein
+  eigenes Muster aus den Bausteinen JJJJ/JJ/MMMM/MMM/MM/TT.
+- **Batch-Umbenennen** mit Benennung „Namensbaukasten“ (jede PDF nach
+  ihren eigenen Archivangaben), Datum „ältestes Erstellungsdatum der PDF“
+  und wählbarem Datumsformat.
+- **PDF-Betrachter:** Bereich mit gedrückter Maustaste markieren, dann
+  Rechtsklick „Text kopieren“ oder „In Metadaten übernehmen als …“. Ohne
+  Textebene wird der Bereich mit der Texterkennung des Betriebssystems
+  gelesen; der Text lässt sich vor der Übernahme korrigieren.
+- Neues Werkzeug **„Seitenzahlen und Stempel“**: Seitenzahl oder
+  Stempeltext per Klick in die Vorschau platzieren, Formate „12“,
+  „Seite 12“, „- 12 -“, „12 / 40“, „Seite 12 von 40“, römisch oder eigener
+  Text mit Platzhaltern; Schrift, Größe, Farbe, Startnummer, Bereich,
+  gerade Seiten gespiegelt. Wird als echter, durchsuchbarer Vektortext
+  geschrieben.
+- Neues Werkzeug **„Texterkennung (OCR)“**: unsichtbare Textebene mit
+  Bordmitteln des Betriebssystems – macOS Apple Vision, Windows-OCR,
+  unter Linux Tesseract, falls installiert. Seiten mit sichtbarem Text
+  werden übersprungen, bei vorhandener Erkennung wird nachgefragt.
+- Neues Werkzeug **„Verzeichniseditor“**: erkennt gedruckte
+  Inhaltsverzeichnisse (auch per Texterkennung), ordnet die gedruckten
+  Seitenzahlen den Seiten zu (Seitenbeschriftungen oder Versatz) und
+  erzeugt daraus Lesezeichen und/oder klickbare Links; Einträge in einer
+  Tabelle bearbeitbar.
+- **Ausschießen** im Werkzeug „Seiten zerteilen“: Knopf „Teilstücke
+  zuordnen (Ausschießen) …“ – jedem Teilstück eines Blattes seine
+  Seitenzahl geben, als Vorlage speichern, Lesereihenfolge prüfen, alle
+  Blätter in einem Schritt teilen und einsortieren.
+- **Zuschneiden: „Ränder automatisch erkennen“** – trennt das Motiv vom
+  schwarzen, weißen oder gemischten Scannerhintergrund, mit
+  Sicherheitsabstand 0–3 mm; Ergebnis als Vorschlag in den Randfeldern,
+  optional Schieflage mit erkennen und geraderücken, wahlweise Ränder je
+  Seite automatisch beim Anwenden.
+- **Dokumenteigenschaften, Reiter „Sicherheit“ bearbeitbar:** beim
+  Speichern verschlüsseln (Verfahren, Öffnungs- und Rechte-Passwort,
+  einzelne Rechte) oder die Verschlüsselung entfernen; Passwörter kommen
+  ins Passwort-Log.
+- **Zwei-Finger-Zoom** auf dem Trackpad in allen vergrößerbaren Ansichten,
+  zentriert um die Finger; Befehl/Strg+Scrollen geht weiterhin.
+- **Weiterspringen nach dem Bearbeiten** je Werkzeug in den Einstellungen
+  wählbar: nicht, zur nächsten, zur vorigen oder zur nächsten markierten
+  Seite. Vorgabe „zur nächsten Seite“, beim Drehen „nicht weiterspringen“.
+
+### Geändert
+
+- **Kurze Einblendungen statt Meldungsfenstern zum Wegklicken:** Erfolgs-
+  und Infomeldungen erscheinen unten im Fenster (Erfolg grün ✓, Hinweis
+  blau i, Warnung orange !), verschwinden von selbst und stehen zusätzlich
+  in der Statusleiste. Dialoge gibt es nur noch bei Fragen, ungesicherten
+  Änderungen, Überschreiben/Löschen und echten Fehlern.
+- **Seitenleiste:** Die aktuelle Seite hat einen orangen Rahmen, ein
+  Eckdreieck und fette Schrift; die Markierung bleibt auch ohne Fokus
+  sichtbar. Lange Dateinamen werden mittig mit „…“ gekürzt, der volle
+  Name steht im Tooltip.
+- **Getaggte PDFs** behalten beim Speichern ihre Struktur
+  (Barrierefreiheit) für unverändert übernommene Seiten, auch beim
+  Umsortieren, Löschen und Drehen in 90°-Schritten. Bei gerasterten,
+  gespiegelten, geteilten oder geschwärzten Seiten wird sie entfernt,
+  die Einblendung „Gespeichert“ weist dann darauf hin. Aufdrucke werden
+  als Artefakt markiert.
+- Werkzeugliste: „Seitenzahlen und Stempel“ steht nach „Seiten
+  benennen“, „Texterkennung (OCR)“ und „Verzeichniseditor“ nach
+  „Lesezeichen setzen“. Die Tastenkürzel Befehl/Strg+1…9 bleiben
+  unverändert.
+- Die Mac-App ist mit einer festen Kennung signiert; macOS fragt dadurch
+  nicht mehr bei jedem Start erneut nach dem Zugriff auf externe
+  Laufwerke.
+- Neue Abhängigkeiten: pyobjc-framework-Vision u. a. (macOS) und PyWinRT
+  (`winrt-*`, Windows) für die Texterkennung.
+
+### Behoben
+
+- Nach „Anwenden“ (z. B. beim Zuschneiden) und nach Rückgängig war die
+  Markierung in der Seitenleiste weg, und es wurde auf die vorige statt
+  auf die nächste Seite gesprungen. Die Markierung bleibt jetzt in allen
+  Werkzeugen erhalten.
+
 ## [1.15.0] – 2026-12-24
 
 ### Neu

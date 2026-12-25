@@ -15,11 +15,13 @@ Provided free of charge by [Telefonanleitungen.de](https://www.telefonanleitunge
 Because this tool straightens scans non-destructively, crops black borders,
 restores the order of scrambled booklet spreads and cleans up text/line pages
 -- **without changing the scans' native resolution** -- it works well as a
-preparation step before optical character recognition (OCR). The OCR step
-itself is left to dedicated software (e.g. ABBYY FineReader or the open-source
-Tesseract); this program provides cleanly aligned, correctly cropped images at
-unchanged resolution for it. OCR/text recognition is **not** built in at this
-time.
+preparation step before optical character recognition (OCR). Since version
+2.0, a simple text recognition is also built in (tool "Text recognition
+(OCR)") -- it uses the operating system's own means: Apple Vision on macOS,
+Windows OCR on Windows, Tesseract on Linux if installed. For demanding
+originals, dedicated software (e.g. ABBYY FineReader) remains the better
+choice; this program provides cleanly aligned, correctly cropped images at
+unchanged resolution for it.
 
 ![Straightening a page with the mouse](docs/pdf-werkzeug-drehen.gif)
 
@@ -37,9 +39,13 @@ drawing) into one large page, automatically puts scanned saddle-stitch
 booklet spreads back into the correct reading order, reorders a scrambled
 page sequence, brings pages to an exact DIN format or size in mm (including
 automatically cropping black scan borders), truly and permanently redacts
-text and images, edits the document properties like Acrobat does, breaks a
-PDF apart into individual image files, and substantially shrinks the file
-size of large scans. All in one app, no internet connection and no
+text and images, prints page numbers and stamps, makes scans searchable
+with the operating system's text recognition, turns a printed table of
+contents into bookmarks and links, records archive details (device,
+document type, version, languages, issue date …) and builds consistent
+file names from them, edits the document properties like Acrobat does
+(including encryption), breaks a PDF apart into individual image files,
+and substantially shrinks the file size of large scans. All in one app, no internet connection and no
 additional software required.
 
 ![PDF viewer](docs/pdf-werkzeug-betrachter.jpg)
@@ -79,6 +85,9 @@ jump straight to the first nine):
   second monitor -- it stays open and redraws every edit live while you
   keep working in the main window. "Follow list" keeps the viewer and the
   file list on the same page.
+  Since 2.0: select an area with the mouse and right-click to copy its
+  text or take it over into a metadata field -- for scans without a text
+  layer, the area is read with the system's text recognition.
 - **Create PDF** -- combine PDF/JPG/BMP/TIF(F) files (including multi-page
   TIFFs) into one PDF. Also take out just the marked pages into their own
   new file (copied or moved). Saving an opened PDF preserves its
@@ -90,6 +99,9 @@ jump straight to the first nine):
   originals where the default color is hard to make out.
 - **Split pages** -- split a page into an arbitrary row × column grid, drag
   the cut lines by hand, with automatic alignment to quiet image areas.
+  New in 2.0: **imposition** -- assign each part of an imposed sheet its
+  logical page number, save the layout as a template, check the reading
+  order and split and sort all sheets in one go.
 - **Split booklet pages and reorder** -- automatically reorder scanned
   saddle-stitch booklet spreads into the correct page sequence (including
   overwide cover/foldout pages).
@@ -99,17 +111,27 @@ jump straight to the first nine):
 - **Crop pages** -- crop pages on all four edges by a freely chosen amount
   (e.g. to remove a punch-hole strip or binding margin), with draggable
   lines in the preview and a live display of the resulting size including
-  a format suggestion.
+  a format suggestion. New in 2.0: **detect borders automatically** --
+  separates the content from a black, white or mixed scanner background
+  with a 0--3 mm safety margin, as a suggestion in the margin fields,
+  optionally straightening the skew and detecting each page individually.
 - **Change page order** -- rearrange a scrambled page sequence by
   assigning target numbers, plus automatic sorting by capture date. Also
   includes a dialog that sequentially renames files on disk (sorted by
-  date or name) -- since 1.15 optionally with each file's date appended as
-  " YY-MM" (creation/capture date or modification date), with a live
-  preview; the files' own timestamps stay unchanged.
+  date or name), optionally with a date appended (creation/capture date,
+  modification date or -- new in 2.0 -- the PDF's oldest creation date) in
+  a freely selectable format, or -- new in 2.0 -- named by the **name
+  builder** from each PDF's own archive details; with a live preview, the
+  files' own timestamps stay unchanged.
 - **Name pages** -- assigns PDF-native page labels (like in Acrobat's page
   navigator), independent of the actual sheet order -- e.g. cover pages
   in roman numerals before and after a book block numbered in arabic
   numerals.
+- **Page numbers and stamps** (new in 2.0) -- click into the preview to
+  print a page number or stamp text ("12", "Page 12", "- 12 -",
+  "Page 12 of 40", Roman, custom text with placeholders) onto a range of
+  pages; font, size, colour, start number, mirrored on even pages. Written
+  as real, searchable vector text.
 - **Image cleanup** -- for scanned black-and-white/text originals:
   binarizing (threshold, optionally auto-suggested via Otsu's method) and
   despeckling (removing small dark specks/dust), both steps
@@ -128,6 +150,15 @@ jump straight to the first nine):
 - **Set bookmarks** -- for booklets/books, optionally give each page a
   chapter or sub-chapter title -- automatically becomes a bookmark/table
   of contents in the PDF file when saving.
+- **Text recognition (OCR)** (new in 2.0) -- adds an invisible text layer
+  to scanned pages using the operating system's built-in means (Apple
+  Vision on macOS, Windows OCR on Windows, Tesseract on Linux if
+  installed), so they become searchable and copyable. Pages with visible
+  text are skipped.
+- **Table of contents editor** (new in 2.0) -- detects printed tables of contents
+  (also on plain scans via text recognition), maps the printed page
+  numbers to the PDF pages and creates bookmarks and/or clickable links on
+  the contents pages; all entries editable in a table.
 - **Redact text and images** -- permanently obscure any number of areas on
   a page (freely drawn, movable rectangles), with a selectable color and a
   button to transfer them onto further pages. Since 1.15 this is true PDF
@@ -158,9 +189,15 @@ jump straight to the first nine):
   encrypt files from a CSV list, and an exportable log of passwords that
   have been set.
 - **Edit metadata** -- document-wide PDF metadata (title, author,
-  provider, product, version, release date, keywords) instead of per page;
-  applied automatically when saving, including an automatic filename
-  suggestion for Save As.
+  provider, keywords) instead of per page, and since 2.0 the **archive
+  details** device/product, document type, SW/FW version, language(s)
+  (detectable from the text layer), issue date (oldest date from the PDF
+  on request), revision, manufacturer, brand and parent product -- stored
+  in the Info dictionary and XMP. They are the building blocks of the
+  **name builder**, which assembles the file name on "Save As" (e.g.
+  `Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05.pdf` with the built-in
+  "Telefonanleitungen-Archiv" preset); several named presets, freely
+  selectable date format, can be switched off.
 - **Document properties** (new in 1.15) -- view and edit everything
   Acrobat shows under File > Document Properties (Cmd-D), in the same
   tabs: Description (title, author, subject, keywords, creation/
@@ -169,9 +206,37 @@ jump straight to the first nine):
   (navigation tab, page layout, magnification, start page, window
   options), Custom (your own Info fields) and Advanced (language, base
   URL, reading direction, fast web view/linearized, print presets: page
-  scaling, duplex, paper source, number of copies). Also reachable via the
+  scaling, duplex, paper source, number of copies). Since 2.0 the Security
+  tab is editable: encrypt on saving (method, open and permissions
+  password, permissions) or remove the encryption. Also reachable via the
   File menu resp. Cmd-D (Ctrl-D); the XMP metadata is kept in sync, and
   opening a single PDF takes over its existing properties.
+
+![Edit metadata with archive details](docs/pdf-werkzeug-archivangaben.jpg)
+
+*"Edit metadata": the archive details and the file name formed from them.*
+
+![Name builder](docs/pdf-werkzeug-namensbaukasten.jpg)
+
+*The name builder before "Save As": choose name parts, order them by digit,
+prefix and separator per part, named presets.*
+
+![Page numbers and stamps](docs/pdf-werkzeug-stempel.jpg)
+
+*"Page numbers and stamps": click where the number should go.*
+
+![Text recognition](docs/pdf-werkzeug-texterkennung.jpg)
+
+*"Text recognition (OCR)" with the operating system's built-in means.*
+
+![Table of contents editor](docs/pdf-werkzeug-verzeichnis.jpg)
+
+*"Table of contents editor": a printed table of contents becomes bookmarks and links.*
+
+![Crop with automatic border detection](docs/pdf-werkzeug-zuschneiden-autorand.jpg)
+
+*"Crop pages" with "Detect margins automatically" on a scan with a dark
+scanner background.*
 
 ![Document properties](docs/pdf-werkzeug-dokumenteigenschaften.jpg)
 
@@ -200,6 +265,16 @@ macOS also remembers that the program can open PDF and image files
 (Finder's "Open With" menu) -- correspondingly via the registry on
 Windows.
 
+In every tool, the page currently being edited is marked clearly in the
+file list (orange frame, corner triangle, bold text), and the marking stays
+after "Apply" and undo. After editing a page, the list can advance by
+itself -- per tool to the next, the previous or the next marked page, or
+not at all (Preferences). Success and info messages appear as short
+notifications at the bottom of the window instead of message boxes that
+need clicking away. All zoomable views support pinch-to-zoom on the
+trackpad. Tagged PDFs (accessibility structure) keep their structure on
+saving for pages taken over unchanged.
+
 Keyboard shortcuts at a glance: Cmd-1 through Cmd-9 jump to the first nine
 tools (Cmd-1 = PDF viewer), Cmd-] / Cmd-[ to the next resp. previous tool,
 Cmd-D opens the document properties, Cmd-Option-B the viewer in its own
@@ -227,6 +302,12 @@ from any country.
   [Tech stack](#tech-stack) below) built in -- runs standalone, without
   Python or external programs like ImageMagick/Ghostscript needing to be
   present on the target machine beforehand.
+- Text recognition uses what the operating system brings along: Apple
+  Vision on macOS, Windows OCR on Windows (an OCR language pack for each
+  language must be installed in the Windows settings), on Linux the
+  `tesseract` program if it is installed (e.g. `sudo apt install
+  tesseract-ocr tesseract-ocr-deu`) -- without it, everything else works,
+  just not the text recognition.
 - Optional update check (**off** by default): once on program startup,
   a single, anonymous request to GitHub to check whether a newer
   version is available -- can be toggled in Preferences, and can
@@ -308,10 +389,13 @@ All changes per version are listed in the [changelog](CHANGELOG.en.md)
 - [PyMuPDF](https://pypi.org/project/pymupdf/) -- reading/writing/rendering PDFs, redaction
 - [Pillow](https://pypi.org/project/pillow/) -- image processing incl. TIFF
 - [pikepdf](https://pypi.org/project/pikepdf/) -- PDF/A metadata, document properties, XMP
-- [numpy](https://pypi.org/project/numpy/) -- image analysis (skew detection, image cleanup)
+- [numpy](https://pypi.org/project/numpy/) -- image analysis (skew detection, image cleanup, border detection)
+- [pyobjc](https://pypi.org/project/pyobjc/) (`pyobjc-framework-Vision` and others, macOS only) -- text recognition via Apple Vision
+- [PyWinRT](https://pypi.org/project/winrt-runtime/) (`winrt-*` packages, Windows only) -- text recognition via Windows OCR
 
 Deliberately built without any external command-line dependency (no
-ImageMagick, no Ghostscript) -- pure Python libraries only, so a fully
+ImageMagick, no Ghostscript; the only exception is an optional, already
+installed Tesseract on Linux) -- pure Python libraries only, so a fully
 self-contained app/exe can be built.
 
 ## License
