@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QTranslator
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 from pdfkrams.core.windows_registrierung import registrieren as windows_dateitypen_registrieren
@@ -105,6 +106,15 @@ class _App(QApplication):
 def main() -> None:
     app = _App(sys.argv)
     app.setStyleSheet(_KOMPAKT_STYLESHEET)
+    # DE: Programmsymbol auch zur Laufzeit setzen (Fenster, Dock, Befehl-Tab,
+    #     Windows-Taskleiste) -- unabhaengig davon, ob das Bundle/die exe
+    #     es schon mitbringt (z. B. beim Start aus dem Quellcode).
+    # EN: Also set the program icon at runtime (windows, Dock, Cmd-Tab,
+    #     Windows taskbar) -- regardless of whether the bundle/exe already
+    #     carries it (e.g. when started from source).
+    symbol = Path(__file__).parent / "logo" / "programmsymbol.png"
+    if symbol.exists():
+        app.setWindowIcon(QIcon(str(symbol)))
 
     sprache = einstellungen.sprache()
     if sprache != "de":

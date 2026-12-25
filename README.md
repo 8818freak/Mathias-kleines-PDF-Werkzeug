@@ -94,7 +94,9 @@ jump straight to the first nine):
   bookmarks, page labels and document properties.
 - **Rotate pages** -- rotate pages freehand by dragging, or by 90°/180°,
   mirror, or alternate rotation for scanned spreads; skew can also be
-  suggested automatically via text-line detection. The color of the
+  suggested automatically via text-line detection, since 2.0 also the
+  orientation (upside down/sideways; blank pages by their neighbours,
+  suggestion with a question). The color of the
   reference lines (spirit level) is freely selectable -- handy for colored
   originals where the default color is hard to make out.
 - **Split pages** -- split a page into an arbitrary row × column grid, drag
@@ -190,9 +192,10 @@ jump straight to the first nine):
   have been set.
 - **Edit metadata** -- document-wide PDF metadata (title, author,
   provider, keywords) instead of per page, and since 2.0 the **archive
-  details** device/product, document type, SW/FW version, language(s)
+  details** device, parent product and extension (each with its own
+  version, all optional), document type, language(s)
   (detectable from the text layer), issue date (oldest date from the PDF
-  on request), revision, manufacturer, brand and parent product -- stored
+  on request), revision, manufacturer and brand -- stored
   in the Info dictionary and XMP. They are the building blocks of the
   **name builder**, which assembles the file name on "Save As" (e.g.
   `Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05.pdf` with the built-in
@@ -275,11 +278,38 @@ need clicking away. All zoomable views support pinch-to-zoom on the
 trackpad. Tagged PDFs (accessibility structure) keep their structure on
 saving for pages taken over unchanged.
 
-Keyboard shortcuts at a glance: Cmd-1 through Cmd-9 jump to the first nine
-tools (Cmd-1 = PDF viewer), Cmd-] / Cmd-[ to the next resp. previous tool,
-Cmd-D opens the document properties, Cmd-Option-B the viewer in its own
-window, Cmd-Option-L shows/hides the tool list. On Windows, use Ctrl
-instead of Cmd and Alt instead of Option.
+Keyboard shortcuts at a glance -- all are visible in the menus; where Adobe
+Acrobat (Mac) has or had a shortcut for the same function, that one is
+used. On Windows, use Ctrl instead of Cmd and Alt instead of Option:
+
+| Function | Mac | Windows | Origin |
+|---|---|---|---|
+| Open files | ⌘O | Ctrl+O | system standard |
+| Close file | ⌘W | Ctrl+W | system standard |
+| Document properties | ⌘D | Ctrl+D | Acrobat (all versions) |
+| Save / Save as | ⌘S / ⇧⌘S | Ctrl+S / Ctrl+Shift+S | system standard |
+| Undo / Redo | ⌘Z / ⇧⌘Z | Ctrl+Z / Ctrl+Y | system standard |
+| Remove selected pages | ⌫ / ⌦ | Backspace / Del | own |
+| Preferences | ⌘, | Ctrl+, | system standard |
+| Show/hide tool list | ⌥⌘L | Ctrl+Alt+L | own |
+| Viewer in its own window | ⌥⌘B | Ctrl+Alt+B | own |
+| Zoom in / out | ⌘+ (⌘=) / ⌘- | Ctrl++ / Ctrl+- | Acrobat |
+| Fit page | ⌘0 | Ctrl+0 | Acrobat |
+| Find (in the viewer) | ⌘F | Ctrl+F | Acrobat |
+| Find next / previous | ⌘G / ⇧⌘G | Ctrl+G / Ctrl+Shift+G | Acrobat |
+| Go to page | ⇧⌘N | Ctrl+Shift+N | Acrobat |
+| Next / previous page | ⌘Bild ab / ⌘Bild auf | Ctrl+PgDn / Ctrl+PgUp | Acrobat |
+| First / last page | ⇧⌘↑ / ⇧⌘↓ | Ctrl+Shift+Up / Down | Acrobat |
+| Toggle full screen | ⌃⌘F | F11 | system standard (Acrobat's Cmd-L is "rotate left" here) |
+| Insert pages (after the current page) | ⇧⌘I | Ctrl+Shift+I | Acrobat ("Insert files") |
+| Delete pages (selected) | ⇧⌘D | Ctrl+Shift+D | Acrobat |
+| Rotate pages (tool) | ⇧⌘R | Ctrl+Shift+R | Acrobat up to XI (Document menu) |
+| Crop pages (tool) | ⇧⌘T | Ctrl+Shift+T | Acrobat up to XI (from DC there "Insert blank pages") |
+| Set bookmarks (tool) | ⌘B | Ctrl+B | Acrobat ("New bookmark") |
+| Tools 1 to 9 | ⌘1 … ⌘9 | Ctrl+1 … Ctrl+9 | own (Acrobat's Cmd-1/Cmd-2 actual size/fit width are tools here) |
+| Next / previous tool | ⌘] / ⌘[ | Ctrl+] / Ctrl+[ | own |
+| In the rotate tool: rotate left / right | ⌘L / ⌘R | Ctrl+L / Ctrl+R | own |
+| User manual | ⌘? | F1 | system standard |
 
 The interface is available in German and English (switchable in
 Preferences, German stays the default), plus a freely selectable

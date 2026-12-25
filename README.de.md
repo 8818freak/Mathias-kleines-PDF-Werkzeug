@@ -102,7 +102,9 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   erhalten.
 - **Seiten drehen** -- frei mit der Maus gerade ziehen, oder 90°/180°,
   Spiegeln, „abwechselnd drehen“ für gescannte Doppelseiten; Schräglage
-  lässt sich auch automatisch per Textzeilen-Erkennung vorschlagen. Die
+  lässt sich auch automatisch per Textzeilen-Erkennung vorschlagen, seit
+  2.0 auch die Ausrichtung (auf dem Kopf/quer; leere Seiten nach den
+  Nachbarseiten, Vorschlag mit Rückfrage). Die
   Farbe der Referenzlinien (Wasserwaage) ist frei wählbar -- praktisch bei
   farbigen Vorlagen, auf denen die Standardfarbe schlecht zu erkennen ist.
 - **Seiten zerteilen** -- beliebiges Raster aus Zeilen × Spalten, Schnittlinien
@@ -203,10 +205,11 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   verschlüsseln, sowie ein exportierbares Log der vergebenen Passwörter.
 - **Metadaten bearbeiten** -- dokumentweite PDF-Metadaten (Titel, Autor,
   Anbieter, Stichwörter) statt pro Seite, und seit 2.0 die
-  **Archivangaben** Gerät/Produkt, Dokumentart, SW-/FW-Version,
+  **Archivangaben** Gerät, übergeordnetes Produkt und Erweiterung (je mit
+  eigener Version, alles freiwillig), Dokumentart,
   Sprache(n) (aus der Textebene erkennbar), Ausgabedatum (auf Wunsch das
-  älteste Datum aus der PDF), Ausgabestand, Hersteller, Vertriebsmarke und
-  übergeordnetes Produkt -- gespeichert im Info-Wörterbuch und im XMP. Sie
+  älteste Datum aus der PDF), Ausgabestand, Hersteller und Vertriebsmarke
+  -- gespeichert im Info-Wörterbuch und im XMP. Sie
   sind die Bausteine des **Namensbaukastens**, der beim „Speichern unter“
   den Dateinamen zusammensetzt (z. B.
   `Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05.pdf` mit der
@@ -295,12 +298,38 @@ Alle vergrößerbaren Ansichten können Zwei-Finger-Zoom auf dem Trackpad.
 Getaggte PDFs (Barrierefreiheits-Struktur) behalten beim Speichern ihre
 Struktur für unverändert übernommene Seiten.
 
-Tastenkürzel im Überblick: Befehl-1 bis Befehl-9 springen zu den ersten
-neun Werkzeugen (Befehl-1 = PDF-Betrachter), Befehl-] / Befehl-[ zum
-nächsten bzw. vorherigen Werkzeug, Befehl-D öffnet die
-Dokumenteigenschaften, Befehl-Wahl-B den Betrachter im eigenen Fenster,
-Befehl-Wahl-L blendet die Werkzeugliste aus und ein. Unter Windows gilt
-jeweils Strg statt Befehl und Alt statt Wahl.
+Tastenkürzel im Überblick -- alle stehen sichtbar in den Menüs; wo Adobe
+Acrobat (Mac) für dieselbe Funktion ein Kürzel hat oder hatte, wird dieses
+verwendet. Unter Windows gilt Strg statt Befehl und Alt statt Wahl:
+
+| Funktion | Mac | Windows | Herkunft |
+|---|---|---|---|
+| Dateien öffnen | ⌘O | Strg+O | System-Standard |
+| Datei schließen | ⌘W | Strg+W | System-Standard |
+| Dokumenteigenschaften | ⌘D | Strg+D | Acrobat (alle Versionen) |
+| Speichern / Speichern unter | ⌘S / ⇧⌘S | Strg+S / Strg+Umschalt+S | System-Standard |
+| Rückgängig / Wiederholen | ⌘Z / ⇧⌘Z | Strg+Z / Strg+Y | System-Standard |
+| Markierte Seiten entfernen | ⌫ / ⌦ | Rücktaste / Entf | eigenes |
+| Einstellungen | ⌘, | Strg+, | System-Standard |
+| Werkzeugliste ein/aus | ⌥⌘L | Strg+Alt+L | eigenes |
+| Betrachter in eigenem Fenster | ⌥⌘B | Strg+Alt+B | eigenes |
+| Vergrößern / Verkleinern | ⌘+ (⌘=) / ⌘- | Strg++ / Strg+- | Acrobat |
+| Ganze Seite | ⌘0 | Strg+0 | Acrobat |
+| Suchen (im Betrachter) | ⌘F | Strg+F | Acrobat |
+| Weitersuchen / Rückwärts suchen | ⌘G / ⇧⌘G | Strg+G / Strg+Umschalt+G | Acrobat |
+| Gehe zu Seite | ⇧⌘N | Strg+Umschalt+N | Acrobat |
+| Nächste / vorige Seite | ⌘Bild ab / ⌘Bild auf | Strg+Bild ab / Strg+Bild auf | Acrobat |
+| Erste / letzte Seite | ⇧⌘↑ / ⇧⌘↓ | Strg+Umschalt+↑ / ↓ | Acrobat |
+| Vollbild ein/aus | ⌃⌘F | F11 | System-Standard (Acrobats ⌘L ist hier „links drehen“) |
+| Seiten einfügen (hinter der aktuellen Seite) | ⇧⌘I | Strg+Umschalt+I | Acrobat („Dateien einfügen“) |
+| Seiten löschen (markierte) | ⇧⌘D | Strg+Umschalt+D | Acrobat |
+| Seiten drehen (Werkzeug) | ⇧⌘R | Strg+Umschalt+R | Acrobat bis XI (Menü Dokument) |
+| Seiten zuschneiden (Werkzeug) | ⇧⌘T | Strg+Umschalt+T | Acrobat bis XI (ab DC dort „Leere Seiten einfügen“) |
+| Lesezeichen setzen (Werkzeug) | ⌘B | Strg+B | Acrobat („Neues Lesezeichen“) |
+| Werkzeuge 1 bis 9 | ⌘1 … ⌘9 | Strg+1 … Strg+9 | eigenes (Acrobats ⌘1/⌘2 Originalgröße/Seitenbreite sind hier Werkzeuge) |
+| Nächstes / vorheriges Werkzeug | ⌘] / ⌘[ | Strg+] / Strg+[ | eigenes |
+| Im Drehen-Werkzeug: links / rechts drehen | ⌘L / ⌘R | Strg+L / Strg+R | eigenes |
+| Bedienungsanleitung | ⌘? | F1 | System-Standard |
 
 Die Oberfläche ist auf Deutsch und Englisch verfügbar (in den
 Einstellungen umstellbar, Deutsch bleibt die Voreinstellung), dazu eine

@@ -131,6 +131,17 @@ class DateiListenPanel(QWidget):
         pfade = oeffnen_dialog(self, self.tr("Dateien auswählen"), _dateifilter())
         self._pfade_verarbeiten(pfade)
 
+    def dateien_einfuegen_dialog(self) -> None:
+        """DE: Wie dateien_hinzufuegen_dialog(), fuegt die Seiten aber HINTER
+            der aktuellen Seite ein statt am Ende (Acrobat "Seiten einfuegen",
+            Befehl-Umschalt-I). Ohne aktuelle Seite: anhaengen.
+        EN: Like dateien_hinzufuegen_dialog(), but inserts the pages AFTER
+            the current page instead of at the end (Acrobat "Insert pages",
+            Cmd-Shift-I). Without a current page: append."""
+        pfade = oeffnen_dialog(self, self.tr("Dateien einfügen"), _dateifilter())
+        zeile = self.liste.currentRow()
+        self._pfade_verarbeiten(pfade, zeile + 1 if zeile >= 0 else None)
+
     def _pfade_verarbeiten(self, pfade: list[Path], einfuege_index: int | None = None) -> None:
         """DE: Ausgewaehlte/gezogene Dateien in Seiten aufschluesseln und
         anhaengen -- als ein einziger Rueckgaengig-Schritt, egal wie viele

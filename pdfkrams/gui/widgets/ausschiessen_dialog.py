@@ -26,6 +26,7 @@ import re
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QBrush, QColor, QFont, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QDialog,
     QHBoxLayout,
@@ -47,8 +48,10 @@ from PySide6.QtWidgets import (
 from pdfkrams.core import ausschiessen as aus
 from pdfkrams.core.document import SplitSpec, WorkingPage
 from pdfkrams.core.export_dateien import materialisiere_teilung
+from pdfkrams.core.rotate import normalisiert
 from pdfkrams.core.split import gleichmaessige_positionen
 from pdfkrams.einstellungen import einstellungen
+from pdfkrams.gui.widgets.ausrichtung import ausrichtung_pruefen
 from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, vorschau_pixmap
@@ -326,10 +329,23 @@ class AusschiessenDialog(QDialog):
         self._bereich_feld.addItem(self.tr("Alle Blätter der Liste"), _ALLE)
         self._bereich_feld.addItem(self.tr("Markierte Blätter"), _MARKIERTE)
         self._bereich_feld.setCurrentIndex(1 if nur_markierte else 0)
+        # DE: Fuer Scanner, die Rueckseiten auf dem Kopf liefern (wendend,
+        #     ueber die kurze Kante): Rueckseiten beim Teilen um 180 Grad
+        #     drehen. Nur bei "Vorder-/Rueckseite abwechselnd", Vorgabe aus.
+        # EN: For scanners that deliver back sides upside down (turning over
+        #     the short edge): rotate back sides by 180 degrees when
+        #     splitting. Only with "alternating front/back", default off.
+        self._rueck_kopf = QCheckBox(self.tr("Rückseiten liegen auf dem Kopf"))
+        self._rueck_kopf.setToolTip(self.tr("Dreht jede Rückseite beim Teilen um 180° (für Scanner, die "
+                                            "das Blatt über die kurze Kante wenden). Einzelne verdrehte "
+                                            "Blätter lieber mit den Drehknöpfen über der Vorschau "
+                                            "richten."))
+        self._rueck_kopf.setVisible(False)
         zeile2 = QHBoxLayout()
         zeile2.addWidget(self._spalten_feld)
         zeile2.addWidget(self._zeilen_feld)
         zeile2.addWidget(self._modus_feld)
+        zeile2.addWidget(self._rueck_kopf)
         zeile2.addSpacing(16)
         zeile2.addWidget(QLabel(self.tr("Anwenden auf:")))
         zeile2.addWidget(self._bereich_feld)
@@ -356,9 +372,30 @@ class AusschiessenDialog(QDialog):
         btn_ein.clicked.connect(lambda: self._leinwand.zoom_schritt(1.4))
         btn_einpassen = QPushButton(self.tr("Einpassen"))
         btn_einpassen.clicked.connect(self._leinwand.einpassen)
+        # DE: Einzelne Blaetter drehen (z. B. mittendrin anders herum
+        #     eingelegt) und Ausrichtung aller Blaetter erkennen lassen.
+        # EN: Rotate single sheets (e.g. fed the other way round midway)
+        #     and have the orientation of all sheets detected.
+        drehknoepfe = []
+        for text, delta, tipp in (("⟲", -90, self.tr("Dieses Blatt 90° gegen den Uhrzeigersinn drehen")),
+                                  ("180°", 180, self.tr("Dieses Blatt auf den Kopf stellen (180° drehen)")),
+                                  ("⟳", 90, self.tr("Dieses Blatt 90° im Uhrzeigersinn drehen"))):
+            knopf = QPushButton(text)
+            knopf.setToolTip(tipp)
+            knopf.setFixedWidth(44 if len(text) > 1 else 32)
+            knopf.clicked.connect(lambda _c=False, d=delta: self.blatt_drehen(d))
+            drehknoepfe.append(knopf)
+        btn_ausrichtung = QPushButton(self.tr("Ausrichtung erkennen …"))
+        btn_ausrichtung.setToolTip(self.tr("Prüft per Texterkennung, welche Blätter auf dem Kopf oder quer "
+                                           "liegen (Blätter ohne Text nach den umliegenden), zeigt die "
+                                           "Vorschläge und dreht erst nach Rückfrage."))
+        btn_ausrichtung.clicked.connect(self.ausrichtung_erkennen)
         kopf = QHBoxLayout()
         kopf.addWidget(self._seiten_tabs)
         kopf.addWidget(self._blatt_feld)
+        for knopf in drehknoepfe:
+            kopf.addWidget(knopf)
+        kopf.addWidget(btn_ausrichtung)
         kopf.addStretch(1)
         kopf.addWidget(btn_aus)
         kopf.addWidget(self._zoom_label)
@@ -438,6 +475,7 @@ class AusschiessenDialog(QDialog):
         self._bereich_feld.currentIndexChanged.connect(lambda *_: self._aktualisieren())
         self._seiten_tabs.currentChanged.connect(lambda *_: self._tabellen_fuellen())
         self._blatt_feld.valueChanged.connect(lambda *_: self._aktualisieren())
+        self._rueck_kopf.toggled.connect(lambda *_: (self._miniaturen.clear(), self._aktualisieren()))
         self._aktualisieren()
 
     # -- Vorlagen ----------------------------------------------------------
@@ -668,6 +706,61 @@ class AusschiessenDialog(QDialog):
             return sorted(self.liste.selectedItems(), key=self.liste.row)
         return [self.liste.item(i) for i in range(self.liste.count())]
 
+    def _rueckseiten_drehen(self) -> bool:
+        return self._seitenmodus == aus.VORDER_RUECK and self._rueck_kopf.isChecked()
+
+    def _wp_fuer(self, eintrag: int, item: QListWidgetItem) -> WorkingPage:
+        """DE: Die Seite eines Eintrags so, wie sie geteilt wird -- bei
+            "Rueckseiten liegen auf dem Kopf" Rueckseiten als um 180 Grad
+            gedrehte Kopie (die Liste selbst bleibt unberuehrt).
+        EN: An entry's page as it will be split -- with "back sides upside
+            down", back sides as a copy rotated by 180 degrees (the list
+            itself stays untouched)."""
+        wp = item.data(Qt.ItemDataRole.UserRole)
+        if self._rueckseiten_drehen() and eintrag % 2 == 1:
+            wp = copy.copy(wp)
+            wp.rotation = normalisiert(wp.rotation + 180)
+        return wp
+
+    def _aktuelles_element(self) -> QListWidgetItem | None:
+        elemente = self.ziel_elemente()
+        typen = 2 if self._seitenmodus == aus.VORDER_RUECK else 1
+        eintrag = (self._blatt_feld.value() - 1) * typen + self._seitentyp()
+        return elemente[eintrag] if 0 <= eintrag < len(elemente) else None
+
+    def blatt_drehen(self, delta: int) -> None:
+        """DE: Das in der Vorschau gezeigte Blatt in der Liste drehen
+            (ein Rueckgaengig-Schritt). EN: Rotate the sheet shown in the
+            preview in the list (one undo step)."""
+        item = self._aktuelles_element()
+        if item is None:
+            return
+        self.liste.vor_aenderung_sichern()
+        wp = item.data(Qt.ItemDataRole.UserRole)
+        wp.rotation = normalisiert(wp.rotation + delta)
+        self.liste.item_aktualisieren(item)
+        self._miniaturen.clear()
+        self._aktualisieren()
+
+    def ausrichtung_erkennen(self) -> None:
+        """DE: Ausrichtung aller Blaetter im Bereich pruefen (Vorschlag mit
+            Rueckfrage). EN: Check the orientation of all sheets in scope
+            (suggestion with question)."""
+        elemente = self.ziel_elemente()
+        typen = 2 if self._seitenmodus == aus.VORDER_RUECK else 1
+        position = {id(item): i for i, item in enumerate(elemente)}
+
+        def beschriftung(item) -> str:
+            i = position.get(id(item), 0)
+            text = self.tr("Blatt {0}").format(i // typen + 1)
+            if typen == 2:
+                text += " " + (self.tr("Vorderseite") if i % 2 == 0 else self.tr("Rückseite"))
+            return text
+
+        if ausrichtung_pruefen(self, self.liste, elemente, beschriftung):
+            self._miniaturen.clear()
+            self._aktualisieren()
+
     def _miniatur(self, eintrag: int, wp: WorkingPage) -> QPixmap:
         if eintrag not in self._miniaturen:
             self._miniaturen[eintrag] = vorschau_pixmap(wp, _MINIATUR_GROESSE)
@@ -712,8 +805,9 @@ class AusschiessenDialog(QDialog):
                         gross = "?"
                 beschriftungen.append((gross, klein))
         auswahl = self._tab1.currentRow() * spalten + self._tab1.currentColumn() if self._tab1.currentRow() >= 0 else -1
+        self._rueck_kopf.setVisible(self._seitenmodus == aus.VORDER_RUECK)
         if 0 <= eintrag < len(elemente):
-            wp = elemente[eintrag].data(Qt.ItemDataRole.UserRole)
+            wp = self._wp_fuer(eintrag, elemente[eintrag])
             self._leinwand.setzen(vorschau_pixmap(wp, _VORSCHAU_GROESSE), raster_positionen(wp, zeilen, spalten),
                                   beschriftungen, auswahl)
             eigene = (wp.split is not None and len(wp.split.positionen_v) == spalten - 1
@@ -750,7 +844,7 @@ class AusschiessenDialog(QDialog):
                 if teil.nummer in erg.doppelte:
                     eintrag_item.setForeground(QColor("#c0392b"))
                 if i < _MAX_MINIATUREN:
-                    wp = elemente[teil.eintrag].data(Qt.ItemDataRole.UserRole)
+                    wp = self._wp_fuer(teil.eintrag, elemente[teil.eintrag])
                     eintrag_item.setIcon(QIcon(self._teil_ausschnitt(teil.eintrag, wp, teil.zelle, zeilen, spalten)))
                 self._reihenfolge_liste.addItem(eintrag_item)
             if erg.ok and not erg.warnungen:
@@ -807,7 +901,7 @@ class AusschiessenDialog(QDialog):
         try:
             for i, item in enumerate(elemente):
                 if i in benoetigt:
-                    wp = copy.copy(item.data(Qt.ItemDataRole.UserRole))
+                    wp = copy.copy(self._wp_fuer(i, item))
                     wp.split = raster_positionen(wp, zeilen, spalten)
                     quellen[i] = materialisiere_teilung(wp)
                 anzeige.callback(i + 1, len(elemente))

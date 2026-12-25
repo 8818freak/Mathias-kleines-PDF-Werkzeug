@@ -425,6 +425,7 @@
     <div class="stufe">
       <a href="#namensbaukasten">Speichern unter &amp; Namensbaukasten</a>
       <a href="#bedienung">Seitenleiste, Meldungen &amp; Zoom</a>
+      <a href="#tastenkuerzel">Tastenkürzel</a>
       <a href="#einstellungen">Einstellungen</a>
       <a href="#voraussetzungen">Systemvoraussetzungen</a>
       <a href="#bezug">Bezugsquelle &amp; Lizenz</a>
@@ -606,6 +607,7 @@
         <li><span class="txt">Für rechte Winkel/Spiegelung: die Schnellaktionsknöpfe verwenden.</span></li>
         <li><span class="txt">Geltungsbereich (aktuelle Seite / Auswahl / alle) oben in der Liste festlegen, bevor eine Schnellaktion angewendet wird.</span></li>
         <li><span class="txt">Bei quer gescannten Doppelseiten mit wechselnder Ausrichtung: <b class="ui">Abwechselnd 90° drehen</b> auf die gesamte Auswahl anwenden.</span></li>
+        <li><span class="txt"><b class="ui">Ausrichtung erkennen …</b> (seit 2.0): prüft per Texterkennung der Bordmittel, welche Seiten im gewählten Bereich auf dem Kopf oder quer liegen. Seiten ohne lesbaren Text (leer, Foto) werden nach den umliegenden Seiten beurteilt — bis zu vier Seiten davor und danach, nähere zählen mehr, Seiten gleicher Blattseite doppelt. Die Vorschläge erscheinen als Liste mit Begründung („Text“ bzw. „Nachbarseiten 4 von 5 gleich, Sicherheit 80 %“); gedreht wird erst nach <b class="ui">Ja</b>, als ein Rückgängig-Schritt.</span></li>
         <li><span class="txt">Bei großen Stapeln: <b class="ui">Schräglage automatisch erkennen</b> schlägt den Winkel per Texterkennung vor (weiter mit der Maus oder dem Zahlenfeld korrigierbar); bei Fotos oder grafiklastigen Seiten ohne erkennbares Zeilenmuster bleibt die Seite unverändert.</span></li>
       </ol>
       <div class="hinweis">
@@ -652,6 +654,7 @@
         <li><span class="txt">Wiederkehrende Anordnungen mit <b class="ui">Als Vorlage speichern …</b> sichern und später unter <b class="ui">Vorlage:</b> wieder wählen.</span></li>
         <li><span class="txt">Die <b class="ui">Vorschau der Lesereihenfolge</b> zeigt, welche Seite aus welchem Blatt und Teil entsteht; ein Haken meldet eine lückenlose Folge.</span></li>
         <li><span class="txt">Unter <b class="ui">Anwenden auf:</b> alle oder nur die markierten Blätter wählen, dazu <b class="ui">Alle Blätter gleich</b> oder <b class="ui">Vorder-/Rückseite abwechselnd</b>, dann <b class="ui">Teilen und in Lesereihenfolge einsortieren</b>. Das Ganze ist ein einziger Rückgängig-Schritt.</span></li>
+        <li><span class="txt"><b class="ui">Verdrehte Blätter:</b> Die Knöpfe <b class="ui">⟲</b>, <b class="ui">180°</b> und <b class="ui">⟳</b> über der Vorschau drehen das gerade gezeigte Blatt (z. B. wenn es mittendrin anders herum eingelegt wurde); <b class="ui">Ausrichtung erkennen …</b> prüft alle Blätter wie im Werkzeug <a href="#seiten-drehen">Seiten drehen</a>. Für Scanner, die das Blatt über die kurze Kante wenden, gibt es bei <b class="ui">Vorder-/Rückseite abwechselnd</b> das Ankreuzfeld <b class="ui">Rückseiten liegen auf dem Kopf</b> (Vorgabe aus).</span></li>
       </ol>
     </section>
 
@@ -725,7 +728,7 @@
         <li><span class="txt">Die Ergebnisgröße wird unterhalb der Randfelder live angezeigt, inklusive Formatvorschlag, falls einer passt.</span></li>
         <li><span class="txt">Geltungsbereich wählen und <b class="ui">Anwenden</b> klicken — dieselben Randmaße werden auf jede Seite im gewählten Bereich angewendet.</span></li>
         <li><span class="txt"><b class="ui">Ränder automatisch erkennen</b> (seit 2.0): trennt das Motiv vom schwarzen, weißen oder gemischten Scannerhintergrund — auch körnig oder mit Schatten- und Kantenstreifen, wie er entsteht, wenn die Formaterkennung des Scanners nicht gegriffen hat. Das Ergebnis landet als <strong>Vorschlag</strong> in den vier Randfeldern und als Linien in der Vorschau; angewendet wird erst mit <b class="ui">Anwenden</b>.</span></li>
-        <li><span class="txt"><b class="ui">Sicherheitsabstand</b> (0 bis 3 mm): so viel bleibt an jeder erkannten Kante um das Motiv herum stehen.</span></li>
+        <li><span class="txt"><b class="ui">Sicherheitsabstand</b> (0 bis 3 mm): so viel bleibt an jeder erkannten Kante um das Motiv herum stehen. Im Zweifel bleibt lieber etwas Rand stehen, als daß vom Motiv etwas abgeschnitten wird. Sicherheitsabstand und die beiden Ankreuzfelder darunter merkt sich das Programm.</span></li>
         <li><span class="txt"><b class="ui">Schieflage mit erkennen und geraderücken:</b> misst die Schieflage an den Kanten des Motivs und dreht die Seite vorher gerade, wie im Werkzeug <a href="#seiten-drehen">Seiten drehen</a> (rückgängig machbar).</span></li>
         <li><span class="txt"><b class="ui">Ränder je Seite automatisch (beim Anwenden):</b> erkennt beim Anwenden für jede Seite im Bereich den Rand einzeln, statt die vier Felder zu verwenden; Seiten ohne erkennbaren Rand bleiben unverändert. Umfasst der Bereich mehrere Seiten, schaltet der Erkennen-Knopf diese Option selbst ein.</span></li>
       </ol>
@@ -1216,7 +1219,7 @@
         <figcaption><b>Abb. 28</b> — Archivangaben ausgefüllt; darunter der daraus gebildete Dateiname und die PDF-Standardfelder.</figcaption>
       </figure>
       <ol class="schritte">
-        <li><span class="txt"><b class="ui">Archivangaben:</b> Gerät/Produkt, Dokumentart (Vorschläge wie Bedienungsanleitung, Servicehandbuch, Datenblatt … oder frei), SW-/FW-Version, Sprache(n), Ausgabedatum des Originaldokuments, Ausgabestand, Hersteller, Vertriebsmarke und übergeordnetes Produkt (z. B. die TK-Anlage zu einem Telefon).</span></li>
+        <li><span class="txt"><b class="ui">Archivangaben:</b> eine Bezugskette aus bis zu drei Ebenen, jede mit eigener Version und alles freiwillig: <b class="ui">Gerät</b> (z. B. ein Systemtelefon mit eigener Firmware), <b class="ui">übergeordnetes Produkt</b> (z. B. die Telefonanlage, an der es betrieben wird, mit ihrem SW-Stand) und <b class="ui">Erweiterung</b> (z. B. ein Zusatzmodul des Systemtelefons). Dazu Dokumentart (Vorschläge wie Bedienungsanleitung, Servicehandbuch, Datenblatt … oder frei), Sprache(n), Ausgabedatum des Originaldokuments, Ausgabestand, Hersteller und Vertriebsmarke. Dateien, die mit „Gerät/Produkt“ und „SW-/FW-Version“ gespeichert wurden, erscheinen unverändert als Gerät und Version (Gerät).</span></li>
         <li><span class="txt"><b class="ui">Erkennen</b> neben „Sprache(n)“ bestimmt die Sprachen aus der Textebene des Dokuments (Sprachcodes wie de, en, fr).</span></li>
         <li><span class="txt"><b class="ui">Ältestes aus PDF</b> neben „Ausgabedatum“ schlägt das älteste in der PDF gespeicherte Erstellungsdatum vor, auch aus zusammengesetzten Teilen. Das Datum darf frei geschrieben werden (1998-05, 05/98, Mai 1998); darunter steht, wie es verstanden wurde.</span></li>
         <li><span class="txt"><b class="ui">Dateiname:</b> zeigt, welchen Namen der Namensbaukasten mit der aktuellen Voreinstellung daraus bildet.</span></li>
@@ -1254,7 +1257,7 @@
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Beschreibung:</b> Titel, Autor, Thema, Stichwörter, Anwendung; Erstellungs- und Änderungsdatum lassen sich über <b class="ui">festlegen</b> fest vorgeben (sonst setzt das Speichern das Änderungsdatum auf „jetzt“). Darunter nur zur Anzeige: Datei, PDF erstellt mit, PDF-Version, Dateigröße, Seitengröße, Seitenzahl, getaggte PDF, schnelle Webanzeige.</span></li>
-        <li><span class="txt"><b class="ui">Sicherheit</b> (seit 2.0 bearbeitbar): zeigt Verschlüsselung und Rechte der geöffneten Datei und legt fest, wie gespeichert wird. <b class="ui">Beim Speichern mit Passwort schützen</b> verschlüsselt die gespeicherte Datei: Verfahren (AES 256-Bit voreingestellt), Öffnungspasswort (leer = Öffnen ohne Passwort), Rechte-Passwort (leer = zufällig, wird im Passwort-Log gemerkt) und die einzelnen Rechte ohne Rechte-Passwort (Drucken, Ändern, Kopieren …). <b class="ui">Verschlüsselung entfernen</b> speichert eine geschützte Datei ungeschützt. Passwörter kommen ins Passwort-Log des Werkzeugs <a href="#passwortschutz">Passwortschutz</a>; für eine Datei mit Öffnungspasswort führt ein Knopf zu <a href="#pdf-reparieren-entsperren">PDF reparieren &amp; entsperren</a>.</span></li>
+        <li><span class="txt"><b class="ui">Sicherheit</b> (seit 2.0 bearbeitbar): zeigt Verschlüsselung und Rechte der geöffneten Datei und legt fest, wie gespeichert wird. <b class="ui">Beim Speichern mit Passwort schützen</b> verschlüsselt die gespeicherte Datei: Verfahren (AES 256-Bit voreingestellt), Öffnungspasswort (leer = Öffnen ohne Passwort), Rechte-Passwort (leer = zufällig, wird im Passwort-Log gemerkt) und die einzelnen Rechte ohne Rechte-Passwort (Drucken, Ändern, Kopieren …). <b class="ui">Verschlüsselung entfernen</b> speichert eine geschützte Datei ungeschützt. Hat die geöffnete Datei nur ein Rechte-Passwort, das das Programm nicht kennt, wird beim Speichern nachgefragt; die Vorgabe ist <b class="ui">Ohne Schutz speichern</b> (wahlweise Schutz beibehalten mit neuem, zufälligem Rechte-Passwort). Passwörter kommen ins Passwort-Log des Werkzeugs <a href="#passwortschutz">Passwortschutz</a>; für eine Datei mit Öffnungspasswort führt ein Knopf zu <a href="#pdf-reparieren-entsperren">PDF reparieren &amp; entsperren</a>.</span></li>
         <li><span class="txt"><b class="ui">Schriften:</b> <b class="ui">Schriften ermitteln</b> listet alle in den PDF-Seiten verwendeten Schriften mit Typ, Kodierung und ob sie eingebettet sind.</span></li>
         <li><span class="txt"><b class="ui">Ansicht beim Öffnen:</b> Navigationsregisterkarte (z. B. Lesezeichen-Fenster und Seite), Seitenlayout (Einzelne Seite, Doppelseite …), Vergrößerung, Öffnen auf Seite sowie Fensteroptionen wie „Dokumenttitel statt Dateiname anzeigen“ oder „Menüleiste ausblenden“ — so öffnet sich die Datei später in Acrobat und anderen Betrachtern.</span></li>
         <li><span class="txt"><b class="ui">Benutzerdefiniert:</b> eigene Felder (Name/Wert) im Info-Wörterbuch der PDF, z. B. Archivnummer oder Quelle — über <b class="ui">Hinzufügen</b> und <b class="ui">Löschen</b>; Namen ohne Leerzeichen.</span></li>
@@ -1319,6 +1322,44 @@
         <li><span class="txt"><b class="ui">Einblendungen statt Meldungsfenstern:</b> Erfolgs- und Infomeldungen (nach Anwenden, Speichern, Export, Umbenennen …) erscheinen kurz unten im Fenster und verschwinden von selbst; ein Klick schließt sie sofort. Grün mit ✓ heißt Erfolg, blau mit i Hinweis, orange mit ! Warnung. Die letzte Meldung steht zusätzlich in der Statusleiste. Fenster zum Bestätigen kommen nur noch bei Fragen, ungesicherten Änderungen, Überschreiben oder Löschen und echten Fehlern.</span></li>
         <li><span class="txt"><b class="ui">Zwei-Finger-Zoom:</b> In allen vergrößerbaren Ansichten (Betrachter, Vorschauen von Drehen, Zerteilen, Zuschneiden, Zusammenfügen, Schwärzen, Seitenmaß, Bildbereinigung, Stempel, Ausschießen …) vergrößert und verkleinert die Zwei-Finger-Geste auf dem Trackpad, zentriert um die Finger. <b class="ui">Cmd (⌘)</b>+Scrollen bzw. <b class="ui">Strg</b>+Mausrad geht weiterhin.</span></li>
       </ol>
+    </section>
+
+    <section class="werkzeug" id="tastenkuerzel">
+      <p class="abschnitt-titel">Tastenkürzel</p>
+      <p class="intro">Alle Kürzel stehen sichtbar in den Menüs (Datei, Bearbeiten, Ansicht, Dokument, Werkzeuge). Wo Adobe Acrobat (Mac) für dieselbe Funktion ein Kürzel hat oder hatte, wird dieses verwendet. Unter Windows gilt Strg statt Befehl (⌘) und Alt statt Wahl (⌥).</p>
+      <table class="masse">
+        <tr><th>Funktion</th><th>Mac</th><th>Windows</th><th>Herkunft</th></tr>
+        <tr><td>Dateien öffnen</td><td>⌘O</td><td>Strg+O</td><td>System-Standard</td></tr>
+        <tr><td>Datei schließen</td><td>⌘W</td><td>Strg+W</td><td>System-Standard</td></tr>
+        <tr><td>Dokumenteigenschaften</td><td>⌘D</td><td>Strg+D</td><td>Acrobat (alle Versionen)</td></tr>
+        <tr><td>Speichern / Speichern unter</td><td>⌘S / ⇧⌘S</td><td>Strg+S / Strg+Umschalt+S</td><td>System-Standard</td></tr>
+        <tr><td>Rückgängig / Wiederholen</td><td>⌘Z / ⇧⌘Z</td><td>Strg+Z / Strg+Y</td><td>System-Standard</td></tr>
+        <tr><td>Markierte Seiten entfernen</td><td>⌫ / ⌦</td><td>Rücktaste / Entf</td><td>eigenes</td></tr>
+        <tr><td>Einstellungen</td><td>⌘,</td><td>Strg+,</td><td>System-Standard</td></tr>
+        <tr><td>Werkzeugliste ein/aus</td><td>⌥⌘L</td><td>Strg+Alt+L</td><td>eigenes</td></tr>
+        <tr><td>Betrachter in eigenem Fenster</td><td>⌥⌘B</td><td>Strg+Alt+B</td><td>eigenes</td></tr>
+        <tr><td>Vergrößern / Verkleinern</td><td>⌘+ (⌘=) / ⌘-</td><td>Strg++ / Strg+-</td><td>Acrobat</td></tr>
+        <tr><td>Ganze Seite</td><td>⌘0</td><td>Strg+0</td><td>Acrobat</td></tr>
+        <tr><td>Suchen (im Betrachter)</td><td>⌘F</td><td>Strg+F</td><td>Acrobat</td></tr>
+        <tr><td>Weitersuchen / Rückwärts suchen</td><td>⌘G / ⇧⌘G</td><td>Strg+G / Strg+Umschalt+G</td><td>Acrobat</td></tr>
+        <tr><td>Gehe zu Seite</td><td>⇧⌘N</td><td>Strg+Umschalt+N</td><td>Acrobat</td></tr>
+        <tr><td>Nächste / vorige Seite</td><td>⌘Bild ab / ⌘Bild auf</td><td>Strg+Bild ab / Strg+Bild auf</td><td>Acrobat</td></tr>
+        <tr><td>Erste / letzte Seite</td><td>⇧⌘↑ / ⇧⌘↓</td><td>Strg+Umschalt+↑ / ↓</td><td>Acrobat</td></tr>
+        <tr><td>Vollbild ein/aus</td><td>⌃⌘F</td><td>F11</td><td>System-Standard (Acrobats ⌘L ist hier „links drehen“)</td></tr>
+        <tr><td>Seiten einfügen (hinter der aktuellen Seite)</td><td>⇧⌘I</td><td>Strg+Umschalt+I</td><td>Acrobat („Dateien einfügen“)</td></tr>
+        <tr><td>Seiten löschen (markierte)</td><td>⇧⌘D</td><td>Strg+Umschalt+D</td><td>Acrobat</td></tr>
+        <tr><td>Seiten drehen (Werkzeug)</td><td>⇧⌘R</td><td>Strg+Umschalt+R</td><td>Acrobat bis XI (Menü Dokument)</td></tr>
+        <tr><td>Seiten zuschneiden (Werkzeug)</td><td>⇧⌘T</td><td>Strg+Umschalt+T</td><td>Acrobat bis XI (ab DC dort „Leere Seiten einfügen“)</td></tr>
+        <tr><td>Lesezeichen setzen (Werkzeug)</td><td>⌘B</td><td>Strg+B</td><td>Acrobat („Neues Lesezeichen“)</td></tr>
+        <tr><td>Werkzeuge 1 bis 9</td><td>⌘1 … ⌘9</td><td>Strg+1 … Strg+9</td><td>eigenes (Acrobats ⌘1/⌘2 Originalgröße/Seitenbreite sind hier Werkzeuge)</td></tr>
+        <tr><td>Nächstes / vorheriges Werkzeug</td><td>⌘] / ⌘[</td><td>Strg+] / Strg+[</td><td>eigenes</td></tr>
+        <tr><td>Im Drehen-Werkzeug: links / rechts drehen</td><td>⌘L / ⌘R</td><td>Strg+L / Strg+R</td><td>eigenes</td></tr>
+        <tr><td>Bedienungsanleitung</td><td>⌘?</td><td>F1</td><td>System-Standard</td></tr>
+      </table>
+      <div class="hinweis">
+        <span class="label">Ansicht-Befehle</span>
+        Zoom, Ganze Seite und Suchen wirken im PDF-Betrachter. Ist ein anderes Werkzeug offen, wechselt das Programm dafür zum Betrachter; ist der Betrachter in eigenem Fenster offen, wirken sie dort. Nächste/vorige/erste/letzte Seite und Gehe zu Seite verschieben nur die aktuelle Seite, eine Mehrfachmarkierung bleibt erhalten.
+      </div>
     </section>
 
     <section class="werkzeug" id="einstellungen">

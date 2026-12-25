@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 
 from pdfkrams.core.rotate import normalisiert, rotiertes_bild, schraeglagen_korrektur_erkennen
 from pdfkrams.einstellungen import einstellungen
+from pdfkrams.gui.widgets.ausrichtung import ausrichtung_pruefen
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.page_list import PageListWidget, basis_pixmap
 from pdfkrams.gui.widgets.pdf_export import seitenliste_als_pdf_exportieren
@@ -236,6 +237,19 @@ class RotateToolWidget(QWidget):
         )
         btn_auto_erkennen.clicked.connect(self._winkel_automatisch_erkennen)
         gruppe_layout.addWidget(btn_auto_erkennen)
+
+        # DE: Ausrichtung (auf dem Kopf/quer) per Texterkennung; leere Seiten
+        #     nach den Nachbarseiten -- nur Vorschlag mit Rueckfrage.
+        # EN: Orientation (upside down/sideways) via text recognition; blank
+        #     pages from neighbouring pages -- only a suggestion, with a question.
+        btn_ausrichtung = QPushButton(self.tr("Ausrichtung erkennen …"))
+        btn_ausrichtung.setToolTip(
+            self.tr("Prüft per Texterkennung, welche Seiten im gewählten Bereich auf dem Kopf "
+                    "oder quer liegen; Seiten ohne Text werden nach den umliegenden Seiten "
+                    "beurteilt. Zeigt die Vorschläge mit Begründung und dreht erst nach Rückfrage.")
+        )
+        btn_ausrichtung.clicked.connect(self._ausrichtung_erkennen)
+        gruppe_layout.addWidget(btn_ausrichtung)
 
         # DE: Knopftext bewusst kurz -- "gerade/ungerade entgegengesetzt"
         #     stand frueher direkt im Text und war mit Abstand das
@@ -535,6 +549,14 @@ class RotateToolWidget(QWidget):
                     len(unsicher), len(ziel), "\n".join(unsicher[:10])
                 ),
             )
+
+    def _ausrichtung_erkennen(self) -> None:
+        """DE: Ausrichtung des gewaehlten Bereichs pruefen und nach Rueckfrage
+            korrigieren (gui/widgets/ausrichtung.py).
+        EN: Check the orientation of the selected scope and correct it after
+            asking (gui/widgets/ausrichtung.py)."""
+        if ausrichtung_pruefen(self, self.liste, self._ziel_elemente()):
+            self._auswahl_geaendert()
 
     def _abwechselnd_drehen(self) -> None:
         elemente = self._ziel_elemente()

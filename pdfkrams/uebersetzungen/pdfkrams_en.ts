@@ -4,261 +4,303 @@
 <context>
     <name>AusschiessenDialog</name>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="274" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="277" />
         <source>Teilstücke logischen Seiten zuordnen (Ausschießen)</source>
         <translation>Assign pieces to logical pages (imposition)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="292" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="295" />
         <source>Für Drucke mit mehreren Seiten je Blatt in „falscher“ Reihenfolge (Sattelheft, Schneiden und Stapeln …). Teilstück in der Vorschau anklicken und rechts die Seitenzahl eintragen, die es auf dem ERSTEN Blatt hat -- und auf dem zweiten Blatt, damit die Schrittweite für alle weiteren Blätter feststeht (leer = Blätter folgen einfach aufeinander). Erlaubt sind auch B (Blattzahl) und N (Seitenzahl gesamt), z. B. „N“, „N-1“, „N/2+1“. Leer, 0 oder - = Teilstück verwerfen. Bei „Vorder-/Rückseite abwechselnd“ ist jeder zweite Listeneintrag eine Rückseite.</source>
         <translation>For prints with several pages per sheet in the "wrong" order (saddle stitch, cut and stack …). Click a piece in the preview and enter on the right the page number it has on the FIRST sheet -- and on the second sheet, so that the step for all further sheets is fixed (empty = sheets simply follow one another). B (sheet number) and N (total page count) are allowed too, e.g. "N", "N-1", "N/2+1". Empty, 0 or - = discard the piece. With "Alternating front/back" every second list entry is a back side.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="305" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="308" />
         <source>Als Vorlage speichern …</source>
         <translation>Save as template …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="307" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="570" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="576" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="310" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="608" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="614" />
         <source>Vorlage löschen</source>
         <translation>Delete template</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="310" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="313" />
         <source>Vorlage:</source>
         <translation>Template:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="318" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="321" />
         <source>Spalten: </source>
         <translation>Columns: </translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="321" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="324" />
         <source>Zeilen: </source>
         <translation>Rows: </translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="323" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="326" />
         <source>Alle Blätter gleich</source>
         <translation>All sheets alike</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="324" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="327" />
         <source>Vorder-/Rückseite abwechselnd</source>
         <translation>Alternating front/back</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="326" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="329" />
         <source>Alle Blätter der Liste</source>
         <translation>All sheets in the list</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="327" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="330" />
         <source>Markierte Blätter</source>
         <translation>Selected sheets</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="334" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="338" />
+        <source>Rückseiten liegen auf dem Kopf</source>
+        <translation>Back sides are upside down</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="339" />
+        <source>Dreht jede Rückseite beim Teilen um 180° (für Scanner, die das Blatt über die kurze Kante wenden). Einzelne verdrehte Blätter lieber mit den Drehknöpfen über der Vorschau richten.</source>
+        <translation>Rotates every back side by 180° when splitting (for scanners that turn the sheet over the short edge). Better fix single misoriented sheets with the rotate buttons above the preview.</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="350" />
         <source>Anwenden auf:</source>
         <translation>Apply to:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="340" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="537" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="621" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="747" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="356" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="575" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="659" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="757" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="841" />
         <source>Vorderseite</source>
         <translation>Front</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="341" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="537" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="621" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="747" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="357" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="575" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="659" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="757" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="841" />
         <source>Rückseite</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="343" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="359" />
         <source>Blatt </source>
         <translation>Sheet </translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="345" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="361" />
         <source>Welches Blatt die Vorschau zeigt -- die Zahlen in den Feldern gelten für genau dieses Blatt.</source>
         <translation>Which sheet the preview shows -- the numbers in the fields apply to exactly this sheet.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="357" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="373" />
         <source>Einpassen</source>
         <translation>Fit</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="402" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="380" />
+        <source>Dieses Blatt 90° gegen den Uhrzeigersinn drehen</source>
+        <translation>Rotate this sheet 90° counter-clockwise</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="381" />
+        <source>Dieses Blatt auf den Kopf stellen (180° drehen)</source>
+        <translation>Turn this sheet upside down (rotate 180°)</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="382" />
+        <source>Dieses Blatt 90° im Uhrzeigersinn drehen</source>
+        <translation>Rotate this sheet 90° clockwise</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="388" />
+        <source>Ausrichtung erkennen …</source>
+        <translation>Detect orientation …</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="389" />
+        <source>Prüft per Texterkennung, welche Blätter auf dem Kopf oder quer liegen (Blätter ohne Text nach den umliegenden), zeigt die Vorschläge und dreht erst nach Rückfrage.</source>
+        <translation>Checks via text recognition which sheets are upside down or sideways (sheets without text by the surrounding ones), shows the suggestions and only rotates after asking.</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="439" />
         <source>Vorschau der Lesereihenfolge:</source>
         <translation>Reading order preview:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="412" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="449" />
         <source>Teilen und in Lesereihenfolge einsortieren</source>
         <translation>Split and sort into reading order</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="415" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="452" />
         <source>Schließen</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="448" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="486" />
         <source>– Vorlage wählen –</source>
         <translation>– Choose template –</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="538" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="576" />
         <source>Zeile {0}, Spalte {1}</source>
         <translation>Row {0}, column {1}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="543" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="581" />
         <source>Vorlage fehlerhaft</source>
         <translation>Template invalid</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="545" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="583" />
         <source>Als Vorlage speichern</source>
         <translation>Save as template</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="545" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="583" />
         <source>Name der Vorlage:</source>
         <translation>Template name:</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="550" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="588" />
         <source>Name vergeben</source>
         <translation>Name taken</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="551" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="589" />
         <source>So heißt schon eine mitgelieferte Vorgabe -- bitte einen anderen Namen wählen.</source>
         <translation>A built-in preset already has this name -- please choose a different name.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="555" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="593" />
         <source>Vorlage ersetzen?</source>
         <translation>Replace template?</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="556" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="594" />
         <source>Es gibt schon eine Vorlage „{0}“. Ersetzen?</source>
         <translation>A template "{0}" already exists. Replace it?</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="571" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="609" />
         <source>Bitte oben eine eigene Vorlage auswählen -- mitgelieferte Vorgaben lassen sich nicht löschen.</source>
         <translation>Please select one of your own templates above -- built-in presets cannot be deleted.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="576" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="614" />
         <source>Vorlage „{0}“ wirklich löschen?</source>
         <translation>Really delete template "{0}"?</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="622" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="660" />
         <source>Seitenzahlen auf Blatt 1</source>
         <translation>Page numbers on sheet 1</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="623" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="661" />
         <source>Seitenzahlen auf Blatt 2 (leer = automatisch)</source>
         <translation>Page numbers on sheet 2 (empty = automatic)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="686" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="755" />
+        <source>Blatt {0}</source>
+        <translation>Sheet {0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="779" />
         <source> von {0}</source>
         <translation> of {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="709" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="802" />
         <source>nächstes Blatt: {0}</source>
         <translation>next sheet: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="722" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="816" />
         <source>Listeneintrag {0}: {1}</source>
         <translation>List entry {0}: {1}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="723" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="817" />
         <source>eigene Schnittlinien dieser Seite</source>
         <translation>this page's own cut lines</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="724" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="818" />
         <source>Schnittlinien gleichmäßig verteilt</source>
         <translation>cut lines evenly distributed</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="727" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="821" />
         <source>Keine Seite zum Anzeigen (Rückseite fehlt?).</source>
         <translation>No page to display (back side missing?).</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="734" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="828" />
         <source>Keine Blätter im gewählten Bereich.</source>
         <translation>No sheets in the chosen range.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="748" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="842" />
         <source>Seite {0}  ←  Blatt {1}{2}, Teil {3}</source>
         <translation>Page {0}  ←  sheet {1}{2}, part {3}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="757" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="851" />
         <source>✓ {0} Seiten aus {1} Blattseiten, lückenlos.</source>
         <translation>✓ {0} pages from {1} sheet sides, without gaps.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="784" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="878" />
         <source>Keine Blätter</source>
         <translation>No sheets</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="785" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="879" />
         <source>Im gewählten Bereich sind keine Blätter -- bitte Seiten markieren oder „Alle Blätter der Liste“ wählen.</source>
         <translation>There are no sheets in the chosen range -- please select pages or choose "All sheets in the list".</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="789" />
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="793" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="883" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="887" />
         <source>Zuordnung fehlerhaft</source>
         <translation>Assignment invalid</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="797" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="891" />
         <source>Trotzdem anwenden?</source>
         <translation>Apply anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="798" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="892" />
         <source>Trotzdem teilen und einsortieren?</source>
         <translation>Split and sort anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="806" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="900" />
         <source>Blätter werden geteilt …</source>
         <translation>Splitting sheets …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="824" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="918" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/ausschiessen_dialog.py" line="825" />
+        <location filename="../gui/widgets/ausschiessen_dialog.py" line="919" />
         <source>{0} Blattseiten in {1} Seiten geteilt und in Lesereihenfolge einsortiert.</source>
         <translation>{0} sheet sides split into {1} pages and sorted into reading order.</translation>
     </message>
@@ -356,87 +398,87 @@
         <translation>Opens the viewer as a separate window (e.g. for a second monitor). It stays open and shows every edit immediately.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="359" />
+        <location filename="../gui/widgets/betrachter.py" line="381" />
         <source>Erst Text mit gedrückter Maustaste markieren</source>
         <translation>First select text by dragging with the mouse</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="362" />
+        <location filename="../gui/widgets/betrachter.py" line="384" />
         <source>Text kopieren</source>
         <translation>Copy text</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="363" />
+        <location filename="../gui/widgets/betrachter.py" line="385" />
         <source>In Metadaten übernehmen als</source>
         <translation>Take over into metadata as</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="368" />
+        <location filename="../gui/widgets/betrachter.py" line="390" />
         <source>Markierung aufheben</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="410" />
+        <location filename="../gui/widgets/betrachter.py" line="432" />
         <source>Kein Text gefunden</source>
         <translation>No text found</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="411" />
+        <location filename="../gui/widgets/betrachter.py" line="433" />
         <source>Im markierten Bereich wurde kein Text gefunden.</source>
         <translation>No text was found in the selected area.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="418" />
+        <location filename="../gui/widgets/betrachter.py" line="440" />
         <source>aus der Textebene</source>
         <translation>from the text layer</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="418" />
+        <location filename="../gui/widgets/betrachter.py" line="440" />
         <source>per Texterkennung</source>
         <translation>by text recognition</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="420" />
+        <location filename="../gui/widgets/betrachter.py" line="442" />
         <source>In Metadaten übernehmen</source>
         <translation>Take over into metadata</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="421" />
+        <location filename="../gui/widgets/betrachter.py" line="443" />
         <source>{0} ({1} gelesen, bitte prüfen und ggf. korrigieren):</source>
         <translation>{0} (read {1}, please check and correct if necessary):</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="425" />
+        <location filename="../gui/widgets/betrachter.py" line="447" />
         <source>{0} übernommen: {1}</source>
         <translation>{0} taken over: {1}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="684" />
+        <location filename="../gui/widgets/betrachter.py" line="730" />
         <source>Lesezeichen: {0}</source>
         <translation>Bookmark: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="686" />
+        <location filename="../gui/widgets/betrachter.py" line="732" />
         <source>{0} Schwärzung(en)</source>
         <translation>{0} redaction(s)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="688" />
+        <location filename="../gui/widgets/betrachter.py" line="734" />
         <source>wird beim Speichern zerteilt (rote Linien)</source>
         <translation>will be split on saving (red lines)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="717" />
+        <location filename="../gui/widgets/betrachter.py" line="763" />
         <source>(keine Lesezeichen)</source>
         <translation>(no bookmarks)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="775" />
+        <location filename="../gui/widgets/betrachter.py" line="821" />
         <source>„{0}“ gefunden auf Seite {1} ({2} Treffer)</source>
         <translation>"{0}" found on page {1} ({2} matches)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="779" />
+        <location filename="../gui/widgets/betrachter.py" line="825" />
         <source>„{0}“ nicht gefunden (Suche nur in PDF-Seiten mit Textebene).</source>
         <translation>"{0}" not found (search only works in PDF pages with a text layer).</translation>
     </message>
@@ -488,11 +530,31 @@
         <source>Stichwörter</source>
         <translation>Keywords</translation>
     </message>
+    <message>
+        <source>Gerät</source>
+        <translation>Device</translation>
+    </message>
+    <message>
+        <source>Version (Gerät)</source>
+        <translation>Version (device)</translation>
+    </message>
+    <message>
+        <source>Version (übergeordnetes Produkt)</source>
+        <translation>Version (parent product)</translation>
+    </message>
+    <message>
+        <source>Erweiterung</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
+        <source>Version (Erweiterung)</source>
+        <translation>Version (extension)</translation>
+    </message>
 </context>
 <context>
     <name>BetrachterFenster</name>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="809" />
+        <location filename="../gui/widgets/betrachter.py" line="855" />
         <source>PDF-Betrachter</source>
         <translation>PDF viewer</translation>
     </message>
@@ -717,41 +779,46 @@
         <translation>Select files</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="176" />
+        <location filename="../gui/widgets/file_tool_base.py" line="141" />
+        <source>Dateien einfügen</source>
+        <translation>Insert files</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/file_tool_base.py" line="187" />
         <source>Dateien werden geladen …</source>
         <translation>Loading files …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="204" />
+        <location filename="../gui/widgets/file_tool_base.py" line="215" />
         <source>Passwortgeschützt</source>
         <translation>Password protected</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="205" />
+        <location filename="../gui/widgets/file_tool_base.py" line="216" />
         <source>Diese PDFs sind mit einem Öffnungspasswort geschützt und wurden übersprungen. Bitte zuerst mit dem Werkzeug „PDF reparieren &amp; entsperren“ entsperren:
 {0}</source>
         <translation>These PDFs are protected by an open password and were skipped. Please unlock them first with the "Repair &amp; unlock PDF" tool:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="212" />
+        <location filename="../gui/widgets/file_tool_base.py" line="223" />
         <source>Datei nicht lesbar</source>
         <translation>File not readable</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="213" />
+        <location filename="../gui/widgets/file_tool_base.py" line="224" />
         <source>Diese Dateien ließen sich nicht öffnen (ggf. mit „PDF reparieren &amp; entsperren“ reparieren):
 {0}</source>
         <translation>These files could not be opened (try repairing them with "Repair &amp; unlock PDF"):
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="219" />
+        <location filename="../gui/widgets/file_tool_base.py" line="230" />
         <source>Nicht unterstütztes Format</source>
         <translation>Unsupported format</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="220" />
+        <location filename="../gui/widgets/file_tool_base.py" line="231" />
         <source>Diese Dateien wurden übersprungen:
 {0}</source>
         <translation>These files were skipped:
@@ -998,255 +1065,259 @@
         <translation>Will not be saved like this: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="301" />
         <source>Beim Speichern wird nachgefragt: den Schutz der Datei (Verfahren und Rechte wie unten) beibehalten -- ihr Rechte-Passwort ist unbekannt, deshalb wird ein neues, zufälliges vergeben (steht dann im Passwort-Log) -- oder ohne Schutz speichern.</source>
         <translation>On saving you will be asked: keep the file's protection (method and permissions as below) -- its permissions password is unknown, so a new random one is assigned (it is then in the password log) -- or save without protection.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="305" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="301" />
+        <source>Beim Speichern wird nachgefragt -- Vorgabe ist „Ohne Schutz speichern“. Wahlweise den Schutz der Datei (Verfahren und Rechte wie unten) beibehalten -- ihr Rechte-Passwort ist unbekannt, deshalb wird ein neues, zufälliges vergeben (steht dann im Passwort-Log).</source>
+        <translation>On saving you will be asked -- the default is "Save without protection". Optionally keep the file's protection (method and permissions as below) -- its permissions password is unknown, so a new random one is assigned (it is then in the password log).</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/eigenschaften_tool.py" line="306" />
         <source>Weder Öffnungspasswort noch Einschränkung -- so hätte der Schutz keine Wirkung und es wird nicht gespeichert.</source>
         <translation>Neither open password nor restriction -- the protection would have no effect, so nothing is saved.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="310" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="311" />
         <source>Beim Speichern verschlüsselt mit {0}.</source>
         <translation>Encrypted with {0} on saving.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="311" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="312" />
         <source>Öffnen nur mit Öffnungspasswort.</source>
         <translation>Opening only with open password.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="312" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="313" />
         <source>Öffnen ohne Passwort.</source>
         <translation>Opening without password.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="314" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="315" />
         <source>Eingeschränkt: {0}.</source>
         <translation>Restricted: {0}.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="315" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="316" />
         <source>Rechte-Passwort: eigenes.</source>
         <translation>Permissions password: your own.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="316" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="317" />
         <source>Rechte-Passwort: wird zufällig vergeben und im Passwort-Log gemerkt.</source>
         <translation>Permissions password: assigned randomly and kept in the password log.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="318" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="319" />
         <source>Keine Einschränkungen.</source>
         <translation>No restrictions.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="319" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="320" />
         <source>Passwörter kommen ins Passwort-Log (Werkzeug „Passwortschutz“).</source>
         <translation>Passwords go into the password log ("Password protection" tool).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="329" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="330" />
         <source>Schrift</source>
         <translation>Font</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="329" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="330" />
         <source>Typ</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="329" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="330" />
         <source>Kodierung</source>
         <translation>Encoding</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="329" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="330" />
         <source>Eingebettet</source>
         <translation>Embedded</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="329" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="330" />
         <source>Datei</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="335" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="336" />
         <source>Schriften ermitteln</source>
         <translation>Determine fonts</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="366" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="367" />
         <source>Layout und Vergrößerung</source>
         <translation>Layout and Magnification</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="368" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="369" />
         <source>Navigationsregisterkarte:</source>
         <translation>Navigation tab:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="369" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="370" />
         <source>Seitenlayout:</source>
         <translation>Page layout:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="370" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="371" />
         <source>Vergrößerung:</source>
         <translation>Magnification:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="371" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="372" />
         <source>Öffnen auf Seite:</source>
         <translation>Open to page:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="373" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="374" />
         <source>Fensteroptionen und Benutzeroberfläche</source>
         <translation>Window Options and User Interface</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="391" />
-        <location filename="../gui/tools/eigenschaften_tool.py" line="593" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="392" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="594" />
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="391" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="392" />
         <source>Wert</source>
         <translation>Value</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="395" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="396" />
         <source>Hinzufügen</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="397" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="398" />
         <source>Löschen</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="403" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="404" />
         <source>Eigene Felder im Info-Wörterbuch der PDF (z. B. Archivnummer, Quelle). Namen ohne Leerzeichen.</source>
         <translation>Custom fields in the PDF's Info dictionary (e.g. archive number, source). Names without spaces.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="416" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="417" />
         <source>z. B. de-DE, en-US</source>
         <translation>e.g. de-DE, en-US</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="422" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="423" />
         <source>Für schnelle Webanzeige speichern (linearisiert)</source>
         <translation>Save for fast web view (linearized)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="426" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="427" />
         <source>Papierquelle nach PDF-Seitengröße wählen</source>
         <translation>Choose paper source by PDF page size</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="430" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="431" />
         <source>Standard</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="433" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="434" />
         <source>Dokument</source>
         <translation>Document</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="435" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="436" />
         <source>Sprache:</source>
         <translation>Language:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="436" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="437" />
         <source>Basis-URL:</source>
         <translation>Base URL:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="437" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="438" />
         <source>Leserichtung:</source>
         <translation>Reading direction:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="439" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="440" />
         <source>Druckdialog-Vorgaben</source>
         <translation>Print Dialog Presets</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="441" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="442" />
         <source>Seitenanpassung:</source>
         <translation>Page scaling:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="442" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="443" />
         <source>Duplex:</source>
         <translation>Duplex:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="444" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="445" />
         <source>Anzahl Exemplare:</source>
         <translation>Number of copies:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="527" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="528" />
         <source>(noch nicht gespeichert bzw. aus mehreren Dateien)</source>
         <translation>(not saved yet or combined from several files)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="528" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="529" />
         <source>Keine einzelne PDF-Datei geöffnet.</source>
         <translation>No single PDF file opened.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="531" />
-        <location filename="../gui/tools/eigenschaften_tool.py" line="607" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="532" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="608" />
         <source>Ja</source>
         <translation>Yes</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="531" />
-        <location filename="../gui/tools/eigenschaften_tool.py" line="607" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="532" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="608" />
         <source>Nein</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="541" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="542" />
         <source>Sicherheitsmethode: Kennwortschutz ({0})</source>
         <translation>Security method: Password Security ({0})</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="543" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="544" />
         <source>Sicherheitsmethode: Kein Schutz</source>
         <translation>Security method: No Security</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="549" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="550" />
         <source>Zulässig</source>
         <translation>Allowed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="549" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="550" />
         <source>Nicht zulässig</source>
         <translation>Not Allowed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="611" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="612" />
         <source>Ja (Untergruppe)</source>
         <translation>Yes (subset)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="615" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="616" />
         <source>Keine PDF-Seiten in der Liste (Bilder enthalten keine Schriften).</source>
         <translation>No PDF pages in the list (images contain no fonts).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/eigenschaften_tool.py" line="617" />
+        <location filename="../gui/tools/eigenschaften_tool.py" line="618" />
         <source>{0} Schrift(en) auf {1} Seite(n).</source>
         <translation>{0} font(s) on {1} page(s).</translation>
     </message>
@@ -1690,8 +1761,8 @@
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/fortschritt.py" line="60" />
         <location filename="../gui/widgets/hintergrund.py" line="109" />
+        <location filename="../gui/widgets/fortschritt.py" line="60" />
         <source>{0} ({1} von {2})</source>
         <translation>{0} ({1} of {2})</translation>
     </message>
@@ -1977,167 +2048,261 @@ Continue anyway?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../gui/main_window.py" line="167" />
+        <location filename="../gui/main_window.py" line="168" />
         <source>„{0}“ kommt in einem der nächsten Schritte.</source>
         <translation>“{0}” is coming in one of the next steps.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="281" />
+        <location filename="../gui/main_window.py" line="282" />
         <source>Datei</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="283" />
+        <location filename="../gui/main_window.py" line="284" />
         <source>Dateien öffnen …</source>
         <translation>Open files …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="288" />
+        <location filename="../gui/main_window.py" line="289" />
         <source>Datei schließen</source>
         <translation>Close file</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="299" />
+        <location filename="../gui/main_window.py" line="300" />
         <source>Dokumenteigenschaften …</source>
         <translation>Document Properties …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="307" />
+        <location filename="../gui/main_window.py" line="308" />
         <source>Speichern</source>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="312" />
+        <location filename="../gui/main_window.py" line="313" />
         <source>Speichern unter …</source>
         <translation>Save as …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="317" />
+        <location filename="../gui/main_window.py" line="318" />
         <source>Bearbeiten</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="320" />
+        <location filename="../gui/main_window.py" line="321" />
         <source>Rückgängig</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="325" />
+        <location filename="../gui/main_window.py" line="326" />
         <source>Wiederholen</source>
         <translation>Redo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="366" />
+        <location filename="../gui/main_window.py" line="367" />
         <source>Ausschneiden</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="371" />
+        <location filename="../gui/main_window.py" line="372" />
         <source>Kopieren</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="376" />
+        <location filename="../gui/main_window.py" line="377" />
         <source>Einfügen</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="381" />
+        <location filename="../gui/main_window.py" line="382" />
         <source>Alles auswählen</source>
         <translation>Select All</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="415" />
+        <location filename="../gui/main_window.py" line="416" />
         <source>Reihenfolge umkehren</source>
         <translation>Reverse order</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="439" />
+        <location filename="../gui/main_window.py" line="440" />
         <source>Markierte Seiten entfernen</source>
         <translation>Remove marked pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="446" />
+        <location filename="../gui/main_window.py" line="447" />
         <source>Einstellungen …</source>
         <translation>Preferences …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="456" />
+        <location filename="../gui/main_window.py" line="457" />
         <source>Ansicht</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="458" />
+        <location filename="../gui/main_window.py" line="459" />
         <source>Werkzeugliste einblenden</source>
         <translation>Show tool list</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="490" />
+        <location filename="../gui/main_window.py" line="491" />
         <source>PDF-Betrachter in eigenem Fenster</source>
         <translation>PDF viewer in separate window</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="495" />
+        <location filename="../gui/main_window.py" line="518" />
+        <source>Vergrößern</source>
+        <translation>Zoom in</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="521" />
+        <source>Verkleinern</source>
+        <translation>Zoom out</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="523" />
+        <source>Ganze Seite</source>
+        <translation>Fit page</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="525" />
+        <source>Seitenbreite</source>
+        <translation>Fit width</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="527" />
+        <source>Suchen …</source>
+        <translation>Find …</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="529" />
+        <source>Weitersuchen</source>
+        <translation>Find next</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="531" />
+        <source>Rückwärts suchen</source>
+        <translation>Find previous</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="534" />
+        <source>Gehe zu Seite …</source>
+        <translation>Go to page …</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="535" />
+        <source>Nächste Seite</source>
+        <translation>Next page</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="537" />
+        <source>Vorige Seite</source>
+        <translation>Previous page</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="539" />
+        <source>Erste Seite</source>
+        <translation>First page</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="541" />
+        <source>Letzte Seite</source>
+        <translation>Last page</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="550" />
+        <source>Vollbild ein/aus</source>
+        <translation>Toggle full screen</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="557" />
+        <source>Dokument</source>
+        <translation>Document</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="558" />
+        <source>Seiten einfügen …</source>
+        <translation>Insert pages …</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="560" />
+        <source>Seiten löschen</source>
+        <translation>Delete pages</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="563" />
+        <source>Seiten drehen …</source>
+        <translation>Rotate pages …</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="565" />
+        <source>Seiten zuschneiden …</source>
+        <translation>Crop pages …</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="568" />
+        <source>Lesezeichen setzen …</source>
+        <translation>Set bookmarks …</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="571" />
         <source>Werkzeuge</source>
         <translation>Tools</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="541" />
+        <location filename="../gui/main_window.py" line="617" />
         <source>Nächstes Werkzeug</source>
         <translation>Next tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="546" />
+        <location filename="../gui/main_window.py" line="622" />
         <source>Vorheriges Werkzeug</source>
         <translation>Previous tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="551" />
+        <location filename="../gui/main_window.py" line="627" />
         <source>Hilfe</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="553" />
+        <location filename="../gui/main_window.py" line="629" />
         <source>Bedienungsanleitung</source>
         <translation>User Manual</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="565" />
+        <location filename="../gui/main_window.py" line="641" />
         <source>Über {0} …</source>
         <translation>About {0} …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="574" />
+        <location filename="../gui/main_window.py" line="650" />
         <source>Nach Updates suchen …</source>
         <translation>Check for Updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="602" />
+        <location filename="../gui/main_window.py" line="678" />
         <source>Suche nach Updates …</source>
         <translation>Checking for updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="604" />
+        <location filename="../gui/main_window.py" line="680" />
         <source>Prüfung fehlgeschlagen</source>
         <translation>Check failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="608" />
+        <location filename="../gui/main_window.py" line="684" />
         <source>Kein Update verfügbar</source>
         <translation>No update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="609" />
+        <location filename="../gui/main_window.py" line="685" />
         <source>Keine neuere Version gefunden (aktuelle Version: {0}). Falls keine Internetverbindung besteht, lässt sich das nicht von „bereits aktuell“ unterscheiden.</source>
         <translation>No newer version found (current version: {0}). If there's no internet connection, this can't be distinguished from "already up to date".</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="628" />
+        <location filename="../gui/main_window.py" line="704" />
         <source>Über {0}</source>
         <translation>About {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="634" />
         <source>Kostenlos bereitgestellt von {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt; schreiben, dann wird so schnell wie möglich korrigiert.</source>
         <translation>Provided free of charge by {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt;, and it will be fixed as soon as possible.</translation>
     </message>
@@ -2146,22 +2311,37 @@ Continue anyway?</translation>
         <translation>Provided free of charge by {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="941" />
+        <location filename="../gui/main_window.py" line="1073" />
         <source>PDF speichern unter</source>
         <translation>Save PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="923" />
+        <location filename="../gui/main_window.py" line="1055" />
         <source>dokument.pdf</source>
         <translation>document.pdf</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="776" />
+        <location filename="../gui/main_window.py" line="710" />
+        <source>Programm von {3}&lt;br&gt;Kostenlos bereitgestellt von &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt; schreiben, dann wird so schnell wie möglich korrigiert.</source>
+        <translation>Program by {3}&lt;br&gt;Provided free of charge by &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt;, and it will be fixed as soon as possible.</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="839" />
+        <source>Gehe zu Seite</source>
+        <translation>Go to page</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="840" />
+        <source>Seite (1–{0}):</source>
+        <translation>Page (1–{0}):</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="908" />
         <source>Update verfügbar</source>
         <translation>Update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="777" />
+        <location filename="../gui/main_window.py" line="909" />
         <source>Version {0} ist verfügbar (installiert: {1}).
 
 Jetzt die Release-Seite öffnen?</source>
@@ -2170,54 +2350,54 @@ Jetzt die Release-Seite öffnen?</source>
 Open the release page now?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="892" />
-        <location filename="../gui/main_window.py" line="902" />
+        <location filename="../gui/main_window.py" line="1024" />
+        <location filename="../gui/main_window.py" line="1034" />
         <source>Ungespeicherte Änderungen</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="893" />
+        <location filename="../gui/main_window.py" line="1025" />
         <source>Diese Datei hat ungespeicherte Änderungen. Trotzdem schließen?</source>
         <translation>This file has unsaved changes. Close anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="903" />
+        <location filename="../gui/main_window.py" line="1035" />
         <source>Es gibt ungespeicherte Änderungen. Trotzdem beenden?</source>
         <translation>There are unsaved changes. Quit anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="941" />
+        <location filename="../gui/main_window.py" line="1073" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="950" />
+        <location filename="../gui/main_window.py" line="1082" />
         <source>Keine Seiten</source>
         <translation>No pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="950" />
+        <location filename="../gui/main_window.py" line="1082" />
         <source>Die Dateiliste ist leer.</source>
         <translation>The file list is empty.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="964" />
+        <location filename="../gui/main_window.py" line="1096" />
         <source>PDF wird erstellt …</source>
         <translation>Creating PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="974" />
-        <location filename="../gui/main_window.py" line="981" />
+        <location filename="../gui/main_window.py" line="1106" />
+        <location filename="../gui/main_window.py" line="1113" />
         <source>Speichern fehlgeschlagen</source>
         <translation>Save failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1087" />
+        <location filename="../gui/main_window.py" line="1219" />
         <source>Gespeichert</source>
         <translation>Saved</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1080" />
+        <location filename="../gui/main_window.py" line="1212" />
         <source>PDF gespeichert unter:
 {0}</source>
         <translation>PDF saved to:
@@ -2399,7 +2579,6 @@ Open the release page now?</translation>
         <translation>Archive details (building blocks for the file name)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="122" />
         <source>z. B. Tiptel 195</source>
         <translation>e.g. Tiptel 195</translation>
     </message>
@@ -2409,132 +2588,156 @@ Open the release page now?</translation>
         <translation>e.g. User manual</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="124" />
         <source>z. B. 2.1</source>
         <translation>e.g. 2.1</translation>
     </message>
     <message>
+        <location filename="../gui/tools/metadaten_tool.py" line="122" />
+        <source>z. B. Tiptel 195 oder ein Systemtelefon</source>
+        <translation>e.g. Tiptel 195 or a system phone</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/metadaten_tool.py" line="124" />
+        <source>z. B. 2.1 -- Firmware/SW des Geräts</source>
+        <translation>e.g. 2.1 -- the device's firmware/software</translation>
+    </message>
+    <message>
         <location filename="../gui/tools/metadaten_tool.py" line="125" />
+        <source>z. B. SW-Stand der Anlage</source>
+        <translation>e.g. the PBX's software level</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/metadaten_tool.py" line="126" />
+        <source>z. B. Tastenerweiterung des Systemtelefons</source>
+        <translation>e.g. key extension module of the system phone</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/metadaten_tool.py" line="127" />
+        <source>z. B. 1.0</source>
+        <translation>e.g. 1.0</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/metadaten_tool.py" line="128" />
         <source>Sprachcodes, z. B. de, en, fr</source>
         <translation>Language codes, e.g. de, en, fr</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="126" />
+        <location filename="../gui/tools/metadaten_tool.py" line="129" />
         <source>z. B. 1998-05, 05/98, Mai 1998</source>
         <translation>e.g. 1998-05, 05/98, May 1998</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="127" />
+        <location filename="../gui/tools/metadaten_tool.py" line="130" />
         <source>z. B. 3 oder A2</source>
         <translation>e.g. 3 or A2</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="128" />
+        <location filename="../gui/tools/metadaten_tool.py" line="131" />
         <source>z. B. Tiptel</source>
         <translation>e.g. Tiptel</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="129" />
+        <location filename="../gui/tools/metadaten_tool.py" line="132" />
         <source>z. B. Telekom</source>
         <translation>e.g. Telekom</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="130" />
+        <location filename="../gui/tools/metadaten_tool.py" line="133" />
         <source>z. B. die TK-Anlage zum Telefon</source>
         <translation>e.g. the PBX belonging to the phone</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="151" />
+        <location filename="../gui/tools/metadaten_tool.py" line="154" />
         <source>Erkennen</source>
         <translation>Detect</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="152" />
+        <location filename="../gui/tools/metadaten_tool.py" line="155" />
         <source>Sprache(n) aus der Textebene des Dokuments erkennen</source>
         <translation>Detect language(s) from the document's text layer</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="159" />
+        <location filename="../gui/tools/metadaten_tool.py" line="162" />
         <source>Ältestes aus PDF</source>
         <translation>Oldest from PDF</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="160" />
+        <location filename="../gui/tools/metadaten_tool.py" line="163" />
         <source>Ältestes in der PDF gespeichertes Erstellungsdatum vorschlagen (auch aus zusammengesetzten Teilen)</source>
         <translation>Suggest the oldest creation date stored in the PDF (also from combined parts)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="174" />
+        <location filename="../gui/tools/metadaten_tool.py" line="177" />
         <source>Dateiname:</source>
         <translation>File name:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="176" />
+        <location filename="../gui/tools/metadaten_tool.py" line="179" />
         <source>Vorschau -- so landet es in den PDF-Standardfeldern:</source>
         <translation>Preview -- how it ends up in the PDF standard fields:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="337" />
+        <location filename="../gui/tools/metadaten_tool.py" line="340" />
         <source>Sprache erkennen</source>
         <translation>Detect language</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="338" />
+        <location filename="../gui/tools/metadaten_tool.py" line="341" />
         <source>In der Textebene wurde keine Sprache sicher erkannt. Hat das Dokument noch keine Textebene, zuerst das Werkzeug „Texterkennung (OCR)“ ausführen.</source>
         <translation>No language was reliably detected in the text layer. If the document has no text layer yet, run the "Text recognition (OCR)" tool first.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="346" />
+        <location filename="../gui/tools/metadaten_tool.py" line="349" />
         <source>Ausgabedatum</source>
         <translation>Issue date</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="347" />
+        <location filename="../gui/tools/metadaten_tool.py" line="350" />
         <source>In den PDF-Dateien der Liste wurde kein Erstellungsdatum gefunden.</source>
         <translation>No creation date was found in the PDF files of the list.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="358" />
+        <location filename="../gui/tools/metadaten_tool.py" line="361" />
         <source>Datum nicht erkannt -- bitte z. B. als 1998-05 eingeben.</source>
         <translation>Date not recognized -- please enter e.g. as 1998-05.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="360" />
+        <location filename="../gui/tools/metadaten_tool.py" line="363" />
         <source>verstanden als {0}</source>
         <translation>understood as {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="365" />
+        <location filename="../gui/tools/metadaten_tool.py" line="368" />
         <source>(noch keine Angaben)</source>
         <translation>(no details yet)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="366" />
+        <location filename="../gui/tools/metadaten_tool.py" line="369" />
         <source>Nach der Voreinstellung „{0}“ des Namensbaukastens</source>
         <translation>According to the name builder preset "{0}"</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="371" />
+        <location filename="../gui/tools/metadaten_tool.py" line="374" />
         <source>Noch keine Angaben -- die PDF-Metadaten bleiben leer.</source>
         <translation>No entries yet -- the PDF metadata will stay empty.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="374" />
+        <location filename="../gui/tools/metadaten_tool.py" line="377" />
         <source>Titel</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="375" />
+        <location filename="../gui/tools/metadaten_tool.py" line="378" />
         <source>Autor</source>
         <translation>Author</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="376" />
+        <location filename="../gui/tools/metadaten_tool.py" line="379" />
         <source>Thema</source>
         <translation>Subject</translation>
     </message>
     <message>
-        <location filename="../gui/tools/metadaten_tool.py" line="377" />
+        <location filename="../gui/tools/metadaten_tool.py" line="380" />
         <source>Stichwörter</source>
         <translation>Keywords</translation>
     </message>
@@ -2645,6 +2848,26 @@ Open the release page now?</translation>
     <message>
         <source>Katalog</source>
         <translation>Catalog</translation>
+    </message>
+    <message>
+        <source>Gerät</source>
+        <translation>Device</translation>
+    </message>
+    <message>
+        <source>Version (Gerät)</source>
+        <translation>Version (device)</translation>
+    </message>
+    <message>
+        <source>Version (übergeordnetes Produkt)</source>
+        <translation>Version (parent product)</translation>
+    </message>
+    <message>
+        <source>Erweiterung</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
+        <source>Version (Erweiterung)</source>
+        <translation>Version (extension)</translation>
     </message>
 </context>
 <context>
@@ -2886,6 +3109,26 @@ Open the release page now?</translation>
         <source>Eigenes Muster …</source>
         <translation>Custom pattern …</translation>
     </message>
+    <message>
+        <source>Gerät</source>
+        <translation>Device</translation>
+    </message>
+    <message>
+        <source>Version (Gerät)</source>
+        <translation>Version (device)</translation>
+    </message>
+    <message>
+        <source>Version (übergeordnetes Produkt)</source>
+        <translation>Version (parent product)</translation>
+    </message>
+    <message>
+        <source>Erweiterung</source>
+        <translation>Extension</translation>
+    </message>
+    <message>
+        <source>Version (Erweiterung)</source>
+        <translation>Version (extension)</translation>
+    </message>
 </context>
 <context>
     <name>NummerierenToolWidget</name>
@@ -3026,7 +3269,7 @@ Open the release page now?</translation>
 <context>
     <name>PageListWidget</name>
     <message>
-        <location filename="../main.py" line="118" />
+        <location filename="../main.py" line="128" />
         <source>Seite</source>
         <translation>Page</translation>
     </message>
@@ -3119,302 +3362,302 @@ Open the release page now?</translation>
         <translation>same as user password, if left blank</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="108" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="109" />
         <source>leer = zufällig (wird im Passwort-Protokoll gemerkt)</source>
         <translation>empty = random (kept in the password log)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="110" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="111" />
         <source>Drucken erlauben</source>
         <translation>Allow printing</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="112" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="113" />
         <source>Kopieren/Extrahieren erlauben</source>
         <translation>Allow copying/extracting</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="114" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="115" />
         <source>Bearbeiten erlauben</source>
         <translation>Allow editing</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="121" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="122" />
         <source>Verschlüsselungseinstellungen (gelten für alle drei Aktionen unten)</source>
         <translation>Encryption settings (apply to all three actions below)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="123" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="124" />
         <source>Verfahren:</source>
         <translation>Method:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="125" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="126" />
         <source>Rechte-Passwort (Eigentümer -- darf trotz Einschränkungen alles):</source>
         <translation>Permissions password (owner -- can do everything despite restrictions):</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="155" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="156" />
         <source>Versieht eine einzelne, bereits vorhandene PDF-Datei mit einem Passwort.</source>
         <translation>Adds a password to a single, already existing PDF file.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="158" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="159" />
         <source>Nutzerpasswort (zum Öffnen)</source>
         <translation>User password (to open)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="159" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="160" />
         <source>Datei wählen &amp;&amp; schützen …</source>
         <translation>Choose file &amp;&amp; protect …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="162" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="163" />
         <source>Einzelne Datei schützen</source>
         <translation>Protect a single file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="172" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="218" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="173" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="219" />
         <source>Passwort fehlt</source>
         <translation>Password missing</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="172" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="173" />
         <source>Bitte ein Nutzerpasswort eingeben.</source>
         <translation>Please enter a user password.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="174" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="175" />
         <source>PDF-Datei wählen</source>
         <translation>Choose PDF file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="174" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="179" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="175" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="180" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="178" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="179" />
         <source>Geschützte PDF speichern unter</source>
         <translation>Save protected PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="186" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="187" />
         <source>PDF wird geschützt …</source>
         <translation>Protecting PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="190" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="191" />
         <source>Fehlgeschlagen</source>
         <translation>Failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="193" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="302" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="375" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="386" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="194" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="303" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="376" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="387" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="193" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="194" />
         <source>Geschützte PDF gespeichert unter:
 {0}</source>
         <translation>Protected PDF saved to:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="199" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="200" />
         <source>Verschlüsselt ALLE PDF-Dateien in einem Ordner samt Unterordnern mit demselben Passwort -- direkt in den Originaldateien (nicht als Kopie). Vorher ein Backup anlegen, falls die Dateien noch woanders gebraucht werden.</source>
         <translation>Encrypts ALL PDF files in a folder, including subfolders, with the same password -- directly in the original files (not as a copy). Make a backup first if the files are still needed elsewhere unencrypted.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="204" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="205" />
         <source>Passwort für alle Dateien in diesem Ordner</source>
         <translation>Password for all files in this folder</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="205" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="206" />
         <source>Ordner wählen &amp;&amp; verschlüsseln …</source>
         <translation>Choose folder &amp;&amp; encrypt …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="208" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="209" />
         <source>Ordner verschlüsseln (inkl. Unterordner)</source>
         <translation>Encrypt folder (incl. subfolders)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="218" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="219" />
         <source>Bitte ein Passwort eingeben.</source>
         <translation>Please enter a password.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="220" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="221" />
         <source>Ordner wählen</source>
         <translation>Choose folder</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="225" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="226" />
         <source>Keine PDF-Dateien</source>
         <translation>No PDF files</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="225" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="226" />
         <source>In diesem Ordner (und Unterordnern) liegen keine PDF-Dateien.</source>
         <translation>There are no PDF files in this folder (or its subfolders).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="228" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="274" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="229" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="275" />
         <source>Wirklich verschlüsseln?</source>
         <translation>Really encrypt?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="229" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="230" />
         <source>{0} PDF-Datei(en) in "{1}" (samt Unterordnern) werden DIREKT verschlüsselt, nicht als Kopie. Fortfahren?</source>
         <translation>{0} PDF file(s) in "{1}" (including subfolders) will be encrypted DIRECTLY, not as a copy. Continue?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="238" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="239" />
         <source>Ordner wird verschlüsselt …</source>
         <translation>Encrypting folder …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="251" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="252" />
         <source>Verschlüsselt Dateien anhand einer CSV-Liste (Spalten "Dateipfad;Passwort", eine exportierte Log-Datei unten passt direkt) -- jede Datei DIREKT mit ihrem eigenen Passwort, nicht als Kopie.</source>
         <translation>Encrypts files based on a CSV list (columns "file path;password", an exported log file below fits directly) -- each file DIRECTLY with its own password, not as a copy.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="256" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="257" />
         <source>Listendatei wählen &amp;&amp; verschlüsseln …</source>
         <translation>Choose list file &amp;&amp; encrypt …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="259" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="260" />
         <source>Nach Liste verschlüsseln</source>
         <translation>Encrypt from list</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="266" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="267" />
         <source>Liste wählen</source>
         <translation>Choose list</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="266" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="371" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="378" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="267" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="372" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="379" />
         <source>CSV-Datei (*.csv)</source>
         <translation>CSV file (*.csv)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="271" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="272" />
         <source>Leere Liste</source>
         <translation>Empty list</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="271" />
-        <location filename="../gui/tools/passwortschutz_tool.py" line="383" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="272" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="384" />
         <source>In dieser Datei stehen keine gültigen Zeilen.</source>
         <translation>This file contains no valid rows.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="275" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="276" />
         <source>{0} Datei(en) aus der Liste werden DIREKT verschlüsselt, nicht als Kopie. Fortfahren?</source>
         <translation>{0} file(s) from the list will be encrypted DIRECTLY, not as a copy. Continue?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="284" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="285" />
         <source>Dateien werden verschlüsselt …</source>
         <translation>Encrypting files …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="295" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="296" />
         <source>{0} Datei(en) erfolgreich verschlüsselt.</source>
         <translation>{0} file(s) successfully encrypted.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="297" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="298" />
         <source>{0} Datei(en) fehlgeschlagen:
 {1}</source>
         <translation>{0} file(s) failed:
 {1}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="300" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="301" />
         <source>Teilweise fehlgeschlagen</source>
         <translation>Partially failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="307" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="308" />
         <source>Passwörter anzeigen</source>
         <translation>Show passwords</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="322" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="323" />
         <source>Log exportieren …</source>
         <translation>Export log …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="324" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="325" />
         <source>Log importieren …</source>
         <translation>Import log …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="326" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="327" />
         <source>Log leeren</source>
         <translation>Clear log</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="336" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="337" />
         <source>Passwort-Log (Klartext -- nur zur eigenen Ablage, nicht verschlüsselt gespeichert)</source>
         <translation>Password log (plaintext -- for your own records only, not stored encrypted)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="369" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="370" />
         <source>Leeres Log</source>
         <translation>Empty log</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="369" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="370" />
         <source>Es gibt noch keine Log-Einträge.</source>
         <translation>There are no log entries yet.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="371" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="372" />
         <source>Log exportieren als</source>
         <translation>Export log as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="375" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="376" />
         <source>Log exportiert nach:
 {0}</source>
         <translation>Log exported to:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="378" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="379" />
         <source>Log importieren</source>
         <translation>Import log</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="383" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="384" />
         <source>Leere Datei</source>
         <translation>Empty file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="386" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="387" />
         <source>{0} Einträge importiert.</source>
         <translation>{0} entries imported.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="392" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="393" />
         <source>Log leeren?</source>
         <translation>Clear log?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/passwortschutz_tool.py" line="392" />
+        <location filename="../gui/tools/passwortschutz_tool.py" line="393" />
         <source>Alle Log-Einträge unwiderruflich entfernen?</source>
         <translation>Remove all log entries irrevocably?</translation>
     </message>
@@ -3910,12 +4153,12 @@ Add it to the password log (see “Password protection” tool)?</translation>
         <translation>Drag with the mouse in the preview to straighten the page (the red lines act as a spirit level). Arrow keys for fine adjustment, Shift+arrow for larger steps.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="101" />
+        <location filename="../gui/tools/rotate_tool.py" line="102" />
         <source>Mit der Maus in der Vorschau ziehen, um die Seite geradezurichten (die farbigen Linien helfen als Wasserwaage, Farbe unten wählbar). Pfeiltasten für Feinjustierung, Umschalt+Pfeil für größere Schritte.</source>
         <translation>Drag with the mouse in the preview to straighten the page (the colored lines act as a spirit level, color selectable below). Arrow keys for fine adjustment, Shift+arrow for larger steps.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="118" />
+        <location filename="../gui/tools/rotate_tool.py" line="119" />
         <source>Linienfarbe:</source>
         <translation>Line color:</translation>
     </message>
@@ -3944,102 +4187,112 @@ Add it to the password log (see “Password protection” tool)?</translation>
         <translation>Magenta</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="141" />
+        <location filename="../gui/tools/rotate_tool.py" line="142" />
         <source>Verkleinern</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="143" />
+        <location filename="../gui/tools/rotate_tool.py" line="144" />
         <source>100 %</source>
         <translation>100 %</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="148" />
+        <location filename="../gui/tools/rotate_tool.py" line="149" />
         <source>Vergrößern</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="150" />
+        <location filename="../gui/tools/rotate_tool.py" line="151" />
         <source>Einpassen</source>
         <translation>Fit</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="164" />
+        <location filename="../gui/tools/rotate_tool.py" line="165" />
         <source>Schnellaktionen – anwenden auf:</source>
         <translation>Quick actions -- apply to:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="170" />
+        <location filename="../gui/tools/rotate_tool.py" line="171" />
         <source>↺ 90°</source>
         <translation>↺ 90°</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="171" />
+        <location filename="../gui/tools/rotate_tool.py" line="172" />
         <source>↻ 90°</source>
         <translation>↻ 90°</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="172" />
+        <location filename="../gui/tools/rotate_tool.py" line="173" />
         <source>180°</source>
         <translation>180°</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="199" />
+        <location filename="../gui/tools/rotate_tool.py" line="200" />
         <source>Markierte Seiten 90° nach links drehen</source>
         <translation>Rotate marked pages 90° left</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="202" />
+        <location filename="../gui/tools/rotate_tool.py" line="203" />
         <source>Markierte Seiten 90° nach rechts drehen</source>
         <translation>Rotate marked pages 90° right</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="207" />
+        <location filename="../gui/tools/rotate_tool.py" line="208" />
         <source>Horizontal spiegeln</source>
         <translation>Mirror horizontally</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="209" />
+        <location filename="../gui/tools/rotate_tool.py" line="210" />
         <source>Vertikal spiegeln</source>
         <translation>Mirror vertically</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="216" />
+        <location filename="../gui/tools/rotate_tool.py" line="217" />
         <source>Zurücksetzen</source>
         <translation>Reset</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="217" />
+        <location filename="../gui/tools/rotate_tool.py" line="218" />
         <source>Drehung auf 0° und Spiegelung aus, für den gewählten Bereich.</source>
         <translation>Sets rotation to 0° and mirroring off, for the selected scope.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="219" />
+        <location filename="../gui/tools/rotate_tool.py" line="220" />
         <source>Feinwinkel übertragen</source>
         <translation>Apply fine angle</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="221" />
+        <location filename="../gui/tools/rotate_tool.py" line="222" />
         <source>Den in der Vorschau eingestellten Winkel der aktuellen Seite auf den gewählten Bereich übertragen.</source>
         <translation>Applies the angle set in the preview for the current page to the selected scope.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="229" />
+        <location filename="../gui/tools/rotate_tool.py" line="230" />
         <source>Schräglage automatisch erkennen</source>
         <translation>Detect skew automatically</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="231" />
+        <location filename="../gui/tools/rotate_tool.py" line="232" />
         <source>Schlägt für den gewählten Bereich je Seite einen Geraderichtungs-Winkel vor, anhand der Textzeilen im Bild -- funktioniert nur bei Seiten mit erkennbarem Zeilenmuster (nicht bei Fotos o. ä.), die dann unverändert bleiben. Vorschlag wird direkt übernommen, aber wie gewohnt noch von Hand nachjustierbar.</source>
         <translation>Suggests a straightening angle for each page in the selected scope, based on the text lines in the image -- only works for pages with a detectable line pattern (not photos etc.), which are then left unchanged. The suggestion is applied directly, but as usual can still be fine-tuned by hand.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="250" />
+        <location filename="../gui/tools/rotate_tool.py" line="245" />
+        <source>Ausrichtung erkennen …</source>
+        <translation>Detect orientation …</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/rotate_tool.py" line="247" />
+        <source>Prüft per Texterkennung, welche Seiten im gewählten Bereich auf dem Kopf oder quer liegen; Seiten ohne Text werden nach den umliegenden Seiten beurteilt. Zeigt die Vorschläge mit Begründung und dreht erst nach Rückfrage.</source>
+        <translation>Checks via text recognition which pages in the selected scope are upside down or sideways; pages without text are judged by the surrounding pages. Shows the suggestions with reasons and only rotates after asking.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/rotate_tool.py" line="264" />
         <source>Abwechselnd 90° drehen</source>
         <translation>Rotate alternately by 90°</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="252" />
+        <location filename="../gui/tools/rotate_tool.py" line="266" />
         <source>Für Hefte, die als Doppelseiten quer gescannt wurden: dreht jede zweite Seite um +90°, die dazwischenliegenden um -90° (gerade/ungerade entgegengesetzt).</source>
         <translation>For booklets scanned as sideways double pages: rotates every other page by +90°, the ones in between by -90° (odd/even opposite).</translation>
     </message>
@@ -4052,84 +4305,84 @@ Add it to the password log (see “Password protection” tool)?</translation>
         <translation>For booklets scanned sideways as double-page spreads: rotates every other page by +90°, and the ones in between by -90°.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="259" />
+        <location filename="../gui/tools/rotate_tool.py" line="273" />
         <source>Als PDF exportieren …</source>
         <translation>Export as PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="380" />
+        <location filename="../gui/tools/rotate_tool.py" line="394" />
         <source>{0} %</source>
         <translation>{0} %</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="508" />
+        <location filename="../gui/tools/rotate_tool.py" line="522" />
         <source>Keine Auswahl</source>
         <translation>No selection</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="508" />
+        <location filename="../gui/tools/rotate_tool.py" line="522" />
         <source>Bitte zuerst Seiten in der Liste links auswählen.</source>
         <translation>Please select pages in the list on the left first.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="513" />
+        <location filename="../gui/tools/rotate_tool.py" line="527" />
         <source>Schräglage wird erkannt …</source>
         <translation>Detecting skew …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="532" />
+        <location filename="../gui/tools/rotate_tool.py" line="546" />
         <source>Teilweise kein Vorschlag</source>
         <translation>No suggestion for some pages</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="533" />
+        <location filename="../gui/tools/rotate_tool.py" line="547" />
         <source>Für {0} von {1} Seite(n) wurde keine zuverlässige Schräglage erkannt (unverändert gelassen):
 {2}</source>
         <translation>No reliable skew was detected for {0} of {1} page(s) (left unchanged):
 {2}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="543" />
+        <location filename="../gui/tools/rotate_tool.py" line="565" />
         <source>Zu wenige Seiten</source>
         <translation>Too few pages</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="544" />
+        <location filename="../gui/tools/rotate_tool.py" line="566" />
         <source>Dafür müssen mindestens zwei Seiten im gewählten Bereich liegen.</source>
         <translation>This requires at least two pages within the selected scope.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="560" />
+        <location filename="../gui/tools/rotate_tool.py" line="582" />
         <source>PDF speichern unter</source>
         <translation>Save PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="561" />
+        <location filename="../gui/tools/rotate_tool.py" line="583" />
         <source>gedreht.pdf</source>
         <translation>rotated.pdf</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="562" />
+        <location filename="../gui/tools/rotate_tool.py" line="584" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="563" />
+        <location filename="../gui/tools/rotate_tool.py" line="585" />
         <source>PDF wird erstellt …</source>
         <translation>Creating PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="564" />
+        <location filename="../gui/tools/rotate_tool.py" line="586" />
         <source>Export fehlgeschlagen</source>
         <translation>Export failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="565" />
+        <location filename="../gui/tools/rotate_tool.py" line="587" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/rotate_tool.py" line="566" />
+        <location filename="../gui/tools/rotate_tool.py" line="588" />
         <source>PDF gespeichert unter:
 {0}</source>
         <translation>PDF saved to:
@@ -4550,6 +4803,55 @@ Add it to the password log (see “Password protection” tool)?</translation>
     <message>
         <source>Benutzerdefiniert …</source>
         <translation>Custom …</translation>
+    </message>
+</context>
+<context>
+    <name>SicherheitSpeichern</name>
+    <message>
+        <source>Geschützte Datei speichern</source>
+        <translation>Save protected file</translation>
+    </message>
+    <message>
+        <source>Die geöffnete Datei ist mit einem Rechte-Passwort geschützt, das dieses Programm nicht kennt.
+
+Schutz beibehalten (gleiches Verfahren, gleiche Rechte, NEUES zufälliges Rechte-Passwort -- steht danach im Passwort-Log) oder ohne Schutz speichern?</source>
+        <translation>The opened file is protected with a permissions password that this program does not know.
+
+Keep the protection (same method, same permissions, NEW random permissions password -- it will then be in the password log) or save without protection?</translation>
+    </message>
+    <message>
+        <source>Schutz beibehalten</source>
+        <translation>Keep protection</translation>
+    </message>
+    <message>
+        <source>Ohne Schutz speichern</source>
+        <translation>Save without protection</translation>
+    </message>
+    <message>
+        <source>Sicherheit unvollständig</source>
+        <translation>Security incomplete</translation>
+    </message>
+    <message>
+        <source>Nicht gespeichert -- Reiter „Sicherheit“ der Dokumenteigenschaften:
+{0}</source>
+        <translation>Not saved -- "Security" tab of the document properties:
+{0}</translation>
+    </message>
+    <message>
+        <source>Schutz ohne Wirkung</source>
+        <translation>Protection without effect</translation>
+    </message>
+    <message>
+        <source>Nicht gespeichert: Verschlüsselung ohne Öffnungspasswort und ohne jede Einschränkung hätte keine Wirkung. Bitte im Reiter „Sicherheit“ ein Passwort oder eine Einschränkung setzen, oder die Verschlüsselung entfernen.</source>
+        <translation>Not saved: encryption without an open password and without any restriction would have no effect. Please set a password or a restriction in the "Security" tab, or remove the encryption.</translation>
+    </message>
+    <message>
+        <source>Die geöffnete Datei ist mit einem Rechte-Passwort geschützt, das dieses Programm nicht kennt.
+
+Ohne Schutz speichern (Vorgabe) oder Schutz beibehalten (gleiches Verfahren, gleiche Rechte, NEUES zufälliges Rechte-Passwort -- steht danach im Passwort-Log)?</source>
+        <translation>The opened file is protected with a permissions password that this program does not know.
+
+Save without protection (default) or keep the protection (same method, same permissions, NEW random permissions password -- it will then be in the password log)?</translation>
     </message>
 </context>
 <context>
@@ -5840,180 +6142,180 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
 <context>
     <name>ZuschneidenToolWidget</name>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="106" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="108" />
         <source>Schneidet Seiten von allen vier Rändern aus um ein frei wählbares Maß zu -- z. B. um einen Lochrandstreifen oder Heftrand präzise zu entfernen. Anders als „Seitenmaß normieren“ wird dabei nicht auf eine Zielgröße skaliert, sondern genau das angegebene Maß abgeschnitten. Die Linien in der Vorschau lassen sich auch direkt mit der Maus ziehen; der abgeschnittene Bereich wird abgedunkelt dargestellt.</source>
         <translation>Crops pages on all four edges by a freely chosen amount -- e.g. to precisely remove a punch-hole strip or binding margin. Unlike "Normalize page size", this does not scale to a target size but cuts away exactly the specified amount. The lines in the preview can also be dragged directly with the mouse; the cropped-away area is shown darkened.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="118" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="120" />
         <source>Verkleinern</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="120" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="122" />
         <source>100 %</source>
         <translation>100 %</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="125" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="127" />
         <source>Vergrößern</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="127" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="129" />
         <source>Einpassen</source>
         <translation>Fit</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="145" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="147" />
         <source>Zuschneiden – anwenden auf:</source>
         <translation>Crop -- apply to:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="150" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="152" />
         <source>Links: </source>
         <translation>Left: </translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="151" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="153" />
         <source>Rechts: </source>
         <translation>Right: </translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="155" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="157" />
         <source>Oben: </source>
         <translation>Top: </translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="156" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="158" />
         <source>Unten: </source>
         <translation>Bottom: </translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="162" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="164" />
         <source>Ränder zurücksetzen</source>
         <translation>Reset margins</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="176" />
-        <location filename="../gui/tools/zuschneiden_tool.py" line="199" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="178" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="201" />
         <source>Ränder automatisch erkennen</source>
         <translation>Detect margins automatically</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="179" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="181" />
         <source>Sicherheitsabstand: </source>
         <translation>Safety margin: </translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="181" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="183" />
         <source>So viel bleibt an jeder erkannten Kante um das Motiv herum stehen (0 bis 3 mm).</source>
         <translation>This much is left around the content at each detected edge (0 to 3 mm).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="185" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="187" />
         <source>Schieflage mit erkennen und geraderücken</source>
         <translation>Also detect and straighten skew</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="187" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="189" />
         <source>Misst die Schieflage an den Kanten des Motivs und dreht die Seite gerade (wie im Werkzeug „Seiten drehen“), bevor der Rand erkannt wird.</source>
         <translation>Measures the skew at the edges of the content and rotates the page straight (as in the "Rotate pages" tool) before the margin is detected.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="191" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="193" />
         <source>Ränder je Seite automatisch (beim Anwenden)</source>
         <translation>Margins automatically per page (on applying)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="193" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="195" />
         <source>Beim „Anwenden“ wird für jede Seite im gewählten Bereich der Rand einzeln erkannt, statt die vier Felder oben zu verwenden. Seiten ohne erkennbaren Rand bleiben unverändert.</source>
         <translation>On "Apply" the margin is detected individually for each page in the chosen range instead of using the four fields above. Pages without a detectable margin stay unchanged.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="201" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="203" />
         <source>Erkennt den Scannerhintergrund (schwarz, weiß oder gemischt) um das Motiv der aktuellen Seite und trägt ihn als Vorschlag in die vier Felder ein -- noch nicht angewendet. Bei mehreren Seiten im Bereich wird zusätzlich „Ränder je Seite automatisch“ eingeschaltet.</source>
         <translation>Detects the scanner background (black, white or mixed) around the content of the current page and enters it as a suggestion in the four fields -- not applied yet. With several pages in the range, "Margins automatically per page" is switched on as well.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="215" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="224" />
         <source>Anwenden</source>
         <translation>Apply</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="393" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="409" />
         <source>Schieflage um {0}° korrigiert.</source>
         <translation>Skew corrected by {0}°.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="396" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="412" />
         <source>Vorschlag (links / oben / rechts / unten): {0} {1} -- noch nicht angewendet.</source>
         <translation>Suggestion (left / top / right / bottom): {0} {1} -- not applied yet.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="399" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="415" />
         <source>Auf der aktuellen Seite wurde kein Rand erkannt; die Felder bleiben unverändert.</source>
         <translation>No margin was detected on the current page; the fields stay unchanged.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="402" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="418" />
         <source>„Anwenden“ erkennt die Ränder für jede der {0} Seiten einzeln.</source>
         <translation>"Apply" detects the margins individually for each of the {0} pages.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="404" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="420" />
         <source>Ränder erkannt</source>
         <translation>Margins detected</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="404" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="420" />
         <source>Kein Rand erkannt</source>
         <translation>No margin detected</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="457" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="473" />
         <source>{0} %</source>
         <translation>{0} %</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="466" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="482" />
         <source>Ergebnisgröße der aktuellen Seite: {0} × {1} {2}</source>
         <translation>Resulting size of the current page: {0} × {1} {2}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="471" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="487" />
         <source> (≈ {0})</source>
         <translation> (≈ {0})</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="363" />
-        <location filename="../gui/tools/zuschneiden_tool.py" line="480" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="379" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="496" />
         <source>Keine Auswahl</source>
         <translation>No selection</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="363" />
-        <location filename="../gui/tools/zuschneiden_tool.py" line="480" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="379" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="496" />
         <source>Bitte zuerst Seiten in der Liste links auswählen.</source>
         <translation>Please select pages in the list on the left first.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="493" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="509" />
         <source>Seiten werden zugeschnitten …</source>
         <translation>Cropping pages …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="538" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="554" />
         <source>Bei {0} Seite(n) wurde kein Rand erkannt (unverändert).</source>
         <translation>No margin was detected on {0} page(s) (unchanged).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="539" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="555" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/zuschneiden_tool.py" line="536" />
+        <location filename="../gui/tools/zuschneiden_tool.py" line="552" />
         <source>{0} Seite(n) zugeschnitten.</source>
         <translation>{0} page(s) cropped.</translation>
     </message>
@@ -6491,44 +6793,78 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
     </message>
 </context>
 <context>
-    <name>SicherheitSpeichern</name>
+    <name>Ausrichtung</name>
     <message>
-        <source>Geschützte Datei speichern</source>
-        <translation>Save protected file</translation>
+        <source>Texterkennung nicht verfügbar</source>
+        <translation>Text recognition not available</translation>
     </message>
     <message>
-        <source>Die geöffnete Datei ist mit einem Rechte-Passwort geschützt, das dieses Programm nicht kennt.
-
-Schutz beibehalten (gleiches Verfahren, gleiche Rechte, NEUES zufälliges Rechte-Passwort -- steht danach im Passwort-Log) oder ohne Schutz speichern?</source>
-        <translation>The opened file is protected with a permissions password that this program does not know.
-
-Keep the protection (same method, same permissions, NEW random permissions password -- it will then be in the password log) or save without protection?</translation>
+        <source>Ausrichtung wird erkannt …</source>
+        <translation>Detecting orientation …</translation>
     </message>
     <message>
-        <source>Schutz beibehalten</source>
-        <translation>Keep protection</translation>
+        <source>Text</source>
+        <translation>text</translation>
     </message>
     <message>
-        <source>Ohne Schutz speichern</source>
-        <translation>Save without protection</translation>
+        <source>ohne Text; Nachbarseiten {0} von {1} gleich, Sicherheit {2} %</source>
+        <translation>no text; neighbouring pages {0} of {1} alike, confidence {2} %</translation>
     </message>
     <message>
-        <source>Sicherheit unvollständig</source>
-        <translation>Security incomplete</translation>
+        <source>auf dem Kopf -- 180° drehen</source>
+        <translation>upside down -- rotate 180°</translation>
     </message>
     <message>
-        <source>Nicht gespeichert -- Reiter „Sicherheit“ der Dokumenteigenschaften:
-{0}</source>
-        <translation>Not saved -- "Security" tab of the document properties:
-{0}</translation>
+        <source>quer -- 90° im Uhrzeigersinn drehen</source>
+        <translation>sideways -- rotate 90° clockwise</translation>
     </message>
     <message>
-        <source>Schutz ohne Wirkung</source>
-        <translation>Protection without effect</translation>
+        <source>quer -- 90° gegen den Uhrzeigersinn drehen</source>
+        <translation>sideways -- rotate 90° counter-clockwise</translation>
     </message>
     <message>
-        <source>Nicht gespeichert: Verschlüsselung ohne Öffnungspasswort und ohne jede Einschränkung hätte keine Wirkung. Bitte im Reiter „Sicherheit“ ein Passwort oder eine Einschränkung setzen, oder die Verschlüsselung entfernen.</source>
-        <translation>Not saved: encryption without an open password and without any restriction would have no effect. Please set a password or a restriction in the "Security" tab, or remove the encryption.</translation>
+        <source>Keine Seiten</source>
+        <translation>No pages</translation>
+    </message>
+    <message>
+        <source>Bitte zuerst Seiten auswählen.</source>
+        <translation>Please select pages first.</translation>
+    </message>
+    <message>
+        <source>Ausrichtung in Ordnung</source>
+        <translation>Orientation fine</translation>
+    </message>
+    <message>
+        <source>Keine der {0} Seite(n) liegt erkennbar auf dem Kopf oder quer (Seiten ohne lesbaren Text werden nach den umliegenden Seiten beurteilt).</source>
+        <translation>None of the {0} page(s) is recognizably upside down or sideways (pages without readable text are judged by the surrounding pages).</translation>
+    </message>
+    <message>
+        <source>Seite {0}</source>
+        <translation>Page {0}</translation>
+    </message>
+    <message>
+        <source>… und {0} weitere</source>
+        <translation>… and {0} more</translation>
+    </message>
+    <message>
+        <source>Ausrichtung korrigieren?</source>
+        <translation>Correct orientation?</translation>
+    </message>
+    <message>
+        <source>Vorschlag für {0} von {1} Seite(n):</source>
+        <translation>Suggestion for {0} of {1} page(s):</translation>
+    </message>
+    <message>
+        <source>Jetzt so drehen?</source>
+        <translation>Rotate like this now?</translation>
+    </message>
+    <message>
+        <source>Gedreht</source>
+        <translation>Rotated</translation>
+    </message>
+    <message>
+        <source>{0} Seite(n) gedreht.</source>
+        <translation>{0} page(s) rotated.</translation>
     </message>
 </context>
 </TS>

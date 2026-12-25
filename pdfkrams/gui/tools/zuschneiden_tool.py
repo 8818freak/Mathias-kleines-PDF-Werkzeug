@@ -96,7 +96,9 @@ class ZuschneidenToolWidget(QWidget):
         #     (0..3), der um das erkannte Motiv stehen bleibt.
         # EN: Safety margin of the automatic border detection in mm
         #     (0..3), left standing around the detected motif.
-        self._sicherheit_mm = 0.0
+        # DE: Seit 2.0 gemerkt (Einstellungen "autorand/…").
+        # EN: Remembered since 2.0 (settings "autorand/…").
+        self._sicherheit_mm = einstellungen.autorand()["sicherheit_mm"]
 
         self.liste.itemSelectionChanged.connect(self._auswahl_geaendert)
         self.liste.currentItemChanged.connect(lambda *_: self._auswahl_geaendert())
@@ -206,6 +208,13 @@ class ZuschneidenToolWidget(QWidget):
         self._btn_automatisch.clicked.connect(self._automatisch_erkennen)
         auto_layout.addWidget(self._btn_automatisch)
         gruppe_layout.addWidget(auto_gruppe)
+        # DE: Gemerkte Ankreuzfelder wiederherstellen, Aenderungen merken.
+        # EN: Restore remembered checkboxes, remember changes.
+        gemerkt = einstellungen.autorand()
+        self._schieflage_feld.setChecked(gemerkt["schieflage"])
+        self._je_seite_feld.setChecked(gemerkt["je_seite"])
+        self._schieflage_feld.toggled.connect(self._autorand_merken)
+        self._je_seite_feld.toggled.connect(self._autorand_merken)
         self._masseinheit_feldformat_setzen(einstellungen.masseinheit())
 
         self._ergebnis_info = QLabel()
@@ -327,6 +336,13 @@ class ZuschneidenToolWidget(QWidget):
 
     def _sicherheit_geaendert(self, wert: float) -> None:
         self._sicherheit_mm = max(0.0, min(3.0, einheit_zu_mm(wert, einstellungen.masseinheit())))
+        self._autorand_merken()
+
+    def _autorand_merken(self, *_args) -> None:
+        """DE: Einstellungen der Randerkennung dauerhaft merken.
+        EN: Remember the border detection settings permanently."""
+        einstellungen.autorand_setzen(self._sicherheit_mm, self._schieflage_feld.isChecked(),
+                                      self._je_seite_feld.isChecked())
 
     def _je_seite_umgeschaltet(self, an: bool) -> None:
         """DE: Bei "je Seite" gelten die vier Felder nicht fuer "Anwenden" --

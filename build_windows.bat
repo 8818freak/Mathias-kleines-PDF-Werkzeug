@@ -110,7 +110,7 @@ rem     zusaetzlich ausdruecklich nennen.
 rem EN: Text recognition (Windows.Media.Ocr via PyWinRT): winrt ships its own
 rem     PyInstaller hook (collects the _table.pywinrt files); name the modules
 rem     explicitly here as well.
-pyinstaller --onefile --windowed --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
+pyinstaller --onefile --windowed --icon "symbol\Programmsymbol.ico" --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
 if errorlevel 1 (
     echo.
     echo FEHLER: PyInstaller-Build fehlgeschlagen -- siehe Meldungen oben.

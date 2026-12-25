@@ -8,10 +8,13 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
 
 ### Neu
 
-- **Archivangaben** im Werkzeug „Metadaten bearbeiten“: Gerät/Produkt,
-  Dokumentart, SW-/FW-Version, Sprache(n), Ausgabedatum des
-  Originaldokuments, Ausgabestand, Hersteller, Vertriebsmarke und
-  übergeordnetes Produkt. Gespeichert im Info-Wörterbuch und in den
+- **Archivangaben** im Werkzeug „Metadaten bearbeiten“: eine Bezugskette
+  aus Gerät, übergeordnetem Produkt (z. B. Telefonanlage) und Erweiterung
+  (z. B. Zusatzmodul), jede Ebene mit eigener Version, alles freiwillig;
+  dazu Dokumentart, Sprache(n), Ausgabedatum des Originaldokuments,
+  Ausgabestand, Hersteller und Vertriebsmarke. Bisher gespeicherte
+  Angaben „Gerät/Produkt“ und „SW-/FW-Version“ gelten als Gerät und
+  dessen Version. Gespeichert im Info-Wörterbuch und in den
   XMP-Metadaten der PDF, beim Öffnen wieder gelesen. Knopf „Erkennen“
   bestimmt die Sprachen aus der Textebene, „Ältestes aus PDF“ schlägt das
   älteste gespeicherte Erstellungsdatum vor (auch aus eingefügten Teilen).
@@ -57,16 +60,39 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   schwarzen, weißen oder gemischten Scannerhintergrund, mit
   Sicherheitsabstand 0–3 mm; Ergebnis als Vorschlag in den Randfeldern,
   optional Schieflage mit erkennen und geraderücken, wahlweise Ränder je
-  Seite automatisch beim Anwenden.
+  Seite automatisch beim Anwenden. Im Zweifel bleibt lieber Rand stehen;
+  Sicherheitsabstand, Geraderücken und „je Seite“ werden gemerkt.
 - **Dokumenteigenschaften, Reiter „Sicherheit“ bearbeitbar:** beim
   Speichern verschlüsseln (Verfahren, Öffnungs- und Rechte-Passwort,
   einzelne Rechte) oder die Verschlüsselung entfernen; Passwörter kommen
-  ins Passwort-Log.
+  ins Passwort-Log. Bei einer Datei mit unbekanntem Rechte-Passwort fragt
+  das Speichern nach, Vorgabe ist „Ohne Schutz speichern“.
 - **Zwei-Finger-Zoom** auf dem Trackpad in allen vergrößerbaren Ansichten,
   zentriert um die Finger; Befehl/Strg+Scrollen geht weiterhin.
 - **Weiterspringen nach dem Bearbeiten** je Werkzeug in den Einstellungen
   wählbar: nicht, zur nächsten, zur vorigen oder zur nächsten markierten
   Seite. Vorgabe „zur nächsten Seite“, beim Drehen „nicht weiterspringen“.
+- **Tastenkürzel nach Acrobat-Vorbild**, alle sichtbar in den Menüs: neues
+  Menü „Dokument“ mit Seiten einfügen (Befehl-Umschalt-I, hinter der
+  aktuellen Seite), Seiten löschen (Befehl-Umschalt-D), Seiten drehen
+  (Befehl-Umschalt-R), Seiten zuschneiden (Befehl-Umschalt-T) und
+  Lesezeichen setzen (Befehl-B); im Menü „Ansicht“ Vergrößern/Verkleinern
+  (Befehl-+/-), Ganze Seite (Befehl-0), Seitenbreite, Suchen (Befehl-F),
+  Weitersuchen (Befehl-G, Befehl-Umschalt-G), Gehe zu Seite
+  (Befehl-Umschalt-N), nächste/vorige Seite (Befehl-Bild ab/auf),
+  erste/letzte Seite (Befehl-Umschalt-Pfeil), Vollbild. Übersicht mit
+  Herkunft jedes Kürzels in der Bedienungsanleitung („Tastenkürzel“).
+  Windows: Strg statt Befehl.
+- **Ausrichtung erkennen** (Seiten drehen und Ausschießen): schlägt per
+  Texterkennung vor, welche Seiten auf dem Kopf oder quer liegen; Seiten
+  ohne Text werden nach bis zu vier Seiten davor und danach beurteilt.
+  Liste mit Begründung und Sicherheit, gedreht wird erst nach Rückfrage.
+  Im Ausschießen-Dialog außerdem Drehknöpfe für das gezeigte Blatt und
+  die Option „Rückseiten liegen auf dem Kopf“ (Vorgabe aus).
+- **Eigenes Programmsymbol** (Hörer aus dem Telefonanleitungen.de-Logo mit
+  „PDF“) für Dock, Befehl-Tab-Umschalter, Fenster und Windows-exe.
+- **Über-Dialog:** nennt den Autor und verlinkt Telefonanleitungen.de
+  klickbar.
 
 ### Geändert
 

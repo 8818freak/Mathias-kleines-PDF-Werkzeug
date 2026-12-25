@@ -415,6 +415,28 @@ class _Einstellungen(QObject):
     def ocr_sprachen_setzen(self, sprachen: list[str]) -> None:
         self._settings.setValue("ocrSprachen", list(sprachen))
 
+    def autorand(self) -> dict:
+        """DE: Gemerkte Einstellungen der automatischen Randerkennung im
+            Zuschneiden: Sicherheitsabstand (mm, 0..3), Schieflage
+            geraderuecken, Raender je Seite. Fehlende Werte -> Vorgabe.
+        EN: Remembered settings of the automatic border detection in the
+            crop tool: safety margin (mm, 0..3), straighten skew, borders
+            per page. Missing values -> default."""
+        def _bool(schluessel: str) -> bool:
+            return str(self._settings.value(schluessel, "false")).lower() in ("true", "1")
+        try:
+            abstand = float(self._settings.value("autorand/sicherheitMm", 0.0))
+        except (TypeError, ValueError):
+            abstand = 0.0
+        return {"sicherheit_mm": max(0.0, min(3.0, abstand)),
+                "schieflage": _bool("autorand/schieflage"),
+                "je_seite": _bool("autorand/jeSeite")}
+
+    def autorand_setzen(self, sicherheit_mm: float, schieflage: bool, je_seite: bool) -> None:
+        self._settings.setValue("autorand/sicherheitMm", float(sicherheit_mm))
+        self._settings.setValue("autorand/schieflage", bool(schieflage))
+        self._settings.setValue("autorand/jeSeite", bool(je_seite))
+
     def stempel_vorgaben(self) -> dict:
         """DE: Zuletzt benutzte Einstellungen des Werkzeugs "Seitenzahlen
             und Stempel" (Vorlage, Schrift, Groesse, Farbe, Lage, ...) --

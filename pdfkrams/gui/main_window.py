@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QAbstractSpinBox,
     QApplication,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QListWidget,
@@ -81,7 +82,7 @@ from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren, im_hintergrund_still_ausfuehren
 from pdfkrams.gui.widgets.page_list import PageListWidget, basis_pixmap
 from pdfkrams.gui.widgets import sicherheit_speichern
-from pdfkrams.info import ANBIETER, VERSION, WEBSITE, copyright_zeile, voller_programmname
+from pdfkrams.info import ANBIETER, AUTOR, VERSION, WEBSITE, copyright_zeile, voller_programmname
 from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 
 # DE: Logo des Anbieters (Telefonanleitungen.de) -- im Ueber-Dialog
@@ -492,6 +493,81 @@ class MainWindow(QMainWindow):
         action_betrachter_fenster.triggered.connect(self.betrachter_fenster_oeffnen)
         ansicht_menu.addAction(action_betrachter_fenster)
 
+        # DE: Tastenkuerzel ab 2.0: wo Adobe Acrobat (Mac) fuer dieselbe
+        #     Funktion ein Kuerzel hat oder hatte, wird dieses verwendet
+        #     (Uebersicht in der Bedienungsanleitung, Abschnitt
+        #     "Tastenkuerzel"). Alle stehen sichtbar im Menue. Ausnahme:
+        #     Acrobats Befehl-1/-2 (Originalgroesse/Seitenbreite) -- die sind
+        #     hier seit jeher die Werkzeuge 1 und 2.
+        # EN: Shortcuts since 2.0: where Adobe Acrobat (Mac) has or had a
+        #     shortcut for the same function, that one is used (overview in
+        #     the manual, section "Keyboard shortcuts"). All are visible in
+        #     the menu. Exception: Acrobat's Cmd-1/-2 (actual size/fit
+        #     width) -- here those have always been tools 1 and 2.
+        def _aktion(ziel_menu, text: str, kuerzel, slot) -> QAction:
+            aktion = QAction(text, self)
+            if isinstance(kuerzel, list):
+                aktion.setShortcuts(kuerzel)
+            elif kuerzel is not None:
+                aktion.setShortcut(kuerzel)
+            aktion.triggered.connect(slot)
+            ziel_menu.addAction(aktion)
+            return aktion
+
+        ansicht_menu.addSeparator()
+        _aktion(ansicht_menu, self.tr("Vergrößern"),
+                [QKeySequence(QKeySequence.StandardKey.ZoomIn), QKeySequence("Ctrl+=")],
+                lambda: self._im_betrachter("zoom_schritt", 1))
+        _aktion(ansicht_menu, self.tr("Verkleinern"), QKeySequence(QKeySequence.StandardKey.ZoomOut),
+                lambda: self._im_betrachter("zoom_schritt", -1))
+        _aktion(ansicht_menu, self.tr("Ganze Seite"), QKeySequence("Ctrl+0"),
+                lambda: self._im_betrachter("ganze_seite"))
+        _aktion(ansicht_menu, self.tr("Seitenbreite"), None, lambda: self._im_betrachter("seitenbreite"))
+        ansicht_menu.addSeparator()
+        _aktion(ansicht_menu, self.tr("Suchen …"), QKeySequence(QKeySequence.StandardKey.Find),
+                lambda: self._im_betrachter("suchen_beginnen"))
+        _aktion(ansicht_menu, self.tr("Weitersuchen"), QKeySequence("Ctrl+G"),
+                lambda: self._im_betrachter("suchen", 1))
+        _aktion(ansicht_menu, self.tr("Rückwärts suchen"), QKeySequence("Ctrl+Shift+G"),
+                lambda: self._im_betrachter("suchen", -1))
+        ansicht_menu.addSeparator()
+        _aktion(ansicht_menu, self.tr("Gehe zu Seite …"), QKeySequence("Ctrl+Shift+N"), self._gehe_zu_seite)
+        _aktion(ansicht_menu, self.tr("Nächste Seite"), QKeySequence("Ctrl+PgDown"),
+                lambda: self._liste.seite_ansteuern(self._liste.currentRow() + 1))
+        _aktion(ansicht_menu, self.tr("Vorige Seite"), QKeySequence("Ctrl+PgUp"),
+                lambda: self._liste.seite_ansteuern(self._liste.currentRow() - 1))
+        _aktion(ansicht_menu, self.tr("Erste Seite"), QKeySequence("Ctrl+Shift+Up"),
+                lambda: self._liste.seite_ansteuern(0))
+        _aktion(ansicht_menu, self.tr("Letzte Seite"), QKeySequence("Ctrl+Shift+Down"),
+                lambda: self._liste.seite_ansteuern(self._liste.count() - 1))
+        ansicht_menu.addSeparator()
+        # DE: Vollbild mit dem System-Standardkuerzel (Mac Control-Befehl-F,
+        #     Windows F11) -- Acrobats Befehl-L ist hier seit jeher "links
+        #     drehen" im Drehen-Werkzeug.
+        # EN: Full screen with the system standard shortcut (Mac
+        #     Control-Cmd-F, Windows F11) -- Acrobat's Cmd-L has always been
+        #     "rotate left" in the rotate tool here.
+        _aktion(ansicht_menu, self.tr("Vollbild ein/aus"), QKeySequence(QKeySequence.StandardKey.FullScreen),
+                self._vollbild_umschalten)
+
+        # DE: Menue "Dokument" wie in Acrobat bis XI (Seiten einfuegen/
+        #     loeschen/drehen/zuschneiden, Lesezeichen).
+        # EN: "Document" menu as in Acrobat up to XI (insert/delete/rotate/
+        #     crop pages, bookmarks).
+        dokument_menu = menu.addMenu(self.tr("Dokument"))
+        _aktion(dokument_menu, self.tr("Seiten einfügen …"), QKeySequence("Ctrl+Shift+I"),
+                self._dateiliste_panel.dateien_einfuegen_dialog)
+        _aktion(dokument_menu, self.tr("Seiten löschen"), QKeySequence("Ctrl+Shift+D"),
+                self._liste.ausgewaehlte_entfernen)
+        dokument_menu.addSeparator()
+        _aktion(dokument_menu, self.tr("Seiten drehen …"), QKeySequence("Ctrl+Shift+R"),
+                lambda: self.werkzeug_anzeigen("Seiten drehen"))
+        _aktion(dokument_menu, self.tr("Seiten zuschneiden …"), QKeySequence("Ctrl+Shift+T"),
+                lambda: self.werkzeug_anzeigen("Seiten zuschneiden"))
+        dokument_menu.addSeparator()
+        _aktion(dokument_menu, self.tr("Lesezeichen setzen …"), QKeySequence("Ctrl+B"),
+                lambda: self.werkzeug_anzeigen("Lesezeichen setzen"))
+
         werkzeuge_menu = menu.addMenu(self.tr("Werkzeuge"))
         werkzeuge_gruppe = QActionGroup(self)
         werkzeuge_gruppe.setExclusive(True)
@@ -631,7 +707,8 @@ class MainWindow(QMainWindow):
             box.setIconPixmap(logo.scaledToWidth(280, Qt.TransformationMode.SmoothTransformation))
         box.setText(voller_programmname())
         box.setInformativeText(
-            self.tr("Kostenlos bereitgestellt von {0}<br>"
+            self.tr("Programm von {3}<br>"
+                   "Kostenlos bereitgestellt von <a href=\"{1}\">{0}</a><br>"
                    "<a href=\"{1}\">{1}</a><br><br>"
                    "{2}<br>"
                    "Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie "
@@ -645,8 +722,17 @@ class MainWindow(QMainWindow):
                    "<a href=\"mailto:telefonmann@telefonanleitungen.de\">"
                    "telefonmann@telefonanleitungen.de</a> schreiben, dann wird so "
                    "schnell wie möglich korrigiert."
-                   ).format(ANBIETER, WEBSITE, copyright_zeile())
+                   ).format(ANBIETER, WEBSITE, copyright_zeile(), AUTOR)
         )
+        # DE: Links ausdruecklich klickbar machen (oeffnen im Browser bzw.
+        #     Mailprogramm) -- je nach Stil waeren sie sonst nur markierbar.
+        # EN: Make links explicitly clickable (open in the browser resp. mail
+        #     program) -- depending on the style they'd otherwise only be
+        #     selectable.
+        box.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        for beschriftung in box.findChildren(QLabel):
+            beschriftung.setOpenExternalLinks(True)
+        self._ueber_box = box
         box.exec()
 
     def eventFilter(self, obj, event) -> bool:  # noqa: N802 (Qt-Ueberschreibung)
@@ -716,6 +802,52 @@ class MainWindow(QMainWindow):
             if werkzeugname == name:
                 self._seitenleiste.setCurrentRow(i)
                 return
+
+    def _aktiver_betrachter(self):
+        """DE: Der Betrachter, auf den Ansicht-Befehle (Zoom, Suchen) wirken:
+            das Betrachter-Werkzeug, wenn es gerade offen ist, sonst das
+            eigene Betrachterfenster, falls sichtbar; sonst None.
+        EN: The viewer that View commands (zoom, find) act on: the viewer
+            tool if it is currently open, else the separate viewer window if
+            visible; else None."""
+        aktuell = self._werkzeuge.currentWidget()
+        if isinstance(aktuell, BetrachterToolWidget):
+            return aktuell
+        if self._betrachter_fenster is not None and self._betrachter_fenster.isVisible():
+            return self._betrachter_fenster.ansicht
+        return None
+
+    def _im_betrachter(self, methode: str, *argumente) -> None:
+        """DE: Ansicht-Befehl im aktiven Betrachter ausfuehren; ohne
+            Betrachter zum Betrachter-Werkzeug wechseln und dort ausfuehren.
+        EN: Run a View command in the active viewer; without one, switch to
+            the viewer tool and run it there."""
+        betrachter = self._aktiver_betrachter()
+        if betrachter is None:
+            self.werkzeug_anzeigen("PDF-Betrachter")
+            betrachter = self._aktiver_betrachter()
+        if betrachter is not None:
+            getattr(betrachter, methode)(*argumente)
+
+    def _gehe_zu_seite(self) -> None:
+        """DE: Seitennummer abfragen und dorthin springen (Acrobat
+            Befehl-Umschalt-N). / EN: Ask for a page number and jump there
+            (Acrobat Cmd-Shift-N)."""
+        anzahl = self._liste.count()
+        if anzahl == 0:
+            return
+        nummer, ok = QInputDialog.getInt(self, self.tr("Gehe zu Seite"),
+                                         self.tr("Seite (1–{0}):").format(anzahl),
+                                         max(1, self._liste.currentRow() + 1), 1, anzahl)
+        if ok:
+            self._liste.seite_ansteuern(nummer - 1)
+
+    def _vollbild_umschalten(self) -> None:
+        """DE: Hauptfenster Vollbild ein/aus. / EN: Toggle main window full screen."""
+        if self.isFullScreen():
+            self.showNormal()
+        else:
+            self.showFullScreen()
 
     def betrachter_fenster_oeffnen(self) -> None:
         """DE: Eigenes Betrachterfenster zeigen (wiederverwendet, wie das

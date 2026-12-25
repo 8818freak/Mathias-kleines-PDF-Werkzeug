@@ -347,6 +347,7 @@
     <div class="stufe">
       <a href="#namensbaukasten">Save As &amp; name builder</a>
       <a href="#bedienung">Page list, messages &amp; zoom</a>
+      <a href="#tastenkuerzel">Keyboard shortcuts</a>
       <a href="#einstellungen">Preferences</a>
       <a href="#voraussetzungen">System requirements</a>
       <a href="#bezug">Source &amp; license</a>
@@ -520,6 +521,7 @@
         <li><span class="txt">For right angles/mirroring: use the quick-action buttons.</span></li>
         <li><span class="txt">Set the scope (current page / selection / all) above the list before applying a quick action.</span></li>
         <li><span class="txt">For sideways-scanned double-page spreads with alternating orientation: apply <b class="ui">Rotate alternately by 90°</b> to the whole selection.</span></li>
+        <li><span class="txt"><b class="ui">Detect orientation …</b> (since 2.0): checks via the system's text recognition which pages in the selected scope are upside down or sideways. Pages without readable text (blank, photo) are judged by the surrounding pages — up to four pages before and after, closer ones count more, pages of the same sheet side double. The suggestions appear as a list with reasons ("text" or "neighbouring pages 4 of 5 alike, confidence 80 %"); pages are only rotated after <b class="ui">Yes</b>, as one undo step.</span></li>
         <li><span class="txt">For large batches: <b class="ui">Detect skew automatically</b> suggests the angle via text-line detection (still adjustable afterward by mouse or number field); pages without a reliably detectable line pattern (photos, graphics-heavy pages) are left unchanged.</span></li>
       </ol>
       <div class="hinweis">
@@ -565,6 +567,7 @@
         <li><span class="txt">Save recurring layouts with <b class="ui">Save as template …</b> and pick them again later under <b class="ui">Template:</b>.</span></li>
         <li><span class="txt">The <b class="ui">reading-order preview</b> shows which page comes from which sheet and part; a check mark confirms a gap-free sequence.</span></li>
         <li><span class="txt">Under <b class="ui">Apply to:</b> choose all or only the marked sheets, plus <b class="ui">All sheets the same</b> or <b class="ui">Alternate front/back</b>, then <b class="ui">Split and sort into reading order</b>. All of it is a single undo step.</span></li>
+        <li><span class="txt"><b class="ui">Misoriented sheets:</b> the buttons <b class="ui">⟲</b>, <b class="ui">180°</b> and <b class="ui">⟳</b> above the preview rotate the sheet currently shown (e.g. if it was fed the other way round midway); <b class="ui">Detect orientation …</b> checks all sheets as in the <a href="#seiten-drehen">Rotate pages</a> tool. For scanners that turn the sheet over the short edge, <b class="ui">Alternate front/back</b> offers the checkbox <b class="ui">Back sides are upside down</b> (default off).</span></li>
       </ol>
     </section>
 
@@ -638,7 +641,7 @@
         <li><span class="txt">The resulting size is shown live below the margin fields, including a format suggestion if one fits.</span></li>
         <li><span class="txt">Choose the scope and click <b class="ui">Apply</b> — the same margins are applied to every page within the selected scope.</span></li>
         <li><span class="txt"><b class="ui">Detect margins automatically</b> (since 2.0): separates the content from a black, white or mixed scanner background — even grainy or with shadow and edge stripes, as happens when the scanner's size detection didn't work. The result goes into the four margin fields and the preview lines as a <strong>suggestion</strong>; nothing is applied until you click <b class="ui">Apply</b>.</span></li>
-        <li><span class="txt"><b class="ui">Safety margin</b> (0 to 3 mm): this much is left standing around the content at every detected edge.</span></li>
+        <li><span class="txt"><b class="ui">Safety margin</b> (0 to 3 mm): this much is left standing around the content at every detected edge. When in doubt, a little border is left rather than cutting off part of the content. The program remembers the safety margin and the two checkboxes below.</span></li>
         <li><span class="txt"><b class="ui">Also detect and straighten skew:</b> measures the skew at the content's edges and straightens the page first, as in the <a href="#seiten-drehen">Rotate pages</a> tool (undoable).</span></li>
         <li><span class="txt"><b class="ui">Borders automatically per page (on Apply):</b> on Apply, detects the border of every page in the scope individually instead of using the four fields; pages without a detectable border stay unchanged. If the scope covers several pages, the detect button switches this option on by itself.</span></li>
       </ol>
@@ -1121,7 +1124,7 @@
         <figcaption><b>Fig. 28</b> — Archive details filled in; below, the resulting file name and the standard PDF fields.</figcaption>
       </figure>
       <ol class="schritte">
-        <li><span class="txt"><b class="ui">Archive details:</b> device/product, document type (suggestions such as user manual, service manual, data sheet … or free text), SW/FW version, language(s), issue date of the original document, revision, manufacturer, brand and parent product (e.g. the PBX a telephone belongs to).</span></li>
+        <li><span class="txt"><b class="ui">Archive details:</b> a reference chain of up to three levels, each with its own version and all optional: <b class="ui">device</b> (e.g. a system phone with its own firmware), <b class="ui">parent product</b> (e.g. the PBX it runs on, with its software level) and <b class="ui">extension</b> (e.g. an add-on module of the system phone). Plus document type (suggestions such as user manual, service manual, data sheet … or free text), language(s), issue date of the original document, revision, manufacturer and brand. Files saved with "device/product" and "SW/FW version" show up unchanged as device and version (device).</span></li>
         <li><span class="txt"><b class="ui">Detect</b> next to "Language(s)" determines the languages from the document's text layer (language codes such as de, en, fr).</span></li>
         <li><span class="txt"><b class="ui">Oldest from PDF</b> next to "Issue date" suggests the oldest creation date stored in the PDF, also from assembled parts. The date may be written freely (1998-05, 05/98, May 1998); below it you see how it was understood.</span></li>
         <li><span class="txt"><b class="ui">File name:</b> shows the name the name builder forms from it with the current preset.</span></li>
@@ -1159,7 +1162,7 @@
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Description:</b> title, author, subject, keywords, application; creation and modification date can be fixed via <b class="ui">set</b> (otherwise saving sets the modification date to "now"). Below, display only: file, PDF producer, PDF version, file size, page size, number of pages, tagged PDF, fast web view.</span></li>
-        <li><span class="txt"><b class="ui">Security</b> (editable since 2.0): shows encryption and permissions of the opened file and determines how it is saved. <b class="ui">Protect with password on saving</b> encrypts the saved file: method (AES 256-bit preset), open password (empty = opens without password), permissions password (empty = random, remembered in the password log) and the individual permissions without permissions password (printing, changing, copying …). <b class="ui">Remove encryption</b> saves a protected file without protection. Passwords go into the password log of the <a href="#passwortschutz">Password protection</a> tool; for a file with an open password, a button leads to <a href="#pdf-reparieren-entsperren">Repair &amp; unlock PDF</a>.</span></li>
+        <li><span class="txt"><b class="ui">Security</b> (editable since 2.0): shows encryption and permissions of the opened file and determines how it is saved. <b class="ui">Protect with password on saving</b> encrypts the saved file: method (AES 256-bit preset), open password (empty = opens without password), permissions password (empty = random, remembered in the password log) and the individual permissions without permissions password (printing, changing, copying …). <b class="ui">Remove encryption</b> saves a protected file without protection. If the opened file only has a permissions password the program does not know, you are asked on saving; the default is <b class="ui">Save without protection</b> (optionally keep the protection with a new, random permissions password). Passwords go into the password log of the <a href="#passwortschutz">Password protection</a> tool; for a file with an open password, a button leads to <a href="#pdf-reparieren-entsperren">Repair &amp; unlock PDF</a>.</span></li>
         <li><span class="txt"><b class="ui">Fonts:</b> <b class="ui">Determine fonts</b> lists all fonts used in the PDF pages with type, encoding and whether they are embedded.</span></li>
         <li><span class="txt"><b class="ui">Initial View:</b> navigation tab (e.g. Bookmarks Panel and Page), page layout (Single Page, Two-Up …), magnification, open to page, plus window options such as "Show document title instead of file name" or "Hide menu bar" — this is how the file will later open in Acrobat and other viewers.</span></li>
         <li><span class="txt"><b class="ui">Custom:</b> your own fields (name/value) in the PDF's Info dictionary, e.g. archive number or source — via <b class="ui">Add</b> and <b class="ui">Delete</b>; names without spaces.</span></li>
@@ -1222,6 +1225,44 @@
         <li><span class="txt"><b class="ui">Notifications instead of message boxes:</b> success and info messages (after Apply, saving, export, renaming …) appear briefly at the bottom of the window and disappear on their own; a click closes them at once. Green with ✓ means success, blue with i a note, orange with ! a warning. The latest message is also shown in the status bar. Windows that need confirming only come up for questions, unsaved changes, overwriting or deleting and real errors.</span></li>
         <li><span class="txt"><b class="ui">Pinch-to-zoom:</b> in all zoomable views (viewer, previews of rotate, split, crop, combine, redact, page size, image cleanup, stamps, imposition …) the two-finger gesture on the trackpad zooms in and out, centred on your fingers. <b class="ui">Cmd (⌘)</b>+scroll resp. <b class="ui">Ctrl</b>+mouse wheel still works.</span></li>
       </ol>
+    </section>
+
+    <section class="werkzeug" id="tastenkuerzel">
+      <p class="abschnitt-titel">Keyboard shortcuts</p>
+      <p class="intro">All shortcuts are visible in the menus (File, Edit, View, Document, Tools). Where Adobe Acrobat (Mac) has or had a shortcut for the same function, that one is used. On Windows, Ctrl replaces Command (⌘) and Alt replaces Option (⌥).</p>
+      <table class="masse">
+        <tr><th>Function</th><th>Mac</th><th>Windows</th><th>Origin</th></tr>
+        <tr><td>Open files</td><td>⌘O</td><td>Ctrl+O</td><td>system standard</td></tr>
+        <tr><td>Close file</td><td>⌘W</td><td>Ctrl+W</td><td>system standard</td></tr>
+        <tr><td>Document properties</td><td>⌘D</td><td>Ctrl+D</td><td>Acrobat (all versions)</td></tr>
+        <tr><td>Save / Save as</td><td>⌘S / ⇧⌘S</td><td>Ctrl+S / Ctrl+Shift+S</td><td>system standard</td></tr>
+        <tr><td>Undo / Redo</td><td>⌘Z / ⇧⌘Z</td><td>Ctrl+Z / Ctrl+Y</td><td>system standard</td></tr>
+        <tr><td>Remove selected pages</td><td>⌫ / ⌦</td><td>Backspace / Del</td><td>own</td></tr>
+        <tr><td>Preferences</td><td>⌘,</td><td>Ctrl+,</td><td>system standard</td></tr>
+        <tr><td>Show/hide tool list</td><td>⌥⌘L</td><td>Ctrl+Alt+L</td><td>own</td></tr>
+        <tr><td>Viewer in its own window</td><td>⌥⌘B</td><td>Ctrl+Alt+B</td><td>own</td></tr>
+        <tr><td>Zoom in / out</td><td>⌘+ (⌘=) / ⌘-</td><td>Ctrl++ / Ctrl+-</td><td>Acrobat</td></tr>
+        <tr><td>Fit page</td><td>⌘0</td><td>Ctrl+0</td><td>Acrobat</td></tr>
+        <tr><td>Find (in the viewer)</td><td>⌘F</td><td>Ctrl+F</td><td>Acrobat</td></tr>
+        <tr><td>Find next / previous</td><td>⌘G / ⇧⌘G</td><td>Ctrl+G / Ctrl+Shift+G</td><td>Acrobat</td></tr>
+        <tr><td>Go to page</td><td>⇧⌘N</td><td>Ctrl+Shift+N</td><td>Acrobat</td></tr>
+        <tr><td>Next / previous page</td><td>⌘Bild ab / ⌘Bild auf</td><td>Ctrl+PgDn / Ctrl+PgUp</td><td>Acrobat</td></tr>
+        <tr><td>First / last page</td><td>⇧⌘↑ / ⇧⌘↓</td><td>Ctrl+Shift+Up / Down</td><td>Acrobat</td></tr>
+        <tr><td>Toggle full screen</td><td>⌃⌘F</td><td>F11</td><td>system standard (Acrobat's Cmd-L is "rotate left" here)</td></tr>
+        <tr><td>Insert pages (after the current page)</td><td>⇧⌘I</td><td>Ctrl+Shift+I</td><td>Acrobat ("Insert files")</td></tr>
+        <tr><td>Delete pages (selected)</td><td>⇧⌘D</td><td>Ctrl+Shift+D</td><td>Acrobat</td></tr>
+        <tr><td>Rotate pages (tool)</td><td>⇧⌘R</td><td>Ctrl+Shift+R</td><td>Acrobat up to XI (Document menu)</td></tr>
+        <tr><td>Crop pages (tool)</td><td>⇧⌘T</td><td>Ctrl+Shift+T</td><td>Acrobat up to XI (from DC there "Insert blank pages")</td></tr>
+        <tr><td>Set bookmarks (tool)</td><td>⌘B</td><td>Ctrl+B</td><td>Acrobat ("New bookmark")</td></tr>
+        <tr><td>Tools 1 to 9</td><td>⌘1 … ⌘9</td><td>Ctrl+1 … Ctrl+9</td><td>own (Acrobat's Cmd-1/Cmd-2 actual size/fit width are tools here)</td></tr>
+        <tr><td>Next / previous tool</td><td>⌘] / ⌘[</td><td>Ctrl+] / Ctrl+[</td><td>own</td></tr>
+        <tr><td>In the rotate tool: rotate left / right</td><td>⌘L / ⌘R</td><td>Ctrl+L / Ctrl+R</td><td>own</td></tr>
+        <tr><td>User manual</td><td>⌘?</td><td>F1</td><td>system standard</td></tr>
+      </table>
+      <div class="hinweis">
+        <span class="label">View commands</span>
+        Zoom, fit page and find act in the PDF viewer. If another tool is open, the program switches to the viewer for them; if the viewer is open in its own window, they act there. Next/previous/first/last page and Go to page only move the current page, a multiple selection is kept.
+      </div>
     </section>
 
     <section class="werkzeug" id="einstellungen">

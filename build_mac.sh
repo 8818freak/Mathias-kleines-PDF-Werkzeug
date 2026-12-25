@@ -67,7 +67,17 @@ echo "Erzeuge .spec-Datei ..."
 # EN: Text recognition (core/ocr.py) uses Apple Vision via pyobjc -- its
 #     framework modules partly load lazily, so include them explicitly
 #     (otherwise "text recognition unavailable" in the finished app).
+# DE: Eigenes Programmsymbol (symbol/symbol_erzeugen.py). Ohne --icon nahm
+#     PyInstaller sein Standardsymbol -- im Befehl-Tab-Umschalter war dann
+#     kein (eigenes) Programmsymbol zu sehen.
+# EN: Own program icon (symbol/symbol_erzeugen.py). Without --icon
+#     PyInstaller used its default icon -- the Cmd-Tab switcher then showed
+#     no (own) program icon.
+if [ ! -f symbol/Programmsymbol.icns ]; then
+  "$PY" symbol/symbol_erzeugen.py
+fi
 "$PY" -m PyInstaller.utils.cliutils.makespec --windowed --name "$APPNAME" \
+  --icon symbol/Programmsymbol.icns \
   --osx-bundle-identifier de.telefonanleitungen.pdfkrams \
   --hidden-import objc --hidden-import Foundation --hidden-import CoreML \
   --collect-submodules Vision --collect-submodules Quartz \

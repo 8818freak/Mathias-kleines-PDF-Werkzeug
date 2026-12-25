@@ -39,18 +39,35 @@ etree.register_namespace(XMP_PRAEFIX, XMP_NS)
 
 # DE: (Schluessel, deutsche Bezeichnung, Info-Schluessel, XMP-Name). Die
 #     Bezeichnung wird in der Oberflaeche per tr() uebersetzt.
+#     Bezugskette (seit 2.0, alles optional): Geraet + Version (z. B.
+#     Systemtelefon mit eigener Firmware), uebergeordnetes Produkt + Version
+#     (z. B. die Telefonanlage, an der es betrieben wird, mit SW-Stand),
+#     Erweiterung + Version (z. B. Zusatzmodul des Systemtelefons).
+#     Schluessel/Info-/XMP-Namen von Geraet und Version sind die bisherigen
+#     ("Produkt"/"SW-/FW-Version") -- aeltere Dateien lesen sich daher
+#     unveraendert als Geraet/Version (Migration ohne Umschreiben).
 # EN: (key, German label, Info key, XMP name). The label is translated in
 #     the UI via tr().
+#     Reference chain (since 2.0, all optional): device + version (e.g. a
+#     system phone with its own firmware), parent product + version (e.g.
+#     the PBX it runs on, with software level), extension + version (e.g.
+#     an add-on module of the system phone). Keys/Info/XMP names of device
+#     and version are the previous ones ("Product"/"SW/FW version") -- older
+#     files therefore read unchanged as device/version (migration without
+#     rewriting).
 FELDER: tuple[tuple[str, str, str, str], ...] = (
-    ("geraet", "Gerät/Produkt", "/Product", "Product"),
+    ("geraet", "Gerät", "/Product", "Product"),
+    ("version", "Version (Gerät)", "/SoftwareVersion", "SoftwareVersion"),
+    ("uebergeordnet", "Übergeordnetes Produkt", "/ParentProduct", "ParentProduct"),
+    ("uebergeordnet_version", "Version (übergeordnetes Produkt)", "/ParentProductVersion", "ParentProductVersion"),
+    ("erweiterung", "Erweiterung", "/Extension", "Extension"),
+    ("erweiterung_version", "Version (Erweiterung)", "/ExtensionVersion", "ExtensionVersion"),
     ("dokumentart", "Dokumentart", "/DocType", "DocumentType"),
-    ("version", "SW-/FW-Version", "/SoftwareVersion", "SoftwareVersion"),
     ("sprachen", "Sprache(n)", "/DocLanguages", "Languages"),
     ("ausgabedatum", "Ausgabedatum", "/IssueDate", "IssueDate"),
     ("ausgabestand", "Ausgabestand", "/Revision", "Revision"),
     ("hersteller", "Hersteller", "/Manufacturer", "Manufacturer"),
     ("marke", "Vertriebsmarke", "/Brand", "Brand"),
-    ("uebergeordnet", "Übergeordnetes Produkt", "/ParentProduct", "ParentProduct"),
 )
 SCHLUESSEL = tuple(f[0] for f in FELDER)
 INFO_SCHLUESSEL = {f[2] for f in FELDER}

@@ -643,3 +643,40 @@ def seite_mit_textebene(wp: WorkingPage, sprachen: list[str] | None = None,
     finally:
         Path(zwischen).unlink(missing_ok=True)
     return PageSource(ziel, 0, "pdf")
+
+
+# DE: Aufloesung fuer die Ausrichtungserkennung -- grob reicht, es geht nur
+#     um die Leserichtung, nicht um den Text selbst.
+# EN: Resolution for orientation detection -- coarse is enough, it's only
+#     about the reading direction, not the text itself.
+AUSRICHTUNG_DPI = 120.0
+# DE: So viele erkannte Woerter braucht ein Vorschlag mindestens.
+# EN: A suggestion needs at least this many recognized words.
+AUSRICHTUNG_MIN_WOERTER = 4
+
+
+def ausrichtung_vorschlag(wp: WorkingPage, sprachen: list[str] | None = None,
+                          ausfuehren: Ausfuehrer | None = None) -> int | None:
+    """
+    DE: Schlaegt vor, um wie viel Grad (im Uhrzeigersinn: 0, 90, 180, 270)
+        die ANGEZEIGTE Seite (mit ihrer jetzigen Drehung/Spiegelung)
+        zusaetzlich gedreht werden muesste, damit ihr Text aufrecht steht --
+        per Texterkennung der Bordmittel (siehe aufrecht_erkennen). Liefert
+        None, wenn zu wenig Text erkannt wurde (Foto, leere Seite) oder
+        keine Texterkennung verfuegbar ist. Dreht selbst NICHTS.
+    EN: Suggests by how many degrees (clockwise: 0, 90, 180, 270) the
+        DISPLAYED page (with its current rotation/mirroring) would have to
+        be rotated additionally so its text stands upright -- via the
+        system's text recognition (see aufrecht_erkennen). Returns None if
+        too little text was recognized (photo, blank page) or no text
+        recognition is available. Rotates NOTHING itself.
+    """
+    bild, _dpi = rotiertes_bild(wp.source, wp.rotation, wp.spiegel_h, wp.spiegel_v, dpi=AUSRICHTUNG_DPI)
+    bild = schwaerzungen_anwenden(bild, wp.schwaerzungen)
+    try:
+        woerter, drehung = aufrecht_erkennen(bild.convert("RGB"), sprachen, ausfuehren)
+    except ocr.OcrFehler:
+        return None
+    if len(woerter) < AUSRICHTUNG_MIN_WOERTER:
+        return None
+    return int(drehung) % 360

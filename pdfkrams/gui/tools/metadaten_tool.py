@@ -119,9 +119,12 @@ class MetadatenToolWidget(QWidget):
         archiv_gruppe = QGroupBox(self.tr("Archivangaben (Bausteine für den Dateinamen)"))
         archiv_formular = QFormLayout(archiv_gruppe)
         platzhalter = {
-            "geraet": self.tr("z. B. Tiptel 195"),
+            "geraet": self.tr("z. B. Tiptel 195 oder ein Systemtelefon"),
             "dokumentart": self.tr("z. B. Bedienungsanleitung"),
-            "version": self.tr("z. B. 2.1"),
+            "version": self.tr("z. B. 2.1 -- Firmware/SW des Geräts"),
+            "uebergeordnet_version": self.tr("z. B. SW-Stand der Anlage"),
+            "erweiterung": self.tr("z. B. Tastenerweiterung des Systemtelefons"),
+            "erweiterung_version": self.tr("z. B. 1.0"),
             "sprachen": self.tr("Sprachcodes, z. B. de, en, fr"),
             "ausgabedatum": self.tr("z. B. 1998-05, 05/98, Mai 1998"),
             "ausgabestand": self.tr("z. B. 3 oder A2"),

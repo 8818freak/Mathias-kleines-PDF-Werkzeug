@@ -17,6 +17,11 @@ VERSION = "2.0.0"
 ANBIETER = "Telefonanleitungen.de"
 WEBSITE = "https://www.telefonanleitungen.de"
 COPYRIGHT_JAHR = "2026"
+# DE: Name des Autors fuer den Ueber-Dialog ("Programm von …") -- hier
+#     aendern, falls eine andere Namensform gewuenscht ist.
+# EN: Author name for the About dialog ("Program by …") -- change it here
+#     if a different form of the name is wanted.
+AUTOR = "Mathias"
 COPYRIGHT_INHABER = "Mathias Herbers (8818freak), Telefonanleitungen.de"
 
 

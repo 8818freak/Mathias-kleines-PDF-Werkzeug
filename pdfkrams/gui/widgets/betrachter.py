@@ -331,12 +331,26 @@ class BetrachterAnsicht(QWidget):
         layout.addWidget(splitter, 1)
         layout.addWidget(self._status)
 
-        QShortcut(QKeySequence.StandardKey.ZoomIn, self, activated=lambda: self._zoom_schritt(1),
-                  context=Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        QShortcut(QKeySequence.StandardKey.ZoomOut, self, activated=lambda: self._zoom_schritt(-1),
-                  context=Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        QShortcut(QKeySequence.StandardKey.Find, self, activated=self._suchfeld.setFocus,
-                  context=Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        # DE: Im Hauptfenster kommen Zoom/Suchen/Ganze Seite seit 2.0 aus dem
+        #     Ansicht-Menue (sichtbare Kuerzel, siehe main_window) -- eigene
+        #     QShortcuts hier wuerden dort mehrdeutig und gar nicht mehr
+        #     ausloesen. Nur das eigene Fenster (ohne Menue) bekommt sie.
+        # EN: In the main window, zoom/find/fit page come from the View menu
+        #     since 2.0 (visible shortcuts, see main_window) -- own QShortcuts
+        #     here would be ambiguous there and not fire at all. Only the
+        #     separate window (without a menu) gets them.
+        if eigenes_fenster:
+            for kuerzel, aktion in (
+                (QKeySequence.StandardKey.ZoomIn, lambda: self.zoom_schritt(1)),
+                (QKeySequence("Ctrl+="), lambda: self.zoom_schritt(1)),
+                (QKeySequence.StandardKey.ZoomOut, lambda: self.zoom_schritt(-1)),
+                (QKeySequence("Ctrl+0"), self.ganze_seite),
+                (QKeySequence.StandardKey.Find, self.suchen_beginnen),
+                (QKeySequence("Ctrl+G"), lambda: self.suchen(1)),
+                (QKeySequence("Ctrl+Shift+G"), lambda: self.suchen(-1)),
+            ):
+                QShortcut(kuerzel, self, activated=aktion,
+                          context=Qt.ShortcutContext.WidgetWithChildrenShortcut)
 
         # -- Live-Aktualisierung / live updates (entprellt / debounced)
         self._neuzeichnen_timer = QTimer(self)
@@ -519,6 +533,30 @@ class BetrachterAnsicht(QWidget):
         else:
             ziel = next((s for s in reversed(_ZOOM_STUFEN) if s < aktuell - 1e-3), aktuell / 1.25)
         self._zoom_setzen(ziel)
+
+    # -- Oeffentlich fuer Menue-Befehle / public for menu commands -----------
+
+    def zoom_schritt(self, richtung: int) -> None:
+        """DE: Eine Zoomstufe groesser (1) bzw. kleiner (-1).
+        EN: One zoom step larger (1) resp. smaller (-1)."""
+        self._zoom_schritt(richtung)
+
+    def ganze_seite(self) -> None:
+        """DE: Zoom "Ganze Seite". / EN: Zoom "fit page"."""
+        self._zoom_setzen(None, _GANZE_SEITE)
+
+    def seitenbreite(self) -> None:
+        """DE: Zoom "Seitenbreite". / EN: Zoom "fit width"."""
+        self._zoom_setzen(None, _SEITENBREITE)
+
+    def suchen_beginnen(self) -> None:
+        """DE: Suchfeld fokussieren und markieren. / EN: Focus and select the search field."""
+        self._suchfeld.setFocus()
+        self._suchfeld.selectAll()
+
+    def suchen(self, richtung: int) -> None:
+        """DE: Naechster (1) bzw. voriger (-1) Treffer. / EN: Next (1) resp. previous (-1) hit."""
+        self._suchen(richtung)
 
     def _zoom_gewaehlt(self, index: int) -> None:
         wert = self._zoomfeld.itemData(index)

@@ -58,13 +58,19 @@ def beibehalten_fragen(parent: QWidget, s: SicherheitsEinstellung) -> str | None
     box.setIcon(QMessageBox.Icon.Question)
     box.setWindowTitle(_tr("Geschützte Datei speichern"))
     box.setText(_tr("Die geöffnete Datei ist mit einem Rechte-Passwort geschützt, das dieses "
-                    "Programm nicht kennt.\n\nSchutz beibehalten (gleiches Verfahren, gleiche "
-                    "Rechte, NEUES zufälliges Rechte-Passwort -- steht danach im Passwort-Log) "
-                    "oder ohne Schutz speichern?"))
-    behalten = box.addButton(_tr("Schutz beibehalten"), QMessageBox.ButtonRole.AcceptRole)
-    entfernen = box.addButton(_tr("Ohne Schutz speichern"), QMessageBox.ButtonRole.DestructiveRole)
+                    "Programm nicht kennt.\n\nOhne Schutz speichern (Vorgabe) oder Schutz "
+                    "beibehalten (gleiches Verfahren, gleiche Rechte, NEUES zufälliges "
+                    "Rechte-Passwort -- steht danach im Passwort-Log)?"))
+    # DE: Vorgabe-Knopf = Schutz entfernen (Entscheidung 25.12.2026: Rechte-
+    #     Schutz wird praktisch nie gebraucht, ein Zufallspasswort nur auf
+    #     ausdruecklichen Wunsch).
+    # EN: Default button = remove protection (decision 2026-12-25:
+    #     permissions protection is practically never needed, a random
+    #     password only on explicit request).
+    entfernen = box.addButton(_tr("Ohne Schutz speichern"), QMessageBox.ButtonRole.AcceptRole)
+    behalten = box.addButton(_tr("Schutz beibehalten"), QMessageBox.ButtonRole.ActionRole)
     box.addButton(QMessageBox.StandardButton.Cancel)
-    box.setDefaultButton(behalten)
+    box.setDefaultButton(entfernen)
     box.exec()
     if box.clickedButton() is behalten:
         return "behalten"

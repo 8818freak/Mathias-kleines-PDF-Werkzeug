@@ -834,6 +834,26 @@ class PageListWidget(QListWidget):
         self.itemSelectionChanged.emit()
         self.viewport().update()
 
+    def seite_ansteuern(self, zeile: int) -> None:
+        """DE: Die AKTUELLE Seite auf `zeile` setzen (begrenzt auf die Liste),
+            ohne die Mehrfachmarkierung zu veraendern -- fuer die Menue-
+            Befehle Gehe zu Seite / naechste / vorige / erste / letzte Seite.
+        EN: Set the CURRENT page to `zeile` (clamped to the list) without
+            changing the multi-selection -- for the menu commands Go to
+            page / next / previous / first / last page."""
+        if self.count() == 0:
+            return
+        zeile = max(0, min(self.count() - 1, zeile))
+        if not self.selectedItems():
+            # DE: Ohne Markierung wie ein normaler Klick (Seite wird markiert).
+            # EN: Without a selection like a normal click (page gets selected).
+            self.setCurrentRow(zeile)
+        else:
+            self.selectionModel().setCurrentIndex(self.model().index(zeile, 0),
+                                                  QItemSelectionModel.SelectionFlag.NoUpdate)
+        self.scrollToItem(self.item(zeile))
+        self.viewport().update()
+
     def weiterspringen(self, werkzeug: str, art: str | None = None, ueberspringen: int = 0) -> None:
         """DE: Nach dem Bearbeiten einer Seite die AKTUELLE Seite weiter-
             ruecken -- je nach Einstellung des Werkzeugs (siehe

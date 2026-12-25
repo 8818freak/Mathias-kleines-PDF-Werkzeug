@@ -8,9 +8,12 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- **Archive details** in the "Edit metadata" tool: device/product,
-  document type, SW/FW version, language(s), issue date of the original
-  document, revision, manufacturer, brand and parent product. Stored in
+- **Archive details** in the "Edit metadata" tool: a reference chain of
+  device, parent product (e.g. PBX) and extension (e.g. add-on module),
+  each level with its own version, all optional; plus document type,
+  language(s), issue date of the original document, revision,
+  manufacturer and brand. Previously stored "device/product" and "SW/FW
+  version" count as the device and its version. Stored in
   the PDF's Info dictionary and XMP metadata, read again on opening.
   "Detect" determines the languages from the text layer, "Oldest from PDF"
   suggests the oldest stored creation date (also from inserted parts).
@@ -51,15 +54,38 @@ All notable changes to this project are documented here.
 - **Crop: "Detect margins automatically"** – separates the content from
   a black, white or mixed scanner background, with a safety margin of
   0–3 mm; result as a suggestion in the margin fields, optionally also
-  detect and straighten skew, optionally borders per page on Apply.
+  detect and straighten skew, optionally borders per page on Apply. When
+  in doubt some border is left; safety margin, straightening and "per
+  page" are remembered.
 - **Document properties, "Security" tab editable:** encrypt on saving
   (method, open and permissions password, individual permissions) or
-  remove the encryption; passwords go into the password log.
+  remove the encryption; passwords go into the password log. For a file
+  with an unknown permissions password, saving asks; the default is
+  "Save without protection".
 - **Pinch-to-zoom** on the trackpad in all zoomable views, centred on
   the fingers; Cmd/Ctrl+scroll still works.
 - **Advance after editing** selectable per tool in the preferences:
   don't advance, to the next, to the previous or to the next marked page.
   Default "to the next page", for rotating "don't advance".
+- **Keyboard shortcuts modelled on Acrobat**, all visible in the menus:
+  new "Document" menu with Insert pages (Cmd-Shift-I, after the current
+  page), Delete pages (Cmd-Shift-D), Rotate pages (Cmd-Shift-R), Crop pages
+  (Cmd-Shift-T) and Set bookmarks (Cmd-B); in the "View" menu zoom in/out
+  (Cmd-+/-), Fit page (Cmd-0), Fit width, Find (Cmd-F), Find next/previous
+  (Cmd-G, Cmd-Shift-G), Go to page (Cmd-Shift-N), next/previous page
+  (Cmd-PgDn/PgUp), first/last page (Cmd-Shift-arrow), full screen.
+  Overview with the origin of every shortcut in the user manual
+  ("Keyboard shortcuts"). Windows: Ctrl instead of Cmd.
+- **Detect orientation** (Rotate pages and imposition): suggests via text
+  recognition which pages are upside down or sideways; pages without text
+  are judged by up to four pages before and after. List with reasons and
+  confidence, pages are only rotated after asking. The imposition dialog
+  also gets rotate buttons for the shown sheet and the option "Back sides
+  are upside down" (default off).
+- **Own program icon** (handset from the Telefonanleitungen.de logo with
+  "PDF") for the Dock, the Cmd-Tab switcher, windows and the Windows exe.
+- **About dialog:** names the author and links Telefonanleitungen.de
+  clickably.
 
 ### Changed
 

@@ -298,9 +298,10 @@ class EigenschaftenToolWidget(QWidget):
             text = self.tr("So wird nicht gespeichert: {0}").format(s.eingabe_fehler)
             farbe = "#c00000"
         elif s.aus_datei:
-            text = self.tr("Beim Speichern wird nachgefragt: den Schutz der Datei (Verfahren und Rechte wie "
-                           "unten) beibehalten -- ihr Rechte-Passwort ist unbekannt, deshalb wird ein neues, "
-                           "zufälliges vergeben (steht dann im Passwort-Log) -- oder ohne Schutz speichern.")
+            text = self.tr("Beim Speichern wird nachgefragt -- Vorgabe ist „Ohne Schutz speichern“. Wahlweise "
+                           "den Schutz der Datei (Verfahren und Rechte wie unten) beibehalten -- ihr "
+                           "Rechte-Passwort ist unbekannt, deshalb wird ein neues, zufälliges vergeben (steht "
+                           "dann im Passwort-Log).")
         elif s.wirkungslos():
             text = self.tr("Weder Öffnungspasswort noch Einschränkung -- so hätte der Schutz keine Wirkung "
                            "und es wird nicht gespeichert.")
