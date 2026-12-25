@@ -248,9 +248,8 @@ jedem Land stammen können.
 
 Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version
 wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei
-Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an
-[telefonmann@telefonanleitungen.de](mailto:telefonmann@telefonanleitungen.de)
-schreiben, dann wird so schnell wie möglich korrigiert.
+Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung als [Issue auf GitHub](https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug/issues)
+melden oder an die Adresse in der PDF-Bedienungsanleitung schreiben, dann wird so schnell wie möglich korrigiert.
 
 ## Installation
 
