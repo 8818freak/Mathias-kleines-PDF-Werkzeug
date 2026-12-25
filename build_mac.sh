@@ -1,4 +1,7 @@
 #!/bin/bash
+# DE: Signier-Identitaet (selbstsigniert, Anmelde-Schluesselbund), siehe unten.
+# EN: Signing identity (self-signed, login keychain), see below.
+SIGN_ID="8818freak Codesign"
 # DE: Baut die eigenstaendige macOS-App "Mathias kleines PDF-Werkzeug.app" samt
 #     .dmg zum Weitergeben. Einmal im Terminal ausfuehren:
 #         chmod +x build_mac.sh && ./build_mac.sh
@@ -124,7 +127,7 @@ echo "Baue die App ..."
 # DE: Signieren (seit 2.0). Mit ad-hoc-Signatur merkt sich macOS (TCC) die
 #     Zugriffsfreigabe fuer externe Laufwerke nicht dauerhaft und fragt bei
 #     jedem Start erneut. Ist im Schluesselbund die selbstsignierte
-#     Identitaet "Mathias Codesign" vorhanden, wird damit signiert --
+#     Identitaet "8818freak Codesign" vorhanden, wird damit signiert --
 #     dann bleibt die Designated Requirement (Bundle-ID + Zertifikat) von
 #     Version zu Version gleich und die Freigabe gilt dauerhaft. Ohne
 #     gehaertete Laufzeit (--options runtime): ohne Apple-Notarisierung
@@ -132,14 +135,19 @@ echo "Baue die App ..."
 #     Ohne die Identitaet bleibt es bei ad-hoc (mit Hinweis).
 # EN: Signing (since 2.0). With an ad-hoc signature macOS (TCC) does not
 #     permanently remember the access permission for external drives and
-#     asks again on every launch. If the self-signed identity "Mathias
-#     Codesign" exists in the keychain, it is used -- the designated
+#     asks again on every launch. If the self-signed identity "8818freak
+#     Codesign" (SIGN_ID) exists in the keychain, it is used -- the designated
 #     requirement (bundle ID + certificate) then stays the same from
 #     version to version and the permission sticks. No hardened runtime
 #     (--options runtime): without Apple notarization it brings nothing,
 #     and PyInstaller would need extra entitlements for it. Without the
 #     identity it stays ad-hoc (with a notice).
-IDENTITAET="${PDFKRAMS_CODESIGN_IDENTITAET:-Mathias Codesign}"
+# DE: Jede Signatur braucht den privaten Schluessel -- beim ersten Mal im
+#     Schluesselbund-Dialog „Immer erlauben“ waehlen, sonst fragt macOS je
+#     eingebetteter Datei einzeln.
+# EN: Every signature needs the private key -- choose "Always Allow" in the
+#     keychain dialog the first time, otherwise macOS asks per embedded file.
+IDENTITAET="${PDFKRAMS_CODESIGN_IDENTITAET:-$SIGN_ID}"
 if security find-certificate -c "$IDENTITAET" >/dev/null 2>&1; then
   echo
   echo "Signiere mit \"$IDENTITAET\" ..."
