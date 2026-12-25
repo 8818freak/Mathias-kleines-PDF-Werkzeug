@@ -10,7 +10,7 @@ readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.11,<3.14"
 authors = [
-    { name = "Mathias Herbers (8818freak)", email = "telefonmann@telefonanleitungen.de" },
+    { name = "Mathias Herbers (8818freak)" },
 ]
 classifiers = [
     "Environment :: X11 Applications :: Qt",

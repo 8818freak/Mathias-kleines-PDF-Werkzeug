@@ -1987,17 +1987,17 @@ Continue anyway?</translation>
 <context>
     <name>HilfeFenster</name>
     <message>
-        <location filename="../gui/hilfe_fenster.py" line="60" />
+        <location filename="../gui/hilfe_fenster.py" line="62" />
         <source>Bedienungsanleitung</source>
         <translation>User Manual</translation>
     </message>
     <message>
-        <location filename="../gui/hilfe_fenster.py" line="82" />
+        <location filename="../gui/hilfe_fenster.py" line="93" />
         <source>Suchen:</source>
         <translation>Search:</translation>
     </message>
     <message>
-        <location filename="../gui/hilfe_fenster.py" line="84" />
+        <location filename="../gui/hilfe_fenster.py" line="95" />
         <source>Text in der Anleitung suchen …</source>
         <translation>Search the manual for text …</translation>
     </message>
@@ -2164,22 +2164,22 @@ Continue anyway?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../gui/main_window.py" line="216" />
+        <location filename="../gui/main_window.py" line="217" />
         <source>„{0}“ kommt in einem der nächsten Schritte.</source>
         <translation>“{0}” is coming in one of the next steps.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="360" />
+        <location filename="../gui/main_window.py" line="361" />
         <source>Datei</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="362" />
+        <location filename="../gui/main_window.py" line="363" />
         <source>Dateien öffnen …</source>
         <translation>Open files …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="367" />
+        <location filename="../gui/main_window.py" line="368" />
         <source>Datei schließen</source>
         <translation>Close file</translation>
     </message>
@@ -2188,159 +2188,164 @@ Continue anyway?</translation>
         <translation>Document Properties …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="384" />
+        <location filename="../gui/main_window.py" line="385" />
         <source>Speichern</source>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="389" />
+        <location filename="../gui/main_window.py" line="390" />
         <source>Speichern unter …</source>
         <translation>Save as …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="394" />
+        <location filename="../gui/main_window.py" line="395" />
         <source>Bearbeiten</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="397" />
+        <location filename="../gui/main_window.py" line="398" />
         <source>Rückgängig</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="402" />
+        <location filename="../gui/main_window.py" line="403" />
         <source>Wiederholen</source>
         <translation>Redo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="443" />
+        <location filename="../gui/main_window.py" line="444" />
         <source>Ausschneiden</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="448" />
+        <location filename="../gui/main_window.py" line="449" />
         <source>Kopieren</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="453" />
+        <location filename="../gui/main_window.py" line="454" />
         <source>Einfügen</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="458" />
+        <location filename="../gui/main_window.py" line="459" />
         <source>Alles auswählen</source>
         <translation>Select All</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="492" />
+        <location filename="../gui/main_window.py" line="493" />
         <source>Reihenfolge umkehren</source>
         <translation>Reverse order</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="516" />
+        <location filename="../gui/main_window.py" line="517" />
         <source>Markierte Seiten entfernen</source>
         <translation>Remove marked pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="523" />
+        <location filename="../gui/main_window.py" line="524" />
         <source>Einstellungen …</source>
         <translation>Preferences …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="533" />
+        <location filename="../gui/main_window.py" line="534" />
         <source>Ansicht</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="535" />
+        <location filename="../gui/main_window.py" line="536" />
         <source>Werkzeugliste einblenden</source>
         <translation>Show tool list</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="567" />
+        <location filename="../gui/main_window.py" line="568" />
         <source>PDF-Betrachter in eigenem Fenster</source>
         <translation>PDF viewer in separate window</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="594" />
+        <location filename="../gui/main_window.py" line="595" />
         <source>Vergrößern</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="597" />
+        <location filename="../gui/main_window.py" line="598" />
         <source>Verkleinern</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="599" />
+        <location filename="../gui/main_window.py" line="600" />
         <source>Ganze Seite</source>
         <translation>Fit page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="601" />
+        <location filename="../gui/main_window.py" line="602" />
         <source>Seitenbreite</source>
         <translation>Fit width</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="603" />
+        <location filename="../gui/main_window.py" line="604" />
         <source>Suchen …</source>
         <translation>Find …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="605" />
+        <location filename="../gui/main_window.py" line="606" />
         <source>Weitersuchen</source>
         <translation>Find next</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="607" />
+        <location filename="../gui/main_window.py" line="608" />
         <source>Rückwärts suchen</source>
         <translation>Find previous</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="610" />
+        <location filename="../gui/main_window.py" line="611" />
         <source>Gehe zu Seite …</source>
         <translation>Go to page …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="611" />
+        <location filename="../gui/main_window.py" line="612" />
         <source>Nächste Seite</source>
         <translation>Next page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="613" />
+        <location filename="../gui/main_window.py" line="614" />
         <source>Vorige Seite</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="615" />
+        <location filename="../gui/main_window.py" line="616" />
         <source>Erste Seite</source>
         <translation>First page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="617" />
+        <location filename="../gui/main_window.py" line="618" />
         <source>Letzte Seite</source>
         <translation>Last page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="626" />
+        <location filename="../gui/main_window.py" line="627" />
         <source>Vollbild ein/aus</source>
         <translation>Toggle full screen</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="633" />
+        <location filename="../gui/main_window.py" line="634" />
         <source>Dokument</source>
         <translation>Document</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="634" />
+        <location filename="../gui/main_window.py" line="635" />
         <source>Seiten einfügen …</source>
         <translation>Insert pages …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="636" />
+        <location filename="../gui/main_window.py" line="637" />
         <source>Seiten löschen</source>
         <translation>Delete pages</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="767" />
+        <source>Programm von {3}&lt;br&gt;Kostenlos bereitgestellt von &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an {4} schreiben, dann wird so schnell wie möglich korrigiert.</source>
+        <translation>Program by {3}&lt;br&gt;Provided free of charge by &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to {4}, and it will be fixed as soon as possible.</translation>
     </message>
     <message>
         <source>Seiten drehen …</source>
@@ -2355,68 +2360,64 @@ Continue anyway?</translation>
         <translation>Set bookmarks …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="644" />
+        <location filename="../gui/main_window.py" line="645" />
         <source>Werkzeuge</source>
         <translation>Tools</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="661" />
+        <location filename="../gui/main_window.py" line="662" />
         <source>Nächstes Werkzeug</source>
         <translation>Next tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="678" />
+        <location filename="../gui/main_window.py" line="679" />
         <source>Vorheriges Werkzeug</source>
         <translation>Previous tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="683" />
+        <location filename="../gui/main_window.py" line="684" />
         <source>Hilfe</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="685" />
+        <location filename="../gui/main_window.py" line="686" />
         <source>Bedienungsanleitung</source>
         <translation>User Manual</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="697" />
+        <location filename="../gui/main_window.py" line="698" />
         <source>Über {0} …</source>
         <translation>About {0} …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="706" />
+        <location filename="../gui/main_window.py" line="707" />
         <source>Nach Updates suchen …</source>
         <translation>Check for Updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="734" />
+        <location filename="../gui/main_window.py" line="735" />
         <source>Suche nach Updates …</source>
         <translation>Checking for updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="736" />
+        <location filename="../gui/main_window.py" line="737" />
         <source>Prüfung fehlgeschlagen</source>
         <translation>Check failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="740" />
+        <location filename="../gui/main_window.py" line="741" />
         <source>Kein Update verfügbar</source>
         <translation>No update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="741" />
+        <location filename="../gui/main_window.py" line="742" />
         <source>Keine neuere Version gefunden (aktuelle Version: {0}). Falls keine Internetverbindung besteht, lässt sich das nicht von „bereits aktuell“ unterscheiden.</source>
         <translation>No newer version found (current version: {0}). If there's no internet connection, this can't be distinguished from "already up to date".</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="760" />
+        <location filename="../gui/main_window.py" line="761" />
         <source>Über {0}</source>
         <translation>About {0}</translation>
-    </message>
-    <message>
-        <source>Kostenlos bereitgestellt von {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt; schreiben, dann wird so schnell wie möglich korrigiert.</source>
-        <translation>Provided free of charge by {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt;, and it will be fixed as soon as possible.</translation>
     </message>
     <message>
         <source>Kostenlos bereitgestellt von {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.</source>
@@ -2431,11 +2432,6 @@ Continue anyway?</translation>
         <location filename="../gui/main_window.py" line="1124" />
         <source>dokument.pdf</source>
         <translation>document.pdf</translation>
-    </message>
-    <message>
-        <location filename="../gui/main_window.py" line="766" />
-        <source>Programm von {3}&lt;br&gt;Kostenlos bereitgestellt von &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt; schreiben, dann wird so schnell wie möglich korrigiert.</source>
-        <translation>Program by {3}&lt;br&gt;Provided free of charge by &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt;, and it will be fixed as soon as possible.</translation>
     </message>
     <message>
         <location filename="../gui/main_window.py" line="895" />

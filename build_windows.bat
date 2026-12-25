@@ -103,6 +103,19 @@ if errorlevel 1 (
 )
 
 echo.
+echo Erzeuge die Versionsangaben (Eigenschaften ^> Details) ...
+rem DE: Versionsressource (Dateibeschreibung, Version, Firma, Copyright …) wird bei
+rem     jedem Bau aus pdfkrams\info.py erzeugt -- nie von Hand pflegen.
+rem EN: The version resource (description, version, company, copyright …) is
+rem     generated from pdfkrams\info.py on every build -- never edit by hand.
+python windows_versionsinfo.py build\versionsinfo.txt
+if errorlevel 1 (
+    echo FEHLER: Versionsangaben konnten nicht erzeugt werden.
+    pause
+    exit /b 1
+)
+
+echo.
 echo Baue die exe ...
 rem DE: Texterkennung (Windows.Media.Ocr ueber PyWinRT): winrt bringt einen eigenen
 rem     PyInstaller-Hook mit (sammelt die _table.pywinrt-Dateien); die Module hier
@@ -110,7 +123,7 @@ rem     zusaetzlich ausdruecklich nennen.
 rem EN: Text recognition (Windows.Media.Ocr via PyWinRT): winrt ships its own
 rem     PyInstaller hook (collects the _table.pywinrt files); name the modules
 rem     explicitly here as well.
-pyinstaller --onefile --windowed --icon "symbol\Programmsymbol.ico" --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
+pyinstaller --onefile --windowed --icon "symbol\Programmsymbol.ico" --version-file "build\versionsinfo.txt" --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
 if errorlevel 1 (
     echo.
     echo FEHLER: PyInstaller-Build fehlgeschlagen -- siehe Meldungen oben.

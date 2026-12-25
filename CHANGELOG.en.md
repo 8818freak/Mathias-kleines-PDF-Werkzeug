@@ -88,6 +88,15 @@ All notable changes to this project are documented here.
   truncated files the trailer lacked /Size -- macOS Preview refused the
   "repaired" file although success was reported. Success is now only
   reported when the check passes, otherwise a warning with a detailed list.
+- **Windows: file properties > Details** now show description, product
+  name, version, company and copyright (generated automatically from the
+  program version during the build).
+- **Program icon at 16 and 24 px** specially simplified (larger, stronger
+  handset, thin frame) -- easier to recognise in lists and taskbars.
+- **Contact address** no longer appears as plain text in the source code,
+  the website texts or the text of the PDF manuals (protection against
+  address harvesters); it is still visible and clickable in the About
+  window and the help.
 - **Initial view** (document properties): page layouts named more clearly
   (two-up side by side/continuous, without or with a separate cover page);
   when opening several files (combining), the view and print presets of

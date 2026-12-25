@@ -12,7 +12,7 @@ DE: Registriert das Programm unter Windows in der Registry (nur fuer den
     ACHTUNG: Ungetestet auf echtem Windows (dieses Projekt wird nur auf
     macOS entwickelt/getestet, siehe pdfkrams/info.py bzw. den Hinweis
     im Über-Dialog) -- bei Problemen bitte an
-    telefonmann@telefonanleitungen.de melden. Deshalb besonders defensiv:
+    die in der Anleitung genannte Adresse melden. Deshalb besonders defensiv:
     registrieren() faengt JEDEN Fehler ab, ein Fehlschlagen hier darf den
     Programmstart nie verhindern.
 
@@ -28,7 +28,7 @@ EN: Registers the program in the Windows registry (current-user only,
 
     WARNING: Untested on real Windows (this project is only developed/
     tested on macOS, see pdfkrams/info.py resp. the About dialog note) --
-    please report problems to telefonmann@telefonanleitungen.de. Hence
+    please report problems to the address given in the manual. Hence
     extra defensive: registrieren() catches ANY error, a failure here
     must never prevent the program from starting.
 """

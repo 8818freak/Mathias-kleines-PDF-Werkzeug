@@ -51,6 +51,7 @@ from pdfkrams.core.combine import export_pdf
 from pdfkrams.core.dokumenteigenschaften import lesen as dokumenteigenschaften_lesen
 from pdfkrams.core.document import datei_aufschluesseln
 from pdfkrams.core.update_check import neueste_version_pruefen
+from pdfkrams import kontakt
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.einstellungen_dialog import EinstellungenDialog
 from pdfkrams.gui.hilfe_fenster import HilfeFenster
@@ -775,10 +776,9 @@ class MainWindow(QMainWindow):
                    "Windows-Version wird nicht selbst getestet, funktioniert aber "
                    "hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, "
                    "nachvollziehbaren Beschreibung an "
-                   "<a href=\"mailto:telefonmann@telefonanleitungen.de\">"
-                   "telefonmann@telefonanleitungen.de</a> schreiben, dann wird so "
+                   "{4} schreiben, dann wird so "
                    "schnell wie möglich korrigiert."
-                   ).format(ANBIETER, WEBSITE, copyright_zeile(), AUTOR)
+                   ).format(ANBIETER, WEBSITE, copyright_zeile(), AUTOR, kontakt.mailto_link())
         )
         # DE: Links ausdruecklich klickbar machen (oeffnen im Browser bzw.
         #     Mailprogramm) -- je nach Stil waeren sie sonst nur markierbar.

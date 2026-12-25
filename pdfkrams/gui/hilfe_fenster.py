@@ -38,6 +38,8 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QTextBrowser, QVBoxLayout, QWidget
 
+from pdfkrams import kontakt
+
 _HILFE_ORDNER = Path(__file__).parent.parent / "hilfe"
 
 
@@ -70,7 +72,16 @@ class HilfeFenster(QWidget):
         #     without having to touch the HTML file itself.
         datei = hilfe_datei(sprachcode)
         self._browser.setSearchPaths([str(datei.parent)])
-        self._browser.setSource(QUrl.fromLocalFile(str(datei)))
+        # DE: Die Kontaktadresse steht in der Datei nur als Platzhalter
+        #     (Schutz vor Adresssammlern im Repository) -- beim Laden durch
+        #     den mailto-Link ersetzen. Deshalb setHtml statt setSource;
+        #     Basis-URL fuer Bilder und Sprungmarken setzen.
+        # EN: The contact address is only a placeholder in the file
+        #     (protection against harvesters in the repository) -- replace
+        #     it with the mailto link on loading. Hence setHtml instead of
+        #     setSource; set the base URL for images and anchors.
+        self._browser.document().setBaseUrl(QUrl.fromLocalFile(str(datei)))
+        self._browser.setHtml(kontakt.html_einsetzen(datei.read_text(encoding="utf-8")))
 
         # DE: Einfache Textsuche -- Cmd/Strg+F fokussiert das Suchfeld,
         #     Eingabetaste springt zum naechsten Treffer (mit Umschalt

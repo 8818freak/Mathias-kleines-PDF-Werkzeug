@@ -96,6 +96,16 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   /Size -- die macOS-Vorschau lehnte die „reparierte“ Datei ab, obwohl eine
   Erfolgsmeldung kam. Erfolg wird nur noch gemeldet, wenn die Prüfung
   bestanden ist, sonst eine Warnung mit genauer Aufstellung.
+- **Windows: Dateieigenschaften > Details** zeigen jetzt Beschreibung,
+  Produktname, Version, Firma und Copyright (Versionsangaben werden beim
+  Bau automatisch aus der Programmversion erzeugt).
+- **Programmsymbol in 16 und 24 px** eigens vereinfacht (größerer,
+  kräftigerer Hörer, schmaler Rahmen) – in Listen und Taskleisten besser
+  erkennbar.
+- **Kontaktadresse** steht nicht mehr im Klartext im Quellcode, in den
+  Webseiten-Texten und im Text der PDF-Anleitungen (Schutz vor
+  Adresssammlern); im Über-Fenster und in der Hilfe ist sie weiterhin
+  sichtbar und anklickbar.
 - **Ansicht beim Öffnen** (Dokumenteigenschaften): Seitenlayouts klarer
   benannt (Doppelseiten nebeneinander/fortlaufend, ohne oder mit einzelner
   Startseite/Deckblatt); beim Öffnen mehrerer Dateien (Zusammenfügen)

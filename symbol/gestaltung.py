@@ -54,7 +54,7 @@ LEISTE_DICKE = 4.6
 LUECKE = 3.4            # DE: Trennfuge / EN: separating gap
 
 
-def hoerer_teile(schritte: int = 96, klein: bool = False):
+def hoerer_teile(schritte: int = 96, klein: bool = False, faktor: float | None = None):
     """DE: Liefert die Teile des Hoerers als Polygone (Punktlisten im Raster
     0..100): Koerper, Leiste oben, Leiste unten.
     EN: Returns the handset parts as polygons (point lists in the 0..100
@@ -63,7 +63,10 @@ def hoerer_teile(schritte: int = 96, klein: bool = False):
         Fuge angesetzt, damit nichts verschwimmt.
     EN: klein=True (icons up to 32 px): stronger body, bars attached without
         a gap so nothing blurs."""
-    faktor = 1.45 if klein else 1.0
+    # DE: faktor (optional) ueberschreibt die Staerke, z. B. 1.9 fuer die
+    #     Kleinstfassung (16/24 px). EN: optional override, e.g. 1.9 for 16/24 px.
+    if faktor is None:
+        faktor = 1.45 if klein else 1.0
     p = HOERER_KURVE
 
     def punkt(t):
@@ -108,12 +111,13 @@ def hoerer_teile(schritte: int = 96, klein: bool = False):
     return koerper, leiste(0.0, -1), leiste(1.0, 1)
 
 
-def hoerer_zeichnen(zeichnen: ImageDraw.ImageDraw, kasten, farbe, klein: bool = False) -> None:
-    """DE: Hoerer in den Kasten (x0, y0, x1, y1) zeichnen (klein: s. hoerer_teile).
-    EN: Draw the handset into the box (x0, y0, x1, y1) (klein: see hoerer_teile)."""
+def hoerer_zeichnen(zeichnen: ImageDraw.ImageDraw, kasten, farbe, klein: bool = False,
+                    faktor: float | None = None) -> None:
+    """DE: Hoerer in den Kasten (x0, y0, x1, y1) zeichnen (klein/faktor: s. hoerer_teile).
+    EN: Draw the handset into the box (x0, y0, x1, y1) (klein/faktor: see hoerer_teile)."""
     x0, y0, x1, y1 = kasten
     sx, sy = (x1 - x0) / 100, (y1 - y0) / 100
-    for teil in hoerer_teile(klein=klein):
+    for teil in hoerer_teile(klein=klein, faktor=faktor):
         zeichnen.polygon([(x0 + x * sx, y0 + y * sy) for x, y in teil], fill=farbe)
 
 
@@ -241,6 +245,9 @@ def rahmen_symbol(n: int, kennzeichen=pdf_zeichen, variante: str = "D1") -> Imag
         Punktreihe x 190, y 175, Punkt 62, Abstand 92 (5 Stueck);
         Hoerer-Kasten 150..570 x 260..680 (bis 32 px 130..610 x 150..630);
         Kennzeichen 545..880 x 500..880 mit Papier-Saum 26.
+        Kleinstfassung 16/24 px: Rahmen 0..1024 mit 1 px (24: 1,5 px) Linie,
+        Hoerer-Kasten 95..715 x 80..700 mit Staerke 1.9, Kennzeichen
+        575..940 x 545..940.
         D2: ohne Punktreihe im Rahmen, Punkte stattdessen als Leiste ueber
         dem Rahmen-Oberrand (Rahmen 100..924 x 200..924).
     EN: Program icon of the line (draft D = B + C): rounded frame like the
@@ -262,6 +269,19 @@ def rahmen_symbol(n: int, kennzeichen=pdf_zeichen, variante: str = "D1") -> Imag
             punktreihe(z, 100 * s, 50 * s, d * s, abst * s, max(2, round(18 * s)))
         hoerer_zeichnen(z, (140 * s, 250 * s, 560 * s, 670 * s), BLAUGRAU, klein=klein)
         kennzeichen(z, (545 * s, 520 * s, 880 * s, 880 * s), n, s)
+    elif n <= 24:
+        # DE: Kleinstfassung (16/24 px, Mathias 25.12.2026: bei 16 px war der
+        #     Hoerer kaum zu sehen): Rahmen bis an den Rand mit genau 1 px
+        #     Linie (auf das Pixelraster gelegt), Hoerer groesser und deutlich
+        #     kraeftiger (Faktor 1.9), Kennzeichen etwas kleiner in der Ecke.
+        # EN: Tiniest version (16/24 px): frame to the edge with exactly 1 px
+        #     line (snapped to the pixel grid), handset larger and much
+        #     stronger (factor 1.9), badge slightly smaller in the corner.
+        rand = ueber * (1 if n <= 16 else 1.5)
+        z.rounded_rectangle((0, 0, n * ueber - 1, n * ueber - 1), radius=230 * s, fill=PAPIER,
+                            outline=BLAUGRAU, width=round(rand))
+        hoerer_zeichnen(z, (95 * s, 80 * s, 715 * s, 700 * s), BLAUGRAU, klein=True, faktor=1.9)
+        kennzeichen(z, (575 * s, 545 * s, 940 * s, 940 * s), n, s)
     else:
         z.rounded_rectangle((100 * s, 100 * s, 924 * s, 924 * s), radius=180 * s, fill=PAPIER,
                             outline=BLAUGRAU, width=linie)
