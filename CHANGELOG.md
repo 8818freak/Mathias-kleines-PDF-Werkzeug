@@ -89,6 +89,15 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   Liste mit Begründung und Sicherheit, gedreht wird erst nach Rückfrage.
   Im Ausschießen-Dialog außerdem Drehknöpfe für das gezeigte Blatt und
   die Option „Rückseiten liegen auf dem Kopf“ (Vorgabe aus).
+- **PDF reparieren ehrlich und gründlicher:** mehrere Verfahren nacheinander
+  (qpdf-Rekonstruktion, MuPDF-Wiederherstellung, Neuaufbau Seite für Seite,
+  unlesbare Seiten notfalls als Bild), jedes Ergebnis wird streng geprüft.
+  Behoben: Bei abgeschnittenen Dateien entstand ein Dateiabschluss ohne
+  /Size -- die macOS-Vorschau lehnte die „reparierte“ Datei ab, obwohl eine
+  Erfolgsmeldung kam. Erfolg wird nur noch gemeldet, wenn die Prüfung
+  bestanden ist, sonst eine Warnung mit genauer Aufstellung.
+- **Tastenkürzel auch in Kontextmenüs** sichtbar (z. B. Text kopieren im
+  Betrachter); die Werkzeugliste nennt Befehl-1 … 9 im Tooltip.
 - **Eigenes Programmsymbol** (abgerundeter Rahmen mit Telefonhörer, der
   Punktreihe von Telefonanleitungen.de und rotem PDF-Blatt) für Dock,
   Befehl-Tab-Umschalter, Fenster und Windows-exe; jede Größe eigens

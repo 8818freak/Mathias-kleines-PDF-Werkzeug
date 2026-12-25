@@ -82,6 +82,14 @@ All notable changes to this project are documented here.
   confidence, pages are only rotated after asking. The imposition dialog
   also gets rotate buttons for the shown sheet and the option "Back sides
   are upside down" (default off).
+- **Repair PDF honest and more thorough:** several methods in turn (qpdf
+  reconstruction, MuPDF recovery, page-by-page rebuild, unreadable pages as
+  images as a last resort), every result is checked strictly. Fixed: for
+  truncated files the trailer lacked /Size -- macOS Preview refused the
+  "repaired" file although success was reported. Success is now only
+  reported when the check passes, otherwise a warning with a detailed list.
+- **Shortcuts also shown in context menus** (e.g. copy text in the viewer);
+  the tool list shows Cmd-1 … 9 in the tooltip.
 - **Own program icon** (rounded frame with a telephone handset, the
   Telefonanleitungen.de dot row and a red PDF sheet) for the Dock, the Cmd-Tab
   switcher, windows and the Windows exe; every size drawn separately,

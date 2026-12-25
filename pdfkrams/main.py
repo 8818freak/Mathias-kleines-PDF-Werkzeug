@@ -26,7 +26,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QEvent, QTranslator
+from PySide6.QtCore import QEvent, Qt, QTranslator
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
@@ -106,6 +106,11 @@ class _App(QApplication):
 def main() -> None:
     app = _App(sys.argv)
     app.setStyleSheet(_KOMPAKT_STYLESHEET)
+    # DE: Tastenkuerzel auch in Kontextmenues anzeigen -- Qt blendet sie
+    #     auf macOS dort standardmaessig aus (Wunsch: ueberall sichtbar).
+    # EN: Show shortcuts in context menus too -- Qt hides them there on
+    #     macOS by default (request: visible everywhere).
+    app.setAttribute(Qt.ApplicationAttribute.AA_DontShowShortcutsInContextMenus, False)
     # DE: Programmsymbol auch zur Laufzeit setzen (Fenster, Dock, Befehl-Tab,
     #     Windows-Taskleiste) -- unabhaengig davon, ob das Bundle/die exe
     #     es schon mitbringt (z. B. beim Start aus dem Quellcode).

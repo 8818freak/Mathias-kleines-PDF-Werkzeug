@@ -2,6 +2,81 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US">
 <context>
+    <name>Ausrichtung</name>
+    <message>
+        <source>Texterkennung nicht verfügbar</source>
+        <translation>Text recognition not available</translation>
+    </message>
+    <message>
+        <source>Ausrichtung wird erkannt …</source>
+        <translation>Detecting orientation …</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>text</translation>
+    </message>
+    <message>
+        <source>ohne Text; Nachbarseiten {0} von {1} gleich, Sicherheit {2} %</source>
+        <translation>no text; neighbouring pages {0} of {1} alike, confidence {2} %</translation>
+    </message>
+    <message>
+        <source>auf dem Kopf -- 180° drehen</source>
+        <translation>upside down -- rotate 180°</translation>
+    </message>
+    <message>
+        <source>quer -- 90° im Uhrzeigersinn drehen</source>
+        <translation>sideways -- rotate 90° clockwise</translation>
+    </message>
+    <message>
+        <source>quer -- 90° gegen den Uhrzeigersinn drehen</source>
+        <translation>sideways -- rotate 90° counter-clockwise</translation>
+    </message>
+    <message>
+        <source>Keine Seiten</source>
+        <translation>No pages</translation>
+    </message>
+    <message>
+        <source>Bitte zuerst Seiten auswählen.</source>
+        <translation>Please select pages first.</translation>
+    </message>
+    <message>
+        <source>Ausrichtung in Ordnung</source>
+        <translation>Orientation fine</translation>
+    </message>
+    <message>
+        <source>Keine der {0} Seite(n) liegt erkennbar auf dem Kopf oder quer (Seiten ohne lesbaren Text werden nach den umliegenden Seiten beurteilt).</source>
+        <translation>None of the {0} page(s) is recognizably upside down or sideways (pages without readable text are judged by the surrounding pages).</translation>
+    </message>
+    <message>
+        <source>Seite {0}</source>
+        <translation>Page {0}</translation>
+    </message>
+    <message>
+        <source>… und {0} weitere</source>
+        <translation>… and {0} more</translation>
+    </message>
+    <message>
+        <source>Ausrichtung korrigieren?</source>
+        <translation>Correct orientation?</translation>
+    </message>
+    <message>
+        <source>Vorschlag für {0} von {1} Seite(n):</source>
+        <translation>Suggestion for {0} of {1} page(s):</translation>
+    </message>
+    <message>
+        <source>Jetzt so drehen?</source>
+        <translation>Rotate like this now?</translation>
+    </message>
+    <message>
+        <source>Gedreht</source>
+        <translation>Rotated</translation>
+    </message>
+    <message>
+        <source>{0} Seite(n) gedreht.</source>
+        <translation>{0} page(s) rotated.</translation>
+    </message>
+</context>
+<context>
     <name>AusschiessenDialog</name>
     <message>
         <location filename="../gui/widgets/ausschiessen_dialog.py" line="277" />
@@ -408,77 +483,77 @@
         <translation>Copy text</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="385" />
+        <location filename="../gui/widgets/betrachter.py" line="389" />
         <source>In Metadaten übernehmen als</source>
         <translation>Take over into metadata as</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="390" />
+        <location filename="../gui/widgets/betrachter.py" line="394" />
         <source>Markierung aufheben</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="432" />
+        <location filename="../gui/widgets/betrachter.py" line="436" />
         <source>Kein Text gefunden</source>
         <translation>No text found</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="433" />
+        <location filename="../gui/widgets/betrachter.py" line="437" />
         <source>Im markierten Bereich wurde kein Text gefunden.</source>
         <translation>No text was found in the selected area.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="440" />
+        <location filename="../gui/widgets/betrachter.py" line="444" />
         <source>aus der Textebene</source>
         <translation>from the text layer</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="440" />
+        <location filename="../gui/widgets/betrachter.py" line="444" />
         <source>per Texterkennung</source>
         <translation>by text recognition</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="442" />
+        <location filename="../gui/widgets/betrachter.py" line="446" />
         <source>In Metadaten übernehmen</source>
         <translation>Take over into metadata</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="443" />
+        <location filename="../gui/widgets/betrachter.py" line="447" />
         <source>{0} ({1} gelesen, bitte prüfen und ggf. korrigieren):</source>
         <translation>{0} (read {1}, please check and correct if necessary):</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="447" />
+        <location filename="../gui/widgets/betrachter.py" line="451" />
         <source>{0} übernommen: {1}</source>
         <translation>{0} taken over: {1}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="730" />
+        <location filename="../gui/widgets/betrachter.py" line="734" />
         <source>Lesezeichen: {0}</source>
         <translation>Bookmark: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="732" />
+        <location filename="../gui/widgets/betrachter.py" line="736" />
         <source>{0} Schwärzung(en)</source>
         <translation>{0} redaction(s)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="734" />
+        <location filename="../gui/widgets/betrachter.py" line="738" />
         <source>wird beim Speichern zerteilt (rote Linien)</source>
         <translation>will be split on saving (red lines)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="763" />
+        <location filename="../gui/widgets/betrachter.py" line="767" />
         <source>(keine Lesezeichen)</source>
         <translation>(no bookmarks)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="821" />
+        <location filename="../gui/widgets/betrachter.py" line="825" />
         <source>„{0}“ gefunden auf Seite {1} ({2} Treffer)</source>
         <translation>"{0}" found on page {1} ({2} matches)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="825" />
+        <location filename="../gui/widgets/betrachter.py" line="829" />
         <source>„{0}“ nicht gefunden (Suche nur in PDF-Seiten mit Textebene).</source>
         <translation>"{0}" not found (search only works in PDF pages with a text layer).</translation>
     </message>
@@ -554,7 +629,7 @@
 <context>
     <name>BetrachterFenster</name>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="855" />
+        <location filename="../gui/widgets/betrachter.py" line="859" />
         <source>PDF-Betrachter</source>
         <translation>PDF viewer</translation>
     </message>
@@ -2053,252 +2128,252 @@ Continue anyway?</translation>
         <translation>“{0}” is coming in one of the next steps.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="282" />
+        <location filename="../gui/main_window.py" line="288" />
         <source>Datei</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="284" />
+        <location filename="../gui/main_window.py" line="290" />
         <source>Dateien öffnen …</source>
         <translation>Open files …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="289" />
+        <location filename="../gui/main_window.py" line="295" />
         <source>Datei schließen</source>
         <translation>Close file</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="300" />
+        <location filename="../gui/main_window.py" line="306" />
         <source>Dokumenteigenschaften …</source>
         <translation>Document Properties …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="308" />
+        <location filename="../gui/main_window.py" line="314" />
         <source>Speichern</source>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="313" />
+        <location filename="../gui/main_window.py" line="319" />
         <source>Speichern unter …</source>
         <translation>Save as …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="318" />
+        <location filename="../gui/main_window.py" line="324" />
         <source>Bearbeiten</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="321" />
+        <location filename="../gui/main_window.py" line="327" />
         <source>Rückgängig</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="326" />
+        <location filename="../gui/main_window.py" line="332" />
         <source>Wiederholen</source>
         <translation>Redo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="367" />
+        <location filename="../gui/main_window.py" line="373" />
         <source>Ausschneiden</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="372" />
+        <location filename="../gui/main_window.py" line="378" />
         <source>Kopieren</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="377" />
+        <location filename="../gui/main_window.py" line="383" />
         <source>Einfügen</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="382" />
+        <location filename="../gui/main_window.py" line="388" />
         <source>Alles auswählen</source>
         <translation>Select All</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="416" />
+        <location filename="../gui/main_window.py" line="422" />
         <source>Reihenfolge umkehren</source>
         <translation>Reverse order</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="440" />
+        <location filename="../gui/main_window.py" line="446" />
         <source>Markierte Seiten entfernen</source>
         <translation>Remove marked pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="447" />
+        <location filename="../gui/main_window.py" line="453" />
         <source>Einstellungen …</source>
         <translation>Preferences …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="457" />
+        <location filename="../gui/main_window.py" line="463" />
         <source>Ansicht</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="459" />
+        <location filename="../gui/main_window.py" line="465" />
         <source>Werkzeugliste einblenden</source>
         <translation>Show tool list</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="491" />
+        <location filename="../gui/main_window.py" line="497" />
         <source>PDF-Betrachter in eigenem Fenster</source>
         <translation>PDF viewer in separate window</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="518" />
+        <location filename="../gui/main_window.py" line="524" />
         <source>Vergrößern</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="521" />
+        <location filename="../gui/main_window.py" line="527" />
         <source>Verkleinern</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="523" />
+        <location filename="../gui/main_window.py" line="529" />
         <source>Ganze Seite</source>
         <translation>Fit page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="525" />
+        <location filename="../gui/main_window.py" line="531" />
         <source>Seitenbreite</source>
         <translation>Fit width</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="527" />
+        <location filename="../gui/main_window.py" line="533" />
         <source>Suchen …</source>
         <translation>Find …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="529" />
+        <location filename="../gui/main_window.py" line="535" />
         <source>Weitersuchen</source>
         <translation>Find next</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="531" />
+        <location filename="../gui/main_window.py" line="537" />
         <source>Rückwärts suchen</source>
         <translation>Find previous</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="534" />
+        <location filename="../gui/main_window.py" line="540" />
         <source>Gehe zu Seite …</source>
         <translation>Go to page …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="535" />
+        <location filename="../gui/main_window.py" line="541" />
         <source>Nächste Seite</source>
         <translation>Next page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="537" />
+        <location filename="../gui/main_window.py" line="543" />
         <source>Vorige Seite</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="539" />
+        <location filename="../gui/main_window.py" line="545" />
         <source>Erste Seite</source>
         <translation>First page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="541" />
+        <location filename="../gui/main_window.py" line="547" />
         <source>Letzte Seite</source>
         <translation>Last page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="550" />
+        <location filename="../gui/main_window.py" line="556" />
         <source>Vollbild ein/aus</source>
         <translation>Toggle full screen</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="557" />
+        <location filename="../gui/main_window.py" line="563" />
         <source>Dokument</source>
         <translation>Document</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="558" />
+        <location filename="../gui/main_window.py" line="564" />
         <source>Seiten einfügen …</source>
         <translation>Insert pages …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="560" />
+        <location filename="../gui/main_window.py" line="566" />
         <source>Seiten löschen</source>
         <translation>Delete pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="563" />
+        <location filename="../gui/main_window.py" line="569" />
         <source>Seiten drehen …</source>
         <translation>Rotate pages …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="565" />
+        <location filename="../gui/main_window.py" line="571" />
         <source>Seiten zuschneiden …</source>
         <translation>Crop pages …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="568" />
+        <location filename="../gui/main_window.py" line="574" />
         <source>Lesezeichen setzen …</source>
         <translation>Set bookmarks …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="571" />
+        <location filename="../gui/main_window.py" line="577" />
         <source>Werkzeuge</source>
         <translation>Tools</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="617" />
+        <location filename="../gui/main_window.py" line="623" />
         <source>Nächstes Werkzeug</source>
         <translation>Next tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="622" />
+        <location filename="../gui/main_window.py" line="628" />
         <source>Vorheriges Werkzeug</source>
         <translation>Previous tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="627" />
+        <location filename="../gui/main_window.py" line="633" />
         <source>Hilfe</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="629" />
+        <location filename="../gui/main_window.py" line="635" />
         <source>Bedienungsanleitung</source>
         <translation>User Manual</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="641" />
+        <location filename="../gui/main_window.py" line="647" />
         <source>Über {0} …</source>
         <translation>About {0} …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="650" />
+        <location filename="../gui/main_window.py" line="656" />
         <source>Nach Updates suchen …</source>
         <translation>Check for Updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="678" />
+        <location filename="../gui/main_window.py" line="684" />
         <source>Suche nach Updates …</source>
         <translation>Checking for updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="680" />
+        <location filename="../gui/main_window.py" line="686" />
         <source>Prüfung fehlgeschlagen</source>
         <translation>Check failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="684" />
+        <location filename="../gui/main_window.py" line="690" />
         <source>Kein Update verfügbar</source>
         <translation>No update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="685" />
+        <location filename="../gui/main_window.py" line="691" />
         <source>Keine neuere Version gefunden (aktuelle Version: {0}). Falls keine Internetverbindung besteht, lässt sich das nicht von „bereits aktuell“ unterscheiden.</source>
         <translation>No newer version found (current version: {0}). If there's no internet connection, this can't be distinguished from "already up to date".</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="704" />
+        <location filename="../gui/main_window.py" line="710" />
         <source>Über {0}</source>
         <translation>About {0}</translation>
     </message>
@@ -2311,37 +2386,37 @@ Continue anyway?</translation>
         <translation>Provided free of charge by {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1073" />
+        <location filename="../gui/main_window.py" line="1079" />
         <source>PDF speichern unter</source>
         <translation>Save PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1055" />
+        <location filename="../gui/main_window.py" line="1061" />
         <source>dokument.pdf</source>
         <translation>document.pdf</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="710" />
+        <location filename="../gui/main_window.py" line="716" />
         <source>Programm von {3}&lt;br&gt;Kostenlos bereitgestellt von &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt; schreiben, dann wird so schnell wie möglich korrigiert.</source>
         <translation>Program by {3}&lt;br&gt;Provided free of charge by &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt;, and it will be fixed as soon as possible.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="839" />
+        <location filename="../gui/main_window.py" line="845" />
         <source>Gehe zu Seite</source>
         <translation>Go to page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="840" />
+        <location filename="../gui/main_window.py" line="846" />
         <source>Seite (1–{0}):</source>
         <translation>Page (1–{0}):</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="908" />
+        <location filename="../gui/main_window.py" line="914" />
         <source>Update verfügbar</source>
         <translation>Update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="909" />
+        <location filename="../gui/main_window.py" line="915" />
         <source>Version {0} ist verfügbar (installiert: {1}).
 
 Jetzt die Release-Seite öffnen?</source>
@@ -2350,54 +2425,54 @@ Jetzt die Release-Seite öffnen?</source>
 Open the release page now?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1024" />
-        <location filename="../gui/main_window.py" line="1034" />
+        <location filename="../gui/main_window.py" line="1030" />
+        <location filename="../gui/main_window.py" line="1040" />
         <source>Ungespeicherte Änderungen</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1025" />
+        <location filename="../gui/main_window.py" line="1031" />
         <source>Diese Datei hat ungespeicherte Änderungen. Trotzdem schließen?</source>
         <translation>This file has unsaved changes. Close anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1035" />
+        <location filename="../gui/main_window.py" line="1041" />
         <source>Es gibt ungespeicherte Änderungen. Trotzdem beenden?</source>
         <translation>There are unsaved changes. Quit anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1073" />
+        <location filename="../gui/main_window.py" line="1079" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1082" />
+        <location filename="../gui/main_window.py" line="1088" />
         <source>Keine Seiten</source>
         <translation>No pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1082" />
+        <location filename="../gui/main_window.py" line="1088" />
         <source>Die Dateiliste ist leer.</source>
         <translation>The file list is empty.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1096" />
+        <location filename="../gui/main_window.py" line="1102" />
         <source>PDF wird erstellt …</source>
         <translation>Creating PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1106" />
-        <location filename="../gui/main_window.py" line="1113" />
+        <location filename="../gui/main_window.py" line="1112" />
+        <location filename="../gui/main_window.py" line="1119" />
         <source>Speichern fehlgeschlagen</source>
         <translation>Save failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1219" />
+        <location filename="../gui/main_window.py" line="1225" />
         <source>Gespeichert</source>
         <translation>Saved</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1212" />
+        <location filename="../gui/main_window.py" line="1218" />
         <source>PDF gespeichert unter:
 {0}</source>
         <translation>PDF saved to:
@@ -3269,7 +3344,7 @@ Open the release page now?</translation>
 <context>
     <name>PageListWidget</name>
     <message>
-        <location filename="../main.py" line="128" />
+        <location filename="../main.py" line="133" />
         <source>Seite</source>
         <translation>Page</translation>
     </message>
@@ -3819,7 +3894,6 @@ Open the release page now?</translation>
         <translation>Special characters (!"#$% …)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="68" />
         <source>Repariert eine beschädigte PDF-Datei, die sich nicht mehr öffnen lässt -- rekonstruiert dabei eine defekte Querverweistabelle bzw. einen fehlerhaften Dateiabschluss, die häufigsten Ursachen für "PDF lässt sich nicht öffnen". Bei sehr stark beschädigten Dateien (z. B. beim Speichern abgebrochen, ohne jede Seitenstruktur) ist auch damit keine Rettung möglich -- eine Reparatur ersetzt kein Backup.</source>
         <translation>Repairs a damaged PDF file that can no longer be opened -- reconstructs a broken cross-reference table or a faulty file ending, the most common causes of "PDF won't open". For very badly damaged files (e.g. cut off while saving, with no page structure left at all), even this can't rescue it -- a repair is no substitute for a backup.</translation>
     </message>
@@ -3856,9 +3930,9 @@ Open the release page now?</translation>
     <message>
         <location filename="../gui/tools/reparatur_tool.py" line="108" />
         <location filename="../gui/tools/reparatur_tool.py" line="113" />
-        <location filename="../gui/tools/reparatur_tool.py" line="139" />
-        <location filename="../gui/tools/reparatur_tool.py" line="153" />
-        <location filename="../gui/tools/reparatur_tool.py" line="250" />
+        <location filename="../gui/tools/reparatur_tool.py" line="177" />
+        <location filename="../gui/tools/reparatur_tool.py" line="191" />
+        <location filename="../gui/tools/reparatur_tool.py" line="288" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
@@ -3868,7 +3942,6 @@ Open the release page now?</translation>
         <translation>Save repaired PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="119" />
         <source>PDF wird repariert …</source>
         <translation>Repairing PDF …</translation>
     </message>
@@ -3888,157 +3961,234 @@ Open the release page now?</translation>
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="132" />
-        <location filename="../gui/tools/reparatur_tool.py" line="167" />
+        <location filename="../gui/tools/reparatur_tool.py" line="205" />
         <source>Fertig</source>
         <translation>Done</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="133" />
         <source>{0} Seiten gerettet, gespeichert unter:
 {1}</source>
         <translation>{0} pages rescued, saved to:
 {1}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="139" />
+        <location filename="../gui/tools/reparatur_tool.py" line="68" />
+        <source>Repariert eine beschädigte PDF-Datei, die sich nicht mehr öffnen lässt (z. B. defekte Querverweistabelle, abgeschnittener Dateiabschluss). Nacheinander werden mehrere Verfahren versucht: qpdf-Rekonstruktion, MuPDF-Wiederherstellung, Neuaufbau Seite für Seite -- unlesbare Seiten notfalls als Bild. Jedes Ergebnis wird streng geprüft (öffnet ohne Reparatur, alle Seiten darstellbar); gemeldet wird ehrlich, was gerettet wurde und was nicht. Eine Reparatur ersetzt kein Backup.</source>
+        <translation>Repairs a damaged PDF file that no longer opens (e.g. broken cross-reference table, truncated file ending). Several methods are tried in turn: qpdf reconstruction, MuPDF recovery, page-by-page rebuild -- unreadable pages as images as a last resort. Every result is checked strictly (opens without repair, all pages render); the report honestly says what was rescued and what was not. A repair is no substitute for a backup.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="119" />
+        <source>PDF wird repariert und geprüft …</source>
+        <translation>Repairing and checking PDF …</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="142" />
+        <source>qpdf-Rekonstruktion</source>
+        <translation>qpdf reconstruction</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="143" />
+        <source>MuPDF-Wiederherstellung</source>
+        <translation>MuPDF recovery</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="144" />
+        <source>Neuaufbau Seite für Seite</source>
+        <translation>page-by-page rebuild</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="148" />
+        <source>Repariert</source>
+        <translation>Repaired</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="149" />
+        <source>Repariert und geprüft ({0}): alle {1} Seiten lesbar, gespeichert unter:
+{2}</source>
+        <translation>Repaired and checked ({0}): all {1} pages readable, saved as:
+{2}</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="153" />
+        <source>{0} von {1} Seiten gerettet (Verfahren: {2}).</source>
+        <translation>{0} of {1} pages rescued (method: {2}).</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="156" />
+        <source>Nicht zu retten: Seite {0}.</source>
+        <translation>Could not be rescued: page {0}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="159" />
+        <source>Nur als Bild gerettet (Text nicht mehr durchsuchbar): Seite {0}.</source>
+        <translation>Rescued only as an image (text no longer searchable): page {0}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="162" />
+        <source>Inhalt schon in der beschädigten Datei defekt, nur teilweise gerettet (bitte ansehen): Seite {0}.</source>
+        <translation>Content already broken in the damaged file, only partly rescued (please check): page {0}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="166" />
+        <source>Lassen sich weiterhin nicht anzeigen: Seite {0}.</source>
+        <translation>Still cannot be displayed: page {0}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="169" />
+        <source>Verbleibende Fehler in der Datei:</source>
+        <translation>Remaining errors in the file:</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="171" />
+        <source>Gespeichert unter:
+{0}</source>
+        <translation>Saved as:
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="172" />
+        <source>Nur teilweise repariert</source>
+        <translation>Only partly repaired</translation>
+    </message>
+    <message>
+        <location filename="../gui/tools/reparatur_tool.py" line="177" />
         <source>Passwortgeschützte PDF-Datei wählen</source>
         <translation>Choose password-protected PDF file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="144" />
+        <location filename="../gui/tools/reparatur_tool.py" line="182" />
         <source>Kein Passwort</source>
         <translation>No password</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="145" />
+        <location filename="../gui/tools/reparatur_tool.py" line="183" />
         <source>Diese Datei ist nicht passwortgeschützt -- es gibt nichts zu entfernen.</source>
         <translation>This file isn't password-protected -- there's nothing to remove.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="148" />
+        <location filename="../gui/tools/reparatur_tool.py" line="186" />
         <source>Passwort erforderlich</source>
         <translation>Password required</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="148" />
+        <location filename="../gui/tools/reparatur_tool.py" line="186" />
         <source>Passwort dieser PDF-Datei:</source>
         <translation>This PDF file's password:</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="152" />
+        <location filename="../gui/tools/reparatur_tool.py" line="190" />
         <source>Entsperrte PDF speichern unter</source>
         <translation>Save unlocked PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="159" />
+        <location filename="../gui/tools/reparatur_tool.py" line="197" />
         <source>Passwort wird entfernt …</source>
         <translation>Removing password …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="162" />
+        <location filename="../gui/tools/reparatur_tool.py" line="200" />
         <source>Falsches Passwort</source>
         <translation>Wrong password</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="162" />
+        <location filename="../gui/tools/reparatur_tool.py" line="200" />
         <source>Dieses Passwort ist nicht korrekt.</source>
         <translation>This password is not correct.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="165" />
+        <location filename="../gui/tools/reparatur_tool.py" line="203" />
         <source>Fehlgeschlagen</source>
         <translation>Failed</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="167" />
+        <location filename="../gui/tools/reparatur_tool.py" line="205" />
         <source>Entsperrte PDF gespeichert unter:
 {0}</source>
         <translation>Unlocked PDF saved to:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="173" />
+        <location filename="../gui/tools/reparatur_tool.py" line="211" />
         <source>Für ein wirklich VERGESSENES Passwort (nicht bekannt, auch nicht in „Passwort entfernen“ oben) -- probiert entweder eine Liste möglicher Passwörter durch (Wörterbuch-Angriff, schnell) oder ALLE Kombinationen aus gewählten Zeichenarten (Brute-Force, wächst mit der Länge extrem schnell -- vorher schätzen lassen, bevor ein aussichtsloser Lauf gestartet wird).</source>
         <translation>For a truly FORGOTTEN password (not known, not even in “Remove password” above) -- either tries a list of possible passwords (dictionary attack, fast) or ALL combinations of chosen character types (brute force, grows extremely fast with length -- estimate it first before starting a hopeless run).</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="183" />
+        <location filename="../gui/tools/reparatur_tool.py" line="221" />
         <source>(keine Datei gewählt)</source>
         <translation>(no file chosen)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="185" />
+        <location filename="../gui/tools/reparatur_tool.py" line="223" />
         <source>PDF-Datei wählen …</source>
         <translation>Choose PDF file …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="192" />
+        <location filename="../gui/tools/reparatur_tool.py" line="230" />
         <source>Eigenes Passwort-Log (siehe Werkzeug „Passwortschutz“) durchsuchen</source>
         <translation>Search your own password log (see “Password protection” tool)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="194" />
+        <location filename="../gui/tools/reparatur_tool.py" line="232" />
         <source>+ Wortliste wählen &amp;&amp; versuchen …</source>
         <translation>+ Choose wordlist &amp;&amp; try …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="197" />
+        <location filename="../gui/tools/reparatur_tool.py" line="235" />
         <source>Wörterbuch-Angriff</source>
         <translation>Dictionary attack</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="212" />
+        <location filename="../gui/tools/reparatur_tool.py" line="250" />
         <source>Länge von</source>
         <translation>Length from</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="217" />
+        <location filename="../gui/tools/reparatur_tool.py" line="255" />
         <source>bis</source>
         <translation>to</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="226" />
+        <location filename="../gui/tools/reparatur_tool.py" line="264" />
         <source>Suchraum &amp;&amp; Dauer schätzen</source>
         <translation>Estimate search space &amp;&amp; duration</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="228" />
+        <location filename="../gui/tools/reparatur_tool.py" line="266" />
         <source>Suche starten …</source>
         <translation>Start search …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="234" />
+        <location filename="../gui/tools/reparatur_tool.py" line="272" />
         <source>Brute-Force nach Zeichenvorrat + Länge</source>
         <translation>Brute force by character set + length</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="241" />
+        <location filename="../gui/tools/reparatur_tool.py" line="279" />
         <source>Passwort wiederherstellen (vergessenes Passwort)</source>
         <translation>Recover password (forgotten password)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="250" />
+        <location filename="../gui/tools/reparatur_tool.py" line="288" />
         <source>PDF-Datei wählen</source>
         <translation>Choose PDF file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="259" />
+        <location filename="../gui/tools/reparatur_tool.py" line="297" />
         <source>Keine Datei</source>
         <translation>No file</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="259" />
+        <location filename="../gui/tools/reparatur_tool.py" line="297" />
         <source>Bitte zuerst eine PDF-Datei wählen.</source>
         <translation>Please choose a PDF file first.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="265" />
+        <location filename="../gui/tools/reparatur_tool.py" line="303" />
         <source>Passwort gefunden!</source>
         <translation>Password found!</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="266" />
+        <location filename="../gui/tools/reparatur_tool.py" line="304" />
         <source>Das Passwort lautet:
 
 {0}
@@ -4051,97 +4201,97 @@ In das Passwort-Log übernehmen (siehe Werkzeug „Passwortschutz“)?</source>
 Add it to the password log (see “Password protection” tool)?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="273" />
+        <location filename="../gui/tools/reparatur_tool.py" line="311" />
         <source>wiederhergestellt</source>
         <translation>recovered</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="280" />
+        <location filename="../gui/tools/reparatur_tool.py" line="318" />
         <source>Wortliste wählen (optional -- Abbrechen für nur Log)</source>
         <translation>Choose wordlist (optional -- Cancel for log only)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="280" />
+        <location filename="../gui/tools/reparatur_tool.py" line="318" />
         <source>Textdatei (*.txt)</source>
         <translation>Text file (*.txt)</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="292" />
+        <location filename="../gui/tools/reparatur_tool.py" line="330" />
         <source>Keine Kandidaten</source>
         <translation>No candidates</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="293" />
+        <location filename="../gui/tools/reparatur_tool.py" line="331" />
         <source>Weder eine Wortliste noch (angehakte) Log-Einträge mit Passwörtern vorhanden.</source>
         <translation>Neither a wordlist nor any (checked) log entries with passwords are available.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="297" />
+        <location filename="../gui/tools/reparatur_tool.py" line="335" />
         <source>Wörterbuch-Angriff läuft …</source>
         <translation>Dictionary attack running …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="304" />
-        <location filename="../gui/tools/reparatur_tool.py" line="363" />
+        <location filename="../gui/tools/reparatur_tool.py" line="342" />
+        <location filename="../gui/tools/reparatur_tool.py" line="401" />
         <source>Kein Treffer</source>
         <translation>No match</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="305" />
+        <location filename="../gui/tools/reparatur_tool.py" line="343" />
         <source>Keines der {0} Kandidaten-Passwörter passt.</source>
         <translation>None of the {0} candidate passwords match.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="317" />
-        <location filename="../gui/tools/reparatur_tool.py" line="338" />
+        <location filename="../gui/tools/reparatur_tool.py" line="355" />
+        <location filename="../gui/tools/reparatur_tool.py" line="376" />
         <source>Keine Zeichenart</source>
         <translation>No character type</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="317" />
-        <location filename="../gui/tools/reparatur_tool.py" line="338" />
+        <location filename="../gui/tools/reparatur_tool.py" line="355" />
+        <location filename="../gui/tools/reparatur_tool.py" line="376" />
         <source>Bitte mindestens eine Zeichenart auswählen.</source>
         <translation>Please choose at least one character type.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="321" />
-        <location filename="../gui/tools/reparatur_tool.py" line="342" />
+        <location filename="../gui/tools/reparatur_tool.py" line="359" />
+        <location filename="../gui/tools/reparatur_tool.py" line="380" />
         <source>Ungültiger Bereich</source>
         <translation>Invalid range</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="321" />
-        <location filename="../gui/tools/reparatur_tool.py" line="342" />
+        <location filename="../gui/tools/reparatur_tool.py" line="359" />
+        <location filename="../gui/tools/reparatur_tool.py" line="380" />
         <source>Die Mindestlänge darf nicht größer als die Höchstlänge sein.</source>
         <translation>The minimum length must not be greater than the maximum length.</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="324" />
+        <location filename="../gui/tools/reparatur_tool.py" line="362" />
         <source>Geschwindigkeit wird gemessen …</source>
         <translation>Measuring speed …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="327" />
+        <location filename="../gui/tools/reparatur_tool.py" line="365" />
         <source>{0} Kombinationen, ca. {1} Versuche/s an dieser Datei -- geschätzte Dauer: {2}</source>
         <translation>{0} combinations, approx. {1} attempts/s on this file -- estimated duration: {2}</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="346" />
+        <location filename="../gui/tools/reparatur_tool.py" line="384" />
         <source>Suche wirklich starten?</source>
         <translation>Really start the search?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="347" />
+        <location filename="../gui/tools/reparatur_tool.py" line="385" />
         <source>{0} Kombinationen werden ausprobiert -- das kann sehr lange dauern und lässt sich jederzeit über den Abbrechen-Knopf im Fortschrittsfenster stoppen. Fortfahren?</source>
         <translation>{0} combinations will be tried -- this can take a very long time and can be stopped at any point via the Cancel button in the progress window. Continue?</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="356" />
+        <location filename="../gui/tools/reparatur_tool.py" line="394" />
         <source>Brute-Force läuft …</source>
         <translation>Brute force running …</translation>
     </message>
     <message>
-        <location filename="../gui/tools/reparatur_tool.py" line="364" />
+        <location filename="../gui/tools/reparatur_tool.py" line="402" />
         <source>Kein Passwort in diesem Zeichenraum/Längenbereich gefunden.</source>
         <translation>No password found in this character space/length range.</translation>
     </message>
@@ -6790,81 +6940,6 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
     <message>
         <source>Änderungsdatum anhängen</source>
         <translation>append modification date</translation>
-    </message>
-</context>
-<context>
-    <name>Ausrichtung</name>
-    <message>
-        <source>Texterkennung nicht verfügbar</source>
-        <translation>Text recognition not available</translation>
-    </message>
-    <message>
-        <source>Ausrichtung wird erkannt …</source>
-        <translation>Detecting orientation …</translation>
-    </message>
-    <message>
-        <source>Text</source>
-        <translation>text</translation>
-    </message>
-    <message>
-        <source>ohne Text; Nachbarseiten {0} von {1} gleich, Sicherheit {2} %</source>
-        <translation>no text; neighbouring pages {0} of {1} alike, confidence {2} %</translation>
-    </message>
-    <message>
-        <source>auf dem Kopf -- 180° drehen</source>
-        <translation>upside down -- rotate 180°</translation>
-    </message>
-    <message>
-        <source>quer -- 90° im Uhrzeigersinn drehen</source>
-        <translation>sideways -- rotate 90° clockwise</translation>
-    </message>
-    <message>
-        <source>quer -- 90° gegen den Uhrzeigersinn drehen</source>
-        <translation>sideways -- rotate 90° counter-clockwise</translation>
-    </message>
-    <message>
-        <source>Keine Seiten</source>
-        <translation>No pages</translation>
-    </message>
-    <message>
-        <source>Bitte zuerst Seiten auswählen.</source>
-        <translation>Please select pages first.</translation>
-    </message>
-    <message>
-        <source>Ausrichtung in Ordnung</source>
-        <translation>Orientation fine</translation>
-    </message>
-    <message>
-        <source>Keine der {0} Seite(n) liegt erkennbar auf dem Kopf oder quer (Seiten ohne lesbaren Text werden nach den umliegenden Seiten beurteilt).</source>
-        <translation>None of the {0} page(s) is recognizably upside down or sideways (pages without readable text are judged by the surrounding pages).</translation>
-    </message>
-    <message>
-        <source>Seite {0}</source>
-        <translation>Page {0}</translation>
-    </message>
-    <message>
-        <source>… und {0} weitere</source>
-        <translation>… and {0} more</translation>
-    </message>
-    <message>
-        <source>Ausrichtung korrigieren?</source>
-        <translation>Correct orientation?</translation>
-    </message>
-    <message>
-        <source>Vorschlag für {0} von {1} Seite(n):</source>
-        <translation>Suggestion for {0} of {1} page(s):</translation>
-    </message>
-    <message>
-        <source>Jetzt so drehen?</source>
-        <translation>Rotate like this now?</translation>
-    </message>
-    <message>
-        <source>Gedreht</source>
-        <translation>Rotated</translation>
-    </message>
-    <message>
-        <source>{0} Seite(n) gedreht.</source>
-        <translation>{0} page(s) rotated.</translation>
     </message>
 </context>
 </TS>

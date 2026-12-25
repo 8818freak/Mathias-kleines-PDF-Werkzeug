@@ -66,12 +66,12 @@ class ReparaturToolWidget(QWidget):
         # -- Reparieren / repair --------------------------------------------
         reparatur_hinweis = QLabel(
             self.tr("Repariert eine beschädigte PDF-Datei, die sich nicht mehr öffnen "
-                   "lässt -- rekonstruiert dabei eine defekte Querverweistabelle bzw. "
-                   "einen fehlerhaften Dateiabschluss, die häufigsten Ursachen für "
-                   "\"PDF lässt sich nicht öffnen\". Bei sehr stark beschädigten Dateien "
-                   "(z. B. beim Speichern abgebrochen, ohne jede Seitenstruktur) ist "
-                   "auch damit keine Rettung möglich -- eine Reparatur ersetzt kein "
-                   "Backup.")
+                   "lässt (z. B. defekte Querverweistabelle, abgeschnittener Dateiabschluss). "
+                   "Nacheinander werden mehrere Verfahren versucht: qpdf-Rekonstruktion, "
+                   "MuPDF-Wiederherstellung, Neuaufbau Seite für Seite -- unlesbare Seiten "
+                   "notfalls als Bild. Jedes Ergebnis wird streng geprüft (öffnet ohne "
+                   "Reparatur, alle Seiten darstellbar); gemeldet wird ehrlich, was gerettet "
+                   "wurde und was nicht. Eine Reparatur ersetzt kein Backup.")
         )
         reparatur_hinweis.setWordWrap(True)
         btn_reparieren = QPushButton(self.tr("Beschädigte PDF-Datei reparieren …"))
@@ -115,8 +115,8 @@ class ReparaturToolWidget(QWidget):
         if ziel is None:
             return
         try:
-            anzahl = im_hintergrund_ausfuehren(
-                self, self.tr("PDF wird repariert …"), lambda _f: pdf_reparieren(quelle, ziel),
+            ergebnis = im_hintergrund_ausfuehren(
+                self, self.tr("PDF wird repariert und geprüft …"), lambda _f: pdf_reparieren(quelle, ziel),
             )
         except ReparaturFehlgeschlagen as exc:
             QMessageBox.critical(
@@ -128,10 +128,48 @@ class ReparaturToolWidget(QWidget):
         except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
             QMessageBox.critical(self, self.tr("Reparatur fehlgeschlagen"), str(exc))
             return
-        einblenden(
-            self, self.tr("Fertig"),
-            self.tr("{0} Seiten gerettet, gespeichert unter:\n{1}").format(anzahl, ziel),
-        )
+        self._ergebnis_melden(ergebnis, ziel)
+
+    def _ergebnis_melden(self, ergebnis, ziel: Path) -> None:
+        """DE: Ehrliche Meldung: Erfolg nur, wenn die reparierte Datei die
+            strenge Pruefung bestanden hat und alle Seiten enthaelt; sonst
+            eine Warnung, die genau sagt, was fehlt bzw. nicht ging.
+        EN: Honest message: success only if the repaired file passed the
+            strict check and contains all pages; otherwise a warning saying
+            exactly what is missing resp. did not work."""
+        erwartet = ergebnis.erwartet if ergebnis.erwartet is not None else ergebnis.seiten
+        verfahren = {
+            "qpdf-Rekonstruktion": self.tr("qpdf-Rekonstruktion"),
+            "MuPDF-Wiederherstellung": self.tr("MuPDF-Wiederherstellung"),
+            "Neuaufbau Seite für Seite": self.tr("Neuaufbau Seite für Seite"),
+        }.get(ergebnis.verfahren, ergebnis.verfahren)
+        if ergebnis.vollstaendig:
+            einblenden(
+                self, self.tr("Repariert"),
+                self.tr("Repariert und geprüft ({0}): alle {1} Seiten lesbar, gespeichert unter:\n{2}")
+                .format(verfahren, ergebnis.seiten, ziel),
+            )
+            return
+        zeilen = [self.tr("{0} von {1} Seiten gerettet (Verfahren: {2}).")
+                  .format(ergebnis.seiten - len(ergebnis.pruefung.unlesbare_seiten), erwartet, verfahren)]
+        if ergebnis.fehlende_seiten:
+            zeilen.append(self.tr("Nicht zu retten: Seite {0}.").format(
+                ", ".join(str(n) for n in ergebnis.fehlende_seiten)))
+        if ergebnis.gerasterte_seiten:
+            zeilen.append(self.tr("Nur als Bild gerettet (Text nicht mehr durchsuchbar): Seite {0}.").format(
+                ", ".join(str(n) for n in ergebnis.gerasterte_seiten)))
+        if ergebnis.beschaedigte_seiten:
+            zeilen.append(self.tr("Inhalt schon in der beschädigten Datei defekt, nur teilweise gerettet "
+                                  "(bitte ansehen): Seite {0}.").format(
+                ", ".join(str(n) for n in ergebnis.beschaedigte_seiten)))
+        if ergebnis.pruefung.unlesbare_seiten:
+            zeilen.append(self.tr("Lassen sich weiterhin nicht anzeigen: Seite {0}.").format(
+                ", ".join(str(n) for n in ergebnis.pruefung.unlesbare_seiten)))
+        if ergebnis.pruefung.probleme:
+            zeilen.append(self.tr("Verbleibende Fehler in der Datei:") + "\n- "
+                          + "\n- ".join(ergebnis.pruefung.probleme[:5]))
+        zeilen.append(self.tr("Gespeichert unter:\n{0}").format(ziel))
+        QMessageBox.warning(self, self.tr("Nur teilweise repariert"), "\n\n".join(zeilen))
 
     # -- Passwort entfernen / remove password ---------------------------
 

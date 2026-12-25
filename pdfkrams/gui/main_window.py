@@ -216,6 +216,12 @@ class MainWindow(QMainWindow):
             #     the .ts file (see uebersetzungen/README resp. the
             #     comment there).
             self._seitenleiste.addItem(self.tr(name))
+            # DE: Kuerzel Befehl-1..9 als Tooltip an der Werkzeugliste.
+            # EN: Cmd-1..9 shortcut as a tooltip on the tool list.
+            zeile = self._seitenleiste.count() - 1
+            if zeile < 9:
+                kuerzel = QKeySequence(f"Ctrl+{zeile + 1}").toString(QKeySequence.SequenceFormat.NativeText)
+                self._seitenleiste.item(zeile).setToolTip(f"{self.tr(name)}  ({kuerzel})")
             self._werkzeuge.addWidget(widget_klasse(self._liste) if widget_klasse else _platzhalter(name))
 
         self._seitenleiste.currentRowChanged.connect(self._werkzeuge.setCurrentIndex)

@@ -381,7 +381,11 @@ class BetrachterAnsicht(QWidget):
             hinweis = menue.addAction(self.tr("Erst Text mit gedrückter Maustaste markieren"))
             hinweis.setEnabled(False)
         else:
-            menue.addAction(self.tr("Text kopieren"), self._auswahl_kopieren)
+            kopieren = menue.addAction(self.tr("Text kopieren"), self._auswahl_kopieren)
+            # DE: Kuerzel nur anzeigen (Befehl-C kopiert die Auswahl schon
+            #     ueber Bearbeiten > Kopieren). EN: display only.
+            kopieren.setShortcut(QKeySequence(QKeySequence.StandardKey.Copy))
+            kopieren.setShortcutVisibleInContextMenu(True)
             unter = menue.addMenu(self.tr("In Metadaten übernehmen als"))
             for schluessel, bezeichnung in UEBERNAHME_FELDER:
                 unter.addAction(self.tr(bezeichnung) + " …",

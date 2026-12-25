@@ -193,7 +193,9 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   auch als Stapel-Variante für mehrere, komplett eigenständige Dateien auf
   einmal.
 - **PDF reparieren & entsperren** -- drei getrennte Funktionen: eine
-  beschädigte PDF-Datei reparieren, die sich nicht mehr öffnen lässt;
+  beschädigte PDF-Datei reparieren, die sich nicht mehr öffnen lässt
+  (mehrere Verfahren nacheinander, jedes Ergebnis streng geprüft, ehrliche
+  Meldung, was gerettet wurde);
   den Passwortschutz einer Datei entfernen, wenn das Passwort bekannt
   ist; oder ein vergessenes Passwort wiederherstellen (Wörterbuch-Angriff
   oder Brute-Force nach Zeichenart und Länge, mit Zeitschätzung und

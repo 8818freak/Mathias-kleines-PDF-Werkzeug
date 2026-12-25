@@ -181,7 +181,8 @@ jump straight to the first nine):
   available as a batch variant for several, completely independent files
   at once.
 - **Repair & unlock PDF** -- three separate functions: repair a damaged
-  PDF file that can no longer be opened; remove a file's password
+  PDF file that can no longer be opened (several methods in turn, every
+  result strictly checked, honest report of what was rescued); remove a file's password
   protection when the password is known; or recover a forgotten password
   (dictionary attack or brute force by character type and length, with a
   time estimate and a cancel button).
