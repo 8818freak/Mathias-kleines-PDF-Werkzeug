@@ -112,16 +112,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
-rem DE: exe nach dem vereinbarten Schema umbenennen (Mathias 25.12.2026):
-rem     "Mathias kleines PDF-Werkzeug Ver. <x.y.z> Windows.exe"
-rem EN: rename the exe to the agreed scheme.
-for /f "delims=" %%v in ('python -c "import pdfkrams.info as i; print(i.VERSION)"') do set "VERSION=%%v"
-set "EXENAME=%APPNAME% Ver. %VERSION% Windows.exe"
-if exist "dist\%EXENAME%" del "dist\%EXENAME%"
-ren "dist\%APPNAME%.exe" "%EXENAME%"
+rem DE: Die exe heisst immer schlicht "Mathias kleines PDF-Werkzeug.exe" (Mathias 25.12.2026);
+rem     die Versionsangabe steht nur im Namen der Zip fuers Archiv ("... Ver. x.y Win.zip").
+rem EN: The exe always keeps the plain name; the version only goes into the archive zip name.
 echo.
 echo Fertig! Die exe liegt in:
-echo dist\%EXENAME%
+echo dist\%APPNAME%.exe
 echo ^(genau diese EINE Datei enthaelt alles -- nichts anderes im dist-Ordner wird benoetigt^)
 echo.
 pause
