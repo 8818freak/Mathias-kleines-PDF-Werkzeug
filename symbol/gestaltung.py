@@ -212,3 +212,63 @@ def kopfbild(symbol: Image.Image, hoehe: int = 240) -> Image.Image:
     z.text((x, round(hoehe * 0.42)), "telefonanleitungen", font=f_fett, fill=BLAUGRAU)
     z.text((x + w1, round(hoehe * 0.42)), ".de", font=f_norm, fill=BLAUGRAU)
     return bild
+
+
+def pdf_zeichen(zeichnen, kasten, n: int, s: float) -> None:
+    """DE: Kennzeichen "PDF-Blatt": rotes Blatt mit hellem Eselsohr, weisses
+        "PDF" (Text ab 32 px). Kasten in Bildpixeln.
+    EN: Badge "PDF sheet": red sheet with light dog-ear, white "PDF" (text
+        from 32 px). Box in image pixels."""
+    x0, y0, x1, y1 = kasten
+    e = (x1 - x0) * 0.28
+    umriss = [(x0, y0), (x1 - e, y0), (x1, y0 + e), (x1, y1), (x0, y1)]
+    # DE: heller Saum trennt das Blatt vom Hoerer. EN: light rim separates it.
+    zeichnen.line(umriss + [umriss[0]], fill=PAPIER, width=max(2, round(26 * s)), joint="curve")
+    zeichnen.polygon(umriss, fill=ROT)
+    zeichnen.polygon([(x1 - e, y0), (x1 - e, y0 + e), (x1, y0 + e)], fill=(0xE8, 0x9A, 0x88))
+    if n >= 32:
+        f = schrift(round((x1 - x0) * 0.40))
+        w = zeichnen.textlength("PDF", font=f)
+        zeichnen.text(((x0 + x1) / 2 - w / 2, y0 + (y1 - y0) * 0.40), "PDF", font=f, fill=WEISS)
+
+
+def rahmen_symbol(n: int, kennzeichen=pdf_zeichen, variante: str = "D1") -> Image.Image:
+    """DE: Programmsymbol der Linie (Entwurf D = B + C): abgerundeter Rahmen
+        wie das Favicon, oben links die Punktreihe des Schriftzugs (ab 48 px),
+        Hoerer, rechts unten ein Kennzeichen (PDF-Blatt; beim Diskettenretter
+        die Diskette). kennzeichen(zeichnen, kasten, n, s) zeichnet es.
+        Raster 1024 (D1): Rahmen 100..924, Linie 40, Radius 180;
+        Punktreihe x 190, y 175, Punkt 62, Abstand 92 (5 Stueck);
+        Hoerer-Kasten 150..570 x 260..680 (bis 32 px 130..610 x 150..630);
+        Kennzeichen 545..880 x 500..880 mit Papier-Saum 26.
+        D2: ohne Punktreihe im Rahmen, Punkte stattdessen als Leiste ueber
+        dem Rahmen-Oberrand (Rahmen 100..924 x 200..924).
+    EN: Program icon of the line (draft D = B + C): rounded frame like the
+        favicon, dot row of the lettering top left (from 48 px), handset,
+        badge bottom right (PDF sheet; for the floppy rescuer the floppy).
+        kennzeichen(draw, box, n, s) draws it."""
+    ueber = 4 if n <= 64 else 2
+    s = n * ueber / 1024
+    bild = Image.new("RGBA", (n * ueber, n * ueber), (0, 0, 0, 0))
+    z = ImageDraw.Draw(bild)
+    klein = n <= 32
+    linie = max(2, round((52 if klein else 40) * s))
+    if variante == "D2":
+        z.rounded_rectangle((100 * s, 200 * s, 924 * s, 924 * s), radius=170 * s, fill=PAPIER,
+                            outline=BLAUGRAU, width=linie)
+        if n >= 32:
+            d = 104 if n >= 64 else 130
+            abst = (824 - d) / 4
+            punktreihe(z, 100 * s, 50 * s, d * s, abst * s, max(2, round(18 * s)))
+        hoerer_zeichnen(z, (140 * s, 250 * s, 560 * s, 670 * s), BLAUGRAU, klein=klein)
+        kennzeichen(z, (545 * s, 520 * s, 880 * s, 880 * s), n, s)
+    else:
+        z.rounded_rectangle((100 * s, 100 * s, 924 * s, 924 * s), radius=180 * s, fill=PAPIER,
+                            outline=BLAUGRAU, width=linie)
+        if n >= 48:
+            punktreihe(z, 190 * s, 175 * s, 62 * s, 92 * s, max(2, round(12 * s)))
+            hoerer_zeichnen(z, (150 * s, 260 * s, 570 * s, 680 * s), BLAUGRAU, klein=klein)
+        else:
+            hoerer_zeichnen(z, (130 * s, 150 * s, 610 * s, 630 * s), BLAUGRAU, klein=klein)
+        kennzeichen(z, (545 * s, 500 * s, 880 * s, 880 * s), n, s)
+    return bild.resize((n, n), Image.LANCZOS)

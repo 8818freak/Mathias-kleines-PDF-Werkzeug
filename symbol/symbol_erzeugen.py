@@ -1,9 +1,10 @@
 """
 DE: Erzeugt das Programmsymbol nach der gemeinsamen Gestaltungslinie
     (symbol/gestaltung.py, Kopie aus ~/Softwareentwicklung/Gemeinsame-Grafik):
-    Dokumentblatt mit Eselsohr, Telefonhoerer (Vektor, nach dem Favicon von
-    telefonanleitungen.de nachgezeichnet) und rotem "PDF"-Band. Jede Groesse
-    wird eigens gezeichnet (bis 32 px kraeftigerer Hoerer, 16 px ohne Text).
+    Entwurf D1: abgerundeter Rahmen wie das Favicon, Punktreihe des
+    Schriftzugs, Telefonhoerer (Vektor, nach dem Favicon nachgezeichnet) und
+    rotes PDF-Blatt rechts unten. Jede Groesse wird eigens gezeichnet (bis
+    32 px kraeftigerer Hoerer ohne Punktreihe, 16 px ohne Text).
     Ergebnis:
       - pdfkrams/logo/programmsymbol.png (1024 px, Fenstersymbol zur Laufzeit)
       - symbol/Programmsymbol.icns (macOS-Bundle, 16..1024)
@@ -12,9 +13,10 @@ DE: Erzeugt das Programmsymbol nach der gemeinsamen Gestaltungslinie
     Aufruf: .venv/bin/python symbol/symbol_erzeugen.py (aus app/).
 EN: Builds the program icon following the shared design line
     (symbol/gestaltung.py, copy from ~/Softwareentwicklung/Gemeinsame-Grafik):
-    document sheet with dog-ear, telephone handset (vector, traced from the
-    telefonanleitungen.de favicon) and a red "PDF" band. Every size is drawn
-    separately (up to 32 px stronger handset, 16 px without text). Output:
+    draft D1: rounded frame like the favicon, dot row of the lettering,
+    telephone handset (vector, traced from the favicon) and a red PDF sheet
+    bottom right. Every size is drawn separately (up to 32 px stronger
+    handset without dot row, 16 px without text). Output:
       - pdfkrams/logo/programmsymbol.png (1024 px, runtime window icon)
       - symbol/Programmsymbol.icns (macOS bundle, 16..1024)
       - symbol/Programmsymbol.ico (Windows exe, 16..256)
@@ -31,7 +33,12 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gestaltung import dokument_symbol, kopfbild  # noqa: E402
+from gestaltung import kopfbild, rahmen_symbol  # noqa: E402
+
+
+def dokument_symbol(n: int):
+    """DE: Gewaehltes Symbol (Entwurf D1, 25.12.2026). EN: chosen icon (draft D1)."""
+    return rahmen_symbol(n, variante="D1")
 
 APP = Path(__file__).resolve().parent.parent
 PNG = APP / "pdfkrams" / "logo" / "programmsymbol.png"
