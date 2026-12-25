@@ -97,8 +97,22 @@ class EinstellungenDialog(QDialog):
         self._datumsformat_feld.setCurrentIndex(self._datumsformat_feld.findData(einstellungen.datumsformat()))
         self._datumsformat_feld.currentIndexChanged.connect(self._datumsformat_geaendert)
 
+        # DE: Eigenes Muster (nur bei Format "eigen") + Live-Beispiel.
+        # EN: Own pattern (only for format "eigen") + live example.
+        self._datumsmuster_feld = QLineEdit(einstellungen.datumsmuster())
+        self._datumsmuster_feld.setPlaceholderText(self.tr("z. B. TT.MM.JJJJ oder MMM JJ"))
+        self._datumsmuster_feld.setToolTip(self.tr(
+            "Bausteine: JJJJ = Jahr vierstellig, JJ = Jahr zweistellig, MMMM = Monat ausgeschrieben, "
+            "MMM = Monatskürzel, MM = Monat als Zahl, TT = Tag. Alles andere bleibt stehen."))
+        self._datumsmuster_feld.textChanged.connect(self._datumsmuster_geaendert)
+        self._datumsbeispiel = QLabel()
+        self._datumsbeispiel.setStyleSheet("color: gray;")
+        self._datumsformat_anzeige_aktualisieren()
+
         datumsformat_hinweis = QLabel(
-            self.tr("Betrifft das Releasedatum im Werkzeug „Metadaten bearbeiten“ (Dateiname-Vorschlag und Stichwörter).")
+            self.tr("Gilt für das Ausgabedatum im Namensbaukasten (Speichern unter, Batch-Umbenennen) und das "
+                    "Releasedatum im Werkzeug „Metadaten bearbeiten“. Voreinstellungen des Namensbaukastens "
+                    "können ein eigenes Format festlegen. Fehlt der Tag (z. B. „1998-05“), entfällt er.")
         )
         datumsformat_hinweis.setWordWrap(True)
         datumsformat_hinweis.setStyleSheet("color: gray;")
@@ -144,7 +158,13 @@ class EinstellungenDialog(QDialog):
         formular.addRow(self.tr("Maßeinheit:"), self._masseinheit_feld)
         formular.addRow("", masseinheit_hinweis)
         formular.addRow(self.tr("Datumsformat:"), self._datumsformat_feld)
+        formular.addRow(self.tr("Eigenes Muster:"), self._datumsmuster_feld)
+        formular.addRow(self.tr("Beispiel:"), self._datumsbeispiel)
         formular.addRow("", datumsformat_hinweis)
+        self._namensbaukasten_feld = QCheckBox(self.tr("Bei „Speichern unter“ zuerst den Namensbaukasten zeigen"))
+        self._namensbaukasten_feld.setChecked(einstellungen.namensbaukasten_beim_speichern())
+        self._namensbaukasten_feld.toggled.connect(einstellungen.namensbaukasten_beim_speichern_setzen)
+        formular.addRow(self.tr("Dateiname:"), self._namensbaukasten_feld)
         formular.addRow(self.tr("Anbieter (Standard):"), self._anbieter_feld)
         formular.addRow("", anbieter_hinweis)
         formular.addRow(self.tr("Schwärzungsfarbe:"), self._schwaerzungsfarbe_feld)
@@ -171,6 +191,18 @@ class EinstellungenDialog(QDialog):
 
     def _datumsformat_geaendert(self, _index: int) -> None:
         einstellungen.datumsformat_setzen(self._datumsformat_feld.currentData())
+        self._datumsformat_anzeige_aktualisieren()
+
+    def _datumsmuster_geaendert(self, text: str) -> None:
+        einstellungen.datumsmuster_setzen(text)
+        self._datumsformat_anzeige_aktualisieren()
+
+    def _datumsformat_anzeige_aktualisieren(self) -> None:
+        """DE: Musterfeld nur bei "eigen" aktiv; Beispiel mit 17.05.1998.
+        EN: Pattern field only active for "eigen"; example with 17 May 1998."""
+        self._datumsmuster_feld.setEnabled(einstellungen.datumsformat() == "eigen")
+        self._datumsbeispiel.setText(self.tr("{0}  (ohne Tag: {1})").format(
+            einstellungen.datum_formatieren("1998-05-17"), einstellungen.datum_formatieren("1998-05")))
 
     def _sprache_geaendert(self, _index: int) -> None:
         code = self._sprache_feld.currentData()

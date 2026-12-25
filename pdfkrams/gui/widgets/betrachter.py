@@ -40,7 +40,11 @@ from PySide6.QtWidgets import (
     QComboBox,
     QHBoxLayout,
     QLabel,
+    QApplication,
+    QInputDialog,
     QLineEdit,
+    QMenu,
+    QMessageBox,
     QPinchGesture,
     QPushButton,
     QScrollArea,
@@ -83,7 +87,49 @@ class _Seitenbild(QWidget):
         self.schnitte_v: list[float] = []
         self.schnitte_h: list[float] = []
         self.logische_groesse = (0, 0)
+        # DE: Markierter Bereich (Anteile 0..1 der angezeigten Seite) fuer
+        #     "In Metadaten übernehmen als …" bzw. Kopieren.
+        # EN: Selected area (fractions 0..1 of the displayed page) for
+        #     "Take over into metadata as …" resp. copying.
+        self.auswahl: tuple[float, float, float, float] | None = None
+        self._zieh_start: QPointF | None = None
+        self.kontextmenu = None  # DE: Rueckruf(pos_global) / EN: callback(global_pos)
         self.setAutoFillBackground(False)
+        self.setCursor(Qt.CursorShape.IBeamCursor)
+
+    def _seitenrechteck(self) -> QRectF:
+        breite, hoehe = self.logische_groesse
+        return QRectF(max(0, (self.width() - breite) / 2), max(0, (self.height() - hoehe) / 2), breite, hoehe)
+
+    def _anteil(self, pos: QPointF) -> tuple[float, float]:
+        r = self._seitenrechteck()
+        if r.width() <= 0 or r.height() <= 0:
+            return 0.0, 0.0
+        return (min(1.0, max(0.0, (pos.x() - r.left()) / r.width())),
+                min(1.0, max(0.0, (pos.y() - r.top()) / r.height())))
+
+    def mousePressEvent(self, event) -> None:  # noqa: N802
+        if event.button() == Qt.MouseButton.LeftButton and self.pixmap is not None:
+            self._zieh_start = event.position()
+            self.auswahl = None
+            self.update()
+        elif event.button() == Qt.MouseButton.RightButton and self.kontextmenu is not None:
+            self.kontextmenu(event.globalPosition().toPoint())
+
+    def mouseMoveEvent(self, event) -> None:  # noqa: N802
+        if self._zieh_start is not None:
+            ax, ay = self._anteil(self._zieh_start)
+            bx, by = self._anteil(event.position())
+            self.auswahl = (min(ax, bx), min(ay, by), max(ax, bx), max(ay, by))
+            self.update()
+
+    def mouseReleaseEvent(self, event) -> None:  # noqa: N802
+        self._zieh_start = None
+        if self.auswahl is not None:
+            x0, y0, x1, y1 = self.auswahl
+            if (x1 - x0) < 0.004 or (y1 - y0) < 0.003:
+                self.auswahl = None
+                self.update()
 
     def paintEvent(self, event) -> None:  # noqa: N802
         painter = QPainter(self)
@@ -111,6 +157,12 @@ class _Seitenbild(QWidget):
         for x0, y0, x1, y1 in self.treffer:
             painter.fillRect(QRectF(x + x0 * breite, y + y0 * hoehe, (x1 - x0) * breite, (y1 - y0) * hoehe),
                              QColor(255, 220, 0, 110))
+        if self.auswahl is not None:
+            x0, y0, x1, y1 = self.auswahl
+            rahmen = QRectF(x + x0 * breite, y + y0 * hoehe, (x1 - x0) * breite, (y1 - y0) * hoehe)
+            painter.fillRect(rahmen, QColor(40, 120, 255, 60))
+            painter.setPen(QPen(QColor(40, 120, 255), 1, Qt.PenStyle.DashLine))
+            painter.drawRect(rahmen)
 
 
 def _anteil_drehen(r: tuple[float, float, float, float], grad: int, spiegel_h: bool,
@@ -248,6 +300,13 @@ class BetrachterAnsicht(QWidget):
         self._scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._scroll.viewport().installEventFilter(self)
         self._scroll.viewport().grabGesture(Qt.GestureType.PinchGesture)
+        # DE: Gesten landen beim Widget unter dem Finger (dem Seitenbild) --
+        #     dort ebenfalls abfangen. Rechtsklick = Uebernahme-Menue.
+        # EN: Gestures arrive at the widget under the finger (the page
+        #     image) -- intercept there too. Right click = take-over menu.
+        self._bild.installEventFilter(self)
+        self._bild.grabGesture(Qt.GestureType.PinchGesture)
+        self._bild.kontextmenu = self._auswahl_menue
         self._scroll.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self._scroll.installEventFilter(self)
 
@@ -282,6 +341,88 @@ class BetrachterAnsicht(QWidget):
 
     # -- Steuerung / control -----------------------------------------------
 
+    # -- Text uebernehmen / take over text ---------------------------------
+
+    def _auswahl_menue(self, pos_global) -> None:
+        """DE: Kontextmenue zum markierten Bereich: Text kopieren oder "In
+            Metadaten übernehmen als …" (Archivfelder, Titel, Autor,
+            Stichwoerter). Ohne Textebene wird der Bereich per Texterkennung
+            des Betriebssystems gelesen.
+        EN: Context menu for the selected area: copy text or "Take over into
+            metadata as …" (archive fields, title, author, keywords). Without
+            a text layer, the area is read by the operating system's text
+            recognition."""
+        from pdfkrams.gui.tools.metadaten_tool import UEBERNAHME_FELDER
+        menue = QMenu(self)
+        if self._bild.auswahl is None or self._wp() is None:
+            hinweis = menue.addAction(self.tr("Erst Text mit gedrückter Maustaste markieren"))
+            hinweis.setEnabled(False)
+        else:
+            menue.addAction(self.tr("Text kopieren"), self._auswahl_kopieren)
+            unter = menue.addMenu(self.tr("In Metadaten übernehmen als"))
+            for schluessel, bezeichnung in UEBERNAHME_FELDER:
+                unter.addAction(self.tr(bezeichnung) + " …",
+                                lambda k=schluessel, b=bezeichnung: self._auswahl_uebernehmen(k, b))
+            menue.addSeparator()
+            menue.addAction(self.tr("Markierung aufheben"), self._auswahl_aufheben)
+        menue.exec(pos_global)
+
+    def _auswahl_aufheben(self) -> None:
+        self._bild.auswahl = None
+        self._bild.update()
+
+    def auswahl_text(self) -> tuple[str, str]:
+        """DE: Text im markierten Bereich der aktuellen Seite: (text, quelle)
+            mit quelle "textebene", "ocr" oder "" (nichts gefunden), bzw.
+            ("", Hinweis) wenn keine Erkennung moeglich ist.
+        EN: Text in the selected area of the current page: (text, source)
+            with source "textebene", "ocr" or "" (nothing found), resp.
+            ("", hint) if no recognition is possible."""
+        wp = self._wp()
+        if wp is None or self._bild.auswahl is None:
+            return "", ""
+        try:
+            from pdfkrams.core.textebene import text_im_bereich
+        except ImportError:
+            return "", ""
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            return text_im_bereich(wp, self._bild.auswahl, einstellungen.ocr_sprachen()
+                                   if hasattr(einstellungen, "ocr_sprachen") else None)
+        except Exception as exc:  # noqa: BLE001 -- Hinweis statt Absturz / hint instead of crash
+            return "", str(exc)
+        finally:
+            QApplication.restoreOverrideCursor()
+
+    def _auswahl_kopieren(self) -> None:
+        text, _quelle = self.auswahl_text()
+        if text:
+            QApplication.clipboard().setText(text)
+
+    def _auswahl_uebernehmen(self, schluessel: str, bezeichnung: str) -> None:
+        from pdfkrams.core import archivangaben
+        from pdfkrams.gui.tools.metadaten_tool import metadatum_setzen
+        text, quelle = self.auswahl_text()
+        text = " ".join(text.split())
+        if not text:
+            QMessageBox.information(
+                self, self.tr("Kein Text gefunden"),
+                self.tr("Im markierten Bereich wurde kein Text gefunden.") + ("\n\n" + quelle if quelle else ""))
+            return
+        vorschlag = text
+        if schluessel == "ausgabedatum":
+            vorschlag = archivangaben.datum_deuten(text) or text
+        elif schluessel == "sprachen":
+            vorschlag = ", ".join(archivangaben.sprachen_erkennen([text])) or text
+        herkunft = self.tr("aus der Textebene") if quelle == "textebene" else self.tr("per Texterkennung")
+        wert, ok = QInputDialog.getText(
+            self, self.tr("In Metadaten übernehmen"),
+            self.tr("{0} ({1} gelesen, bitte prüfen und ggf. korrigieren):").format(self.tr(bezeichnung), herkunft),
+            QLineEdit.EchoMode.Normal, vorschlag)
+        if ok:
+            metadatum_setzen(self.liste, schluessel, wert)
+            self._status.setText(self.tr("{0} übernommen: {1}").format(self.tr(bezeichnung), wert.strip()))
+
     def seite_zeigen(self, index: int) -> None:
         anzahl = self.liste.count()
         if anzahl == 0:
@@ -291,6 +432,8 @@ class BetrachterAnsicht(QWidget):
         index = max(0, min(anzahl - 1, index))
         geaendert = index != self._index
         self._index = index
+        if geaendert:
+            self._bild.auswahl = None
         if self._koppeln.isChecked() and self.liste.currentRow() != index:
             self.liste.setCurrentRow(index)
         self._aktualisieren()
@@ -406,6 +549,25 @@ class BetrachterAnsicht(QWidget):
                 self.seite_zeigen(self._index - 1)
                 leiste.setValue(leiste.maximum())
                 return True
+        if typ in (QEvent.Type.NativeGesture, QEvent.Type.Gesture) and obj is self._bild:
+            # DE: Auf Viewport-Koordinaten umrechnen und wie dort behandeln.
+            # EN: Convert to viewport coordinates and handle as there.
+            vp = self._scroll.viewport()
+            if typ == QEvent.Type.NativeGesture:
+                pos = self._bild.mapTo(vp, event.position().toPoint())
+                if event.gestureType() == Qt.NativeGestureType.ZoomNativeGesture:
+                    self._zoom_um_punkt(1.0 + event.value(), QPointF(pos))
+                    return True
+                if event.gestureType() == Qt.NativeGestureType.SmartZoomNativeGesture:
+                    self._zoom_setzen(None, _GANZE_SEITE)
+                    return True
+            else:
+                geste = event.gesture(Qt.GestureType.PinchGesture)
+                if geste is not None:
+                    if geste.changeFlags() & QPinchGesture.ChangeFlag.ScaleFactorChanged:
+                        self._zoom_um_punkt(geste.scaleFactor(), vp.mapFromGlobal(geste.centerPoint().toPoint()))
+                    event.accept()
+                    return True
         if typ == QEvent.Type.NativeGesture and obj is self._scroll.viewport():
             # DE: Zwei-Finger-Zoom um die Fingerposition; Doppeltipp mit zwei
             #     Fingern = ganze Seite.

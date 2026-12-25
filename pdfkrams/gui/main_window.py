@@ -77,6 +77,7 @@ from pdfkrams.gui.widgets.file_tool_base import DateiListenPanel
 from pdfkrams.gui.widgets.fortschritt import Abgebrochen, Fortschrittsanzeige
 from pdfkrams.gui.widgets.hintergrund import im_hintergrund_ausfuehren, im_hintergrund_still_ausfuehren
 from pdfkrams.gui.widgets.page_list import PageListWidget, basis_pixmap
+from pdfkrams.gui.widgets import sicherheit_speichern
 from pdfkrams.info import ANBIETER, VERSION, WEBSITE, copyright_zeile, voller_programmname
 
 # DE: Logo des Anbieters (Telefonanleitungen.de) -- im Ueber-Dialog
@@ -913,6 +914,23 @@ class MainWindow(QMainWindow):
 
     def _speichern_unter(self) -> None:
         vorschlag = self._liste.dateiname_vorschlag() or self.tr("dokument.pdf")
+        if einstellungen.namensbaukasten_beim_speichern() and self._liste.count():
+            # DE: Seit 2.0: erst den Namen aus den Archivangaben zusammen-
+            #     stellen (Namensbaukasten), dann der normale Speichern-Dialog
+            #     mit diesem Namen als Vorschlag.
+            # EN: Since 2.0: first assemble the name from the archive details
+            #     (name builder), then the normal save dialog with that name
+            #     as the suggestion.
+            from pdfkrams.gui.tools.metadaten_tool import namens_werte
+            from pdfkrams.gui.widgets.namensbaukasten_dialog import NamensbaukastenDialog
+            dialog = NamensbaukastenDialog(namens_werte(self._liste), self)
+            if dialog.exec() != NamensbaukastenDialog.DialogCode.Accepted:
+                return
+            neue_werte = dialog.archivwerte()
+            if neue_werte != {k: self._liste.dokument_eigenschaften.archiv.get(k, "") for k in neue_werte}:
+                self._liste.dokument_eigenschaften.archiv.update(neue_werte)
+                self._liste.geaendert_ohne_neuaufbau()
+            vorschlag = dialog.dateiname() or vorschlag
         ziel = speichern_dialog(self, self.tr("PDF speichern unter"), vorschlag, self.tr("PDF-Datei (*.pdf)"))
         if ziel is None:
             return
@@ -924,11 +942,25 @@ class MainWindow(QMainWindow):
         if not seiten:
             QMessageBox.information(self, self.tr("Keine Seiten"), self.tr("Die Dateiliste ist leer."))
             return
+        # DE: Sicherheit (Reiter "Sicherheit"): Rueckfragen VOR der
+        #     Fortschrittsanzeige; bei Verschluesselung schreibt export_pdf
+        #     in eine Zwischenfassung im Arbeitsordner, die danach
+        #     verschluesselt nach `ziel` geht (gui/widgets/sicherheit_speichern.py).
+        # EN: Security ("Security" tab): questions BEFORE the progress
+        #     dialog; with encryption export_pdf writes into an
+        #     intermediate file in the working folder, which then goes
+        #     encrypted to `ziel` (gui/widgets/sicherheit_speichern.py).
+        sicherheit = self._liste.dokument_eigenschaften.sicherheit
+        if not sicherheit_speichern.vorbereiten(self, sicherheit):
+            return
+        exportziel = sicherheit_speichern.exportziel(sicherheit, ziel)
         anzeige = Fortschrittsanzeige(self, self.tr("PDF wird erstellt …"), len(seiten))
         try:
-            export_pdf(seiten, ziel, fortschritt=anzeige.callback,
-                      dokument_metadaten=self._liste.pdf_metadaten_felder(),
-                      eigenschaften=self._liste.dokument_eigenschaften)
+            # DE: Rueckgabe = Hinweis zur Barrierefreiheits-Struktur (Tags) oder "".
+            # EN: Return value = notice about the accessibility structure (tags) or "".
+            tag_hinweis = export_pdf(seiten, exportziel, fortschritt=anzeige.callback,
+                                     dokument_metadaten=self._liste.pdf_metadaten_felder(),
+                                     eigenschaften=self._liste.dokument_eigenschaften)
         except Abgebrochen:
             return
         except Exception as exc:  # noqa: BLE001 -- Fehler dem Nutzer verstaendlich zeigen
@@ -936,6 +968,11 @@ class MainWindow(QMainWindow):
             return
         finally:
             anzeige.schliessen()
+        try:
+            sicherheit_speichern.abschliessen(sicherheit, exportziel, ziel)
+        except Exception as exc:  # noqa: BLE001 -- `ziel` ist dann unveraendert / `ziel` is unchanged then
+            QMessageBox.critical(self, self.tr("Speichern fehlgeschlagen"), str(exc))
+            return
 
         # DE: Nur-lesbare Angaben (Groesse, Version, ...) und ein beim
         #     ersten Speichern neu vergebenes Erstelldatum aus der frisch
@@ -945,7 +982,8 @@ class MainWindow(QMainWindow):
         #     creation date newly assigned on first save from the freshly
         #     written file, so later saves don't reset the creation date
         #     every time.
-        neu_eig, neu_info = dokumenteigenschaften_lesen(ziel)
+        neu_eig, neu_info = dokumenteigenschaften_lesen(
+            ziel, sicherheit.nutzer_passwort if sicherheit_speichern.aktiv(sicherheit) else "")
         self._liste.dokument_info = neu_info
         if self._liste.dokument_eigenschaften.erstellt is None:
             self._liste.dokument_eigenschaften.erstellt = neu_eig.erstellt
@@ -1005,7 +1043,9 @@ class MainWindow(QMainWindow):
             basis_pixmap.cache_clear()
             aktuelle_zeile = self._liste.currentRow()
             alle_eintraege = [self._liste.item(i) for i in range(self._liste.count())]
-            neue_quellen = datei_aufschluesseln(ziel)
+            # DE: Bei Verschluesselung aus der unverschluesselten Zwischenfassung.
+            # EN: With encryption from the unencrypted intermediate file.
+            neue_quellen = datei_aufschluesseln(exportziel)
             self._liste.mehrere_ersetzen(alle_eintraege, neue_quellen)
             if 0 <= aktuelle_zeile < self._liste.count():
                 self._liste.setCurrentRow(aktuelle_zeile)
@@ -1030,4 +1070,9 @@ class MainWindow(QMainWindow):
         #     rotate+save, since only this branch rebuilds at all).
         self._ungespeicherte_aenderungen = False
 
-        QMessageBox.information(self, self.tr("Gespeichert"), self.tr("PDF gespeichert unter:\n{0}").format(ziel))
+        meldung = self.tr("PDF gespeichert unter:\n{0}").format(ziel)
+        if tag_hinweis:
+            # DE: Text aus core/pdf_tags.py (HINWEIS_*), handgepflegt uebersetzt.
+            # EN: Text from core/pdf_tags.py (HINWEIS_*), translated by hand.
+            meldung += "\n\n" + self.tr(tag_hinweis)
+        QMessageBox.information(self, self.tr("Gespeichert"), meldung)

@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Callable
 
 from PySide6.QtCore import QCoreApplication, QPointF, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPixmap, QTransform
+from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QPolygonF, QTransform
 from PySide6.QtWidgets import (
     QApplication, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate, QStyleOptionViewItem,
 )
@@ -257,6 +257,14 @@ def _text(wp: WorkingPage) -> str:
     return f"{wp.source.label} ({', '.join(zusatz)})"
 
 
+# DE: Farben der Markierung "aktuelle Seite" (Orange, kraeftig; Hinter-
+#     grund halbtransparent, damit es hell und dunkel funktioniert).
+# EN: Colours of the "current page" marker (strong orange; background
+#     semi-transparent so it works in light and dark mode).
+_AKTUELL_FARBE = QColor(255, 140, 0)
+_AKTUELL_HINTERGRUND = QColor(255, 140, 0, 55)
+
+
 class _GestapelteDarstellung(QStyledItemDelegate):
     """
     DE: Zeichnet Miniatur und Beschriftungstext UNTEREINANDER (Text unter
@@ -309,10 +317,46 @@ class _GestapelteDarstellung(QStyledItemDelegate):
         nackte_optionen = QStyleOptionViewItem(option)
         nackte_optionen.text = ""
         nackte_optionen.icon = QIcon()
+        # DE: Auswahl immer in den Farben des aktiven Fensters zeichnen --
+        #     sonst wird sie blass/grau, sobald die Liste den Fokus verliert
+        #     (Klick in die Vorschau), und man sieht nicht mehr, welche
+        #     Seiten markiert sind.
+        # EN: Always draw the selection in the active window's colours --
+        #     otherwise it turns pale/grey as soon as the list loses focus
+        #     (click into the preview), and the marked pages are no longer
+        #     visible.
+        nackte_optionen.state |= QStyle.StateFlag.State_Active
+        nackte_optionen.palette.setCurrentColorGroup(QPalette.ColorGroup.Active)
+        nackte_optionen.state &= ~QStyle.StateFlag.State_HasFocus
         stil = option.widget.style() if option.widget else QApplication.style()
         stil.drawControl(QStyle.ControlElement.CE_ItemViewItem, nackte_optionen, painter, option.widget)
 
         rect = option.rect
+        # DE: Aktuell bearbeitete Seite (die in Vorschau/Betrachter gezeigte)
+        #     ZUSAETZLICH zur Markierung hervorheben: dicker Rahmen in
+        #     Orange (gut von der blauen Markierung unterscheidbar, auch bei
+        #     Rot-Gruen-Schwaeche) + Ecken-Dreieck + fette Beschriftung --
+        #     also nicht nur ueber die Farbe erkennbar.
+        # EN: Highlight the page currently being edited (the one shown in
+        #     the preview/viewer) IN ADDITION to the selection: thick frame
+        #     in orange (easy to tell from the blue selection, also with
+        #     red-green deficiency) + corner triangle + bold caption -- so
+        #     not recognisable by colour alone.
+        aktuell = bool(option.widget is not None and option.widget.currentIndex() == index)
+        if aktuell:
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            if not option.state & QStyle.StateFlag.State_Selected:
+                painter.fillRect(rect.adjusted(2, 2, -2, -2), _AKTUELL_HINTERGRUND)
+            painter.setPen(QPen(_AKTUELL_FARBE, 4))
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.drawRoundedRect(QRectF(rect).adjusted(3, 3, -3, -3), 6, 6)
+            ecke = QPolygonF([QPointF(rect.left() + 3, rect.top() + 3), QPointF(rect.left() + 21, rect.top() + 3),
+                              QPointF(rect.left() + 3, rect.top() + 21)])
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(_AKTUELL_FARBE)
+            painter.drawPolygon(ecke)
+            painter.restore()
         icon = index.data(Qt.ItemDataRole.DecorationRole)
         if icon:
             pixmap = icon.pixmap(option.decorationSize)
@@ -327,8 +371,10 @@ class _GestapelteDarstellung(QStyledItemDelegate):
         )
         ausgewaehlt = bool(option.state & QStyle.StateFlag.State_Selected)
         farbrolle = option.palette.ColorRole.HighlightedText if ausgewaehlt else option.palette.ColorRole.Text
-        painter.setPen(option.palette.color(farbrolle))
-        painter.setFont(option.font)
+        painter.setPen(option.palette.color(QPalette.ColorGroup.Active, farbrolle))
+        schrift = QFont(option.font)
+        schrift.setBold(aktuell)
+        painter.setFont(schrift)
         painter.drawText(text_rect, Qt.AlignmentFlag.AlignHCenter | Qt.TextFlag.TextWordWrap, text)
         painter.restore()
 
@@ -503,8 +549,10 @@ class PageListWidget(QListWidget):
         self.eigenschaftenGeaendert.emit()
 
     def _releasedatum_formatiert(self) -> str:
+        # DE: Seit 2.0 auch Teil-Daten ("1998-05", "1998") -- als Text formatieren.
+        # EN: Since 2.0 also partial dates ("1998-05", "1998") -- format as text.
         wert = self.dokument_metadaten["releasedatum"]
-        return einstellungen.datum_formatieren(date.fromisoformat(wert)) if wert else ""
+        return einstellungen.datum_formatieren(wert) if wert else ""
 
     def pdf_metadaten_felder(self) -> dict[str, str]:
         """DE: Fasst die dokumentweiten Metadaten-Rohfelder (Titel, Autor,

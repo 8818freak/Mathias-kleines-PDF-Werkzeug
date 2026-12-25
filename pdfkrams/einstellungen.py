@@ -27,10 +27,12 @@ EN: Persistent application settings (language, measurement unit, date
 
 from __future__ import annotations
 
+import json
 from datetime import date
 
 from PySide6.QtCore import QObject, QSettings, Signal
 
+from pdfkrams.core import namensbaukasten as _nb
 from pdfkrams.core import schwaerzung as _schwaerzung
 from pdfkrams.info import ANBIETER
 
@@ -55,25 +57,16 @@ MASSEINHEITEN: dict[str, str] = {
 }
 STANDARD_MASSEINHEIT = "mm"
 
-# DE: Datumsformat fuer das Releasedatum im Werkzeug "Metadaten
-#     bearbeiten" (Dateiname-Vorschlag + Stichwoerter) -- Anzeigename ->
-#     strftime-Muster. Bewusst als feste Auswahl statt freier
-#     strftime-Eingabe, um Tippfehler zu vermeiden.
-# EN: Date format for the release date in the "Edit metadata" tool
-#     (filename suggestion + keywords) -- display name -> strftime
-#     pattern. Deliberately a fixed choice instead of free-form strftime
-#     input, to avoid typos.
-DATUMSFORMATE: dict[str, str] = {
-    "jj-mm": "JJ-MM (z. B. 26-09)",
-    "jjjj-mm-tt": "JJJJ-MM-TT (z. B. 2026-09-10)",
-    "tt.mm.jjjj": "TT.MM.JJJJ (z. B. 10.09.2026)",
-}
-_DATUMSFORMAT_MUSTER: dict[str, str] = {
-    "jj-mm": "%y-%m",
-    "jjjj-mm-tt": "%Y-%m-%d",
-    "tt.mm.jjjj": "%d.%m.%Y",
-}
-STANDARD_DATUMSFORMAT = "jj-mm"
+# DE: Datumsformate (seit 2.0 frei waehlbar, auch eigenes Muster) -- fuer
+#     das Releasedatum im Werkzeug "Metadaten bearbeiten", den Namens-
+#     baukasten beim Speichern und das Batch-Umbenennen. Code -> Anzeigename;
+#     die eigentliche Formatierung steckt in core/namensbaukasten.py.
+# EN: Date formats (freely selectable since 2.0, including an own pattern)
+#     -- for the release date in the "Edit metadata" tool, the name builder
+#     on saving and batch renaming. Code -> display name; the actual
+#     formatting lives in core/namensbaukasten.py.
+DATUMSFORMATE: dict[str, str] = {code: name for code, (name, _muster) in _nb.DATUMSFORMATE.items()}
+STANDARD_DATUMSFORMAT = _nb.STANDARD_DATUMSFORMAT
 
 # DE: Farbe fuers Schwaerzen-Werkzeug, als "#RRGGBB"-Hexcode -- Standard
 #     Schwarz, wie in Akten/Verwaltungsschriftgut ueblich.
@@ -145,12 +138,64 @@ class _Einstellungen(QObject):
         self._settings.setValue("datumsformat", code)
         self.datumsformatGeaendert.emit(code)
 
-    def datum_formatieren(self, datum: date) -> str:
-        """DE: Formatiert ein Datum nach dem aktuell eingestellten
-            Datumsformat (siehe DATUMSFORMATE).
-        EN: Formats a date according to the currently configured date
-            format (see DATUMSFORMATE)."""
-        return datum.strftime(_DATUMSFORMAT_MUSTER[self.datumsformat()])
+    def datum_formatieren(self, datum: date | str) -> str:
+        """DE: Formatiert ein Datum (date oder ISO-(Teil-)Datum "JJJJ-MM")
+            nach dem eingestellten Datumsformat (siehe DATUMSFORMATE).
+        EN: Formats a date (date or ISO (partial) date "YYYY-MM") according
+            to the configured date format (see DATUMSFORMATE)."""
+        iso = datum.isoformat() if isinstance(datum, date) else str(datum)
+        return _nb.datum_formatieren(iso, self.datumsformat(), self.datumsmuster(), self.sprache())
+
+    def datumsmuster(self) -> str:
+        """DE: Eigenes Datumsmuster (fuer Format "eigen"), z. B. "TT.MM.JJJJ".
+        EN: Own date pattern (for format "eigen"), e.g. "TT.MM.JJJJ"."""
+        return str(self._settings.value("datumsmuster", "JJJJ-MM"))
+
+    def datumsmuster_setzen(self, muster: str) -> None:
+        self._settings.setValue("datumsmuster", muster)
+        self.datumsformatGeaendert.emit(self.datumsformat())
+
+    # -- Namensbaukasten / name builder (2.0) --------------------------------
+
+    def namens_voreinstellungen(self) -> list:
+        """DE: Gespeicherte Namens-Voreinstellungen (core.namensbaukasten.
+            Voreinstellung); beim ersten Start die eingebauten. Die Archiv-
+            Vorlage ist immer dabei.
+        EN: Saved name presets (core.namensbaukasten.Voreinstellung); the
+            built-in ones on first start. The archive template is always
+            included."""
+        roh = self._settings.value("namensVoreinstellungen", "")
+        liste = []
+        if roh:
+            try:
+                liste = [_nb.Voreinstellung.aus_dict(d) for d in json.loads(str(roh))]
+            except (ValueError, TypeError, AttributeError):
+                liste = []
+        if not liste:
+            liste = _nb.standard_voreinstellungen()
+        if not any(v.name == _nb.ARCHIV_NAME for v in liste):
+            liste.insert(0, _nb.archiv_voreinstellung())
+        return liste
+
+    def namens_voreinstellungen_setzen(self, liste: list) -> None:
+        self._settings.setValue("namensVoreinstellungen",
+                                json.dumps([v.als_dict() for v in liste], ensure_ascii=False))
+
+    def namens_voreinstellung_aktiv(self) -> str:
+        """DE: Name der zuletzt benutzten Voreinstellung.
+        EN: Name of the most recently used preset."""
+        return str(self._settings.value("namensVoreinstellungAktiv", _nb.ARCHIV_NAME))
+
+    def namens_voreinstellung_aktiv_setzen(self, name: str) -> None:
+        self._settings.setValue("namensVoreinstellungAktiv", name)
+
+    def namensbaukasten_beim_speichern(self) -> bool:
+        """DE: Ob "Speichern unter" zuerst den Namensbaukasten zeigt.
+        EN: Whether "Save As" shows the name builder first."""
+        return str(self._settings.value("namensbaukastenBeimSpeichern", "true")).lower() in ("true", "1")
+
+    def namensbaukasten_beim_speichern_setzen(self, aktiv: bool) -> None:
+        self._settings.setValue("namensbaukastenBeimSpeichern", "true" if aktiv else "false")
 
     def anbieter_standard(self) -> str:
         """DE: In den Einstellungen fest hinterlegter Standard-Anbieter
@@ -236,6 +281,15 @@ class _Einstellungen(QObject):
 
     def betrachter_geometrie_setzen(self, geometrie) -> None:
         self._settings.setValue("betrachterGeometrie", geometrie)
+
+    def ausschiess_vorlagen(self) -> str:
+        """DE: Eigene Ausschiess-Vorlagen als JSON-Text (core/ausschiessen.py).
+        EN: Own imposition templates as JSON text (core/ausschiessen.py)."""
+        wert = self._settings.value("ausschiessVorlagen", "[]")
+        return wert if isinstance(wert, str) else "[]"
+
+    def ausschiess_vorlagen_setzen(self, json_text: str) -> None:
+        self._settings.setValue("ausschiessVorlagen", json_text)
 
     def werkzeugliste_sichtbar(self) -> bool:
         """DE: Ob die linke Werkzeugliste eingeblendet ist (F4 bzw.
