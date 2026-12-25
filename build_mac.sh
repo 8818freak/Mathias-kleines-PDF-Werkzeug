@@ -114,11 +114,14 @@ echo "Baue die App ..."
 "$PY" -m PyInstaller --noconfirm "$APPNAME.spec"
 
 # DE: Versionsnummer fuer den dmg-Namen (Mathias 25.12.2026: immer als dmg,
-#     Name "Mathias kleines PDF-Werkzeug Ver. <x.y.z> Mac.dmg").
+#     Name "Mathias kleines PDF-Werkzeug Ver. <x.y bzw. x.y.z> Mac.dmg").
 # EN: Version number for the dmg name (always a dmg, named
-#     "Mathias kleines PDF-Werkzeug Ver. <x.y.z> Mac.dmg").
+#     "Mathias kleines PDF-Werkzeug Ver. <x.y bzw. x.y.z> Mac.dmg").
 VERSION=$(sed -n 's/^VERSION *= *"\([^"]*\)".*/\1/p' pdfkrams/info.py)
-DMGNAME="$APPNAME Ver. $VERSION Mac.dmg"
+# DE: Hauptversion x.y.0 als "Ver. x.y", Fehlerbereinigung als "Ver. x.y.z" (Archivkonvention).
+# EN: main release x.y.0 as "Ver. x.y", bugfix as "Ver. x.y.z" (archive convention).
+case "$VERSION" in *.*.0) KURZ="${VERSION%.0}";; *) KURZ="$VERSION";; esac
+DMGNAME="$APPNAME Ver. $KURZ Mac.dmg"
 
 echo
 echo "Baue das .dmg ..."
