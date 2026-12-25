@@ -207,8 +207,9 @@ jump straight to the first nine):
   tabs: Description (title, author, subject, keywords, creation/
   modification date, application, plus PDF version, page size, file size
   and more), Security (encryption and permissions), Fonts, Initial View
-  (navigation tab, page layout, magnification, start page, window
-  options), Custom (your own Info fields) and Advanced (language, base
+  (navigation tab, page layout incl. two-up with/without a separate cover
+  page, magnification, start page, window options; when combining, the
+  first file's values apply, the built-in viewer follows the page layout), Custom (your own Info fields) and Advanced (language, base
   URL, reading direction, fast web view/linearized, print presets: page
   scaling, duplex, paper source, number of copies). Since 2.0 the Security
   tab is editable: encrypt on saving (method, open and permissions

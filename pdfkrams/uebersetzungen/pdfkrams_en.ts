@@ -403,157 +403,182 @@
 <context>
     <name>BetrachterAnsicht</name>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="211" />
+        <location filename="../gui/widgets/betrachter.py" line="225" />
         <source>Vorherige Seite (Bild auf, ←)</source>
         <translation>Previous page (Page Up, ←)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="215" />
+        <location filename="../gui/widgets/betrachter.py" line="229" />
         <source>Nächste Seite (Bild ab, →)</source>
         <translation>Next page (Page Down, →)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="225" />
+        <location filename="../gui/widgets/betrachter.py" line="239" />
         <source>Verkleinern (Befehl -)</source>
         <translation>Zoom out (Cmd -)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="229" />
+        <location filename="../gui/widgets/betrachter.py" line="243" />
         <source>Vergrößern (Befehl +)</source>
         <translation>Zoom in (Cmd +)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="234" />
+        <location filename="../gui/widgets/betrachter.py" line="248" />
         <source>Ganze Seite</source>
         <translation>Whole page</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="235" />
+        <location filename="../gui/widgets/betrachter.py" line="249" />
         <source>Seitenbreite</source>
         <translation>Page width</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="242" />
+        <location filename="../gui/widgets/betrachter.py" line="256" />
+        <source>Einzelseite</source>
+        <translation>Single page</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/betrachter.py" line="257" />
+        <source>Doppelseiten</source>
+        <translation>Two-up</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/betrachter.py" line="258" />
+        <source>Doppelseiten, Deckblatt einzeln</source>
+        <translation>Two-up, cover page alone</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/betrachter.py" line="259" />
+        <source>Seitenanzeige: einzeln oder zwei Seiten nebeneinander, mit oder ohne einzelne Startseite. Vorgabe aus „Ansicht beim Öffnen“ (Dokumenteigenschaften).</source>
+        <translation>Page display: single or two pages side by side, with or without a separate cover page. Default from "Initial view" (document properties).</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/betrachter.py" line="265" />
         <source>Suchen …</source>
         <translation>Search …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="248" />
+        <location filename="../gui/widgets/betrachter.py" line="271" />
         <source>Vorheriger Treffer</source>
         <translation>Previous match</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="252" />
+        <location filename="../gui/widgets/betrachter.py" line="275" />
         <source>Nächster Treffer (Eingabetaste)</source>
         <translation>Next match (Return)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="256" />
+        <location filename="../gui/widgets/betrachter.py" line="279" />
         <source>Lesezeichen</source>
         <translation>Bookmarks</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="260" />
+        <location filename="../gui/widgets/betrachter.py" line="283" />
         <source>Mit Liste koppeln</source>
         <translation>Follow list</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="262" />
+        <location filename="../gui/widgets/betrachter.py" line="285" />
         <source>Zeigt immer die in der Seitenliste gewählte Seite; Blättern im Betrachter wählt umgekehrt die Seite in der Liste.</source>
         <translation>Always shows the page selected in the page list; paging in the viewer in turn selects the page in the list.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="280" />
+        <location filename="../gui/widgets/betrachter.py" line="303" />
         <source>In eigenem Fenster</source>
         <translation>Separate window</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="281" />
+        <location filename="../gui/widgets/betrachter.py" line="304" />
         <source>Öffnet den Betrachter als eigenes Fenster (z. B. für einen zweiten Monitor). Es bleibt offen und zeigt jede Bearbeitung sofort.</source>
         <translation>Opens the viewer as a separate window (e.g. for a second monitor). It stays open and shows every edit immediately.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="381" />
+        <location filename="../gui/widgets/betrachter.py" line="404" />
         <source>Erst Text mit gedrückter Maustaste markieren</source>
         <translation>First select text by dragging with the mouse</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="384" />
+        <location filename="../gui/widgets/betrachter.py" line="407" />
         <source>Text kopieren</source>
         <translation>Copy text</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="389" />
+        <location filename="../gui/widgets/betrachter.py" line="412" />
         <source>In Metadaten übernehmen als</source>
         <translation>Take over into metadata as</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="394" />
+        <location filename="../gui/widgets/betrachter.py" line="417" />
         <source>Markierung aufheben</source>
         <translation>Clear selection</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="436" />
+        <location filename="../gui/widgets/betrachter.py" line="459" />
         <source>Kein Text gefunden</source>
         <translation>No text found</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="437" />
+        <location filename="../gui/widgets/betrachter.py" line="460" />
         <source>Im markierten Bereich wurde kein Text gefunden.</source>
         <translation>No text was found in the selected area.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="444" />
+        <location filename="../gui/widgets/betrachter.py" line="467" />
         <source>aus der Textebene</source>
         <translation>from the text layer</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="444" />
+        <location filename="../gui/widgets/betrachter.py" line="467" />
         <source>per Texterkennung</source>
         <translation>by text recognition</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="446" />
+        <location filename="../gui/widgets/betrachter.py" line="469" />
         <source>In Metadaten übernehmen</source>
         <translation>Take over into metadata</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="447" />
+        <location filename="../gui/widgets/betrachter.py" line="470" />
         <source>{0} ({1} gelesen, bitte prüfen und ggf. korrigieren):</source>
         <translation>{0} (read {1}, please check and correct if necessary):</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="451" />
+        <location filename="../gui/widgets/betrachter.py" line="474" />
         <source>{0} übernommen: {1}</source>
         <translation>{0} taken over: {1}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="734" />
+        <location filename="../gui/widgets/betrachter.py" line="823" />
         <source>Lesezeichen: {0}</source>
         <translation>Bookmark: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="736" />
+        <location filename="../gui/widgets/betrachter.py" line="825" />
         <source>{0} Schwärzung(en)</source>
         <translation>{0} redaction(s)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="738" />
+        <location filename="../gui/widgets/betrachter.py" line="827" />
         <source>wird beim Speichern zerteilt (rote Linien)</source>
         <translation>will be split on saving (red lines)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="767" />
+        <location filename="../gui/widgets/betrachter.py" line="886" />
+        <source>Seiten {0} und {1}</source>
+        <translation>Pages {0} and {1}</translation>
+    </message>
+    <message>
+        <location filename="../gui/widgets/betrachter.py" line="915" />
         <source>(keine Lesezeichen)</source>
         <translation>(no bookmarks)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="825" />
+        <location filename="../gui/widgets/betrachter.py" line="973" />
         <source>„{0}“ gefunden auf Seite {1} ({2} Treffer)</source>
         <translation>"{0}" found on page {1} ({2} matches)</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="829" />
+        <location filename="../gui/widgets/betrachter.py" line="977" />
         <source>„{0}“ nicht gefunden (Suche nur in PDF-Seiten mit Textebene).</source>
         <translation>"{0}" not found (search only works in PDF pages with a text layer).</translation>
     </message>
@@ -629,7 +654,7 @@
 <context>
     <name>BetrachterFenster</name>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="859" />
+        <location filename="../gui/widgets/betrachter.py" line="1007" />
         <source>PDF-Betrachter</source>
         <translation>PDF viewer</translation>
     </message>
@@ -829,71 +854,71 @@
         <translation>Supported files</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="95" />
+        <location filename="../gui/widgets/file_tool_base.py" line="103" />
         <source>Dateien (gilt für alle Werkzeuge -- einmal laden, nacheinander bearbeiten): per Drag&amp;Drop hierher ziehen oder auswählen.</source>
         <translation>Files (applies to all tools -- load once, edit one after another): drag &amp; drop here or select.</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="100" />
+        <location filename="../gui/widgets/file_tool_base.py" line="108" />
         <source>Dateien hinzufügen …</source>
         <translation>Add files …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="102" />
+        <location filename="../gui/widgets/file_tool_base.py" line="110" />
         <source>Auswahl entfernen</source>
         <translation>Remove selection</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="104" />
+        <location filename="../gui/widgets/file_tool_base.py" line="112" />
         <source>Liste leeren</source>
         <translation>Clear list</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="131" />
+        <location filename="../gui/widgets/file_tool_base.py" line="139" />
         <source>Dateien auswählen</source>
         <translation>Select files</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="141" />
+        <location filename="../gui/widgets/file_tool_base.py" line="149" />
         <source>Dateien einfügen</source>
         <translation>Insert files</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="187" />
+        <location filename="../gui/widgets/file_tool_base.py" line="195" />
         <source>Dateien werden geladen …</source>
         <translation>Loading files …</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="215" />
+        <location filename="../gui/widgets/file_tool_base.py" line="223" />
         <source>Passwortgeschützt</source>
         <translation>Password protected</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="216" />
+        <location filename="../gui/widgets/file_tool_base.py" line="224" />
         <source>Diese PDFs sind mit einem Öffnungspasswort geschützt und wurden übersprungen. Bitte zuerst mit dem Werkzeug „PDF reparieren &amp; entsperren“ entsperren:
 {0}</source>
         <translation>These PDFs are protected by an open password and were skipped. Please unlock them first with the "Repair &amp; unlock PDF" tool:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="223" />
+        <location filename="../gui/widgets/file_tool_base.py" line="231" />
         <source>Datei nicht lesbar</source>
         <translation>File not readable</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="224" />
+        <location filename="../gui/widgets/file_tool_base.py" line="232" />
         <source>Diese Dateien ließen sich nicht öffnen (ggf. mit „PDF reparieren &amp; entsperren“ reparieren):
 {0}</source>
         <translation>These files could not be opened (try repairing them with "Repair &amp; unlock PDF"):
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="230" />
+        <location filename="../gui/widgets/file_tool_base.py" line="238" />
         <source>Nicht unterstütztes Format</source>
         <translation>Unsupported format</translation>
     </message>
     <message>
-        <location filename="../gui/widgets/file_tool_base.py" line="231" />
+        <location filename="../gui/widgets/file_tool_base.py" line="239" />
         <source>Diese Dateien wurden übersprungen:
 {0}</source>
         <translation>These files were skipped:
@@ -1572,6 +1597,22 @@
         <source>AES, 256-Bit (empfohlen)</source>
         <translation>AES, 256-bit (recommended)</translation>
     </message>
+    <message>
+        <source>Doppelseiten nebeneinander (ohne einzelne Startseite)</source>
+        <translation>Two-Up (no separate cover page)</translation>
+    </message>
+    <message>
+        <source>Doppelseiten fortlaufend (ohne einzelne Startseite)</source>
+        <translation>Two-Up Continuous (no separate cover page)</translation>
+    </message>
+    <message>
+        <source>Doppelseiten nebeneinander, Startseite (Deckblatt) einzeln</source>
+        <translation>Two-Up, cover page shown alone</translation>
+    </message>
+    <message>
+        <source>Doppelseiten fortlaufend, Startseite (Deckblatt) einzeln</source>
+        <translation>Two-Up Continuous, cover page shown alone</translation>
+    </message>
 </context>
 <context>
     <name>EinstellungenDialog</name>
@@ -2128,17 +2169,17 @@ Continue anyway?</translation>
         <translation>“{0}” is coming in one of the next steps.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="359" />
+        <location filename="../gui/main_window.py" line="360" />
         <source>Datei</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="361" />
+        <location filename="../gui/main_window.py" line="362" />
         <source>Dateien öffnen …</source>
         <translation>Open files …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="366" />
+        <location filename="../gui/main_window.py" line="367" />
         <source>Datei schließen</source>
         <translation>Close file</translation>
     </message>
@@ -2147,157 +2188,157 @@ Continue anyway?</translation>
         <translation>Document Properties …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="383" />
+        <location filename="../gui/main_window.py" line="384" />
         <source>Speichern</source>
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="388" />
+        <location filename="../gui/main_window.py" line="389" />
         <source>Speichern unter …</source>
         <translation>Save as …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="393" />
+        <location filename="../gui/main_window.py" line="394" />
         <source>Bearbeiten</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="396" />
+        <location filename="../gui/main_window.py" line="397" />
         <source>Rückgängig</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="401" />
+        <location filename="../gui/main_window.py" line="402" />
         <source>Wiederholen</source>
         <translation>Redo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="442" />
+        <location filename="../gui/main_window.py" line="443" />
         <source>Ausschneiden</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="447" />
+        <location filename="../gui/main_window.py" line="448" />
         <source>Kopieren</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="452" />
+        <location filename="../gui/main_window.py" line="453" />
         <source>Einfügen</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="457" />
+        <location filename="../gui/main_window.py" line="458" />
         <source>Alles auswählen</source>
         <translation>Select All</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="491" />
+        <location filename="../gui/main_window.py" line="492" />
         <source>Reihenfolge umkehren</source>
         <translation>Reverse order</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="515" />
+        <location filename="../gui/main_window.py" line="516" />
         <source>Markierte Seiten entfernen</source>
         <translation>Remove marked pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="522" />
+        <location filename="../gui/main_window.py" line="523" />
         <source>Einstellungen …</source>
         <translation>Preferences …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="532" />
+        <location filename="../gui/main_window.py" line="533" />
         <source>Ansicht</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="534" />
+        <location filename="../gui/main_window.py" line="535" />
         <source>Werkzeugliste einblenden</source>
         <translation>Show tool list</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="566" />
+        <location filename="../gui/main_window.py" line="567" />
         <source>PDF-Betrachter in eigenem Fenster</source>
         <translation>PDF viewer in separate window</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="593" />
+        <location filename="../gui/main_window.py" line="594" />
         <source>Vergrößern</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="596" />
+        <location filename="../gui/main_window.py" line="597" />
         <source>Verkleinern</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="598" />
+        <location filename="../gui/main_window.py" line="599" />
         <source>Ganze Seite</source>
         <translation>Fit page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="600" />
+        <location filename="../gui/main_window.py" line="601" />
         <source>Seitenbreite</source>
         <translation>Fit width</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="602" />
+        <location filename="../gui/main_window.py" line="603" />
         <source>Suchen …</source>
         <translation>Find …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="604" />
+        <location filename="../gui/main_window.py" line="605" />
         <source>Weitersuchen</source>
         <translation>Find next</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="606" />
+        <location filename="../gui/main_window.py" line="607" />
         <source>Rückwärts suchen</source>
         <translation>Find previous</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="609" />
+        <location filename="../gui/main_window.py" line="610" />
         <source>Gehe zu Seite …</source>
         <translation>Go to page …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="610" />
+        <location filename="../gui/main_window.py" line="611" />
         <source>Nächste Seite</source>
         <translation>Next page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="612" />
+        <location filename="../gui/main_window.py" line="613" />
         <source>Vorige Seite</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="614" />
+        <location filename="../gui/main_window.py" line="615" />
         <source>Erste Seite</source>
         <translation>First page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="616" />
+        <location filename="../gui/main_window.py" line="617" />
         <source>Letzte Seite</source>
         <translation>Last page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="625" />
+        <location filename="../gui/main_window.py" line="626" />
         <source>Vollbild ein/aus</source>
         <translation>Toggle full screen</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="632" />
+        <location filename="../gui/main_window.py" line="633" />
         <source>Dokument</source>
         <translation>Document</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="633" />
+        <location filename="../gui/main_window.py" line="634" />
         <source>Seiten einfügen …</source>
         <translation>Insert pages …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="635" />
+        <location filename="../gui/main_window.py" line="636" />
         <source>Seiten löschen</source>
         <translation>Delete pages</translation>
     </message>
@@ -2314,62 +2355,62 @@ Continue anyway?</translation>
         <translation>Set bookmarks …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="643" />
+        <location filename="../gui/main_window.py" line="644" />
         <source>Werkzeuge</source>
         <translation>Tools</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="660" />
+        <location filename="../gui/main_window.py" line="661" />
         <source>Nächstes Werkzeug</source>
         <translation>Next tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="677" />
+        <location filename="../gui/main_window.py" line="678" />
         <source>Vorheriges Werkzeug</source>
         <translation>Previous tool</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="682" />
+        <location filename="../gui/main_window.py" line="683" />
         <source>Hilfe</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="684" />
+        <location filename="../gui/main_window.py" line="685" />
         <source>Bedienungsanleitung</source>
         <translation>User Manual</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="696" />
+        <location filename="../gui/main_window.py" line="697" />
         <source>Über {0} …</source>
         <translation>About {0} …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="705" />
+        <location filename="../gui/main_window.py" line="706" />
         <source>Nach Updates suchen …</source>
         <translation>Check for Updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="733" />
+        <location filename="../gui/main_window.py" line="734" />
         <source>Suche nach Updates …</source>
         <translation>Checking for updates …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="735" />
+        <location filename="../gui/main_window.py" line="736" />
         <source>Prüfung fehlgeschlagen</source>
         <translation>Check failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="739" />
+        <location filename="../gui/main_window.py" line="740" />
         <source>Kein Update verfügbar</source>
         <translation>No update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="740" />
+        <location filename="../gui/main_window.py" line="741" />
         <source>Keine neuere Version gefunden (aktuelle Version: {0}). Falls keine Internetverbindung besteht, lässt sich das nicht von „bereits aktuell“ unterscheiden.</source>
         <translation>No newer version found (current version: {0}). If there's no internet connection, this can't be distinguished from "already up to date".</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="759" />
+        <location filename="../gui/main_window.py" line="760" />
         <source>Über {0}</source>
         <translation>About {0}</translation>
     </message>
@@ -2382,37 +2423,37 @@ Continue anyway?</translation>
         <translation>Provided free of charge by {0}&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1128" />
+        <location filename="../gui/main_window.py" line="1142" />
         <source>PDF speichern unter</source>
         <translation>Save PDF as</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1110" />
+        <location filename="../gui/main_window.py" line="1124" />
         <source>dokument.pdf</source>
         <translation>document.pdf</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="765" />
+        <location filename="../gui/main_window.py" line="766" />
         <source>Programm von {3}&lt;br&gt;Kostenlos bereitgestellt von &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;Dieses Programm kommt OHNE JEDE GEWÄHRLEISTUNG. Es ist freie Software, und Sie dürfen es unter bestimmten Bedingungen weiterverbreiten -- siehe die Lizenz GNU GPL 3.0 (Datei LICENSE) für Details.&lt;br&gt;&lt;br&gt;Entwickelt und getestet wird ausschließlich auf macOS -- die Windows-Version wird nicht selbst getestet, funktioniert aber hoffentlich fehlerfrei. Bei Fehlern bitte mit einer genauen, nachvollziehbaren Beschreibung an &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt; schreiben, dann wird so schnell wie möglich korrigiert.</source>
         <translation>Program by {3}&lt;br&gt;Provided free of charge by &lt;a href="{1}"&gt;{0}&lt;/a&gt;&lt;br&gt;&lt;a href="{1}"&gt;{1}&lt;/a&gt;&lt;br&gt;&lt;br&gt;{2}&lt;br&gt;This program comes WITH ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to redistribute it under certain conditions -- see the GNU GPL 3.0 license (file LICENSE) for details.&lt;br&gt;&lt;br&gt;Developed and tested exclusively on macOS -- the Windows version is not tested by the author, but hopefully works correctly. If you run into a bug, please report it with a precise, reproducible description to &lt;a href="mailto:telefonmann@telefonanleitungen.de"&gt;telefonmann@telefonanleitungen.de&lt;/a&gt;, and it will be fixed as soon as possible.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="894" />
+        <location filename="../gui/main_window.py" line="895" />
         <source>Gehe zu Seite</source>
         <translation>Go to page</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="895" />
+        <location filename="../gui/main_window.py" line="896" />
         <source>Seite (1–{0}):</source>
         <translation>Page (1–{0}):</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="963" />
+        <location filename="../gui/main_window.py" line="964" />
         <source>Update verfügbar</source>
         <translation>Update available</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="964" />
+        <location filename="../gui/main_window.py" line="965" />
         <source>Version {0} ist verfügbar (installiert: {1}).
 
 Jetzt die Release-Seite öffnen?</source>
@@ -2421,54 +2462,54 @@ Jetzt die Release-Seite öffnen?</source>
 Open the release page now?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1079" />
-        <location filename="../gui/main_window.py" line="1089" />
+        <location filename="../gui/main_window.py" line="1093" />
+        <location filename="../gui/main_window.py" line="1103" />
         <source>Ungespeicherte Änderungen</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1080" />
+        <location filename="../gui/main_window.py" line="1094" />
         <source>Diese Datei hat ungespeicherte Änderungen. Trotzdem schließen?</source>
         <translation>This file has unsaved changes. Close anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1090" />
+        <location filename="../gui/main_window.py" line="1104" />
         <source>Es gibt ungespeicherte Änderungen. Trotzdem beenden?</source>
         <translation>There are unsaved changes. Quit anyway?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1128" />
+        <location filename="../gui/main_window.py" line="1142" />
         <source>PDF-Datei (*.pdf)</source>
         <translation>PDF file (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1137" />
+        <location filename="../gui/main_window.py" line="1151" />
         <source>Keine Seiten</source>
         <translation>No pages</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1137" />
+        <location filename="../gui/main_window.py" line="1151" />
         <source>Die Dateiliste ist leer.</source>
         <translation>The file list is empty.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1151" />
+        <location filename="../gui/main_window.py" line="1165" />
         <source>PDF wird erstellt …</source>
         <translation>Creating PDF …</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1161" />
-        <location filename="../gui/main_window.py" line="1168" />
+        <location filename="../gui/main_window.py" line="1175" />
+        <location filename="../gui/main_window.py" line="1182" />
         <source>Speichern fehlgeschlagen</source>
         <translation>Save failed</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1274" />
+        <location filename="../gui/main_window.py" line="1288" />
         <source>Gespeichert</source>
         <translation>Saved</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1267" />
+        <location filename="../gui/main_window.py" line="1281" />
         <source>PDF gespeichert unter:
 {0}</source>
         <translation>PDF saved to:
@@ -6581,7 +6622,7 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
 <context>
     <name>_Seitenbild</name>
     <message>
-        <location filename="../gui/widgets/betrachter.py" line="141" />
+        <location filename="../gui/widgets/betrachter.py" line="144" />
         <source>Keine Seite -- Dateien öffnen oder in die Liste ziehen.</source>
         <translation>No page -- open files or drag them into the list.</translation>
     </message>

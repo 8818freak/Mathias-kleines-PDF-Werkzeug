@@ -96,6 +96,13 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
   /Size -- die macOS-Vorschau lehnte die „reparierte“ Datei ab, obwohl eine
   Erfolgsmeldung kam. Erfolg wird nur noch gemeldet, wenn die Prüfung
   bestanden ist, sonst eine Warnung mit genauer Aufstellung.
+- **Ansicht beim Öffnen** (Dokumenteigenschaften): Seitenlayouts klarer
+  benannt (Doppelseiten nebeneinander/fortlaufend, ohne oder mit einzelner
+  Startseite/Deckblatt); beim Öffnen mehrerer Dateien (Zusammenfügen)
+  gelten Ansicht und Druckvorgaben der ersten Datei.
+- **Betrachter: Doppelseiten** nebeneinander, mit oder ohne einzelne
+  Startseite (Auswahl neben dem Zoom, Vorgabe aus dem Seitenlayout des
+  Dokuments); Blättern springt um ein Paar.
 - **Jedes Werkzeug hat ein Tastenkürzel**, sichtbar im Menü Werkzeuge:
   Acrobat-Kürzel, wo es je eins gab (Dokumenteigenschaften ⌘D, Seiten drehen
   ⇧⌘R, Seiten zuschneiden ⇧⌘T, Lesezeichen ⌘B), sonst eigene mit ⌥⌘ +

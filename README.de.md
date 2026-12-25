@@ -222,8 +222,10 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   ansehen und bearbeiten: Beschreibung (Titel, Autor, Thema, Stichwörter,
   Erstellungs-/Änderungsdatum, Anwendung, dazu PDF-Version, Seitengröße,
   Dateigröße u. a.), Sicherheit (Verschlüsselung und Rechte), Schriften,
-  Ansicht beim Öffnen (Navigationsregisterkarte, Seitenlayout,
-  Vergrößerung, Startseite, Fensteroptionen), Benutzerdefiniert (eigene
+  Ansicht beim Öffnen (Navigationsregisterkarte, Seitenlayout inkl.
+  Doppelseiten mit/ohne einzelne Startseite, Vergrößerung, Startseite,
+  Fensteroptionen; beim Zusammenfügen gelten die Werte der ersten Datei,
+  der eigene Betrachter folgt dem Seitenlayout), Benutzerdefiniert (eigene
   Info-Felder) und Erweitert (Sprache, Basis-URL, Leserichtung, schnelle
   Webanzeige/linearisiert, Druckvorgaben: Seitenanpassung, Duplex,
   Papierquelle, Exemplare). Seit 2.0 ist der Reiter Sicherheit

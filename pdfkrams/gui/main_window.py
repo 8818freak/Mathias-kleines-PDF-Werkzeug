@@ -244,6 +244,7 @@ class MainWindow(QMainWindow):
         self._liste: PageListWidget = self._dateiliste_panel.liste
         self._dateiliste_panel.einzelneDateiGeoeffnet.connect(self._dokument_geoeffnet)
         self._dateiliste_panel.andereDateienHinzugefuegt.connect(self._speicherziel_verwerfen)
+        self._dateiliste_panel.erstePdfMehrererDateien.connect(self._ansicht_der_ersten_datei)
         self._liste.geaendert.connect(self._als_ungespeichert_markieren)
         self._liste.seiteGeaendert.connect(lambda _item: self._als_ungespeichert_markieren())
         self._liste.eigenschaftenGeaendert.connect(self._als_ungespeichert_markieren)
@@ -1030,6 +1031,19 @@ class MainWindow(QMainWindow):
         self._liste.dokument_eigenschaften = eig
         self._liste.dokument_info = info
         self._ungespeicherte_aenderungen = False
+
+    def _ansicht_der_ersten_datei(self, pfad: Path) -> None:
+        """DE: Mehrere Dateien in eine leere Liste geladen (Zusammenfuegen):
+            "Ansicht beim Oeffnen" und Druckvorgaben der ersten PDF
+            uebernehmen, damit sie beim Speichern erhalten bleiben.
+        EN: Several files loaded into an empty list (combining): take over
+            the first PDF's "initial view" and print presets so they are
+            kept on saving."""
+        try:
+            eig, _info = dokumenteigenschaften_lesen(pfad)
+        except Exception:  # noqa: BLE001 -- dann eben Standard / then default
+            return
+        self._liste.dokument_eigenschaften.ansicht_uebernehmen(eig)
 
     def _exportziel_uebernehmen(self, pfad: Path) -> None:
         """DE: Reagiert auf PageListWidget.alsExportiertMarkiert -- ein

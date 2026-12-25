@@ -71,6 +71,14 @@ class DateiListenPanel(QWidget):
     #     with merged content without asking first.
     andereDateienHinzugefuegt = Signal()
 
+    # DE: Mehrere Dateien in eine LEERE Liste geladen: Pfad der ersten PDF,
+    #     damit das Hauptfenster deren "Ansicht beim Oeffnen" uebernimmt
+    #     (wie beim Zusammenfuegen ueblich: Werte der ersten Datei).
+    # EN: Several files loaded into an EMPTY list: path of the first PDF, so
+    #     the main window takes over its "initial view" (as usual when
+    #     combining: values of the first file).
+    erstePdfMehrererDateien = Signal(Path)
+
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setAcceptDrops(True)
@@ -239,6 +247,12 @@ class DateiListenPanel(QWidget):
             self.einzelneDateiGeoeffnet.emit(pfade[0])
         else:
             self.andereDateienHinzugefuegt.emit()
+            if war_leer:
+                ausgelassen = set(geschuetzt) | {d.split(": ", 1)[0] for d in defekt}
+                erste = next((p for p in pfade if p.suffix.lower() == ".pdf"
+                              and p.name not in ausgelassen), None)
+                if erste is not None:
+                    self.erstePdfMehrererDateien.emit(erste)
 
     # -- Drag & Drop vom Finder / from Finder ------------------------------
 

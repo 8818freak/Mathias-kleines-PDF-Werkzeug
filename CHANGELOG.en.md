@@ -88,6 +88,13 @@ All notable changes to this project are documented here.
   truncated files the trailer lacked /Size -- macOS Preview refused the
   "repaired" file although success was reported. Success is now only
   reported when the check passes, otherwise a warning with a detailed list.
+- **Initial view** (document properties): page layouts named more clearly
+  (two-up side by side/continuous, without or with a separate cover page);
+  when opening several files (combining), the view and print presets of
+  the first file apply.
+- **Viewer: two-up** side by side, with or without a separate cover page
+  (drop-down next to the zoom, default from the document's page layout);
+  paging moves by one pair.
 - **Every tool has a keyboard shortcut**, visible in the Tools menu: the
   Acrobat shortcut where there ever was one (document properties ⌘D, rotate
   pages ⇧⌘R, crop pages ⇧⌘T, bookmarks ⌘B), otherwise own ones with ⌥⌘ +

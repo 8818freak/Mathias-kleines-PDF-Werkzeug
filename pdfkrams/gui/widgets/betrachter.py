@@ -95,6 +95,9 @@ class _Seitenbild(QWidget):
         self.auswahl: tuple[float, float, float, float] | None = None
         self._zieh_start: QPointF | None = None
         self.kontextmenu = None  # DE: Rueckruf(pos_global) / EN: callback(global_pos)
+        # DE: Doppelseitenansicht: keine Bereichsauswahl (Anteile beziehen
+        #     sich auf EINE Seite). EN: two-page view: no area selection.
+        self.doppel = False
         self.setAutoFillBackground(False)
         self.setCursor(Qt.CursorShape.IBeamCursor)
 
@@ -110,7 +113,7 @@ class _Seitenbild(QWidget):
                 min(1.0, max(0.0, (pos.y() - r.top()) / r.height())))
 
     def mousePressEvent(self, event) -> None:  # noqa: N802
-        if event.button() == Qt.MouseButton.LeftButton and self.pixmap is not None:
+        if event.button() == Qt.MouseButton.LeftButton and self.pixmap is not None and not self.doppel:
             self._zieh_start = event.position()
             self.auswahl = None
             self.update()
@@ -204,16 +207,27 @@ class BetrachterAnsicht(QWidget):
         self._suchbegriff = ""
         self._treffer_seite: int | None = None
         self._treffer: list = []
+        # DE: Seitenanzeige: "" = Einzelseite, "ohne" = Doppelseiten ohne
+        #     einzelne Startseite (1-2, 3-4 …), "deckblatt" = Startseite
+        #     einzeln (1, 2-3, 4-5 …) -- wie Acrobats Seitenlayout
+        #     TwoPageLeft/TwoPageRight. Vorgabe aus der "Ansicht beim
+        #     Oeffnen" des Dokuments.
+        # EN: Page display: "" = single page, "ohne" = two-up without a
+        #     separate cover (1-2, 3-4 …), "deckblatt" = cover alone (1, 2-3,
+        #     4-5 …) -- like Acrobat's TwoPageLeft/TwoPageRight. Default from
+        #     the document's "initial view".
+        self._doppel = ""
+        self._layout_gesehen: tuple | None = None
 
         # -- Werkzeugleiste / toolbar
         self._btn_zurueck = QToolButton()
         self._btn_zurueck.setText("◀")
         self._btn_zurueck.setToolTip(self.tr("Vorherige Seite (Bild auf, ←)"))
-        self._btn_zurueck.clicked.connect(lambda: self.seite_zeigen(self._index - 1))
+        self._btn_zurueck.clicked.connect(lambda: self.blaettern(-1))
         self._btn_vor = QToolButton()
         self._btn_vor.setText("▶")
         self._btn_vor.setToolTip(self.tr("Nächste Seite (Bild ab, →)"))
-        self._btn_vor.clicked.connect(lambda: self.seite_zeigen(self._index + 1))
+        self._btn_vor.clicked.connect(lambda: self.blaettern(1))
         self._seitenfeld = QSpinBox()
         self._seitenfeld.setRange(1, 1)
         self._seitenfeld.setKeyboardTracking(False)
@@ -237,6 +251,15 @@ class BetrachterAnsicht(QWidget):
             self._zoomfeld.addItem(f"{round(stufe * 100)} %", stufe)
         self._zoomfeld.activated.connect(self._zoom_gewaehlt)
         self._zoomfeld.lineEdit().returnPressed.connect(self._zoom_eingegeben)
+
+        self._layoutfeld = QComboBox()
+        self._layoutfeld.addItem(self.tr("Einzelseite"), "")
+        self._layoutfeld.addItem(self.tr("Doppelseiten"), "ohne")
+        self._layoutfeld.addItem(self.tr("Doppelseiten, Deckblatt einzeln"), "deckblatt")
+        self._layoutfeld.setToolTip(self.tr("Seitenanzeige: einzeln oder zwei Seiten nebeneinander, mit oder "
+                                            "ohne einzelne Startseite. Vorgabe aus „Ansicht beim Öffnen“ "
+                                            "(Dokumenteigenschaften)."))
+        self._layoutfeld.activated.connect(lambda _i: self.doppelseiten_setzen(self._layoutfeld.currentData()))
 
         self._suchfeld = QLineEdit()
         self._suchfeld.setPlaceholderText(self.tr("Suchen …"))
@@ -267,7 +290,7 @@ class BetrachterAnsicht(QWidget):
         for w in (self._btn_zurueck, self._btn_vor, self._seitenfeld, self._seiten_gesamt):
             leiste.addWidget(w)
         leiste.addSpacing(10)
-        for w in (btn_aus, self._zoomfeld, btn_ein):
+        for w in (btn_aus, self._zoomfeld, btn_ein, self._layoutfeld):
             leiste.addWidget(w)
         leiste.addSpacing(10)
         leiste.addWidget(self._suchfeld, 1)
@@ -450,6 +473,66 @@ class BetrachterAnsicht(QWidget):
             metadatum_setzen(self.liste, schluessel, wert)
             self._status.setText(self.tr("{0} übernommen: {1}").format(self.tr(bezeichnung), wert.strip()))
 
+    def doppelseiten_setzen(self, modus: str) -> None:
+        """DE: Seitenanzeige umschalten ("", "ohne", "deckblatt").
+        EN: Switch the page display ("", "ohne", "deckblatt")."""
+        self._doppel = modus if modus in ("ohne", "deckblatt") else ""
+        i = self._layoutfeld.findData(self._doppel)
+        if i >= 0 and self._layoutfeld.currentIndex() != i:
+            self._layoutfeld.setCurrentIndex(i)
+        self._bild.auswahl = None
+        self._aktualisieren()
+
+    def paar(self, index: int) -> tuple[int, int | None]:
+        """DE: (linke, rechte Seite) des Doppelseiten-Paares, in dem `index`
+            liegt; rechts None, wenn die Seite allein steht.
+        EN: (left, right page) of the two-up pair containing `index`; right
+            is None if the page stands alone."""
+        anzahl = self.liste.count()
+        if not self._doppel or anzahl == 0:
+            return index, None
+        if self._doppel == "deckblatt":
+            if index == 0:
+                return 0, None
+            links = index if index % 2 == 1 else index - 1
+        else:
+            links = index - index % 2
+        rechts = links + 1 if links + 1 < anzahl else None
+        return links, rechts
+
+    def blaettern(self, richtung: int) -> None:
+        """DE: Eine Seite bzw. (Doppelseiten) ein Paar weiter/zurueck.
+        EN: One page resp. (two-up) one pair forward/back."""
+        if not self._doppel:
+            self.seite_zeigen(self._index + richtung)
+            return
+        links, rechts = self.paar(self._index)
+        if richtung > 0:
+            ziel = (rechts if rechts is not None else links) + 1
+        else:
+            ziel = self.paar(max(0, links - 1))[0] if links > 0 else 0
+        if 0 <= ziel < self.liste.count():
+            self.seite_zeigen(ziel)
+
+    def _layout_aus_dokument(self) -> None:
+        """DE: Seitenanzeige an die "Ansicht beim Oeffnen" des Dokuments
+            anpassen, sobald sich diese (oder das Dokument) aendert.
+        EN: Follow the document's "initial view" whenever it (or the
+            document) changes."""
+        eig = getattr(self.liste, "dokument_eigenschaften", None)
+        if eig is None:
+            return
+        stand = (id(eig), eig.seitenlayout)
+        if stand == self._layout_gesehen:
+            return
+        self._layout_gesehen = stand
+        modus = {"TwoPageLeft": "ohne", "TwoColumnLeft": "ohne",
+                 "TwoPageRight": "deckblatt", "TwoColumnRight": "deckblatt"}.get(eig.seitenlayout, "")
+        self._doppel = modus
+        i = self._layoutfeld.findData(modus)
+        if i >= 0:
+            self._layoutfeld.setCurrentIndex(i)
+
     def seite_zeigen(self, index: int) -> None:
         anzahl = self.liste.count()
         if anzahl == 0:
@@ -594,10 +677,10 @@ class BetrachterAnsicht(QWidget):
             # DE: Ueber den Seitenrand hinaus scrollen blaettert weiter.
             # EN: Scrolling past the page edge turns the page.
             if delta < 0 and leiste.value() >= leiste.maximum() and self._index < self.liste.count() - 1:
-                self.seite_zeigen(self._index + 1)
+                self.blaettern(1)
                 return True
             if delta > 0 and leiste.value() <= leiste.minimum() and self._index > 0:
-                self.seite_zeigen(self._index - 1)
+                self.blaettern(-1)
                 leiste.setValue(leiste.maximum())
                 return True
         if typ in (QEvent.Type.NativeGesture, QEvent.Type.Gesture) and obj is self._bild:
@@ -641,10 +724,10 @@ class BetrachterAnsicht(QWidget):
         if typ == QEvent.Type.KeyPress and obj in (self._scroll, self._scroll.viewport()):
             taste = event.key()
             if taste in (Qt.Key.Key_PageDown, Qt.Key.Key_Right, Qt.Key.Key_Space):
-                self.seite_zeigen(self._index + 1)
+                self.blaettern(1)
                 return True
             if taste in (Qt.Key.Key_PageUp, Qt.Key.Key_Left):
-                self.seite_zeigen(self._index - 1)
+                self.blaettern(-1)
                 return True
             if taste == Qt.Key.Key_Home:
                 self.seite_zeigen(0)
@@ -678,14 +761,20 @@ class BetrachterAnsicht(QWidget):
         return pixmap
 
     def _aktualisieren(self) -> None:
+        self._layout_aus_dokument()
         anzahl = self.liste.count()
         self._seitenfeld.blockSignals(True)
         self._seitenfeld.setRange(1, max(1, anzahl))
         self._seitenfeld.setValue(self._index + 1)
         self._seitenfeld.blockSignals(False)
         self._seiten_gesamt.setText(f"/ {anzahl}")
-        self._btn_zurueck.setEnabled(self._index > 0)
-        self._btn_vor.setEnabled(self._index < anzahl - 1)
+        links, rechts = self.paar(self._index)
+        self._btn_zurueck.setEnabled(links > 0)
+        self._btn_vor.setEnabled((rechts if rechts is not None else self._index) < anzahl - 1)
+        self._bild.doppel = rechts is not None
+        if rechts is not None:
+            self._doppelt_zeichnen(links, rechts)
+            return
 
         wp = self._wp()
         if wp is None:
@@ -737,6 +826,65 @@ class BetrachterAnsicht(QWidget):
         if wp.split:
             teile.append(self.tr("wird beim Speichern zerteilt (rote Linien)"))
         self._status.setText("  ·  ".join(teile))
+
+    def _seitenmass(self, wp: WorkingPage) -> tuple[float, float, float, float]:
+        """DE: (Breite, Hoehe ungedreht, Breite, Hoehe nach Drehung) in pt.
+        EN: (width, height unrotated, width, height after rotation) in pt."""
+        import math
+        breite_pt, hoehe_pt = seitengroesse_pt(wp.source)
+        winkel = math.radians(wp.rotation)
+        return (breite_pt, hoehe_pt,
+                abs(breite_pt * math.cos(winkel)) + abs(hoehe_pt * math.sin(winkel)),
+                abs(breite_pt * math.sin(winkel)) + abs(hoehe_pt * math.cos(winkel)))
+
+    def _doppelt_zeichnen(self, links: int, rechts: int) -> None:
+        """DE: Zwei Seiten nebeneinander (gleiche Hoehe, kleiner Abstand)
+            zu einem Bild zusammensetzen. Suchtreffer, Schnittlinien und
+            Bereichsauswahl gibt es nur in der Einzelseitenansicht.
+        EN: Compose two pages side by side (same height, small gap) into one
+            image. Search hits, cut lines and area selection exist only in
+            the single-page view."""
+        seiten = [self.liste.item(i).data(Qt.ItemDataRole.UserRole) for i in (links, rechts)]
+        try:
+            masse = [self._seitenmass(wp) for wp in seiten]
+        except Exception as exc:  # noqa: BLE001
+            self._status.setText(str(exc))
+            return
+        hoehe_pt = max(m[3] for m in masse)
+        breiten_pt = [m[2] * hoehe_pt / m[3] for m in masse]
+        luecke_pt = 8.0
+        gesamt_b = sum(breiten_pt) + luecke_pt
+        sicht = self._scroll.viewport().size()
+        if self._zoom_modus == _GANZE_SEITE:
+            self._zoom = max(_ZOOM_MIN, min((sicht.width() - 16) / (gesamt_b * _PT_ZU_PX),
+                                            (sicht.height() - 16) / (hoehe_pt * _PT_ZU_PX)))
+        elif self._zoom_modus == _SEITENBREITE:
+            self._zoom = max(_ZOOM_MIN, (sicht.width() - 24) / (gesamt_b * _PT_ZU_PX))
+        self._zoomfeld_anzeigen()
+        dpr = self.devicePixelRatioF()
+        log_b = max(1, round(gesamt_b * _PT_ZU_PX * self._zoom))
+        log_h = max(1, round(hoehe_pt * _PT_ZU_PX * self._zoom))
+        bild = QPixmap(max(1, round(log_b * dpr)), max(1, round(log_h * dpr)))
+        bild.fill(QColor("#5a5a5a"))
+        maler = QPainter(bild)
+        maler.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        x = 0.0
+        for wp, m, b_pt in zip(seiten, masse, breiten_pt):
+            skala = hoehe_pt / m[3]
+            max_dim = round(max(m[0], m[1]) * skala * _PT_ZU_PX * self._zoom * dpr)
+            vorschau = vorschau_aus_basis(self._basisbild(wp, max_dim), wp)
+            ziel = QRectF(x * _PT_ZU_PX * self._zoom * dpr, 0, b_pt * _PT_ZU_PX * self._zoom * dpr, bild.height())
+            maler.drawPixmap(ziel, vorschau, QRectF(vorschau.rect()))
+            x += b_pt + luecke_pt
+        maler.end()
+        self._bild.pixmap = bild
+        self._bild.logische_groesse = (log_b, log_h)
+        self._bild.schnitte_v, self._bild.schnitte_h, self._bild.treffer = [], [], []
+        self._bild.auswahl = None
+        self._bild.resize(max(log_b + 16, sicht.width()), max(log_h + 16, sicht.height()))
+        self._bild.update()
+        self._status.setText(self.tr("Seiten {0} und {1}").format(links + 1, rechts + 1)
+                             + "  ·  " + seiten[0].source.label)
 
     # -- Lesezeichen / bookmarks --------------------------------------------
 

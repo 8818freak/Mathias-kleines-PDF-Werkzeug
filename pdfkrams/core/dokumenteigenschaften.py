@@ -51,10 +51,10 @@ SEITENLAYOUTS = {
     "": "Standard",
     "SinglePage": "Einzelne Seite",
     "OneColumn": "Einzelne Seite fortlaufend",
-    "TwoPageLeft": "Doppelseite",
-    "TwoColumnLeft": "Doppelseite fortlaufend",
-    "TwoPageRight": "Doppelseite, Deckblatt separat",
-    "TwoColumnRight": "Doppelseite fortlaufend, Deckblatt separat",
+    "TwoPageLeft": "Doppelseiten nebeneinander (ohne einzelne Startseite)",
+    "TwoColumnLeft": "Doppelseiten fortlaufend (ohne einzelne Startseite)",
+    "TwoPageRight": "Doppelseiten nebeneinander, Startseite (Deckblatt) einzeln",
+    "TwoColumnRight": "Doppelseiten fortlaufend, Startseite (Deckblatt) einzeln",
 }
 NAVIGATION = {
     "": "Nur Seite (Standard)",
@@ -96,6 +96,12 @@ FENSTEROPTIONEN = (
 #     show up under "Custom".
 _STANDARD_INFO = {"/Title", "/Author", "/Subject", "/Keywords", "/Creator", "/Producer",
                   "/CreationDate", "/ModDate", "/Trapped"}
+
+
+# DE: Felder der Ansichts-/Druckvorgaben (fuer ansicht_uebernehmen).
+# EN: Fields of the view/print presets (for ansicht_uebernehmen).
+ANSICHT_FELDER = ("seitenlayout", "navigation", "startseite", "vergroesserung", "zoom_prozent", "fenster",
+                  "leserichtung", "druckskalierung", "duplex", "papierquelle_nach_groesse", "kopien")
 
 
 @dataclass
@@ -154,6 +160,18 @@ class Dokumenteigenschaften:
 
     def kopie(self) -> "Dokumenteigenschaften":
         return copy.deepcopy(self)
+
+    def ansicht_uebernehmen(self, quelle: "Dokumenteigenschaften") -> None:
+        """DE: Nur die Ansichts- und Druckvorgaben (Ansicht beim Oeffnen,
+            Fensteroptionen, Leserichtung, Druckdialog) aus `quelle`
+            uebernehmen -- beim Zusammenfuegen mehrerer Dateien gelten die
+            der ersten Datei; Titel/Autor usw. bleiben unberuehrt.
+        EN: Take over only the view and print presets (initial view, window
+            options, reading direction, print dialog) from `quelle` -- when
+            combining several files those of the first file apply;
+            title/author etc. stay untouched."""
+        for feld in ANSICHT_FELDER:
+            setattr(self, feld, copy.deepcopy(getattr(quelle, feld)))
 
 
 @dataclass
