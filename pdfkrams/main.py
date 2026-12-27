@@ -122,6 +122,10 @@ def main() -> None:
         app.setWindowIcon(QIcon(str(symbol)))
 
     sprache = einstellungen.sprache()
+    # DE: Qt-eigene Texte (Dateidialoge unter Windows u. a.) in der Programmsprache.
+    # EN: Qt's own texts (file dialogs on Windows etc.) in the program language.
+    from pdfkrams.gui.qt_uebersetzung import qt_uebersetzung_laden
+    qt_uebersetzung_laden(app, sprache)
     if sprache != "de":
         uebersetzer = QTranslator(app)
         if uebersetzer.load(str(_UEBERSETZUNGEN_ORDNER / f"pdfkrams_{sprache}.qm")):

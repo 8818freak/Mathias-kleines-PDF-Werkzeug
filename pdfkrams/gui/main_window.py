@@ -1106,6 +1106,15 @@ class MainWindow(QMainWindow):
         self._letzter_pdf_pfad = None
         self._ungespeicherte_aenderungen = False
 
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt-Namenskonvention)
+        """DE: Beim ersten Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung).
+        EN: on first show, fit into the visible screen area (high scaling)."""
+        super().showEvent(event)
+        if not getattr(self, "_eingepasst", False):
+            self._eingepasst = True
+            from pdfkrams.gui.fenster_einpassen import einpassen
+            einpassen(self)
+
     def closeEvent(self, event) -> None:  # noqa: N802 (Qt-Namenskonvention)
         if not self._ungespeicherte_aenderungen_bestaetigen(
             self.tr("Ungespeicherte Änderungen"),

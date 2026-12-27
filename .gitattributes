@@ -1,0 +1,4 @@
+# DE: Windows-Stapeldateien brauchen CRLF, sonst laufen sie in cmd nicht.
+# EN: Windows batch files need CRLF, otherwise they do not run in cmd.
+*.bat text eol=crlf
+*.cmd text eol=crlf

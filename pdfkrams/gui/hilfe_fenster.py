@@ -61,6 +61,9 @@ class HilfeFenster(QWidget):
         super().__init__(parent)
         self.setWindowTitle(self.tr("Bedienungsanleitung"))
         self.resize(900, 800)
+        # DE: bei hoher Skalierung nicht groesser als der Bildschirm. EN: not larger than the screen.
+        from pdfkrams.gui.fenster_einpassen import einpassen
+        einpassen(self)
 
         self._browser = QTextBrowser()
         self._browser.setOpenExternalLinks(True)

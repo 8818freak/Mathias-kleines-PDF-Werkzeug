@@ -1014,6 +1014,15 @@ class BetrachterFenster(QWidget):
             self.resize(800, 1000)
         QShortcut(QKeySequence.StandardKey.Close, self, activated=self.close)
 
+    def showEvent(self, event) -> None:  # noqa: N802
+        """DE: Beim ersten Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung).
+        EN: on first show, fit into the visible screen area (high scaling)."""
+        super().showEvent(event)
+        if not getattr(self, "_eingepasst", False):
+            self._eingepasst = True
+            from pdfkrams.gui.fenster_einpassen import einpassen
+            einpassen(self)
+
     def closeEvent(self, event) -> None:  # noqa: N802
         einstellungen.betrachter_geometrie_setzen(self.saveGeometry())
         super().closeEvent(event)

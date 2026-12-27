@@ -7220,6 +7220,18 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
         <source>Geschriebene Dateien: {0} → {1} (Zuwachs {2}, {3:.1f} %).</source>
         <translation>Written files: {0} → {1} (growth {2}, {3:.1f} %).</translation>
     </message>
+    <message>
+        <source>mit Warnung</source>
+        <translation>with warning</translation>
+    </message>
+    <message>
+        <source>WARNUNG: jbig2enc ist bei {anzahl} von {kandidaten} Bild(ern) ausgefallen ({fehler}) -- diese nicht umgepackt</source>
+        <translation>WARNING: jbig2enc failed for {anzahl} of {kandidaten} image(s) ({fehler}) -- these were not repacked</translation>
+    </message>
+    <message>
+        <source>{0} mit Warnung.</source>
+        <translation>{0} with warning.</translation>
+    </message>
 </context>
 <context>
     <name>TextschichtToolWidget</name>
@@ -7441,6 +7453,14 @@ Continue?</translation>
     <message>
         <source>Im gewählten Ordner liegen keine PDF-Dateien.</source>
         <translation>There are no PDF files in the chosen folder.</translation>
+    </message>
+    <message>
+        <source>jbig2enc ausgefallen</source>
+        <translation>jbig2enc failed</translation>
+    </message>
+    <message>
+        <source>Bei {0} Datei(en) ist der JBIG2-Kodierer jbig2enc während der Arbeit ausgefallen; diese Bilder wurden nicht umgepackt (siehe Spalte „Grund“). jbig2enc bzw. jbig2.exe prüfen oder neu installieren.</source>
+        <translation>For {0} file(s) the JBIG2 encoder jbig2enc failed while working; these images were not repacked (see the “Reason” column). Check or reinstall jbig2enc resp. jbig2.exe.</translation>
     </message>
 </context>
 </TS>

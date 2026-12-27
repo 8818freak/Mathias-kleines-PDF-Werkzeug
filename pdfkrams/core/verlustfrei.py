@@ -57,7 +57,7 @@ import pymupdf as fitz
 
 from . import jbig2
 from .stapel import (
-    FEHLER, OK, UEBERSPRUNGEN, UNVERAENDERT, Ausgabe, Ergebnis, Grund, LaufAbgebrochen,
+    FEHLER, OK, UEBERSPRUNGEN, UNVERAENDERT, WARNUNG, Ausgabe, Ergebnis, Grund, LaufAbgebrochen,
 )
 
 # DE: Filter, deren Bilder schon optimal bzw. verlustbehaftet sind -- nie anfassen.
@@ -183,7 +183,8 @@ def _zuruecksetzen(doc: fitz.Document, b: _Bild, roh_alt: bytes) -> None:
 def bilder_umpacken(doc: fitz.Document, programm: Path,
                     abbrechen: Callable[[], bool] | None = None,
                     fortschritt: Callable[[int, int], None] | None = None,
-                    arbeitsordner: Path | None = None) -> tuple[int, int, int]:
+                    arbeitsordner: Path | None = None,
+                    ausfaelle: list[str] | None = None) -> tuple[int, int, int]:
     """
     DE: Alle geeigneten 1-Bit-Bilder in `doc` (im Speicher) verlustfrei nach
         JBIG2 umpacken. Liefert (Kandidaten, ersetzt, ersparte Bytes der
@@ -191,6 +192,12 @@ def bilder_umpacken(doc: fitz.Document, programm: Path,
     EN: Losslessly repack all suitable 1-bit images in `doc` (in memory) to
         JBIG2. Returns (candidates, replaced, saved bytes of the image data
         streams). Every replaced image is checked bit for bit.
+    DE: `ausfaelle` (Liste) sammelt die Fehlermeldungen, wenn jbig2enc im
+        Betrieb ausfaellt -- damit das gemeldet wird statt still nur die
+        Struktur zu verkleinern.
+    EN: `ausfaelle` (list) collects the error messages when jbig2enc fails at
+        run time -- so it is reported instead of silently shrinking only the
+        structure.
     """
     kandidaten = _bild_kandidaten(doc)
     ersetzt = 0
@@ -210,7 +217,9 @@ def bilder_umpacken(doc: fitz.Document, programm: Path,
             continue
         try:
             neu = jbig2.generisch_kodieren(programm, dekodiert, b.breite, b.hoehe, arbeitsordner)
-        except jbig2.Jbig2Fehler:
+        except jbig2.Jbig2Fehler as exc:
+            if ausfaelle is not None:
+                ausfaelle.append(str(exc)[:160])
             continue
         if len(neu) >= len(roh_alt):
             continue
@@ -318,8 +327,10 @@ def verlustfrei_verkleinern(quelle: Path, ausgabe: Ausgabe, programm: Path | Non
         seiten = doc.page_count
         texte = _seitentexte(doc)
         kandidaten = ersetzt = 0
+        ausfaelle: list[str] = []
         if programm is not None:
-            kandidaten, ersetzt, _gespart = bilder_umpacken(doc, programm, abbrechen, fortschritt)
+            kandidaten, ersetzt, _gespart = bilder_umpacken(doc, programm, abbrechen, fortschritt,
+                                                            ausfaelle=ausfaelle)
         else:
             kandidaten = len(_bild_kandidaten(doc))
         if abbrechen is not None and abbrechen():
@@ -353,6 +364,10 @@ def verlustfrei_verkleinern(quelle: Path, ausgabe: Ausgabe, programm: Path | Non
 
     if programm is None and kandidaten:
         erg.gruende.append(Grund("jbig2_fehlt"))
+    # DE: jbig2enc im Betrieb ausgefallen: deutlich melden (Status WARNUNG, Grund vorn).
+    # EN: jbig2enc failed at run time: report clearly (status WARNUNG, reason first).
+    ausfall = (Grund("jbig2_fehler", {"anzahl": len(ausfaelle), "kandidaten": kandidaten,
+                                      "fehler": ausfaelle[0]}) if ausfaelle else None)
     if gewaehlt is None:
         if abweichung is not None:
             erg.gruende.insert(0, Grund("pruefung", {"was": abweichung}))
@@ -363,6 +378,9 @@ def verlustfrei_verkleinern(quelle: Path, ausgabe: Ausgabe, programm: Path | Non
         if kopie is not None:
             erg.ausgabe = kopie
             erg.gruende.append(Grund("kopiert"))
+        if ausfall is not None:
+            erg.status = WARNUNG
+            erg.gruende.insert(0, ausfall)
         return erg
 
     import tempfile
@@ -376,4 +394,7 @@ def verlustfrei_verkleinern(quelle: Path, ausgabe: Ausgabe, programm: Path | Non
         erg.gruende.append(Grund("jbig2", {"bilder": ersetzt, "kandidaten": kandidaten}))
     else:
         erg.gruende.append(Grund("nur_struktur"))
+    if ausfall is not None:
+        erg.status = WARNUNG
+        erg.gruende.insert(0, ausfall)
     return erg

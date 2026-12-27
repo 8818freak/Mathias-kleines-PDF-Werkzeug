@@ -36,6 +36,9 @@ OK = "ok"                    # DE: verkleinert bzw. Text uebertragen / EN: shrun
 UNVERAENDERT = "unveraendert"  # DE: Original behalten (nicht kleiner) / EN: original kept (not smaller)
 UEBERSPRUNGEN = "uebersprungen"
 FEHLER = "fehler"
+# DE: Datei bearbeitet bzw. behalten, aber mit Warnung (z. B. jbig2enc im Betrieb ausgefallen).
+# EN: file processed resp. kept, but with a warning (e.g. jbig2enc failed at run time).
+WARNUNG = "warnung"
 
 # DE: Deutsche Grundtexte (Schluessel -> Vorlage mit {benannten} Feldern).
 #     Die Oberflaeche hat dieselben Schluessel mit tr()-Texten.
@@ -46,6 +49,7 @@ GRUENDE_DE: dict[str, str] = {
     "nur_struktur": "nur Struktur verlustfrei komprimiert",
     "nicht_kleiner": "Ergebnis nicht kleiner -- Original behalten",
     "jbig2_fehlt": "jbig2enc nicht gefunden -- 1-Bit-Bilder nicht umgepackt",
+    "jbig2_fehler": "WARNUNG: jbig2enc ist bei {anzahl} von {kandidaten} Bild(ern) ausgefallen ({fehler}) -- diese nicht umgepackt",
     "verschluesselt": "verschlüsselt (Passwort nötig)",
     "signiert": "digital signiert -- Signatur würde ungültig",
     "nicht_lesbar": "nicht lesbar: {fehler}",

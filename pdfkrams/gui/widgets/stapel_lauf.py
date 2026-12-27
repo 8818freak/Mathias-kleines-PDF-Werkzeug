@@ -261,6 +261,7 @@ class StapelLauf(QWidget):
             stapel.UNVERAENDERT: self.tr("Original behalten"),
             stapel.UEBERSPRUNGEN: self.tr("übersprungen"),
             stapel.FEHLER: self.tr("Fehler"),
+            stapel.WARNUNG: self.tr("mit Warnung"),
         }.get(status, status)
 
     def _grund_vorlagen(self) -> dict[str, str]:
@@ -269,6 +270,8 @@ class StapelLauf(QWidget):
             "nur_struktur": self.tr("nur Struktur verlustfrei komprimiert"),
             "nicht_kleiner": self.tr("Ergebnis nicht kleiner -- Original behalten"),
             "jbig2_fehlt": self.tr("jbig2enc nicht gefunden -- 1-Bit-Bilder nicht umgepackt"),
+            "jbig2_fehler": self.tr("WARNUNG: jbig2enc ist bei {anzahl} von {kandidaten} Bild(ern) ausgefallen "
+                                    "({fehler}) -- diese nicht umgepackt"),
             "verschluesselt": self.tr("verschlüsselt (Passwort nötig)"),
             "signiert": self.tr("digital signiert -- Signatur würde ungültig"),
             "nicht_lesbar": self.tr("nicht lesbar: {fehler}"),
@@ -433,12 +436,14 @@ class StapelLauf(QWidget):
         """DE: Eine Zeile Summen fuer den Abschluss. EN: one line of totals."""
         e = self.ergebnisse
         anzahl = {s: sum(1 for x in e if x.status == s) for s in
-                  (stapel.OK, stapel.UNVERAENDERT, stapel.UEBERSPRUNGEN, stapel.FEHLER)}
+                  (stapel.OK, stapel.UNVERAENDERT, stapel.UEBERSPRUNGEN, stapel.FEHLER, stapel.WARNUNG)}
         geschrieben = [x for x in e if x.nachher is not None]
         vorher = sum(x.vorher for x in geschrieben)
         nachher = sum(x.nachher for x in geschrieben)
         text = self.tr("{0} erledigt, {1} Original behalten, {2} übersprungen, {3} Fehler.").format(
             anzahl[stapel.OK], anzahl[stapel.UNVERAENDERT], anzahl[stapel.UEBERSPRUNGEN], anzahl[stapel.FEHLER])
+        if anzahl[stapel.WARNUNG]:
+            text += " " + self.tr("{0} mit Warnung.").format(anzahl[stapel.WARNUNG])
         if geschrieben:
             prozent = (vorher - nachher) / vorher * 100 if vorher else 0.0
             if nachher <= vorher:

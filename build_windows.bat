@@ -123,7 +123,26 @@ rem     zusaetzlich ausdruecklich nennen.
 rem EN: Text recognition (Windows.Media.Ocr via PyWinRT): winrt ships its own
 rem     PyInstaller hook (collects the _table.pywinrt files); name the modules
 rem     explicitly here as well.
-pyinstaller --onefile --windowed --icon "symbol\Programmsymbol.ico" --version-file "build\versionsinfo.txt" --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" --noconfirm pdfkrams\main.py
+rem DE: jbig2enc (seit 2.1, fuer "Verlustfrei verkleinern"): Herkunft MSYS2, Zweig ucrt64,
+rem     Paket mingw-w64-ucrt-x86_64-jbig2enc 0.32-1 (unveraendert). Vor dem Bauen gehoeren
+rem     jbig2.exe, alle benoetigten DLLs (in der MSYS2-UCRT64-Shell mit "ntldd -R jbig2.exe"
+rem     ermitteln) und der Ordner LICENSES nach build\jbig2enc\ -- dieser Ordner liegt NICHT im
+rem     Repository (build\ ist ignoriert; auf dem Mac liegen dort die Mac-dylibs). Die
+rem     Quelltexte der mitgelieferten Bibliotheken (GPL: libjbig) liegen dem Release bei, siehe
+rem     THIRD-PARTY-NOTICES.md. Fehlt der Ordner, wird ohne jbig2enc gebaut (Hinweis im Programm).
+rem     --noupx: UPX-gepackte DLLs/exe brechen gern und loesen Virenscanner aus.
+rem EN: jbig2enc (since 2.1): from MSYS2 ucrt64, package mingw-w64-ucrt-x86_64-jbig2enc 0.32-1
+rem     (unchanged). Before building, put jbig2.exe, all required DLLs (find them with
+rem     "ntldd -R jbig2.exe" in the MSYS2 UCRT64 shell) and the LICENSES folder into
+rem     build\jbig2enc\ -- NOT part of the repository. Sources of the bundled libraries are
+rem     shipped with the release. Missing folder: build without jbig2enc.
+set "JBIG2_DATEN="
+if exist "build\jbig2enc\jbig2.exe" (
+    set "JBIG2_DATEN=--add-data build\jbig2enc;jbig2enc"
+) else (
+    echo HINWEIS: build\jbig2enc\jbig2.exe fehlt -- baue ohne jbig2enc.
+)
+pyinstaller --onefile --windowed --noupx --icon "symbol\Programmsymbol.ico" --version-file "build\versionsinfo.txt" --name "%APPNAME%" --hidden-import winrt.windows.media.ocr --hidden-import winrt.windows.graphics.imaging --hidden-import winrt.windows.globalization --hidden-import winrt.windows.storage.streams --hidden-import winrt.windows.foundation --hidden-import winrt.windows.foundation.collections --add-data "pdfkrams\uebersetzungen;pdfkrams\uebersetzungen" --add-data "pdfkrams\hilfe;pdfkrams\hilfe" --add-data "pdfkrams\logo;pdfkrams\logo" %JBIG2_DATEN% --noconfirm pdfkrams\main.py
 if errorlevel 1 (
     echo.
     echo FEHLER: PyInstaller-Build fehlgeschlagen -- siehe Meldungen oben.

@@ -118,12 +118,45 @@ Apache-2.0 ist mit der GPLv3 vereinbar; als eigener Prozess ist jbig2enc ohnehin
 kein Teil des GPL-Programms. Ohne jbig2enc verkleinert das Werkzeug nur die
 Struktur und zeigt einen Hinweis.
 
-**Windows:** Die exe enthält jbig2enc derzeit **nicht**. Wer es nutzen möchte,
-legt eine `jbig2.exe` (samt benötigter DLLs, z. B. aus einem MSYS2-/vcpkg-Bau
-von jbig2enc und Leptonica) neben `Mathias kleines PDF-Werkzeug.exe` oder setzt
-die Umgebungsvariable `PDFKRAMS_JBIG2` auf den Pfad. Zum Mitliefern im Build:
-in `build_windows.bat` `--add-binary "<pfad>\jbig2.exe;jbig2enc"` (plus DLLs)
-ergänzen und die Lizenztexte obiger Tabelle beilegen.
+**Windows (seit / since 2.1.0):** Die exe enthält jbig2enc fest (Ordner
+`jbig2enc/`, Lizenztexte in `jbig2enc/LICENSES/`, im Zip zusätzlich als Ordner
+`jbig2enc-LICENSES/`). Herkunft: MSYS2, Zweig ucrt64, Paket
+`mingw-w64-ucrt-x86_64-jbig2enc` 0.32-1, unverändert. Vor dem Bauen gehören
+`jbig2.exe`, alle DLLs (mit `ntldd -R` ermitteln) und `LICENSES/` nach
+`build/jbig2enc/`.
+
+| Komponente / component (Windows) | Version | Lizenz / license |
+|---|---|---|
+| jbig2enc | 0.32 | Apache-2.0 |
+| Leptonica | 1.87.0 | BSD-2-Clause |
+| libpng | 1.6.59 | libpng License |
+| libjpeg-turbo | 3.2.2 | IJG License + BSD-3-Clause + zlib |
+| giflib | 6.1.3 | MIT |
+| libtiff | 4.7.2 | libtiff License |
+| libwebp, libwebpmux, libsharpyuv | 1.6.0 | BSD-3-Clause |
+| OpenJPEG | 2.5.4 | BSD-2-Clause |
+| zstd | 1.6.0 | BSD-3-Clause (wahlweise / or GPL-2.0) |
+| liblzma (xz) | 5.8.5 | 0BSD |
+| zlib | 1.4 | Zlib |
+| libdeflate | 1.27 | MIT |
+| JBIG-KIT (libjbig) | 2.2 | GPL-2.0-or-later |
+| LERC | 4.3.1 | Apache-2.0 |
+| libgcc, libstdc++ | 16.2.0 | GPL-3.0 mit / with GCC Runtime Library Exception 3.1 |
+| winpthreads | 14.0.0 | MIT + BSD-3-Clause |
+
+**Quelltext / corresponding source (GPL):** `libjbig-0.dll` (JBIG-KIT 2.2,
+GPL-2.0-or-later, von libtiff eingebunden / pulled in by libtiff) verlangt die
+Beigabe des Quelltexts. Die vollständigen Quelltexte genau der mitgelieferten
+Versionen von JBIG-KIT, jbig2enc, Leptonica und libtiff liegen dem Release als
+MSYS2-Quellpakete bei (Ordner `Quellen-Drittbibliotheken/` neben der exe bzw.
+als Release-Datei auf GitHub): `mingw-w64-jbigkit-2.2-1.src.tar.zst`,
+`mingw-w64-jbig2enc-0.32-1.src.tar.zst`, `mingw-w64-leptonica-1.87.0-2.src.tar.zst`,
+`mingw-w64-libtiff-4.7.2-2.src.tar.zst` (Herkunft: https://repo.msys2.org/mingw/sources/).
+Die gcc-Laufzeit steht unter der GCC Runtime Library Exception (keine
+Quelltextpflicht); die übrigen Pakete sind BSD/MIT/Zlib/0BSD/Apache. Paketnamen
+und Versionen aller DLLs: `jbig2enc/LICENSES/UEBERSICHT.txt`.
+The Mac bundle contains no libjbig (checked with otool), so it only needs the
+license texts in `jbig2enc/LIZENZEN/`.
 
 **EN:** The "Lossless shrink (JBIG2)" tool calls the standalone program
 **jbig2enc** (Apache-2.0) as a separate process, exclusively in the lossless
@@ -131,11 +164,9 @@ ergänzen und die Lizenztexte obiger Tabelle beilegen.
 installed at build time (folder `jbig2enc/` in the bundle), together with the
 libraries it needs (table above) and their license texts in
 `jbig2enc/LIZENZEN/`. Apache-2.0 is compatible with the GPLv3; as a separate
-process jbig2enc is not part of the GPL program anyway. **Windows:** the exe
-currently does **not** include jbig2enc; put a `jbig2.exe` (plus DLLs) next to
-the exe or set `PDFKRAMS_JBIG2`; to bundle it, add
-`--add-binary "<path>\jbig2.exe;jbig2enc"` to `build_windows.bat` and ship the
-license texts.
+process jbig2enc is not part of the GPL program anyway. **Windows (since
+2.1.0):** the exe includes jbig2enc from MSYS2 ucrt64 (table above, license
+texts in `jbig2enc/LICENSES/`, also as folder `jbig2enc-LICENSES/` in the zip).
 
 ---
 

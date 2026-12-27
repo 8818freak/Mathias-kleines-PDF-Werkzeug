@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 from pdfkrams.core import jbig2, stapel
 from pdfkrams.core.verlustfrei import verlustfrei_verkleinern
 from pdfkrams.gui.widgets.datei_dialoge import einzeln_oeffnen_dialog, ordner_dialog
+from pdfkrams.gui.widgets.hinweis import WARNUNG
 from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 from pdfkrams.gui.widgets.page_list import PageListWidget
 from pdfkrams.gui.widgets.stapel_lauf import AusgabeWahl, StapelLauf
@@ -112,6 +113,17 @@ class VerlustfreiToolWidget(QWidget):
         self.ausgabe_wahl.setEnabled(not laeuft)
 
     def _lauf_beendet(self, abgebrochen: bool) -> None:
+        # DE: jbig2enc im Betrieb ausgefallen -> deutliche Warnung statt "Fertig".
+        # EN: jbig2enc failed at run time -> clear warning instead of "Done".
+        ausfaelle = [e for e in self.lauf.ergebnisse if e.status == stapel.WARNUNG
+                     and any(g.schluessel == "jbig2_fehler" for g in e.gruende)]
+        if ausfaelle:
+            einblenden(self, self.tr("jbig2enc ausgefallen"),
+                       self.tr("Bei {0} Datei(en) ist der JBIG2-Kodierer jbig2enc während der Arbeit "
+                               "ausgefallen; diese Bilder wurden nicht umgepackt (siehe Spalte „Grund“). "
+                               "jbig2enc bzw. jbig2.exe prüfen oder neu installieren.").format(len(ausfaelle))
+                       + "\n" + self.lauf.zusammenfassung(), art=WARNUNG)
+            return
         einblenden(self, self.tr("Abgebrochen") if abgebrochen else self.tr("Fertig"),
                    self.lauf.zusammenfassung())
 
