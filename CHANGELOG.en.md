@@ -4,6 +4,51 @@
 
 All notable changes to this project are documented here.
 
+Mathias' kleines PDF-Werkzeug (Mathias' little PDF tool) · version 2.1.0 · as of 2026-12-27
+
+## [2.1.0] – 2026-12-27
+
+### Added
+
+- **"Lossless shrink (JBIG2)" tool**: makes existing PDF files smaller
+  without any loss of quality, for one file or a whole folder (optionally
+  with subfolders). Black-and-white page images (CCITT G3/G4,
+  Flate/LZW/uncompressed at 1 bit per pixel, image masks too) are repacked
+  bit-exactly to JBIG2 with jbig2enc – exclusively with the lossless
+  "generic region" procedure, never in symbol/text mode (character pattern
+  matching). After repacking, every image is decoded and compared bit for
+  bit and only replaced if it gets smaller and stays the same. In addition,
+  losslessly: remove unused and duplicate objects, pack data streams more
+  tightly, object streams. JPEG, JPEG2000, colour and greyscale images are
+  not re-encoded. The result is only taken over if the file is smaller and
+  page count and text stay the same; the file's modification date and
+  permissions are preserved. Digitally signed and encrypted files are
+  skipped. Without jbig2enc a notice appears and only the structure is
+  compressed.
+- **"Transfer text layer" tool**: puts the invisible text of an OCR
+  version (e.g. ABBYY FineReader) onto the unchanged pages of the original
+  scan – for one pair of files or two folders (paired by the same file
+  name resp. the same subfolder). The page images stay byte for byte; only
+  the text objects are taken over (invisible rendering mode), without
+  embedded font programs. Pages with a different rotation or
+  portrait/landscape orientation are skipped and reported; if the original
+  already has text, the file is not filled twice (optionally only the pages
+  without own text).
+- **Batch processing for both tools**: output into a target folder
+  (subfolders are recreated, optionally files that were not improved are
+  copied too) or replace originals with a backup copy (one folder per run
+  with date and time, by default outside the processed folders). The run
+  happens in the background and the program stays usable; progress per run
+  and per file, cancel button. Final report as a table (file, before,
+  after, saving, status, reason), savable as TSV.
+- Shortcuts: Lossless shrink ⌥⌘U (Ctrl+Alt+U), Transfer text layer ⌥⌘T
+  (Ctrl+Alt+T).
+
+### Documentation
+
+- Manual extended by both tools; the PDF manuals now show
+  "Page X of Y · program version · as of" at the bottom of every page.
+
 ## [2.0.0] – 2026-12-25
 
 ### Added

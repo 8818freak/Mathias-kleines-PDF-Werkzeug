@@ -76,6 +76,21 @@ echo "Erzeuge .spec-Datei ..."
 if [ ! -f symbol/Programmsymbol.icns ]; then
   "$PY" symbol/symbol_erzeugen.py
 fi
+# DE: jbig2enc (seit 2.1, fuer "Verlustfrei verkleinern") mitliefern, falls auf
+#     dem Baurechner installiert (brew install jbig2enc): jbig2enc_sammeln.py
+#     kopiert Programm + Bibliotheken nach build/jbig2enc und schreibt die
+#     Verweise auf @loader_path um. Fehlt es, wird die App ohne gebaut -- das
+#     Werkzeug zeigt dann einen Hinweis. Lizenz: THIRD-PARTY-NOTICES.md.
+# EN: Bundle jbig2enc (since 2.1, for "Lossless shrink") if installed on the
+#     build machine: jbig2enc_sammeln.py copies program + libraries into
+#     build/jbig2enc and rewrites references to @loader_path. If missing, the
+#     app is built without it -- the tool then shows a notice.
+JBIG2_DATEN=()
+if "$PY" jbig2enc_sammeln.py build/jbig2enc; then
+  JBIG2_DATEN=(--add-data "build/jbig2enc:jbig2enc")
+else
+  echo "Hinweis: jbig2enc nicht gefunden -- App ohne JBIG2-Kodierer (brew install jbig2enc)."
+fi
 "$PY" -m PyInstaller.utils.cliutils.makespec --windowed --name "$APPNAME" \
   --icon symbol/Programmsymbol.icns \
   --osx-bundle-identifier de.telefonanleitungen.pdfkrams \
@@ -84,6 +99,7 @@ fi
   --add-data "pdfkrams/uebersetzungen:pdfkrams/uebersetzungen" \
   --add-data "pdfkrams/hilfe:pdfkrams/hilfe" \
   --add-data "pdfkrams/logo:pdfkrams/logo" \
+  ${JBIG2_DATEN[@]+"${JBIG2_DATEN[@]}"} \
   pdfkrams/main.py
 
 "$PY" - "$APPNAME.spec" <<'PYEOF'

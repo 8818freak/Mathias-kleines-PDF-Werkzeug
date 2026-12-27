@@ -4,6 +4,53 @@
 
 Alle nennenswerten Änderungen an diesem Projekt werden hier festgehalten.
 
+Mathias' kleines PDF-Werkzeug · Version 2.1.0 · Stand 27.12.2026
+
+## [2.1.0] – 2026-12-27
+
+### Neu
+
+- **Werkzeug „Verlustfrei verkleinern (JBIG2)“**: macht vorhandene
+  PDF-Dateien ohne jeden Qualitätsverlust kleiner, für eine Datei oder
+  einen ganzen Ordner (wahlweise mit Unterordnern). Schwarzweiß-Seitenbilder
+  (CCITT G3/G4, Flate/LZW/unkomprimiert mit 1 Bit je Pixel, auch
+  Bildmasken) werden mit jbig2enc bitgenau nach JBIG2 umgepackt –
+  ausschließlich im verlustfreien Verfahren „generic region“, nie im
+  Symbol-/Textmodus (Zeichen-Mustererkennung). Jedes Bild wird nach dem
+  Umpacken dekodiert und Bit für Bit verglichen und nur ersetzt, wenn es
+  kleiner wird und gleich bleibt. Dazu verlustfrei: unbenutzte und doppelte
+  Objekte entfernen, Datenströme dichter packen, Objekt-Streams. JPEG-,
+  JPEG2000-, Farb- und Graustufenbilder werden nicht neu kodiert. Das
+  Ergebnis wird nur übernommen, wenn die Datei kleiner ist und Seitenzahl
+  und Text gleich bleiben; Änderungsdatum und Zugriffsrechte der Datei
+  bleiben erhalten. Digital signierte und verschlüsselte Dateien werden
+  übersprungen. Fehlt jbig2enc, erscheint ein Hinweis, und es wird nur die
+  Struktur komprimiert.
+- **Werkzeug „Textschicht übertragen“**: legt den unsichtbaren Text einer
+  OCR-Fassung (z. B. ABBYY FineReader) auf die unveränderten Seiten des
+  Original-Scans – für ein Dateipaar oder zwei Ordner (Zuordnung über
+  gleichen Dateinamen bzw. gleichen Unterordner). Die Seitenbilder bleiben
+  Byte für Byte erhalten; übernommen werden nur die Textobjekte
+  (Darstellungsart unsichtbar), ohne eingebettete Schriftprogramme. Seiten
+  mit abweichender Drehung oder Hoch-/Querlage werden übersprungen und
+  gemeldet; hat das Original schon Text, wird die Datei nicht doppelt
+  belegt (wahlweise nur die Seiten ohne eigenen Text).
+- **Stapelverarbeitung für beide Werkzeuge**: Ausgabe in einen Zielordner
+  (Unterordner werden nachgebildet, auf Wunsch auch nicht verbesserte
+  Dateien mitkopiert) oder Originale ersetzen mit Sicherungskopie (je Lauf
+  ein Ordner mit Datum und Uhrzeit, Vorgabe außerhalb der bearbeiteten
+  Ordner). Der Lauf geht im Hintergrund, das Programm bleibt bedienbar;
+  Fortschritt je Lauf und je Datei, Abbrechen-Knopf. Abschlussbericht als
+  Tabelle (Datei, vorher, nachher, Ersparnis, Status, Grund), speicherbar
+  als TSV.
+- Tastenkürzel: Verlustfrei verkleinern ⌥⌘U (Strg+Alt+U), Textschicht
+  übertragen ⌥⌘T (Strg+Alt+T).
+
+### Dokumentation
+
+- Anleitung um beide Werkzeuge ergänzt; die PDF-Handbücher tragen jetzt
+  auf jeder Seite unten „Seite X von Y · Programm Ver. · Stand“.
+
 ## [2.0.0] – 2026-12-25
 
 ### Neu

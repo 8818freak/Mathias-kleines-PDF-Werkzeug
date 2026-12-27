@@ -2615,6 +2615,14 @@ Open the release page now?</translation>
         <source>Die Barrierefreiheits-Struktur (Tags) der Quelldatei konnte nicht übertragen werden. Die gespeicherte PDF ist für Bildschirmleser nicht ausgezeichnet.</source>
         <translation>The accessibility structure (tags) of the source file could not be transferred. The saved PDF is not tagged for screen readers.</translation>
     </message>
+    <message>
+        <source>Verlustfrei verkleinern (JBIG2)</source>
+        <translation>Lossless shrink (JBIG2)</translation>
+    </message>
+    <message>
+        <source>Textschicht übertragen</source>
+        <translation>Transfer text layer</translation>
+    </message>
 </context>
 <context>
     <name>MetadatenToolWidget</name>
@@ -6973,6 +6981,466 @@ Afterwards, freely drag each part with the mouse (clicking selects it). For the 
     <message>
         <source>Änderungsdatum anhängen</source>
         <translation>append modification date</translation>
+    </message>
+</context>
+<context>
+    <name>AusgabeWahl</name>
+    <message>
+        <source>Ausgabe</source>
+        <translation>Output</translation>
+    </message>
+    <message>
+        <source>In einen Zielordner schreiben (Unterordner bleiben erhalten)</source>
+        <translation>Write into a target folder (subfolders are kept)</translation>
+    </message>
+    <message>
+        <source>(noch keiner gewählt)</source>
+        <translation>(none chosen yet)</translation>
+    </message>
+    <message>
+        <source>Zielordner wählen …</source>
+        <translation>Choose target folder …</translation>
+    </message>
+    <message>
+        <source>Nicht verbesserte Dateien trotzdem in den Zielordner kopieren</source>
+        <translation>Copy files that were not improved into the target folder as well</translation>
+    </message>
+    <message>
+        <source>Originale ersetzen (vorher Sicherungskopie)</source>
+        <translation>Replace originals (backup copy first)</translation>
+    </message>
+    <message>
+        <source>Sicherungsordner wählen …</source>
+        <translation>Choose backup folder …</translation>
+    </message>
+    <message>
+        <source>Sicherungen nach: {0}/&lt;Datum Uhrzeit&gt;/</source>
+        <translation>Backups go to: {0}/&lt;date time&gt;/</translation>
+    </message>
+    <message>
+        <source>Zielordner wählen</source>
+        <translation>Choose target folder</translation>
+    </message>
+    <message>
+        <source>Ordner für Sicherungskopien wählen</source>
+        <translation>Choose folder for backup copies</translation>
+    </message>
+</context>
+<context>
+    <name>StapelLauf</name>
+    <message>
+        <source>Bereit.</source>
+        <translation>Ready.</translation>
+    </message>
+    <message>
+        <source>aktuelle Datei %p %</source>
+        <translation>current file %p %</translation>
+    </message>
+    <message>
+        <source>Abbrechen</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Datei</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <source>vorher</source>
+        <translation>before</translation>
+    </message>
+    <message>
+        <source>nachher</source>
+        <translation>after</translation>
+    </message>
+    <message>
+        <source>Ersparnis</source>
+        <translation>Saving</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Grund</source>
+        <translation>Reason</translation>
+    </message>
+    <message>
+        <source>Bericht als TSV speichern …</source>
+        <translation>Save report as TSV …</translation>
+    </message>
+    <message>
+        <source>erledigt</source>
+        <translation>done</translation>
+    </message>
+    <message>
+        <source>Original behalten</source>
+        <translation>original kept</translation>
+    </message>
+    <message>
+        <source>übersprungen</source>
+        <translation>skipped</translation>
+    </message>
+    <message>
+        <source>Fehler</source>
+        <translation>error</translation>
+    </message>
+    <message>
+        <source>{bilder} von {kandidaten} 1-Bit-Bild(ern) als JBIG2 (verlustfrei)</source>
+        <translation>{bilder} of {kandidaten} 1-bit image(s) as JBIG2 (lossless)</translation>
+    </message>
+    <message>
+        <source>nur Struktur verlustfrei komprimiert</source>
+        <translation>structure compressed losslessly only</translation>
+    </message>
+    <message>
+        <source>Ergebnis nicht kleiner -- Original behalten</source>
+        <translation>result not smaller -- original kept</translation>
+    </message>
+    <message>
+        <source>jbig2enc nicht gefunden -- 1-Bit-Bilder nicht umgepackt</source>
+        <translation>jbig2enc not found -- 1-bit images not repacked</translation>
+    </message>
+    <message>
+        <source>verschlüsselt (Passwort nötig)</source>
+        <translation>encrypted (password needed)</translation>
+    </message>
+    <message>
+        <source>digital signiert -- Signatur würde ungültig</source>
+        <translation>digitally signed -- the signature would become invalid</translation>
+    </message>
+    <message>
+        <source>nicht lesbar: {fehler}</source>
+        <translation>not readable: {fehler}</translation>
+    </message>
+    <message>
+        <source>Nachprüfung fehlgeschlagen ({was}) -- Original behalten</source>
+        <translation>verification failed ({was}) -- original kept</translation>
+    </message>
+    <message>
+        <source>abgebrochen</source>
+        <translation>cancelled</translation>
+    </message>
+    <message>
+        <source>Text auf {seiten} Seite(n) übertragen</source>
+        <translation>text transferred to {seiten} page(s)</translation>
+    </message>
+    <message>
+        <source>Seiten {seiten} übersprungen (gedreht/Lage verschieden)</source>
+        <translation>pages {seiten} skipped (rotated/different orientation)</translation>
+    </message>
+    <message>
+        <source>Original hat bereits Text (Seiten {seiten}) -- nicht gedoppelt</source>
+        <translation>original already has text (pages {seiten}) -- not doubled</translation>
+    </message>
+    <message>
+        <source>Seiten mit eigenem Text ausgelassen: {seiten}</source>
+        <translation>pages with own text left out: {seiten}</translation>
+    </message>
+    <message>
+        <source>keine OCR-Datei gleichen Namens gefunden</source>
+        <translation>no OCR file with the same name found</translation>
+    </message>
+    <message>
+        <source>Seitenzahl verschieden ({a} / {b})</source>
+        <translation>different page count ({a} / {b})</translation>
+    </message>
+    <message>
+        <source>OCR-Datei enthält keinen Text</source>
+        <translation>OCR file contains no text</translation>
+    </message>
+    <message>
+        <source>keine Seite übertragen</source>
+        <translation>no page transferred</translation>
+    </message>
+    <message>
+        <source>unverändert in den Zielordner kopiert</source>
+        <translation>copied unchanged into the target folder</translation>
+    </message>
+    <message>
+        <source>{0} Datei(en) werden verarbeitet …</source>
+        <translation>Processing {0} file(s) …</translation>
+    </message>
+    <message>
+        <source>Wird abgebrochen …</source>
+        <translation>Cancelling …</translation>
+    </message>
+    <message>
+        <source>Datei {0} von {1}: {2}</source>
+        <translation>File {0} of {1}: {2}</translation>
+    </message>
+    <message>
+        <source>Abgebrochen nach {0} von {1} Datei(en).</source>
+        <translation>Cancelled after {0} of {1} file(s).</translation>
+    </message>
+    <message>
+        <source>Fertig: {0} Datei(en).</source>
+        <translation>Done: {0} file(s).</translation>
+    </message>
+    <message>
+        <source>{0} erledigt, {1} Original behalten, {2} übersprungen, {3} Fehler.</source>
+        <translation>{0} done, {1} original kept, {2} skipped, {3} errors.</translation>
+    </message>
+    <message>
+        <source>Geschriebene Dateien: {0} → {1} (Ersparnis {2}, {3:.1f} %).</source>
+        <translation>Written files: {0} → {1} (saving {2}, {3:.1f} %).</translation>
+    </message>
+    <message>
+        <source>vorher (Bytes)</source>
+        <translation>before (bytes)</translation>
+    </message>
+    <message>
+        <source>nachher (Bytes)</source>
+        <translation>after (bytes)</translation>
+    </message>
+    <message>
+        <source>Ersparnis (Bytes)</source>
+        <translation>saving (bytes)</translation>
+    </message>
+    <message>
+        <source>Ersparnis (%)</source>
+        <translation>saving (%)</translation>
+    </message>
+    <message>
+        <source>Bericht speichern</source>
+        <translation>Save report</translation>
+    </message>
+    <message>
+        <source>Bericht.tsv</source>
+        <translation>Report.tsv</translation>
+    </message>
+    <message>
+        <source>Tabulator-getrennte Werte (*.tsv)</source>
+        <translation>Tab-separated values (*.tsv)</translation>
+    </message>
+    <message>
+        <source>Zuwachs {0} ({1:.1f} %)</source>
+        <translation>growth {0} ({1:.1f} %)</translation>
+    </message>
+    <message>
+        <source>Geschriebene Dateien: {0} → {1} (Zuwachs {2}, {3:.1f} %).</source>
+        <translation>Written files: {0} → {1} (growth {2}, {3:.1f} %).</translation>
+    </message>
+</context>
+<context>
+    <name>TextschichtToolWidget</name>
+    <message>
+        <source>Legt den unsichtbaren Text einer OCR-Fassung (z. B. aus ABBYY FineReader) auf die unveränderten Seiten des Original-Scans. Die Seitenbilder des Originals bleiben Byte für Byte erhalten -- OCR-Programme schreiben sie beim Speichern sonst oft neu und größer. Übernommen werden nur die Textobjekte (unsichtbar); die Schriftprogramme werden weggelassen. Seiten, die in der OCR-Fassung anders gedreht sind, werden übersprungen und gemeldet. Hat das Original schon Text, wird es nicht doppelt belegt.</source>
+        <translation>Puts the invisible text of an OCR version (e.g. from ABBYY FineReader) onto the unchanged pages of the original scan. The original's page images stay byte for byte -- OCR programs otherwise often rewrite them on saving, and larger. Only the text objects are taken over (invisible); the font programs are left out. Pages rotated differently in the OCR version are skipped and reported. If the original already has text, it is not filled twice.</translation>
+    </message>
+    <message>
+        <source>Ein Dateipaar</source>
+        <translation>One pair of files</translation>
+    </message>
+    <message>
+        <source>Original (Scan) …</source>
+        <translation>Original (scan) …</translation>
+    </message>
+    <message>
+        <source>OCR-Fassung …</source>
+        <translation>OCR version …</translation>
+    </message>
+    <message>
+        <source>(keine Datei)</source>
+        <translation>(no file)</translation>
+    </message>
+    <message>
+        <source>Text übertragen</source>
+        <translation>Transfer text</translation>
+    </message>
+    <message>
+        <source>Zwei Ordner (Zuordnung über gleichen Dateinamen)</source>
+        <translation>Two folders (paired by the same file name)</translation>
+    </message>
+    <message>
+        <source>Ordner Originale …</source>
+        <translation>Originals folder …</translation>
+    </message>
+    <message>
+        <source>Ordner OCR-Fassungen …</source>
+        <translation>OCR versions folder …</translation>
+    </message>
+    <message>
+        <source>(kein Ordner)</source>
+        <translation>(no folder)</translation>
+    </message>
+    <message>
+        <source>Unterordner einbeziehen</source>
+        <translation>Include subfolders</translation>
+    </message>
+    <message>
+        <source>Ordner übertragen</source>
+        <translation>Transfer folder</translation>
+    </message>
+    <message>
+        <source>Hat das Original schon Text: nur Seiten ohne eigenen Text belegen (statt Datei auszulassen)</source>
+        <translation>If the original already has text: fill only pages without own text (instead of skipping the file)</translation>
+    </message>
+    <message>
+        <source>Original (Scan) wählen</source>
+        <translation>Choose original (scan)</translation>
+    </message>
+    <message>
+        <source>PDF-Datei (*.pdf)</source>
+        <translation>PDF file (*.pdf)</translation>
+    </message>
+    <message>
+        <source>OCR-Fassung wählen</source>
+        <translation>Choose OCR version</translation>
+    </message>
+    <message>
+        <source>Ordner mit den Originalen wählen</source>
+        <translation>Choose the folder with the originals</translation>
+    </message>
+    <message>
+        <source>Ordner mit den OCR-Fassungen wählen</source>
+        <translation>Choose the folder with the OCR versions</translation>
+    </message>
+    <message>
+        <source>Abgebrochen</source>
+        <translation>Cancelled</translation>
+    </message>
+    <message>
+        <source>Fertig</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <source>Zielordner = Quellordner</source>
+        <translation>Target folder = source folder</translation>
+    </message>
+    <message>
+        <source>Der Zielordner ist der Ordner der Originale. Bitte einen anderen Zielordner wählen oder „Originale ersetzen (vorher Sicherungskopie)“.</source>
+        <translation>The target folder is the originals' folder. Please choose another target folder or "Replace originals (backup copy first)".</translation>
+    </message>
+    <message>
+        <source>Originale ersetzen</source>
+        <translation>Replace originals</translation>
+    </message>
+    <message>
+        <source>Die Originale werden durch die Fassung mit Textschicht ersetzt und vorher nach
+{0}
+gesichert. Fortfahren?</source>
+        <translation>The originals will be replaced by the version with text layer and backed up beforehand to
+{0}
+Continue?</translation>
+    </message>
+    <message>
+        <source>Dateien fehlen</source>
+        <translation>Files missing</translation>
+    </message>
+    <message>
+        <source>Bitte Original und OCR-Fassung wählen.</source>
+        <translation>Please choose the original and the OCR version.</translation>
+    </message>
+    <message>
+        <source>Dieselbe Datei</source>
+        <translation>Same file</translation>
+    </message>
+    <message>
+        <source>Original und OCR-Fassung sind dieselbe Datei.</source>
+        <translation>Original and OCR version are the same file.</translation>
+    </message>
+    <message>
+        <source>Ordner fehlen</source>
+        <translation>Folders missing</translation>
+    </message>
+    <message>
+        <source>Bitte den Ordner der Originale und den der OCR-Fassungen wählen.</source>
+        <translation>Please choose the originals' folder and the OCR versions' folder.</translation>
+    </message>
+    <message>
+        <source>Derselbe Ordner</source>
+        <translation>Same folder</translation>
+    </message>
+    <message>
+        <source>Originale und OCR-Fassungen müssen in verschiedenen Ordnern liegen.</source>
+        <translation>Originals and OCR versions must be in different folders.</translation>
+    </message>
+    <message>
+        <source>Keine Dateien</source>
+        <translation>No files</translation>
+    </message>
+    <message>
+        <source>Im Ordner der Originale liegen keine PDF-Dateien.</source>
+        <translation>There are no PDF files in the originals' folder.</translation>
+    </message>
+</context>
+<context>
+    <name>VerlustfreiToolWidget</name>
+    <message>
+        <source>Verkleinert vorhandene PDF-Dateien ohne jeden Qualitätsverlust: Schwarzweiß-Scans (1 Bit je Pixel, z. B. CCITT-Fax-Kodierung) werden bitgenau nach JBIG2 umgepackt -- ausschließlich im verlustfreien Verfahren „generic region“, nie mit Zeichen-Mustererkennung (die Ziffern vertauschen kann). Jedes umgepackte Bild wird nachgeprüft; ein Bild wird nur ersetzt, wenn es kleiner wird und Pixel für Pixel gleich bleibt. Dazu werden unbenutzte Objekte entfernt und Datenströme dichter gepackt. JPEG-, Farb- und Graustufenbilder werden nicht angefasst. Ergebnis wird nur übernommen, wenn die Datei kleiner wird; Seitenzahl, Text und Änderungsdatum bleiben erhalten. Digital signierte Dateien werden übersprungen.</source>
+        <translation>Shrinks existing PDF files without any loss of quality: black-and-white scans (1 bit per pixel, e.g. CCITT fax encoding) are repacked bit-exactly to JBIG2 -- exclusively with the lossless "generic region" procedure, never with character pattern matching (which can swap digits). Every repacked image is verified; an image is only replaced if it gets smaller and stays identical pixel for pixel. In addition, unused objects are removed and data streams packed more tightly. JPEG, colour and greyscale images are not touched. The result is only taken over if the file gets smaller; page count, text and modification date are preserved. Digitally signed files are skipped.</translation>
+    </message>
+    <message>
+        <source>Unterordner einbeziehen</source>
+        <translation>Include subfolders</translation>
+    </message>
+    <message>
+        <source>Eine Datei verkleinern …</source>
+        <translation>Shrink one file …</translation>
+    </message>
+    <message>
+        <source>Ordner verkleinern …</source>
+        <translation>Shrink folder …</translation>
+    </message>
+    <message>
+        <source>Starten</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>JBIG2-Kodierer: {0} ({1})</source>
+        <translation>JBIG2 encoder: {0} ({1})</translation>
+    </message>
+    <message>
+        <source>jbig2enc wurde nicht gefunden -- Schwarzweiß-Bilder können nicht nach JBIG2 umgepackt werden, es bleibt bei der verlustfreien Struktur-Komprimierung. macOS: im Terminal „brew install jbig2enc“ (Homebrew), danach das Programm neu starten. Windows: jbig2.exe (jbig2enc) in den Ordner des Programms legen.</source>
+        <translation>jbig2enc was not found -- black-and-white images cannot be repacked to JBIG2, only the lossless structural compression is done. macOS: run "brew install jbig2enc" in the Terminal (Homebrew), then restart the program. Windows: put jbig2.exe (jbig2enc) into the program's folder.</translation>
+    </message>
+    <message>
+        <source>Abgebrochen</source>
+        <translation>Cancelled</translation>
+    </message>
+    <message>
+        <source>Fertig</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <source>Originale ersetzen</source>
+        <translation>Replace originals</translation>
+    </message>
+    <message>
+        <source>{0} Datei(en) werden, wo sie kleiner werden, durch die verkleinerte Fassung ersetzt. Die Originale werden vorher nach
+{1}
+gesichert. Fortfahren?</source>
+        <translation>{0} file(s) will be replaced by the shrunk version wherever it is smaller. The originals are backed up beforehand to
+{1}
+Continue?</translation>
+    </message>
+    <message>
+        <source>Zielordner = Quellordner</source>
+        <translation>Target folder = source folder</translation>
+    </message>
+    <message>
+        <source>Der Zielordner ist der Quellordner selbst. Bitte einen anderen Zielordner wählen oder „Originale ersetzen (vorher Sicherungskopie)“.</source>
+        <translation>The target folder is the source folder itself. Please choose another target folder or "Replace originals (backup copy first)".</translation>
+    </message>
+    <message>
+        <source>PDF-Datei wählen</source>
+        <translation>Choose PDF file</translation>
+    </message>
+    <message>
+        <source>PDF-Datei (*.pdf)</source>
+        <translation>PDF file (*.pdf)</translation>
+    </message>
+    <message>
+        <source>Ordner mit PDF-Dateien wählen</source>
+        <translation>Choose folder with PDF files</translation>
+    </message>
+    <message>
+        <source>Keine Dateien</source>
+        <translation>No files</translation>
+    </message>
+    <message>
+        <source>Im gewählten Ordner liegen keine PDF-Dateien.</source>
+        <translation>There are no PDF files in the chosen folder.</translation>
     </message>
 </context>
 </TS>

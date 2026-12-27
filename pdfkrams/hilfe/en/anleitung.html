@@ -317,7 +317,7 @@
 <div class="schema" lang="en">
   <nav class="werkzeugliste">
     <p class="marke">Mathias' kleines<br>PDF-Werkzeug
-      <small>Manual · Version 2.0</small>
+      <small>Manual · Version 2.1</small>
     </p>
     <ol>
       <li><a href="#pdf-betrachter">PDF viewer</a></li>
@@ -339,6 +339,8 @@
       <li><a href="#schwaerzen">Redact text and images</a></li>
       <li><a href="#pdf-in-bilder">Split PDF into images and PDFs</a></li>
       <li><a href="#pdf-verkleinern">Shrink PDF &amp; PDF/A</a></li>
+      <li><a href="#verlustfrei-verkleinern">Lossless shrink (JBIG2)</a></li>
+      <li><a href="#textschicht-uebertragen">Transfer text layer</a></li>
       <li><a href="#pdf-reparieren-entsperren">Repair &amp; unlock PDF</a></li>
       <li><a href="#passwortschutz">Password protection</a></li>
       <li><a href="#metadaten-bearbeiten">Edit metadata</a></li>
@@ -363,12 +365,20 @@
         reassemble, bring to a standard size, make searchable, name consistently and shrink.
         This manual walks through every tool using an example.</p>
       <div class="kennzahlen">
-        <div><strong>23</strong><span>Tools</span></div>
+        <div><strong>25</strong><span>Tools</span></div>
         <div><strong>1</strong><span>Shared file list</span></div>
         <div><strong>DE / EN</strong><span>Switchable language</span></div>
         <div><strong>GPL-3.0</strong><span>Free software</span></div>
       </div>
       <div class="hinweis" style="margin-top: 1.8rem;">
+        <span class="label">New in version 2.1</span>
+        <a href="#verlustfrei-verkleinern">Lossless shrink (JBIG2)</a>: make black-and-white
+        scans much smaller without any loss of quality, for one file or whole folders;
+        <a href="#textschicht-uebertragen">Transfer text layer</a>: put the text of an OCR version
+        (e.g. from ABBYY FineReader) onto the unchanged pages of the original, also for whole
+        folders.
+      </div>
+      <div class="hinweis">
         <span class="label">New in version 2.0</span>
         <a href="#metadaten-bearbeiten">Archive details</a> (device, document type, version,
         languages, issue date …) in the "Edit metadata" tool; the
@@ -1049,8 +1059,86 @@
       </div>
     </section>
 
-    <section class="werkzeug" id="pdf-reparieren-entsperren">
+    <section class="werkzeug" id="verlustfrei-verkleinern">
       <p class="nr">Tool 20</p>
+      <h2>Lossless shrink (JBIG2)</h2>
+      <p class="intro">Makes existing PDF files smaller without changing a single pixel of what
+        they show. The biggest gain comes with black-and-white scans (1 bit per pixel, e.g. with
+        CCITT fax encoding as written by many scanners and older Acrobat versions): these page
+        images are repacked to JBIG2 — often only half the size. The tool works directly on
+        files, not on the file list on the left: a single file or a whole folder, optionally
+        including all subfolders.</p>
+      <figure class="platte">
+        <img src="bilder_en/34_verlustfrei_verkleinern.jpg" alt="Lossless shrink tool with output choice and final report as a table">
+        <figcaption><b>Fig. 26</b> — Folder run with final report: file, size before and after, saving, status and reason.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Under <b class="ui">Output</b> choose: <b class="ui">Write into a target folder</b> (the subfolder structure is recreated there; optionally files that were not improved are copied as well) or <b class="ui">Replace originals</b> — then each original is first copied into a backup folder (default: <code>PDF-Werkzeug-Sicherungen</code> in the home folder, one subfolder per run with date and time). The target folder must not be the source folder.</span></li>
+        <li><span class="txt"><b class="ui">Shrink one file …</b> or <b class="ui">Shrink folder …</b> (with <b class="ui">Include subfolders</b>).</span></li>
+        <li><span class="txt">The run happens in the background; the program stays usable. Overall and per-file progress are shown at the top, <b class="ui">Cancel</b> stops after the current image (the file in progress is not written).</span></li>
+        <li><span class="txt">At the end the table has one row per file: size before and after, saving, status (done, original kept, skipped, error) and reason. <b class="ui">Save report as TSV …</b> stores the table as a tab-separated text file (opens in any spreadsheet program).</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">What exactly happens — and what never does</span>
+        Only images with 1 bit per pixel are repacked (CCITT, Flate/LZW, uncompressed, image masks
+        too). JBIG2 is produced exclusively with the lossless "generic region" procedure, which
+        codes every pixel individually. The JBIG2 "symbol" or "text mode", which replaces
+        similar-looking characters with one shared pattern (known for swapped digits on copiers),
+        is <strong>never</strong> used. Every repacked image is decoded again right away and compared
+        bit for bit with the old one; an image is only replaced if it gets smaller and stays the same.
+        Then unused and duplicate objects are removed and data streams packed more tightly. JPEG,
+        JPEG2000, colour and greyscale images are not re-encoded. The result is only taken over if
+        the file as a whole is smaller and page count and text are unchanged; the file's
+        modification date is preserved. Digitally signed and encrypted files are skipped.
+      </div>
+      <div class="hinweis warnung">
+        <span class="label">Helper program jbig2enc</span>
+        For repacking to JBIG2 the tool needs the free program
+        <a href="https://github.com/agl/jbig2enc" rel="external">jbig2enc</a> (Apache-2.0). If it is
+        missing, the tool shows a notice and only compresses the structure. On macOS it can be
+        installed with Homebrew (<code>brew install jbig2enc</code>), then restart the program; if it
+        is bundled with the finished app, there is nothing to do.
+      </div>
+      <div class="hinweis">
+        <span class="label">Together with "Transfer text layer"</span>
+        If you make your scans searchable with an OCR program, first put the text onto the
+        unchanged original with <a href="#textschicht-uebertragen">Transfer text layer</a>, then
+        shrink the file here — the pages stay unchanged and the file still ends up smaller than
+        before.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="textschicht-uebertragen">
+      <p class="nr">Tool 21</p>
+      <h2>Transfer text layer</h2>
+      <p class="intro">Puts the invisible text of an OCR version (e.g. from ABBYY FineReader)
+        onto the unchanged pages of the original scan. OCR programs usually rewrite every page
+        image on saving — often much larger, sometimes worse. Here the original's page images stay
+        byte for byte; only the text is added, which can be searched, selected and copied.</p>
+      <figure class="platte">
+        <img src="bilder_en/35_textschicht_uebertragen.jpg" alt="Transfer text layer tool with file pair, folder pair and final report">
+        <figcaption><b>Fig. 27</b> — One pair of files or two folders; the report shows how many pages received text.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">One pair of files</b>: choose <b class="ui">Original (scan) …</b> and <b class="ui">OCR version …</b>, then <b class="ui">Transfer text</b>.</span></li>
+        <li><span class="txt"><b class="ui">Two folders</b>: choose the folder with the originals and the one with the OCR versions, then <b class="ui">Transfer folder</b>. Files are paired by the same file name — first at the same place (same subfolder), otherwise via a unique identical name anywhere in the OCR folder. Originals without a partner appear in the report as skipped.</span></li>
+        <li><span class="txt">Output, progress, cancel and report work as in <a href="#verlustfrei-verkleinern">Lossless shrink</a>.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Rules</span>
+        Both files must have the same number of pages. Pages rotated differently in the OCR
+        version, or with a different portrait/landscape orientation, are skipped and named in the
+        report. If the original already has text, the file is left alone so no duplicate text
+        appears — with the checkbox <b class="ui">fill only pages without own text</b> the other
+        pages receive text instead. Only the text objects of the OCR page are taken over,
+        invisibly; images and drawings of the OCR version stay out, the embedded font programs are
+        left out (invisible text needs no letter shapes — that saves space). The file therefore
+        usually grows by only a few kilobytes per page.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="pdf-reparieren-entsperren">
+      <p class="nr">Tool 22</p>
       <h2>Repair &amp; unlock PDF</h2>
       <p class="intro"><strong>Three separate, independently usable functions</strong> that only
         belong together thematically (damaged resp. locked files): repair a PDF file that can no
@@ -1059,7 +1147,7 @@
         force).</p>
       <figure class="platte">
         <img src="bilder_en/16_pdf_reparieren_entsperren.jpg" alt="Repair & unlock PDF tool with the three sections Repair, Remove password, and Recover password">
-        <figcaption><b>Fig. 26</b> — The three independent sections: repair, remove password, recover password (dictionary attack and brute force).</figcaption>
+        <figcaption><b>Fig. 28</b> — The three independent sections: repair, remove password, recover password (dictionary attack and brute force).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Repair PDF:</b> choose the damaged file, choose a target location, <b class="ui">Repair damaged PDF file …</b> — tries several methods in turn (qpdf reconstruction, MuPDF recovery, page-by-page rebuild, unreadable pages as images as a last resort) and checks each result strictly: the file must open without being repaired again (also in macOS Preview, which e.g. rejects an incomplete file ending), and every page must render. "Repaired" is only reported if that holds; otherwise a warning says exactly how many pages were rescued, which are missing, which were only rescued as images (no longer searchable) and which errors remain.</span></li>
@@ -1081,7 +1169,7 @@
     </section>
 
     <section class="werkzeug" id="passwortschutz">
-      <p class="nr">Tool 21</p>
+      <p class="nr">Tool 23</p>
       <h2>Password protection</h2>
       <p class="intro"><strong>Four separate functions</strong> that share one set of encryption
         settings (method, permissions password, permissions): add a password to a single file,
@@ -1089,7 +1177,7 @@
         log of passwords that have been set.</p>
       <figure class="platte">
         <img src="bilder_en/17_passwortschutz.jpg" alt="Password protection tool with encryption settings, the three encryption actions, and the password log">
-        <figcaption><b>Fig. 27</b> — Encryption settings on top, shared by all three actions below, plus the password log.</figcaption>
+        <figcaption><b>Fig. 29</b> — Encryption settings on top, shared by all three actions below, plus the password log.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Encryption settings</b> (top, apply to all three actions): method (RC4 40/128-bit or AES 128/256-bit — AES 256-bit is the default), an optional permissions password (if left blank, the user password also acts as the permissions password), plus individually allowing or blocking printing/copying/editing.</span></li>
@@ -1113,7 +1201,7 @@
     </section>
 
     <section class="werkzeug" id="metadaten-bearbeiten">
-      <p class="nr">Tool 22</p>
+      <p class="nr">Tool 24</p>
       <h2>Edit metadata</h2>
       <p class="intro">Unlike every other tool, a single set of values applies to the whole
         document here, not per page. Since version 2.0 there are two areas: the
@@ -1122,7 +1210,7 @@
         <strong>standard PDF fields</strong> title, author, provider and keywords.</p>
       <figure class="platte">
         <img src="bilder_en/13_metadaten_bearbeiten.jpg" alt="Edit metadata tool with archive details filled in, file name preview and standard PDF fields">
-        <figcaption><b>Fig. 28</b> — Archive details filled in; below, the resulting file name and the standard PDF fields.</figcaption>
+        <figcaption><b>Fig. 30</b> — Archive details filled in; below, the resulting file name and the standard PDF fields.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Archive details:</b> a reference chain of up to three levels, each with its own version and all optional: <b class="ui">device</b> (e.g. a system phone with its own firmware), <b class="ui">parent product</b> (e.g. the PBX it runs on, with its software level) and <b class="ui">extension</b> (e.g. an add-on module of the system phone). Plus document type (suggestions such as user manual, service manual, data sheet … or free text), language(s), issue date of the original document, revision, manufacturer and brand. Files saved with "device/product" and "SW/FW version" show up unchanged as device and version (device).</span></li>
@@ -1148,7 +1236,7 @@
     </section>
 
     <section class="werkzeug" id="dokumenteigenschaften">
-      <p class="nr">Tool 23</p>
+      <p class="nr">Tool 25</p>
       <h2>Document properties</h2>
       <p class="intro">Everything Acrobat shows under <b class="ui">File → Document
         Properties</b> (<b class="ui">Cmd+D</b>), here in the same tabs — for viewing and for
@@ -1159,7 +1247,7 @@
         file on the next save.</p>
       <figure class="platte">
         <img src="bilder_en/21_dokumenteigenschaften.jpg" alt="Document properties tool, Description tab with title, author, subject, keywords, date fields and read-only facts">
-        <figcaption><b>Fig. 29</b> — <b class="ui">Description</b> tab: editable fields at the top, read-only facts such as PDF version, page size and number of pages below.</figcaption>
+        <figcaption><b>Fig. 31</b> — <b class="ui">Description</b> tab: editable fields at the top, read-only facts such as PDF version, page size and number of pages below.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Description:</b> title, author, subject, keywords, application; creation and modification date can be fixed via <b class="ui">set</b> (otherwise saving sets the modification date to "now"). Below, display only: file, PDF producer, PDF version, file size, page size, number of pages, tagged PDF, fast web view.</span></li>
@@ -1171,11 +1259,11 @@
       </ol>
       <figure class="platte">
         <img src="bilder_en/22_eigenschaften_ansicht.jpg" alt="Initial View tab with navigation tab, page layout, magnification and window options">
-        <figcaption><b>Fig. 30</b> — <b class="ui">Initial View</b> tab: determines how the saved file opens in a PDF viewer.</figcaption>
+        <figcaption><b>Fig. 32</b> — <b class="ui">Initial View</b> tab: determines how the saved file opens in a PDF viewer.</figcaption>
       </figure>
       <figure class="platte">
         <img src="bilder_en/31_eigenschaften_sicherheit.jpg" alt="Security tab of the document properties with password protection on saving switched on">
-        <figcaption><b>Fig. 31</b> — <b class="ui">Security</b> tab: the saved file is encrypted with AES 256-bit, printing stays allowed.</figcaption>
+        <figcaption><b>Fig. 33</b> — <b class="ui">Security</b> tab: the saved file is encrypted with AES 256-bit, printing stays allowed.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">No Apply button</span>
@@ -1195,7 +1283,7 @@
         (<a href="#umbenennen-datum">Rename files on disk</a>) it is available as a naming option.</p>
       <figure class="platte">
         <img src="bilder_en/25_namensbaukasten.jpg" alt="Assemble file name dialog with the preset Telefonanleitungen-Archiv, name parts with positions and the result">
-        <figcaption><b>Fig. 32</b> — Preset "Telefonanleitungen-Archiv": device, document type, version, languages and issue date make up the name.</figcaption>
+        <figcaption><b>Fig. 34</b> — Preset "Telefonanleitungen-Archiv": device, document type, version, languages and issue date make up the name.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt">Choose a <b class="ui">preset</b>. Built in are "Telefonanleitungen-Archiv" following the pattern <b class="ui">&lt;device&gt; &lt;doc type&gt; [V x.y] [EN FR …] YYYY-MM</b> — the language tags come before the date, a purely German document gets no tag — and "Manufacturer – device – doc type – date".</span></li>
@@ -1217,7 +1305,7 @@
       <p class="intro">A few things work the same in every tool.</p>
       <figure class="platte">
         <img src="bilder_en/32_seitenleiste_einblendung.jpg" alt="Main window with the highlighted current page in the page list and a green success notification at the bottom">
-        <figcaption><b>Fig. 33</b> — The current page with an orange frame and corner triangle, further marked pages next to it; a success notification at the bottom.</figcaption>
+        <figcaption><b>Fig. 35</b> — The current page with an orange frame and corner triangle, further marked pages next to it; a success notification at the bottom.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Current page:</b> the page the tool is currently working on has an <strong>orange frame</strong>, a triangle in the corner and bold text in the file list. Further marked pages keep their coloured background. Both stay visible even when the list doesn't have the focus, and also after <b class="ui">Apply</b> and undo.</span></li>
@@ -1271,6 +1359,8 @@
         <tr><td>Tool: Redact text and images</td><td>⌥⌘S</td><td>Ctrl+Alt+S</td><td>own, S = redact/„schwärzen“ (Acrobat "Redact": no shortcut)</td></tr>
         <tr><td>Tool: Split PDF into images and PDFs</td><td>⌥⌘J</td><td>Ctrl+Alt+J</td><td>own, J = JPEG (Acrobat "Export PDF": no shortcut)</td></tr>
         <tr><td>Tool: Shrink PDF & PDF/A</td><td>⌥⌘K</td><td>Ctrl+Alt+K</td><td>own, K = smaller/„kleiner“ (Acrobat "Optimize/Reduce size": no shortcut)</td></tr>
+        <tr><td>Tool: Lossless shrink (JBIG2)</td><td>⌥⌘U</td><td>Ctrl+Alt+U</td><td>own, U = "umpacken" (repack) (no Acrobat equivalent)</td></tr>
+        <tr><td>Tool: Transfer text layer</td><td>⌥⌘T</td><td>Ctrl+Alt+T</td><td>own, T = text (no Acrobat equivalent)</td></tr>
         <tr><td>Tool: Repair & unlock PDF</td><td>⌥⌘R</td><td>Ctrl+Alt+R</td><td>own, R = repair (no Acrobat equivalent)</td></tr>
         <tr><td>Tool: Password protection</td><td>⌥⌘P</td><td>Ctrl+Alt+P</td><td>own, P = password (Acrobat "Protect"/"Security": no shortcut)</td></tr>
         <tr><td>Tool: Edit metadata</td><td>⌥⌘I</td><td>Ctrl+Alt+I</td><td>own, I = info (in Acrobat part of Cmd-D document properties)</td></tr>
@@ -1296,7 +1386,7 @@
         regardless of how this computer is set up.</p>
       <figure class="platte">
         <img src="bilder_en/9_einstellungen.jpg" alt="Preferences dialog with the Language and Measurement unit fields">
-        <figcaption><b>Fig. 34</b> — The Preferences dialog, advancing per tool at the bottom.</figcaption>
+        <figcaption><b>Fig. 36</b> — The Preferences dialog, advancing per tool at the bottom.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Language:</b> German (default) or English — takes effect only after restarting the program.</span></li>
@@ -1334,7 +1424,9 @@
         About 250 MB of free disk space for the program, plus free space for temporary
         files while working (roughly 2 to 3 times the size of the PDFs being processed).
         No internet connection and no additional software needed (no Python, no
-        ImageMagick/Ghostscript) — both program versions are fully self-contained.
+        ImageMagick/Ghostscript) — both program versions are fully self-contained. The only
+        exception: <a href="#verlustfrei-verkleinern">Lossless shrink</a> needs the free program
+        jbig2enc for repacking to JBIG2 if it is not bundled with the app.
         <a href="#texterkennung">Text recognition</a> uses the system's built-in means: Apple
         Vision on macOS (available from macOS 11), Windows OCR on Windows (the language pack for
         each desired language must be installed in the Windows settings), Tesseract on Linux if
@@ -1361,7 +1453,7 @@
     </section>
 
     <div class="fussleiste">
-      <span>Mathias' kleines PDF-Werkzeug · Version 2.0</span>
+      <span>Mathias' kleines PDF-Werkzeug · Version 2.1</span>
       <span>Provided free of charge by <a href="https://www.telefonanleitungen.de">Telefonanleitungen.de</a></span>
     </div>
   </main>

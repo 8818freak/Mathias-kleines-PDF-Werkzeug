@@ -395,7 +395,7 @@
 <div class="schema" lang="de">
   <nav class="werkzeugliste">
     <p class="marke">Mathias' kleines<br>PDF-Werkzeug
-      <small>Anleitung · Version 2.0</small>
+      <small>Anleitung · Version 2.1</small>
     </p>
     <ol>
       <li><a href="#pdf-betrachter">PDF-Betrachter</a></li>
@@ -417,6 +417,8 @@
       <li><a href="#schwaerzen">Text und Bilder Schwärzen</a></li>
       <li><a href="#pdf-in-bilder">PDF in Bilder und PDFs zerteilen</a></li>
       <li><a href="#pdf-verkleinern">PDF verkleinern &amp; PDF/A</a></li>
+      <li><a href="#verlustfrei-verkleinern">Verlustfrei verkleinern (JBIG2)</a></li>
+      <li><a href="#textschicht-uebertragen">Textschicht übertragen</a></li>
       <li><a href="#pdf-reparieren-entsperren">PDF reparieren &amp; entsperren</a></li>
       <li><a href="#passwortschutz">Passwortschutz</a></li>
       <li><a href="#metadaten-bearbeiten">Metadaten bearbeiten</a></li>
@@ -441,12 +443,20 @@
         gerade ziehen, zerlegen, wieder zusammensetzen, auf Normmaß bringen, durchsuchbar machen,
         sauber benennen und verkleinern. Diese Anleitung zeigt jedes Werkzeug an einem Beispiel.</p>
       <div class="kennzahlen">
-        <div><strong>23</strong><span>Werkzeuge</span></div>
+        <div><strong>25</strong><span>Werkzeuge</span></div>
         <div><strong>1</strong><span>Gemeinsame Dateiliste</span></div>
         <div><strong>DE / EN</strong><span>Sprache umstellbar</span></div>
         <div><strong>GPL-3.0</strong><span>Freie Software</span></div>
       </div>
       <div class="hinweis" style="margin-top: 1.8rem;">
+        <span class="label">Neu in Version 2.1</span>
+        <a href="#verlustfrei-verkleinern">Verlustfrei verkleinern (JBIG2)</a>: Schwarzweiß-Scans
+        ohne jeden Qualitätsverlust deutlich kleiner machen, für eine Datei oder ganze Ordner;
+        <a href="#textschicht-uebertragen">Textschicht übertragen</a>: den Text einer OCR-Fassung
+        (z. B. aus ABBYY FineReader) auf die unveränderten Seiten des Originals legen, ebenfalls
+        auch für ganze Ordner.
+      </div>
+      <div class="hinweis">
         <span class="label">Neu in Version 2.0</span>
         <a href="#metadaten-bearbeiten">Archivangaben</a> (Gerät, Dokumentart, Version, Sprachen,
         Ausgabedatum …) im Werkzeug „Metadaten bearbeiten“; der
@@ -1143,8 +1153,88 @@
       </div>
     </section>
 
-    <section class="werkzeug" id="pdf-reparieren-entsperren">
+    <section class="werkzeug" id="verlustfrei-verkleinern">
       <p class="nr">Werkzeug 20</p>
+      <h2>Verlustfrei verkleinern (JBIG2)</h2>
+      <p class="intro">Macht vorhandene PDF-Dateien kleiner, ohne an der Darstellung auch nur
+        ein Pixel zu ändern. Den größten Gewinn bringt es bei Schwarzweiß-Scans (1 Bit je Pixel,
+        z. B. mit CCITT-Fax-Kodierung, wie sie viele Scanner und ältere Acrobat-Fassungen
+        schreiben): diese Seitenbilder werden nach JBIG2 umgepackt — oft nur noch halb so groß.
+        Das Werkzeug arbeitet direkt auf Dateien, nicht auf der Dateiliste links: eine einzelne
+        Datei oder einen ganzen Ordner, wahlweise mit allen Unterordnern.</p>
+      <figure class="platte">
+        <img src="bilder/34_verlustfrei_verkleinern.jpg" alt="Werkzeug Verlustfrei verkleinern mit Ausgabewahl und Abschlussbericht als Tabelle">
+        <figcaption><b>Abb. 26</b> — Ordnerlauf mit Abschlussbericht: Datei, Größe vorher und nachher, Ersparnis, Status und Grund.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt">Unter <b class="ui">Ausgabe</b> wählen: <b class="ui">In einen Zielordner schreiben</b> (die Unterordner-Struktur wird dort nachgebildet; auf Wunsch werden auch nicht verbesserte Dateien mitkopiert) oder <b class="ui">Originale ersetzen</b> — dann wird jedes Original vorher in einen Sicherungsordner kopiert (Vorgabe: <code>PDF-Werkzeug-Sicherungen</code> im Benutzerordner, je Lauf ein Unterordner mit Datum und Uhrzeit). Der Zielordner darf nicht der Quellordner sein.</span></li>
+        <li><span class="txt"><b class="ui">Eine Datei verkleinern …</b> oder <b class="ui">Ordner verkleinern …</b> (mit <b class="ui">Unterordner einbeziehen</b>).</span></li>
+        <li><span class="txt">Der Lauf geht im Hintergrund; das Programm bleibt bedienbar. Oben stehen Gesamt- und Dateifortschritt, <b class="ui">Abbrechen</b> hält nach dem laufenden Bild an (die angefangene Datei wird nicht geschrieben).</span></li>
+        <li><span class="txt">Am Ende steht für jede Datei eine Zeile in der Tabelle: Größe vorher und nachher, Ersparnis, Status (erledigt, Original behalten, übersprungen, Fehler) und Grund. <b class="ui">Bericht als TSV speichern …</b> legt die Tabelle als Textdatei mit Tabulatoren ab (lässt sich in jeder Tabellenkalkulation öffnen).</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Was genau passiert — und was nie</span>
+        Umgepackt werden nur Bilder mit 1 Bit je Pixel (CCITT, Flate/LZW, unkomprimiert, auch
+        Bildmasken). JBIG2 wird ausschließlich im verlustfreien Verfahren „generic region“ erzeugt,
+        das jedes Pixel einzeln kodiert. Der „Symbol-“ oder „Textmodus“ von JBIG2, der ähnlich
+        aussehende Zeichen durch ein gemeinsames Muster ersetzt (bekannt geworden durch vertauschte
+        Ziffern bei Kopierern), wird <strong>nie</strong> verwendet. Jedes umgepackte Bild wird sofort
+        wieder dekodiert und Bit für Bit mit dem alten verglichen; ein Bild wird nur ersetzt, wenn es
+        kleiner wird und gleich bleibt. Danach werden unbenutzte und doppelte Objekte entfernt und
+        Datenströme dichter gepackt. JPEG-, JPEG2000-, Farb- und Graustufenbilder werden nicht neu
+        kodiert. Das Ergebnis wird nur übernommen, wenn die Datei insgesamt kleiner ist und
+        Seitenzahl und Text unverändert sind; das Änderungsdatum der Datei bleibt erhalten.
+        Digital signierte und verschlüsselte Dateien werden übersprungen.
+      </div>
+      <div class="hinweis warnung">
+        <span class="label">Zusatzprogramm jbig2enc</span>
+        Für das Umpacken nach JBIG2 braucht das Werkzeug das freie Programm
+        <a href="https://github.com/agl/jbig2enc" rel="external">jbig2enc</a> (Apache-2.0). Fehlt es,
+        zeigt das Werkzeug einen Hinweis und verkleinert nur die Struktur. Unter macOS lässt es sich
+        mit Homebrew installieren (<code>brew install jbig2enc</code>), danach das Programm neu
+        starten; ist es der fertigen App beigelegt, ist nichts zu tun.
+      </div>
+      <div class="hinweis">
+        <span class="label">Zusammen mit „Textschicht übertragen“</span>
+        Wer seine Scans mit einem OCR-Programm durchsuchbar macht, kann zuerst mit
+        <a href="#textschicht-uebertragen">Textschicht übertragen</a> den Text auf das unveränderte
+        Original legen und die Datei danach hier verkleinern — so bleiben die Seiten unverändert
+        und die Datei wird trotzdem kleiner als vorher.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="textschicht-uebertragen">
+      <p class="nr">Werkzeug 21</p>
+      <h2>Textschicht übertragen</h2>
+      <p class="intro">Legt den unsichtbaren Text einer OCR-Fassung (z. B. aus ABBYY FineReader)
+        auf die unveränderten Seiten des Original-Scans. OCR-Programme schreiben beim Speichern
+        meist jedes Seitenbild neu — oft deutlich größer, manchmal schlechter. Hier bleiben die
+        Seitenbilder des Originals Byte für Byte erhalten; hinzu kommt nur der Text, der durchsucht,
+        markiert und kopiert werden kann.</p>
+      <figure class="platte">
+        <img src="bilder/35_textschicht_uebertragen.jpg" alt="Werkzeug Textschicht übertragen mit Dateipaar, Ordnerpaar und Abschlussbericht">
+        <figcaption><b>Abb. 27</b> — Ein Dateipaar oder zwei Ordner; der Bericht zeigt, wie viele Seiten Text erhielten.</figcaption>
+      </figure>
+      <ol class="schritte">
+        <li><span class="txt"><b class="ui">Ein Dateipaar</b>: <b class="ui">Original (Scan) …</b> und <b class="ui">OCR-Fassung …</b> wählen, <b class="ui">Text übertragen</b>.</span></li>
+        <li><span class="txt"><b class="ui">Zwei Ordner</b>: den Ordner mit den Originalen und den mit den OCR-Fassungen wählen, <b class="ui">Ordner übertragen</b>. Zugeordnet wird über den gleichen Dateinamen — zuerst am gleichen Platz (gleicher Unterordner), sonst über einen eindeutigen gleichen Namen irgendwo im OCR-Ordner. Originale ohne Partner erscheinen im Bericht als übersprungen.</span></li>
+        <li><span class="txt">Ausgabe, Fortschritt, Abbrechen und Bericht funktionieren wie bei <a href="#verlustfrei-verkleinern">Verlustfrei verkleinern</a>.</span></li>
+      </ol>
+      <div class="hinweis">
+        <span class="label">Regeln</span>
+        Beide Dateien müssen gleich viele Seiten haben. Seiten, die in der OCR-Fassung anders
+        gedreht sind oder deren Hoch-/Querlage abweicht, werden übersprungen und im Bericht genannt.
+        Hat das Original schon Text, wird die Datei nicht angefasst, damit kein doppelter Text
+        entsteht — mit dem Häkchen <b class="ui">nur Seiten ohne eigenen Text belegen</b> erhalten
+        stattdessen die übrigen Seiten Text. Übernommen werden nur die Textobjekte der OCR-Seite,
+        unsichtbar; Bilder und Zeichnungen der OCR-Fassung bleiben draußen, die eingebetteten
+        Schriftprogramme werden weggelassen (unsichtbarer Text braucht keine Buchstabenformen —
+        das spart Platz). Die Datei wächst dadurch meist nur um wenige Kilobyte je Seite.
+      </div>
+    </section>
+
+    <section class="werkzeug" id="pdf-reparieren-entsperren">
+      <p class="nr">Werkzeug 22</p>
       <h2>PDF reparieren &amp; entsperren</h2>
       <p class="intro"><strong>Drei getrennte, unabhängig nutzbare Funktionen</strong>, die nur
         thematisch zusammengehören (beschädigte bzw. gesperrte Dateien): eine PDF-Datei
@@ -1153,7 +1243,7 @@
         wiederherstellen (Wörterbuch-Angriff oder Brute-Force).</p>
       <figure class="platte">
         <img src="bilder/16_pdf_reparieren_entsperren.jpg" alt="Werkzeug PDF reparieren & entsperren mit den drei Abschnitten Reparieren, Passwort entfernen und Passwort wiederherstellen">
-        <figcaption><b>Abb. 26</b> — Die drei unabhängigen Abschnitte: Reparieren, Passwort entfernen, Passwort wiederherstellen (Wörterbuch-Angriff und Brute-Force).</figcaption>
+        <figcaption><b>Abb. 28</b> — Die drei unabhängigen Abschnitte: Reparieren, Passwort entfernen, Passwort wiederherstellen (Wörterbuch-Angriff und Brute-Force).</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">PDF reparieren:</b> beschädigte Datei wählen, Zielort wählen, <b class="ui">Beschädigte PDF-Datei reparieren …</b> — versucht nacheinander mehrere Verfahren (qpdf-Rekonstruktion, MuPDF-Wiederherstellung, Neuaufbau Seite für Seite, unlesbare Seiten notfalls als Bild) und prüft jedes Ergebnis streng: Die Datei muß sich ohne erneute Reparatur öffnen lassen (auch in der macOS-Vorschau, die z. B. einen unvollständigen Dateiabschluss ablehnt), und alle Seiten müssen darstellbar sein. „Repariert“ wird nur gemeldet, wenn das zutrifft; sonst sagt eine Warnung genau, wie viele Seiten gerettet wurden, welche fehlen, welche nur als Bild (nicht mehr durchsuchbar) gerettet wurden und welche Fehler bleiben.</span></li>
@@ -1175,7 +1265,7 @@
     </section>
 
     <section class="werkzeug" id="passwortschutz">
-      <p class="nr">Werkzeug 21</p>
+      <p class="nr">Werkzeug 23</p>
       <h2>Passwortschutz</h2>
       <p class="intro"><strong>Vier getrennte Funktionen</strong>, die sich eine gemeinsame
         Verschlüsselungseinstellung (Verfahren, Rechte-Passwort, Berechtigungen) teilen: eine
@@ -1184,7 +1274,7 @@
         Passwörter führen.</p>
       <figure class="platte">
         <img src="bilder/17_passwortschutz.jpg" alt="Werkzeug Passwortschutz mit Verschlüsselungseinstellungen, den drei Verschlüsselungs-Aktionen und dem Passwort-Log">
-        <figcaption><b>Abb. 27</b> — Oben die gemeinsamen Verschlüsselungseinstellungen, darunter die drei Aktionen und das Passwort-Log.</figcaption>
+        <figcaption><b>Abb. 29</b> — Oben die gemeinsamen Verschlüsselungseinstellungen, darunter die drei Aktionen und das Passwort-Log.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Verschlüsselungseinstellungen</b> (oben, gelten für alle drei Aktionen): Verfahren (RC4 40/128-Bit oder AES 128/256-Bit — AES 256-Bit voreingestellt), optionales Rechte-Passwort (bleibt es leer, gilt das Nutzerpasswort auch als Rechte-Passwort), sowie Drucken/Kopieren/Bearbeiten einzeln erlauben oder sperren.</span></li>
@@ -1208,7 +1298,7 @@
     </section>
 
     <section class="werkzeug" id="metadaten-bearbeiten">
-      <p class="nr">Werkzeug 22</p>
+      <p class="nr">Werkzeug 24</p>
       <h2>Metadaten bearbeiten</h2>
       <p class="intro">Anders als alle anderen Werkzeuge gilt hier ein einziger Satz Angaben
         für das gesamte Dokument, nicht pro Seite. Seit Version 2.0 gibt es zwei Bereiche: die
@@ -1217,7 +1307,7 @@
         <strong>PDF-Standardfelder</strong> Titel, Autor, Anbieter und Stichwörter.</p>
       <figure class="platte">
         <img src="bilder/13_metadaten_bearbeiten.jpg" alt="Metadaten-bearbeiten-Werkzeug mit ausgefüllten Archivangaben, Dateinamen-Vorschau und PDF-Standardfeldern">
-        <figcaption><b>Abb. 28</b> — Archivangaben ausgefüllt; darunter der daraus gebildete Dateiname und die PDF-Standardfelder.</figcaption>
+        <figcaption><b>Abb. 30</b> — Archivangaben ausgefüllt; darunter der daraus gebildete Dateiname und die PDF-Standardfelder.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Archivangaben:</b> eine Bezugskette aus bis zu drei Ebenen, jede mit eigener Version und alles freiwillig: <b class="ui">Gerät</b> (z. B. ein Systemtelefon mit eigener Firmware), <b class="ui">übergeordnetes Produkt</b> (z. B. die Telefonanlage, an der es betrieben wird, mit ihrem SW-Stand) und <b class="ui">Erweiterung</b> (z. B. ein Zusatzmodul des Systemtelefons). Dazu Dokumentart (Vorschläge wie Bedienungsanleitung, Servicehandbuch, Datenblatt … oder frei), Sprache(n), Ausgabedatum des Originaldokuments, Ausgabestand, Hersteller und Vertriebsmarke. Dateien, die mit „Gerät/Produkt“ und „SW-/FW-Version“ gespeichert wurden, erscheinen unverändert als Gerät und Version (Gerät).</span></li>
@@ -1243,7 +1333,7 @@
     </section>
 
     <section class="werkzeug" id="dokumenteigenschaften">
-      <p class="nr">Werkzeug 23</p>
+      <p class="nr">Werkzeug 25</p>
       <h2>Dokumenteigenschaften</h2>
       <p class="intro">Alles, was Acrobat unter <b class="ui">Datei → Dokumenteigenschaften</b>
         (<b class="ui">Cmd+D</b>) anzeigt, hier in denselben Reitern — zum Ansehen und zum
@@ -1254,7 +1344,7 @@
         nächsten Speichern in der Datei.</p>
       <figure class="platte">
         <img src="bilder/21_dokumenteigenschaften.jpg" alt="Werkzeug Dokumenteigenschaften, Reiter Beschreibung mit Titel, Autor, Thema, Stichwörtern, Datumsfeldern und nur lesbaren Angaben">
-        <figcaption><b>Abb. 29</b> — Reiter <b class="ui">Beschreibung</b>: oben die bearbeitbaren Felder, darunter nur lesbare Angaben wie PDF-Version, Seitengröße und Seitenzahl.</figcaption>
+        <figcaption><b>Abb. 31</b> — Reiter <b class="ui">Beschreibung</b>: oben die bearbeitbaren Felder, darunter nur lesbare Angaben wie PDF-Version, Seitengröße und Seitenzahl.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Beschreibung:</b> Titel, Autor, Thema, Stichwörter, Anwendung; Erstellungs- und Änderungsdatum lassen sich über <b class="ui">festlegen</b> fest vorgeben (sonst setzt das Speichern das Änderungsdatum auf „jetzt“). Darunter nur zur Anzeige: Datei, PDF erstellt mit, PDF-Version, Dateigröße, Seitengröße, Seitenzahl, getaggte PDF, schnelle Webanzeige.</span></li>
@@ -1266,11 +1356,11 @@
       </ol>
       <figure class="platte">
         <img src="bilder/22_eigenschaften_ansicht.jpg" alt="Reiter Ansicht beim Öffnen mit Navigationsregisterkarte, Seitenlayout, Vergrößerung und Fensteroptionen">
-        <figcaption><b>Abb. 30</b> — Reiter <b class="ui">Ansicht beim Öffnen</b>: legt fest, wie sich die gespeicherte Datei in einem PDF-Betrachter öffnet.</figcaption>
+        <figcaption><b>Abb. 32</b> — Reiter <b class="ui">Ansicht beim Öffnen</b>: legt fest, wie sich die gespeicherte Datei in einem PDF-Betrachter öffnet.</figcaption>
       </figure>
       <figure class="platte">
         <img src="bilder/31_eigenschaften_sicherheit.jpg" alt="Reiter Sicherheit der Dokumenteigenschaften mit eingeschaltetem Passwortschutz beim Speichern">
-        <figcaption><b>Abb. 31</b> — Reiter <b class="ui">Sicherheit</b>: die gespeicherte Datei wird mit AES 256-Bit verschlüsselt, Drucken bleibt erlaubt.</figcaption>
+        <figcaption><b>Abb. 33</b> — Reiter <b class="ui">Sicherheit</b>: die gespeicherte Datei wird mit AES 256-Bit verschlüsselt, Drucken bleibt erlaubt.</figcaption>
       </figure>
       <div class="hinweis">
         <span class="label">Kein Anwenden-Knopf</span>
@@ -1292,7 +1382,7 @@
         umbenennen</a>) steht er als Benennung zur Wahl.</p>
       <figure class="platte">
         <img src="bilder/25_namensbaukasten.jpg" alt="Dialog Dateiname zusammenstellen mit Voreinstellung Telefonanleitungen-Archiv, Namensteilen mit Positionen und Ergebnis">
-        <figcaption><b>Abb. 32</b> — Voreinstellung „Telefonanleitungen-Archiv“: Gerät, Dokumentart, Version, Sprachen und Ausgabedatum ergeben den Namen.</figcaption>
+        <figcaption><b>Abb. 34</b> — Voreinstellung „Telefonanleitungen-Archiv“: Gerät, Dokumentart, Version, Sprachen und Ausgabedatum ergeben den Namen.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Voreinstellung</b> wählen. Eingebaut sind „Telefonanleitungen-Archiv“ nach dem Muster <b class="ui">&lt;Gerät&gt; &lt;Dokumentart&gt; [V x.y] [EN FR …] JJJJ-MM</b> — die Sprachkennungen stehen vor dem Datum, ein rein deutsches Dokument bekommt keine Kennung — und „Hersteller – Gerät – Dokumentart – Datum“.</span></li>
@@ -1314,7 +1404,7 @@
       <p class="intro">Ein paar Dinge gelten in allen Werkzeugen gleich.</p>
       <figure class="platte">
         <img src="bilder/32_seitenleiste_einblendung.jpg" alt="Hauptfenster mit hervorgehobener aktueller Seite in der Seitenleiste und einer grünen Erfolgs-Einblendung unten">
-        <figcaption><b>Abb. 33</b> — Die aktuelle Seite mit orangem Rahmen und Eckdreieck, daneben weitere markierte Seiten; unten eine Erfolgs-Einblendung.</figcaption>
+        <figcaption><b>Abb. 35</b> — Die aktuelle Seite mit orangem Rahmen und Eckdreieck, daneben weitere markierte Seiten; unten eine Erfolgs-Einblendung.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Aktuelle Seite:</b> Die Seite, die das Werkzeug gerade bearbeitet, hat in der Dateiliste einen <strong>orangen Rahmen</strong>, ein Dreieck in der Ecke und fette Schrift. Weitere markierte Seiten bleiben farbig hinterlegt. Beides bleibt sichtbar, auch wenn die Liste nicht den Fokus hat, und auch nach <b class="ui">Anwenden</b> und Rückgängig.</span></li>
@@ -1368,6 +1458,8 @@
         <tr><td>Werkzeug: Text und Bilder Schwärzen</td><td>⌥⌘S</td><td>Strg+Alt+S</td><td>eigenes, S = Schwärzen (Acrobat „Schwärzen“: kein Kürzel)</td></tr>
         <tr><td>Werkzeug: PDF in Bilder und PDFs zerteilen</td><td>⌥⌘J</td><td>Strg+Alt+J</td><td>eigenes, J = JPEG (Acrobat „PDF exportieren“: kein Kürzel)</td></tr>
         <tr><td>Werkzeug: PDF verkleinern & PDF/A</td><td>⌥⌘K</td><td>Strg+Alt+K</td><td>eigenes, K = kleiner (Acrobat „PDF optimieren“/„Verkleinern“: kein Kürzel)</td></tr>
+        <tr><td>Werkzeug: Verlustfrei verkleinern (JBIG2)</td><td>⌥⌘U</td><td>Strg+Alt+U</td><td>eigenes, U = umpacken (keine Acrobat-Entsprechung)</td></tr>
+        <tr><td>Werkzeug: Textschicht übertragen</td><td>⌥⌘T</td><td>Strg+Alt+T</td><td>eigenes, T = Text (keine Acrobat-Entsprechung)</td></tr>
         <tr><td>Werkzeug: PDF reparieren & entsperren</td><td>⌥⌘R</td><td>Strg+Alt+R</td><td>eigenes, R = Reparieren (keine Acrobat-Entsprechung)</td></tr>
         <tr><td>Werkzeug: Passwortschutz</td><td>⌥⌘P</td><td>Strg+Alt+P</td><td>eigenes, P = Passwort (Acrobat „Schützen“/„Sicherheit“: kein Kürzel)</td></tr>
         <tr><td>Werkzeug: Metadaten bearbeiten</td><td>⌥⌘I</td><td>Strg+Alt+I</td><td>eigenes, I = Info (in Acrobat Teil von ⌘D Dokumenteigenschaften)</td></tr>
@@ -1393,7 +1485,7 @@
         können, unabhängig davon, wie dieser Rechner eingestellt ist.</p>
       <figure class="platte">
         <img src="bilder/9_einstellungen.jpg" alt="Einstellungen-Dialog mit den Auswahlfeldern Sprache und Maßeinheit">
-        <figcaption><b>Abb. 34</b> — Der Einstellungen-Dialog, unten das Weiterspringen je Werkzeug.</figcaption>
+        <figcaption><b>Abb. 36</b> — Der Einstellungen-Dialog, unten das Weiterspringen je Werkzeug.</figcaption>
       </figure>
       <ol class="schritte">
         <li><span class="txt"><b class="ui">Sprache:</b> Deutsch (Vorgabe) oder Englisch — wirkt sich erst nach einem Neustart des Programms aus.</span></li>
@@ -1432,7 +1524,9 @@
         Zwischendateien während der Bearbeitung (grob das 2- bis 3-fache der Größe der
         bearbeiteten PDFs). Keine Internetverbindung und keine zusätzliche Software nötig
         (kein Python, kein ImageMagick/Ghostscript) — beide Programmversionen sind vollständig
-        eigenständig. Die <a href="#texterkennung">Texterkennung</a> nutzt die Bordmittel des
+        eigenständig. Einzige Ausnahme: <a href="#verlustfrei-verkleinern">Verlustfrei
+        verkleinern</a> braucht für das Umpacken nach JBIG2 das freie Programm jbig2enc, falls es
+        der App nicht beiliegt. Die <a href="#texterkennung">Texterkennung</a> nutzt die Bordmittel des
         Systems: unter macOS Apple Vision (ab macOS 11 vorhanden), unter Windows die
         Windows-Texterkennung (für jede gewünschte Sprache muss in den Windows-Einstellungen das
         Sprachpaket installiert sein), unter Linux Tesseract, falls installiert.
@@ -1458,7 +1552,7 @@
     </section>
 
     <div class="fussleiste">
-      <span>Mathias' kleines PDF-Werkzeug · Version 2.0</span>
+      <span>Mathias' kleines PDF-Werkzeug · Version 2.1</span>
       <span>Kostenlos bereitgestellt von <a href="https://www.telefonanleitungen.de">Telefonanleitungen.de</a></span>
     </div>
   </main>

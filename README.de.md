@@ -192,6 +192,22 @@ Die Werkzeuge in der Reihenfolge, in der sie im Programm aufgelistet sind
   PDF/A-2b-Kennzeichnung für die Archivierung. Jede der drei Funktionen
   auch als Stapel-Variante für mehrere, komplett eigenständige Dateien auf
   einmal.
+- **Verlustfrei verkleinern (JBIG2)** (neu in 2.1) -- macht vorhandene
+  PDF-Dateien ohne jeden Qualitätsverlust kleiner: Schwarzweiß-Scans
+  (CCITT, Flate/LZW mit 1 Bit je Pixel) werden bitgenau nach JBIG2
+  umgepackt -- ausschließlich im verlustfreien Verfahren „generic region“,
+  nie im Symbol-/Textmodus mit Zeichen-Mustererkennung. Jedes Bild wird
+  nachgeprüft (Pixel für Pixel), JPEG/Farbe/Grau bleiben unberührt, das
+  Ergebnis wird nur übernommen, wenn die Datei kleiner wird. Für eine Datei
+  oder ganze Ordner (mit Unterordnern), Ausgabe in einen Zielordner oder
+  Originale ersetzen mit Sicherung, Abschlussbericht als Tabelle und TSV.
+  Braucht das freie Programm jbig2enc (siehe Systemvoraussetzungen).
+- **Textschicht übertragen** (neu in 2.1) -- legt den unsichtbaren Text
+  einer OCR-Fassung (z. B. ABBYY FineReader) auf die unveränderten Seiten
+  des Original-Scans; die Seitenbilder bleiben Byte für Byte erhalten. Für
+  ein Dateipaar oder zwei Ordner (Zuordnung über gleichen Dateinamen);
+  gedrehte Seiten werden übersprungen und gemeldet, vorhandener Text wird
+  nicht gedoppelt.
 - **PDF reparieren & entsperren** -- drei getrennte Funktionen: eine
   beschädigte PDF-Datei reparieren, die sich nicht mehr öffnen lässt
   (mehrere Verfahren nacheinander, jedes Ergebnis streng geprüft, ehrliche
@@ -347,6 +363,8 @@ Alt statt Wahl:
 | Werkzeug: Text und Bilder Schwärzen | ⌥⌘S | Strg+Alt+S | eigenes, S = Schwärzen (Acrobat „Schwärzen“: kein Kürzel) |
 | Werkzeug: PDF in Bilder und PDFs zerteilen | ⌥⌘J | Strg+Alt+J | eigenes, J = JPEG (Acrobat „PDF exportieren“: kein Kürzel) |
 | Werkzeug: PDF verkleinern & PDF/A | ⌥⌘K | Strg+Alt+K | eigenes, K = kleiner (Acrobat „PDF optimieren“/„Verkleinern“: kein Kürzel) |
+| Werkzeug: Verlustfrei verkleinern (JBIG2) | ⌥⌘U | Strg+Alt+U | eigenes, U = umpacken (keine Acrobat-Entsprechung) |
+| Werkzeug: Textschicht übertragen | ⌥⌘T | Strg+Alt+T | eigenes, T = Text (keine Acrobat-Entsprechung) |
 | Werkzeug: PDF reparieren & entsperren | ⌥⌘R | Strg+Alt+R | eigenes, R = Reparieren (keine Acrobat-Entsprechung) |
 | Werkzeug: Passwortschutz | ⌥⌘P | Strg+Alt+P | eigenes, P = Passwort (Acrobat „Schützen“/„Sicherheit“: kein Kürzel) |
 | Werkzeug: Metadaten bearbeiten | ⌥⌘I | Strg+Alt+I | eigenes, I = Info (in Acrobat Teil von ⌘D Dokumenteigenschaften) |
@@ -382,6 +400,12 @@ jedem Land stammen können.
   unter Linux das Programm `tesseract`, falls installiert (z. B.
   `sudo apt install tesseract-ocr tesseract-ocr-deu`) -- ohne es geht
   alles andere, nur die Texterkennung nicht.
+- „Verlustfrei verkleinern (JBIG2)“ braucht für das Umpacken nach JBIG2 das
+  freie Programm [jbig2enc](https://github.com/agl/jbig2enc) (Apache-2.0).
+  Liegt es der App nicht bei: macOS `brew install jbig2enc`, Linux z. B.
+  `sudo apt install jbig2enc` bzw. aus dem Quelltext, Windows `jbig2.exe`
+  in den Programmordner legen. Ohne es wird nur die Struktur verlustfrei
+  komprimiert.
 - Optionale Update-Prüfung (standardmäßig **aus**): einmal beim
   Programmstart eine einzelne, anonyme Anfrage an GitHub, ob eine
   neuere Version vorliegt -- ein-/ausschaltbar in den Einstellungen,

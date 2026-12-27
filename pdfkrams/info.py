@@ -13,7 +13,7 @@ EN: Central facts about the program itself -- name, version, provider,
 from __future__ import annotations
 
 PROGRAMMNAME = "Mathias' kleines PDF-Werkzeug"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 ANBIETER = "Telefonanleitungen.de"
 WEBSITE = "https://www.telefonanleitungen.de"
 COPYRIGHT_JAHR = "2026"

@@ -91,6 +91,52 @@ den installierten Paketen bzw. in den gebündelten Builds bei.
 compatible with the GPLv3. The full license texts are included with each
 installed package and in the bundled builds.
 
+## jbig2enc – Apache-2.0 (seit / since 2.1)
+
+**DE:** Das Werkzeug „Verlustfrei verkleinern (JBIG2)“ ruft das eigenständige
+Programm **jbig2enc** (https://github.com/agl/jbig2enc, Apache-2.0) als
+getrennten Prozess auf, ausschließlich im verlustfreien Modus „generic region“
+(`jbig2 -p -d`). Die macOS-App bringt es mit, wenn es beim Bauen installiert war
+(`build_mac.sh` → `jbig2enc_sammeln.py`, Ordner `jbig2enc/` im Bundle), zusammen
+mit den Bibliotheken, die es braucht, und deren Lizenztexten in
+`jbig2enc/LIZENZEN/`:
+
+| Komponente / component | Lizenz / license |
+|---|---|
+| jbig2enc 0.32 | Apache-2.0 |
+| Leptonica 1.87 | BSD-2-Clause |
+| libpng | libpng License (PNG Reference Library License v2) |
+| libjpeg-turbo | IJG License + BSD-3-Clause + zlib |
+| giflib | MIT |
+| libtiff | libtiff License (BSD-artig / BSD-like) |
+| libwebp, libwebpmux, libsharpyuv | BSD-3-Clause |
+| OpenJPEG | BSD-2-Clause |
+| zstd | BSD-3-Clause (wahlweise / or GPL-2.0) |
+| xz / liblzma | 0BSD |
+
+Apache-2.0 ist mit der GPLv3 vereinbar; als eigener Prozess ist jbig2enc ohnehin
+kein Teil des GPL-Programms. Ohne jbig2enc verkleinert das Werkzeug nur die
+Struktur und zeigt einen Hinweis.
+
+**Windows:** Die exe enthält jbig2enc derzeit **nicht**. Wer es nutzen möchte,
+legt eine `jbig2.exe` (samt benötigter DLLs, z. B. aus einem MSYS2-/vcpkg-Bau
+von jbig2enc und Leptonica) neben `Mathias kleines PDF-Werkzeug.exe` oder setzt
+die Umgebungsvariable `PDFKRAMS_JBIG2` auf den Pfad. Zum Mitliefern im Build:
+in `build_windows.bat` `--add-binary "<pfad>\jbig2.exe;jbig2enc"` (plus DLLs)
+ergänzen und die Lizenztexte obiger Tabelle beilegen.
+
+**EN:** The "Lossless shrink (JBIG2)" tool calls the standalone program
+**jbig2enc** (Apache-2.0) as a separate process, exclusively in the lossless
+"generic region" mode (`jbig2 -p -d`). The macOS app bundles it if it was
+installed at build time (folder `jbig2enc/` in the bundle), together with the
+libraries it needs (table above) and their license texts in
+`jbig2enc/LIZENZEN/`. Apache-2.0 is compatible with the GPLv3; as a separate
+process jbig2enc is not part of the GPL program anyway. **Windows:** the exe
+currently does **not** include jbig2enc; put a `jbig2.exe` (plus DLLs) next to
+the exe or set `PDFKRAMS_JBIG2`; to bundle it, add
+`--add-binary "<path>\jbig2.exe;jbig2enc"` to `build_windows.bat` and ship the
+license texts.
+
 ---
 
 **DE:** Dieses Programm selbst steht unter der **GPL-3.0** – siehe `LICENSE`.

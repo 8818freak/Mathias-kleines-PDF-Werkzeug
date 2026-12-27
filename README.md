@@ -180,6 +180,21 @@ jump straight to the first nine):
   PDF/A-2b marking for archival. Each of the three functions also
   available as a batch variant for several, completely independent files
   at once.
+- **Lossless shrink (JBIG2)** (new in 2.1) -- makes existing PDF files
+  smaller without any loss of quality: black-and-white scans (CCITT,
+  Flate/LZW at 1 bit per pixel) are repacked bit-exactly to JBIG2 --
+  exclusively with the lossless "generic region" procedure, never in
+  symbol/text mode with character pattern matching. Every image is
+  verified (pixel by pixel), JPEG/colour/grey stay untouched, the result is
+  only taken over if the file gets smaller. For one file or whole folders
+  (with subfolders), output into a target folder or replace originals with
+  backup, final report as a table and TSV. Needs the free program jbig2enc
+  (see system requirements).
+- **Transfer text layer** (new in 2.1) -- puts the invisible text of an OCR
+  version (e.g. ABBYY FineReader) onto the unchanged pages of the original
+  scan; the page images stay byte for byte. For one pair of files or two
+  folders (paired by the same file name); rotated pages are skipped and
+  reported, existing text is not doubled.
 - **Repair & unlock PDF** -- three separate functions: repair a damaged
   PDF file that can no longer be opened (several methods in turn, every
   result strictly checked, honest report of what was rescued); remove a file's password
@@ -325,6 +340,8 @@ instead of Option:
 | Tool: Redact text and images | ⌥⌘S | Ctrl+Alt+S | own, S = redact/„schwärzen“ (Acrobat "Redact": no shortcut) |
 | Tool: Split PDF into images and PDFs | ⌥⌘J | Ctrl+Alt+J | own, J = JPEG (Acrobat "Export PDF": no shortcut) |
 | Tool: Shrink PDF & PDF/A | ⌥⌘K | Ctrl+Alt+K | own, K = smaller/„kleiner“ (Acrobat "Optimize/Reduce size": no shortcut) |
+| Tool: Lossless shrink (JBIG2) | ⌥⌘U | Ctrl+Alt+U | own, U = "umpacken" (repack) (no Acrobat equivalent) |
+| Tool: Transfer text layer | ⌥⌘T | Ctrl+Alt+T | own, T = text (no Acrobat equivalent) |
 | Tool: Repair & unlock PDF | ⌥⌘R | Ctrl+Alt+R | own, R = repair (no Acrobat equivalent) |
 | Tool: Password protection | ⌥⌘P | Ctrl+Alt+P | own, P = password (Acrobat "Protect"/"Security": no shortcut) |
 | Tool: Edit metadata | ⌥⌘I | Ctrl+Alt+I | own, I = info (in Acrobat part of Cmd-D document properties) |
@@ -360,6 +377,12 @@ from any country.
   `tesseract` program if it is installed (e.g. `sudo apt install
   tesseract-ocr tesseract-ocr-deu`) -- without it, everything else works,
   just not the text recognition.
+- "Lossless shrink (JBIG2)" needs the free program
+  [jbig2enc](https://github.com/agl/jbig2enc) (Apache-2.0) for repacking to
+  JBIG2. If it is not bundled with the app: macOS `brew install jbig2enc`,
+  Linux e.g. `sudo apt install jbig2enc` or from source, Windows: put
+  `jbig2.exe` into the program folder. Without it only the structure is
+  compressed losslessly.
 - Optional update check (**off** by default): once on program startup,
   a single, anonymous request to GitHub to check whether a newer
   version is available -- can be toggled in Preferences, and can

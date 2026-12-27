@@ -72,6 +72,8 @@ from pdfkrams.gui.tools.seitenbeschriftung_tool import SeitenbeschriftungToolWid
 from pdfkrams.gui.tools.seitenmass_tool import SeitenmassToolWidget
 from pdfkrams.gui.tools.split_tool import SplitToolWidget
 from pdfkrams.gui.tools.verkleinern_tool import VerkleinernToolWidget
+from pdfkrams.gui.tools.verlustfrei_tool import VerlustfreiToolWidget
+from pdfkrams.gui.tools.textschicht_tool import TextschichtToolWidget
 from pdfkrams.gui.tools.zuschneiden_tool import ZuschneidenToolWidget
 from pdfkrams.gui.tools.zusammenfuegen_tool import ZusammenfuegenToolWidget
 from pdfkrams.gui.widgets.betrachter import BetrachterFenster, BetrachterToolWidget
@@ -127,6 +129,10 @@ _WERKZEUGE: list[tuple[str, type[QWidget] | None]] = [
     ("Text und Bilder Schwärzen", SchwaerzungToolWidget),
     ("PDF in Bilder und PDFs zerteilen", PdfZuBildernToolWidget),
     ("PDF verkleinern & PDF/A", VerkleinernToolWidget),
+    # DE: Seit 2.1: arbeiten auf Dateien/Ordnern (Stapel), nicht auf der Seitenliste.
+    # EN: Since 2.1: work on files/folders (batch), not on the page list.
+    ("Verlustfrei verkleinern (JBIG2)", VerlustfreiToolWidget),
+    ("Textschicht übertragen", TextschichtToolWidget),
     ("PDF reparieren & entsperren", ReparaturToolWidget),
     ("Passwortschutz", PasswortschutzToolWidget),
     ("Metadaten bearbeiten", MetadatenToolWidget),
@@ -162,6 +168,8 @@ WERKZEUG_KUERZEL: dict[str, str] = {
     "Text und Bilder Schwärzen": "Ctrl+Alt+S", # eigenes (Schwaerzen)
     "PDF in Bilder und PDFs zerteilen": "Ctrl+Alt+J",  # eigenes (JPEG)
     "PDF verkleinern & PDF/A": "Ctrl+Alt+K",   # eigenes (Kleiner)
+    "Verlustfrei verkleinern (JBIG2)": "Ctrl+Alt+U",  # eigenes (Umpacken)
+    "Textschicht übertragen": "Ctrl+Alt+T",    # eigenes (Text)
     "PDF reparieren & entsperren": "Ctrl+Alt+R",  # eigenes (Reparieren)
     "Passwortschutz": "Ctrl+Alt+P",            # eigenes (Passwort)
     "Metadaten bearbeiten": "Ctrl+Alt+I",      # eigenes (Info)
