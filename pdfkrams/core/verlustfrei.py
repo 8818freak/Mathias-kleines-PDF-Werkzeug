@@ -114,7 +114,11 @@ def _bild_kandidaten(doc: fitz.Document) -> list[_Bild]:
             # EN: no multi-filter with globals here; SMask streams are not 1-bit.
             breite = int(_schluessel(doc, xref, "Width")[1])
             hoehe = int(_schluessel(doc, xref, "Height")[1])
-        except (ValueError, RuntimeError):
+        except Exception:  # noqa: BLE001
+            # DE: auch MuPDF-FzErrorFormat (keine RuntimeError-Unterklasse), z. B. xref-Eintrag
+            #     ohne Objekt ("cannot find object in xref") -- Objekt einfach auslassen.
+            # EN: also MuPDF FzErrorFormat (not a RuntimeError subclass), e.g. an xref entry
+            #     without an object -- simply skip the object.
             continue
         if breite <= 0 or hoehe <= 0:
             continue
