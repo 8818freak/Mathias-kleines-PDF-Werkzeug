@@ -60,7 +60,11 @@ WEB = "https://www.telefonanleitungen.de/mathias-kleines-pdf-werkzeug"
 WEB_ANL = WEB + "-anleitung"
 GITHUB = f"https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug/releases/tag/{VERSION}"
 # DE: Darf im fertigen PDF-Text nicht vorkommen. EN: must not appear in the PDF text.
-VERBOTEN = ("telefonmann", "@telefonanleitungen")
+# DE: Pruefmuster zur Laufzeit aus pdfkrams.kontakt (nie als Klartext im Repo).
+# EN: check patterns built at run time from pdfkrams.kontakt (never plain text in the repo).
+from pdfkrams import kontakt  # noqa: E402
+VERBOTEN = (kontakt.mailadresse(), kontakt.mailadresse().split(chr(64))[0],
+            chr(64) + kontakt.mailadresse().split(chr(64))[1].split(".")[0])
 
 # DE: Druck-Stylesheet wie beim Diskettenretter (Anleitung/druck.css), gekürzt.
 # EN: print stylesheet as for Diskettenretter (Anleitung/druck.css), trimmed.
@@ -139,22 +143,21 @@ Texterkennung (OCR) mit Bordmitteln des Betriebssystems, Seitenbeschriftungen, L
 <li><b>Beschreiben und benennen:</b> Metadaten und Archivangaben (Gerät, Dokumentart, Version, Sprachen,
 Ausgabedatum …), Dokumenteigenschaften wie in Acrobat, Namensbaukasten für einheitliche Dateinamen, Batch-Umbenennen.</li>
 <li><b>Ausgeben und retten:</b> PDF in Bilder oder einzelne PDFs zerteilen, verkleinern und PDF/A-2b, beschädigte PDFs
-reparieren, Passwortschutz setzen und entfernen.</li>
+reparieren, Passwortschutz setzen und entfernen, Schwarzweiß-Scans verlustfrei verkleinern, OCR-Text auf das
+Original übertragen.</li>
 </ul>
 
 <h2 id="k-neu">Neu in Version {KURZ}</h2>
 <ul>
-<li><b>Archivangaben und Namensbaukasten:</b> Gerät, übergeordnetes Produkt, Dokumentart, Sprachen (erkennbar),
-Ausgabedatum u. a. werden in der PDF gespeichert und ergeben beim Speichern einen einheitlichen Dateinamen,
-z. B. „Tiptel 195 Bedienungsanleitung V 2.1 EN 1998-05“.</li>
-<li><b>Neue Werkzeuge:</b> „Seitenzahlen und Stempel“, „Texterkennung (OCR)“ und „Verzeichniseditor“.</li>
-<li><b>Im Betrachter</b> einen Bereich markieren und den Text kopieren oder in die Metadaten übernehmen – bei Scans
-ohne Textebene per Texterkennung.</li>
-<li><b>Zuschneiden:</b> Ränder automatisch erkennen, auf Wunsch mit Geraderücken; <b>Ausrichtung erkennen</b> schlägt
-vor, welche Seiten auf dem Kopf oder quer liegen.</li>
-<li><b>Außerdem:</b> Ausschießen beim Zerteilen, Verschlüsseln in den Dokumenteigenschaften, gründlicheres PDF
-reparieren, getaggte PDFs behalten ihre Struktur, Zwei-Finger-Zoom, kurze Einblendungen statt Meldungsfenstern,
-für jedes Werkzeug ein Tastenkürzel.</li>
+<li><b>Verlustfrei verkleinern (JBIG2):</b> Schwarzweiß-Scans werden Bit für Bit gleich nach JBIG2 umgepackt
+(nur das verlustfreie Verfahren, nie Zeichen-Mustererkennung) – oft nur noch halb so groß; JPEG, Farbe und Grau
+bleiben unberührt. Für eine Datei oder ganze Ordner.</li>
+<li><b>Textschicht übertragen:</b> den unsichtbaren Text einer OCR-Fassung (z. B. aus ABBYY FineReader) auf die
+unveränderten Seiten des Original-Scans legen – auch für zwei Ordner auf einmal.</li>
+<li><b>Stapelverarbeitung</b> für beide: im Hintergrund, mit Abbrechen, Ausgabe in einen Zielordner oder Ersetzen mit
+Sicherungskopie, Abschlussbericht als Tabelle und TSV.</li>
+<li><b>Aus Version 2.0:</b> Archivangaben und Namensbaukasten, „Seitenzahlen und Stempel“, „Texterkennung (OCR)“,
+„Verzeichniseditor“, Ränder und Ausrichtung automatisch erkennen.</li>
 </ul>
 
 <h2 id="k-start">In vier Schritten</h2>
@@ -222,22 +225,20 @@ table of contents becomes bookmarks and links).</li>
 <li><b>Describe and name:</b> metadata and archive details (device, document type, version, languages, issue date …),
 document properties as in Acrobat, name builder for consistent file names, batch renaming.</li>
 <li><b>Output and rescue:</b> split a PDF into images or single PDFs, shrink and PDF/A-2b, repair damaged PDFs, add
-and remove password protection.</li>
+and remove password protection, losslessly shrink black-and-white scans, transfer OCR text onto the original.</li>
 </ul>
 
 <h2 id="k-neu">New in version {KURZ}</h2>
 <ul>
-<li><b>Archive details and name builder:</b> device, parent product, document type, languages (detectable), issue date
-and more are stored in the PDF; on saving they form a consistent file name, e.g. “Tiptel 195 Bedienungsanleitung
-V 2.1 EN 1998-05”. Date format freely selectable.</li>
-<li><b>New tools:</b> “Page numbers and stamps”, “Text recognition (OCR)” and “Table of contents editor”.</li>
-<li><b>In the viewer</b> select an area and copy its text or take it over into the metadata – for scans without a
-text layer via text recognition.</li>
-<li><b>Crop:</b> detect borders automatically, optionally with deskewing; <b>detect orientation</b> suggests which
-pages are upside down or sideways.</li>
-<li><b>Also:</b> imposition when splitting, encryption in the document properties, more thorough PDF repair,
-tagged PDFs keep their structure, pinch-to-zoom, short notifications instead of message boxes, a keyboard shortcut
-for every tool.</li>
+<li><b>Lossless shrink (JBIG2):</b> black-and-white scans are repacked bit-exactly to JBIG2 (lossless procedure only,
+never character pattern matching) – often only half the size; JPEG, colour and grey stay untouched. For one file
+or whole folders.</li>
+<li><b>Transfer text layer:</b> put the invisible text of an OCR version (e.g. from ABBYY FineReader) onto the
+unchanged pages of the original scan – also for two folders at once.</li>
+<li><b>Batch processing</b> for both: in the background, with cancel, output into a target folder or replace with a
+backup copy, final report as a table and TSV.</li>
+<li><b>From version 2.0:</b> archive details and name builder, “Page numbers and stamps”, “Text recognition (OCR)”,
+“Table of contents editor”, automatic border and orientation detection.</li>
 </ul>
 
 <h2 id="k-start">In four steps</h2>
@@ -266,12 +267,30 @@ Telefonanleitungen.de · GPL-3.0 · © 2026 Mathias Herbers (8818freak)</div>
 }
 
 
+# DE: Fusszeile auf jeder Seite (seit 2.1): "Seite X von Y · Programm Ver. · Stand".
+# EN: footer on every page (since 2.1): "page X of Y · program version · as of".
+STAND = {"de": "27.12.2026", "en": "2026-12-27"}
+
+
+def fusszeile_css(sprache: str) -> str:
+    """DE: @page-Randfeld mit Seitenzaehler. EN: @page margin box with page counter."""
+    if sprache == "de":
+        inhalt = (f'"Seite " counter(page) " von " counter(pages) " · Mathias\\27  kleines PDF-Werkzeug '
+                  f'Ver. {VERSION} · Stand {STAND["de"]}"')
+    else:
+        inhalt = (f'"Page " counter(page) " of " counter(pages) " · Mathias\\27  kleines PDF-Werkzeug '
+                  f'Ver. {VERSION} · as of {STAND["en"]}"')
+    return ("@page { @bottom-center { content: " + inhalt + "; font-family: Helvetica, Arial, sans-serif; "
+            "font-size: 8pt; color: #555; } }\n")
+
+
 def html_seite(sprache: str) -> str:
     """DE: Vollständiges HTML-Dokument mit absoluten Bildpfaden.
     EN: complete HTML document with absolute image paths."""
     rumpf = TEXT[sprache].replace("{KOPF}", KOPF.as_uri()).replace("{BILD}", BILD[sprache].as_uri())
     return (f'<!DOCTYPE html>\n<html lang="{sprache}">\n<head>\n<meta charset="utf-8">\n'
-            f"<title>{TITEL[sprache]}</title>\n<style>{CSS}</style>\n</head>\n<body>{rumpf}</body>\n</html>\n")
+            f"<title>{TITEL[sprache]}</title>\n<style>{CSS}{fusszeile_css(sprache)}</style>\n</head>\n"
+            f"<body>{rumpf}</body>\n</html>\n")
 
 
 def pdf_erzeugen(quelle: Path, ziel: Path) -> None:

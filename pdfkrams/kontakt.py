@@ -34,6 +34,15 @@ def mailadresse() -> str:
     return t["a"] + t["b"] + chr(64) + t["a"] + t["c"] + chr(46) + t["d"]
 
 
+def verschleiert() -> str:
+    """DE: Schreibweise fuer Dokumente (PDF/HTML/MD, seit 2.1): nie die echte Adresse und
+        nie mailto, sondern "… (at) … (Punkt) de" -- in allen Sprachen gleich.
+    EN: spelling for documents (PDF/HTML/MD, since 2.1): never the real address and never
+        mailto, but "… (at) … (Punkt) de" -- the same in every language."""
+    t = _TEILE
+    return f"{t['a']}{t['b']} (at) {t['a']}{t['c']} (Punkt) {t['d']}"
+
+
 def mailto_link() -> str:
     """DE: HTML-Link (mailto) mit der Adresse. EN: HTML mailto link."""
     adresse = _html.escape(mailadresse())
