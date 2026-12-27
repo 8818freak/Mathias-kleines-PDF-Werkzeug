@@ -379,9 +379,10 @@ from any country.
   just not the text recognition.
 - "Lossless shrink (JBIG2)" needs the free program
   [jbig2enc](https://github.com/agl/jbig2enc) (Apache-2.0) for repacking to
-  JBIG2. If it is not bundled with the app: macOS `brew install jbig2enc`,
-  Linux e.g. `sudo apt install jbig2enc` or from source, Windows: put
-  `jbig2.exe` into the program folder. Without it only the structure is
+  JBIG2. It is bundled with the finished macOS and Windows versions. When
+  running from source: macOS `brew install jbig2enc`, Linux e.g.
+  `sudo apt install jbig2enc` or from source, Windows: put `jbig2.exe` into
+  the program folder. Without it only the structure is
   compressed losslessly.
 - Optional update check (**off** by default): once on program startup,
   a single, anonymous request to GitHub to check whether a newer

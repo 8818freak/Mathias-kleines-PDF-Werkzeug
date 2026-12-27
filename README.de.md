@@ -402,7 +402,8 @@ jedem Land stammen können.
   alles andere, nur die Texterkennung nicht.
 - „Verlustfrei verkleinern (JBIG2)“ braucht für das Umpacken nach JBIG2 das
   freie Programm [jbig2enc](https://github.com/agl/jbig2enc) (Apache-2.0).
-  Liegt es der App nicht bei: macOS `brew install jbig2enc`, Linux z. B.
+  Den fertigen Fassungen für macOS und Windows liegt es bei. Beim Start aus
+  dem Quelltext: macOS `brew install jbig2enc`, Linux z. B.
   `sudo apt install jbig2enc` bzw. aus dem Quelltext, Windows `jbig2.exe`
   in den Programmordner legen. Ohne es wird nur die Struktur verlustfrei
   komprimiert.
