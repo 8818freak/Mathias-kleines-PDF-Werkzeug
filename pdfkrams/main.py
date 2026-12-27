@@ -34,7 +34,10 @@ from pdfkrams.core.windows_registrierung import registrieren as windows_dateityp
 from pdfkrams.einstellungen import einstellungen
 from pdfkrams.gui.main_window import MainWindow
 
-_UEBERSETZUNGEN_ORDNER = Path(__file__).parent / "uebersetzungen"
+from pdfkrams.ressourcen import ressource
+
+# DE: Pfade nur ueber ressource() (PyInstaller-sicher). EN: paths only via ressource() (PyInstaller-safe).
+_UEBERSETZUNGEN_ORDNER = ressource("uebersetzungen")
 
 # DE: Kompaktere Knoepfe/Gruppenrahmen app-weit -- die macOS-Standard-
 #     Polsterung ist grosszuegig bemessen und geht bei Werkzeugen mit
@@ -117,7 +120,7 @@ def main() -> None:
     # EN: Also set the program icon at runtime (windows, Dock, Cmd-Tab,
     #     Windows taskbar) -- regardless of whether the bundle/exe already
     #     carries it (e.g. when started from source).
-    symbol = Path(__file__).parent / "logo" / "programmsymbol.png"
+    symbol = ressource("logo", "programmsymbol.png")
     if symbol.exists():
         app.setWindowIcon(QIcon(str(symbol)))
 

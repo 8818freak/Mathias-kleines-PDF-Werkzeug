@@ -122,7 +122,7 @@ class VerlustfreiToolWidget(QWidget):
                        self.tr("Bei {0} Datei(en) ist der JBIG2-Kodierer jbig2enc während der Arbeit "
                                "ausgefallen; diese Bilder wurden nicht umgepackt (siehe Spalte „Grund“). "
                                "jbig2enc bzw. jbig2.exe prüfen oder neu installieren.").format(len(ausfaelle))
-                       + "\n" + self.lauf.zusammenfassung(), art=WARNUNG)
+                       + "\n" + self.lauf.zusammenfassung(), art=WARNUNG, titel_zeigen=True)
             return
         einblenden(self, self.tr("Abgebrochen") if abgebrochen else self.tr("Fertig"),
                    self.lauf.zusammenfassung())

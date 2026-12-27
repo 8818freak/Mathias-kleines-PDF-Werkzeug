@@ -44,6 +44,21 @@ Mathias' kleines PDF-Werkzeug (Mathias' little PDF tool) · version 2.1.0 · as 
 - Shortcuts: Lossless shrink ⌥⌘U (Ctrl+Alt+U), Transfer text layer ⌥⌘T
   (Ctrl+Alt+T).
 
+### Fixed
+
+- English UI and window icon had no effect in the built program (Windows exe
+  and Mac app), only when started from source; 2.0 was affected too.
+- Windows: file dialogs now appear in the program language.
+- Windows (main window, viewer, manual) fit the visible screen area at high
+  display scaling and when reopened.
+- Viewer: the toolbar has two rows so “Mit Liste koppeln” (couple with list)
+  and “In eigenem Fenster” (in own window) are no longer cut off.
+- If jbig2enc fails while working, the program now says so clearly (status
+  “with warning”, reason, warning banner) instead of silently compressing
+  only the structure.
+- Windows: jbig2enc is bundled (MSYS2; sources of the libraries ship with the
+  release).
+
 ### Documentation
 
 - Manual extended by both tools; the PDF manuals now show

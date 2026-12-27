@@ -48,6 +48,7 @@ from PySide6.QtWidgets import (
     QPinchGesture,
     QPushButton,
     QScrollArea,
+    QSizePolicy,
     QSpinBox,
     QSplitter,
     QToolButton,
@@ -285,26 +286,42 @@ class BetrachterAnsicht(QWidget):
         self._koppeln.setToolTip(self.tr("Zeigt immer die in der Seitenliste gewählte Seite; Blättern im "
                                          "Betrachter wählt umgekehrt die Seite in der Liste."))
 
-        leiste = QHBoxLayout()
+        # DE: Zwei Zeilen: oben Blaettern/Zoom/Seitenanzeige, unten Suche und Schalter.
+        #     In einer Zeile wurden bei schmalem Fenster (hohe Skalierung) „Mit Liste
+        #     koppeln“ und „In eigenem Fenster“ rechts abgeschnitten.
+        # EN: two rows: navigation/zoom/layout on top, search and switches below. In a
+        #     single row the right-hand labels were cut off in narrow windows.
+        leiste = QVBoxLayout()
         leiste.setContentsMargins(0, 0, 0, 0)
+        leiste.setSpacing(4)
+        zeile_oben = QHBoxLayout()
         for w in (self._btn_zurueck, self._btn_vor, self._seitenfeld, self._seiten_gesamt):
-            leiste.addWidget(w)
-        leiste.addSpacing(10)
+            zeile_oben.addWidget(w)
+        zeile_oben.addSpacing(10)
         for w in (btn_aus, self._zoomfeld, btn_ein, self._layoutfeld):
-            leiste.addWidget(w)
-        leiste.addSpacing(10)
-        leiste.addWidget(self._suchfeld, 1)
-        leiste.addWidget(btn_suche_zurueck)
-        leiste.addWidget(btn_suche_vor)
-        leiste.addSpacing(10)
-        leiste.addWidget(self._lesezeichen_knopf)
-        leiste.addWidget(self._koppeln)
+            zeile_oben.addWidget(w)
+        zeile_oben.addStretch(1)
+        zeile_unten = QHBoxLayout()
+        self._suchfeld.setMinimumWidth(120)
+        zeile_unten.addWidget(self._suchfeld, 1)
+        zeile_unten.addWidget(btn_suche_zurueck)
+        zeile_unten.addWidget(btn_suche_vor)
+        zeile_unten.addSpacing(10)
+        # DE: Beschriftete Schalter nie unter ihre Textbreite stauchen.
+        # EN: never squeeze labelled switches below their text width.
+        schalter = [self._lesezeichen_knopf, self._koppeln]
         if not eigenes_fenster:
             btn_fenster = QPushButton(self.tr("In eigenem Fenster"))
             btn_fenster.setToolTip(self.tr("Öffnet den Betrachter als eigenes Fenster (z. B. für einen zweiten "
                                            "Monitor). Es bleibt offen und zeigt jede Bearbeitung sofort."))
             btn_fenster.clicked.connect(self._eigenes_fenster_oeffnen)
-            leiste.addWidget(btn_fenster)
+            schalter.append(btn_fenster)
+        self._schalter = schalter
+        for w in schalter:
+            w.setSizePolicy(QSizePolicy.Policy.Minimum, w.sizePolicy().verticalPolicy())
+            zeile_unten.addWidget(w)
+        leiste.addLayout(zeile_oben)
+        leiste.addLayout(zeile_unten)
 
         self._status = QLabel()
         self._status.setStyleSheet("color: gray;")
@@ -1015,13 +1032,13 @@ class BetrachterFenster(QWidget):
         QShortcut(QKeySequence.StandardKey.Close, self, activated=self.close)
 
     def showEvent(self, event) -> None:  # noqa: N802
-        """DE: Beim ersten Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung).
-        EN: on first show, fit into the visible screen area (high scaling)."""
+        """DE: Bei JEDEM Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung,
+            auch nach Verschieben/Schliessen/Wiederoeffnen im selben Lauf).
+        EN: on EVERY show, fit into the visible screen area (high scaling, also after
+            moving/closing/reopening within the same run)."""
         super().showEvent(event)
-        if not getattr(self, "_eingepasst", False):
-            self._eingepasst = True
-            from pdfkrams.gui.fenster_einpassen import einpassen
-            einpassen(self)
+        from pdfkrams.gui.fenster_einpassen import einpassen
+        einpassen(self)
 
     def closeEvent(self, event) -> None:  # noqa: N802
         einstellungen.betrachter_geometrie_setzen(self.saveGeometry())

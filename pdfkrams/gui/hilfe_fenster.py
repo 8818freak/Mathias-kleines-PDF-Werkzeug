@@ -40,7 +40,9 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QTextBrowser, QVBo
 
 from pdfkrams import kontakt
 
-_HILFE_ORDNER = Path(__file__).parent.parent / "hilfe"
+from pdfkrams.ressourcen import ressource  # noqa: E402
+
+_HILFE_ORDNER = ressource("hilfe")
 
 
 def hilfe_datei(sprachcode: str) -> Path:
@@ -61,9 +63,6 @@ class HilfeFenster(QWidget):
         super().__init__(parent)
         self.setWindowTitle(self.tr("Bedienungsanleitung"))
         self.resize(900, 800)
-        # DE: bei hoher Skalierung nicht groesser als der Bildschirm. EN: not larger than the screen.
-        from pdfkrams.gui.fenster_einpassen import einpassen
-        einpassen(self)
 
         self._browser = QTextBrowser()
         self._browser.setOpenExternalLinks(True)
@@ -111,6 +110,13 @@ class HilfeFenster(QWidget):
         layout = QVBoxLayout(self)
         layout.addLayout(such_zeile)
         layout.addWidget(self._browser)
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt-Namenskonvention)
+        """DE: Bei jedem Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung).
+        EN: on every show, fit into the visible screen area (high scaling)."""
+        super().showEvent(event)
+        from pdfkrams.gui.fenster_einpassen import einpassen
+        einpassen(self)
 
     def _suchen(self, rueckwaerts: bool) -> None:
         text = self._suchfeld.text()

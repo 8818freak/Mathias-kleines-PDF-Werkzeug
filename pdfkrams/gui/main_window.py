@@ -97,7 +97,9 @@ from pdfkrams.gui.widgets.hinweis import hinweis as einblenden
 #     dialog, so it's immediately visible who provides this program.
 #     Bundled path, see build_mac.sh/build_windows.bat (--add-data for
 #     pdfkrams/logo).
-_LOGO_PFAD = Path(__file__).parent.parent / "logo" / "telefonanleitungen.png"
+from pdfkrams.ressourcen import ressource  # noqa: E402
+
+_LOGO_PFAD = ressource("logo", "telefonanleitungen.png")
 
 # DE: Reihenfolge und Beschriftung der Werkzeuge in der Seitenleiste.
 #     None = noch nicht implementiert, wird als Platzhalter angezeigt.
@@ -1107,13 +1109,13 @@ class MainWindow(QMainWindow):
         self._ungespeicherte_aenderungen = False
 
     def showEvent(self, event) -> None:  # noqa: N802 (Qt-Namenskonvention)
-        """DE: Beim ersten Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung).
-        EN: on first show, fit into the visible screen area (high scaling)."""
+        """DE: Bei JEDEM Zeigen in den sichtbaren Bildschirmbereich einpassen (hohe Skalierung,
+            auch nach Verschieben/Schliessen/Wiederoeffnen im selben Lauf).
+        EN: on EVERY show, fit into the visible screen area (high scaling, also after
+            moving/closing/reopening within the same run)."""
         super().showEvent(event)
-        if not getattr(self, "_eingepasst", False):
-            self._eingepasst = True
-            from pdfkrams.gui.fenster_einpassen import einpassen
-            einpassen(self)
+        from pdfkrams.gui.fenster_einpassen import einpassen
+        einpassen(self)
 
     def closeEvent(self, event) -> None:  # noqa: N802 (Qt-Namenskonvention)
         if not self._ungespeicherte_aenderungen_bestaetigen(

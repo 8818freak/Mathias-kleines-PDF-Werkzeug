@@ -37,7 +37,7 @@ from __future__ import annotations
 import os
 
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
-from PySide6.QtWidgets import QDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QWidget
+from PySide6.QtWidgets import QDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QVBoxLayout, QWidget
 
 # DE: Arten: Erfolg (gruen, Haken), Hinweis (blau, i), Warnung (orange, !).
 #     Neben der Farbe immer ein Symbol -- nicht nur ueber Farbe erkennbar.
@@ -90,7 +90,8 @@ class _Einblendung(QFrame):
     """DE: Eine einzelne Einblendung; schliesst sich per Zeitgeber oder Klick.
     EN: A single overlay; closes via timer or click."""
 
-    def __init__(self, fenster: QWidget, text: str, art: str, dauer_ms: int) -> None:
+    def __init__(self, fenster: QWidget, text: str, art: str, dauer_ms: int,
+                 titel: str = "") -> None:
         super().__init__(fenster)
         symbol, farbe = _STIL.get(art, _STIL[HINWEIS])
         self.setObjectName("pdfwzEinblendung")
@@ -107,10 +108,23 @@ class _Einblendung(QFrame):
         marke.setFixedSize(22, 22)
         marke.setStyleSheet(f"background: {farbe}; color: white; border-radius: 11px; font-weight: bold;")
         zeile.addWidget(marke)
+        # DE: Optional eine fette Ueberschrift ueber dem Text (z. B. Warnungen).
+        # EN: optionally a bold heading above the text (e.g. warnings).
+        spalte = QVBoxLayout()
+        spalte.setSpacing(2)
+        self.titel_label = None
+        if titel:
+            self.titel_label = QLabel(titel)
+            self.titel_label.setTextFormat(Qt.TextFormat.PlainText)
+            self.titel_label.setStyleSheet("font-weight: bold;")
+            self.titel_label.setWordWrap(True)
+            self.titel_label.setMaximumWidth(560)
+            spalte.addWidget(self.titel_label)
         self.text_label = QLabel(text)
         self.text_label.setWordWrap(True)
         self.text_label.setMaximumWidth(560)
-        zeile.addWidget(self.text_label)
+        spalte.addWidget(self.text_label)
+        zeile.addLayout(spalte)
         self.art = art
         self._zeitgeber = QTimer(self)
         self._zeitgeber.setSingleShot(True)
@@ -185,7 +199,7 @@ class _Stapel(QObject):
 
 
 def hinweis(parent: QWidget | None, titel: str, text: str = "", art: str | None = None,
-            dauer_ms: int | None = None) -> None:
+            dauer_ms: int | None = None, titel_zeigen: bool = False) -> None:
     """DE: Meldung kurz im Programmfenster einblenden (nicht-modal). `art`:
         ERFOLG/HINWEIS/WARNUNG; ohne Angabe aus dem Titel abgeleitet
         ("Fertig", "Gespeichert" ... = Erfolg, sonst Hinweis). Anzeigedauer
@@ -193,7 +207,9 @@ def hinweis(parent: QWidget | None, titel: str, text: str = "", art: str | None 
     EN: Briefly show a message in the program window (non-modal). `art`:
         ERFOLG/HINWEIS/WARNUNG; derived from the title if not given ("Done",
         "Saved" ... = success, otherwise info). Display time depends on the
-        text length (4-12 s)."""
+        text length (4-12 s).
+    DE: `titel_zeigen`: Titel als fette Ueberschrift mit einblenden (sonst nur der Text).
+    EN: `titel_zeigen`: also show the title as a bold heading (otherwise only the text)."""
     art = art or _art_aus_titel(titel)
     inhalt = text.strip() or titel
     for beobachter in list(BEOBACHTER):
@@ -214,7 +230,8 @@ def hinweis(parent: QWidget | None, titel: str, text: str = "", art: str | None 
     if fenster is None:
         return
     stapel = _Stapel.fuer(fenster, anlegen=True)
-    stapel.hinzufuegen(_Einblendung(fenster, inhalt, art, dauer_ms))
+    stapel.hinzufuegen(_Einblendung(fenster, inhalt, art, dauer_ms,
+                                    titel if (titel_zeigen and text.strip()) else ""))
 
 
 def warnhinweis(parent: QWidget | None, titel: str, text: str = "") -> None:

@@ -46,6 +46,22 @@ Mathias' kleines PDF-Werkzeug · Version 2.1.0 · Stand 27.12.2026
 - Tastenkürzel: Verlustfrei verkleinern ⌥⌘U (Strg+Alt+U), Textschicht
   übertragen ⌥⌘T (Strg+Alt+T).
 
+### Behoben
+
+- Englische Oberfläche und Fenstersymbol wirkten im fertigen Programm
+  (Windows-exe und Mac-App) nicht, nur beim Start aus dem Quellcode; betraf
+  schon 2.0.
+- Windows: Die Dateidialoge erscheinen jetzt in der Programmsprache.
+- Fenster (Hauptfenster, Betrachter, Anleitung) passen sich bei hoher
+  Bildschirmskalierung und beim Wiederöffnen an den sichtbaren Bereich an.
+- Betrachter: Die Leiste ist zweizeilig, damit „Mit Liste koppeln“ und „In
+  eigenem Fenster“ bei schmalem Fenster nicht abgeschnitten werden.
+- Fällt jbig2enc während der Arbeit aus, meldet das Programm das deutlich
+  (Status „mit Warnung“, Grund, Warnhinweis) statt still nur die Struktur zu
+  komprimieren.
+- Windows: jbig2enc wird mitgeliefert (MSYS2, Quelltexte der Bibliotheken
+  liegen dem Release bei).
+
 ### Dokumentation
 
 - Anleitung um beide Werkzeuge ergänzt; die PDF-Handbücher tragen jetzt
