@@ -1,0 +1,88 @@
+<div>
+<div><strong><span style="font-size: medium;">Mathias' kleines PDF-Werkzeug</span></strong></div>
+<div>&nbsp;</div>
+<div>Ich brauchte für meine Arbeit hier verschiedene Programme, um die gescannten Unterlagen hier als PDF zur Verfügung stellen zu können. Nicht alle von mir benötigten Funktionen konnte ich in fertigen Programmen finden, also habe ich mir von einer KI dieses nützliche Programm nach meinen Anweisungen bauen lassen, das erleichtert mir meine Arbeit ungemein!</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-uebersicht.jpg" alt="Mathias' kleines PDF-Werkzeug -- Programmfenster mit Werkzeugliste und Dateiliste" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><strong>Neu in Version 2.1</strong></div>
+<div>&nbsp;</div>
+<div>– Neues Werkzeug „Verlustfrei verkleinern (JBIG2)“: macht vorhandene PDF-Dateien ohne jeden Qualitätsverlust kleiner. Schwarzweiß-Seitenbilder (CCITT-Fax, Flate/LZW mit 1 Bit je Pixel, wie sie viele Scanner und ältere Acrobat-Fassungen schreiben) werden Bit für Bit gleich nach JBIG2 umgepackt – ausschließlich im verlustfreien Verfahren „generic region“, nie im Symbol- oder Textmodus, der ähnlich aussehende Zeichen durch ein gemeinsames Muster ersetzt (bekannt durch vertauschte Ziffern bei Kopierern). Jedes umgepackte Bild wird sofort Pixel für Pixel nachgeprüft; JPEG-, Farb- und Graustufenbilder bleiben unberührt, Seitenzahl, Text und Änderungsdatum der Datei bleiben erhalten, und das Ergebnis wird nur übernommen, wenn die Datei wirklich kleiner wird. Schwarzweiß-Scans schrumpfen so oft auf die Hälfte (im Test wurden aus 7,9 MB nur noch 3,3 MB).</div>
+<div>– Neues Werkzeug „Textschicht übertragen“: legt den unsichtbaren Text einer OCR-Fassung (z. B. aus ABBYY FineReader) auf die unveränderten Seiten des Original-Scans. OCR-Programme schreiben beim Speichern meist jedes Seitenbild neu – oft größer, manchmal schlechter; hier bleiben die Seitenbilder des Originals Byte für Byte erhalten, hinzu kommt nur der durchsuchbare Text. Anders gedrehte Seiten werden übersprungen und gemeldet, vorhandener Text wird nicht gedoppelt.</div>
+<div>– Stapelverarbeitung für beide Werkzeuge: eine einzelne Datei oder einen ganzen Ordner samt Unterordnern bearbeiten, beim Übertragen der Textschicht zwei Ordner, die über gleiche Dateinamen zugeordnet werden. Ausgabe in einen Zielordner oder Originale ersetzen (vorher automatisch eine Sicherungskopie); der Lauf geht im Hintergrund mit Fortschrittsanzeige und Abbrechen-Knopf, das Programm bleibt bedienbar. Am Ende steht ein Bericht mit Größe vorher und nachher, Ersparnis und Grund für jede Datei, auch als TSV-Datei für die Tabellenkalkulation speicherbar.</div>
+<div>– Zusammen ergibt das: erst den Text des OCR-Programms auf das Original legen, dann verlustfrei verkleinern – unveränderte Seiten, durchsuchbar und trotzdem kleiner als vorher.</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/34_verlustfrei_verkleinern.jpg" alt="Werkzeug Verlustfrei verkleinern mit Ordnerlauf und Abschlussbericht" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/35_textschicht_uebertragen.jpg" alt="Werkzeug Textschicht übertragen mit Dateipaar, Ordnerpaar und Bericht" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><strong>Neu in Version 2.0</strong></div>
+<div>&nbsp;</div>
+<div>– Archivangaben im Werkzeug „Metadaten bearbeiten“ (Gerät, Dokumentart, SW-/FW-Version, Sprachen automatisch erkennbar, Ausgabedatum auf Wunsch das älteste aus der PDF, Ausgabestand, Hersteller, Marke, übergeordnetes Produkt – gespeichert in der PDF selbst) und daraus der Namensbaukasten vor „Speichern unter“ und im Batch-Umbenennen, z. B. „Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05“; mehrere Voreinstellungen, Datumsformat frei wählbar.</div>
+<div>– Im PDF-Betrachter einen Bereich markieren und per Rechtsklick den Text kopieren oder in die Metadaten übernehmen – bei Scans ohne Textebene per Texterkennung.</div>
+<div>– Neue Werkzeuge „Seitenzahlen und Stempel“, „Texterkennung (OCR)“ (Bordmittel von macOS und Windows, Linux: Tesseract) und „Verzeichniseditor“; beim Zuschneiden Ränder automatisch erkennen, auf Wunsch mit Geraderücken.</div>
+<div>– Ausschießen beim Zerteilen, Verschlüsseln in den Dokumenteigenschaften, getaggte PDFs behalten ihre Struktur; Bedienung: aktuelle Seite deutlich markiert, Weiterspringen je Werkzeug einstellbar, kurze Einblendungen statt Meldungsfenstern, Zwei-Finger-Zoom überall.</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-archivangaben.jpg" alt="Werkzeug Metadaten bearbeiten mit Archivangaben und daraus gebildetem Dateinamen" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-namensbaukasten.jpg" alt="Namensbaukasten vor Speichern unter mit der Voreinstellung Telefonanleitungen-Archiv" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><strong>Was das Programm kann</strong></div>
+<div>&nbsp;</div>
+<div>Mathias' kleines PDF-Werkzeug hilft dabei, gescannte Dokumente nachträglich in Ordnung zu bringen:</div>
+<div>&nbsp;</div>
+<div>– PDF-Betrachter – die Seiten so ansehen, wie sie gespeichert würden (mit Drehung, Schwärzungen und geplanten Schnittlinien): blättern, Seitenzahl-Sprung, Zoom, Lesezeichenleiste und Textsuche mit Markierung der Treffer; Text markieren und kopieren oder in die Metadaten übernehmen. Zusätzlich als eigenes Fenster für einen zweiten Monitor, das jede Bearbeitung live mitzeichnet.</div>
+<div>– PDF erstellen – PDF/JPG/BMP/TIF(F) (auch mehrseitige TIFFs) zu einer PDF-Datei zusammenfügen. Auch nur markierte Seiten als eigene, neue Datei entnehmen (kopiert oder verschoben).</div>
+<div>– Seiten drehen – frei mit der Maus gerade ziehen, oder 90°/180°, Spiegeln, „abwechselnd drehen“ für gescannte Doppelseiten; Schräglage lässt sich auch automatisch vorschlagen. Farbe der Referenzlinien frei wählbar.</div>
+<div>– Seiten zerteilen – beliebiges Raster aus Zeilen × Spalten, Schnittlinien mit der Maus ziehen, automatische Ausrichtung auf ruhige Bildbereiche; dazu Ausschießen: jedem Teilstück eines ausgeschossenen Blattes seine Seitenzahl geben und alle Blätter in Lesereihenfolge einsortieren.</div>
+<div>– Heftseiten teilen und neu sortieren – gescannte Doppelseiten aus gehefteten Broschüren automatisch in die richtige Reihenfolge bringen (inkl. überbreiter Umschlag-/Aufklappseiten).</div>
+<div>– Seiten zusammenfügen – mehrere Teile (z. B. A4-Scans einer großen Zeichnung) zu einer Seite verbinden: Raster-Anordnung, frei verschiebbar, Feindrehung und Randbeschnitt je Teil.</div>
+<div>– Seiten zuschneiden – Seiten von allen vier Rändern aus um ein frei wählbares Maß beschneiden, mit ziehbaren Linien in der Vorschau; Ränder auf Wunsch automatisch erkennen (Scannerhintergrund schwarz, weiß oder gemischt, mit Sicherheitsabstand und Geraderücken).</div>
+<div>– Seitenreihenfolge ändern – eine durcheinandergeratene Seitenfolge per Zielnummer neu anordnen, plus automatische Sortierung nach Aufnahmedatum und Umbenennen der Dateien auf der Platte, auf Wunsch mit angehängtem Datum oder per Namensbaukasten aus den Archivangaben jeder PDF.</div>
+<div>– Seiten benennen – PDF-native Seitenbeschriftungen (wie in Acrobats Seiten-Navigator) vergeben, z. B. Umschlagseiten in römischen Ziffern vor und nach einem arabisch nummerierten Buchblock.</div>
+<div>– Seitenzahlen und Stempel – per Klick Seitenzahlen oder einen Stempeltext („Seite 12 von 40“, römisch, eigener Text) auf einen Seitenbereich drucken, als echter, durchsuchbarer Text; gerade Seiten auf Wunsch gespiegelt.</div>
+<div>– Bildbereinigung – für gescannte Schwarzweiß-/Textvorlagen: Binarisieren (Schwellwert, auf Wunsch automatisch vorgeschlagen) und Flecken entfernen, mit Live-Vorschau.</div>
+<div>– Seiten entfernen – markierte Seiten sofort löschen, oder automatisch nach wahrscheinlich leeren Seiten suchen lassen – nur als Vorschläge zum Abwählen.</div>
+<div>– Seitenmaß normieren – Seiten auf ein exaktes DIN-A-Format, ein US-Format oder ein freies Maß bringen (Millimeter oder Zoll); schwarze Scan-Ränder werden dabei automatisch erkannt und abgeschnitten. Automatik-Modus für Dokumente mit gemischten Formaten.</div>
+<div>– Lesezeichen setzen – jeder Seite optional einen Kapitel- oder Unterkapitel-Titel geben; wird beim Speichern zu Lesezeichen in der PDF-Datei.</div>
+<div>– Texterkennung (OCR) – legt mit den Bordmitteln des Betriebssystems eine unsichtbare Textebene auf gescannte Seiten, damit sie durchsuchbar werden.</div>
+<div>– Textschicht übertragen (neu in 2.1) – den unsichtbaren Text einer OCR-Fassung aus einem anderen Programm (z. B. ABBYY FineReader) auf die unveränderten Seiten des Original-Scans legen; die Seitenbilder bleiben Byte für Byte erhalten. Für ein Dateipaar oder zwei ganze Ordner auf einmal.</div>
+<div>– Verzeichniseditor – erkennt gedruckte Inhaltsverzeichnisse, ordnet die Seitenzahlen zu und erzeugt daraus Lesezeichen und klickbare Links.</div>
+<div>– Text und Bilder Schwärzen – beliebig viele Bereiche einer Seite dauerhaft unkenntlich machen; beim Speichern wird echt geschwärzt, der Rest der Seite bleibt durchsuchbar.</div>
+<div>– PDF in Bilder und PDFs zerteilen – als einzelne durchnummerierte Bild- oder PDF-Dateien oder als eine mehrseitige TIFF-Datei exportieren.</div>
+<div>– PDF verkleinern &amp; PDF/A – Dateigröße durch JPEG-Kodierung deutlich verringern, verlustfreie Struktur-Komprimierung sowie PDF/A-2b-Kennzeichnung, jeweils auch für mehrere Dateien auf einmal.</div>
+<div>– Verlustfrei verkleinern (JBIG2) (neu in 2.1) – Schwarzweiß-Scans ohne jeden Qualitätsverlust deutlich kleiner machen: 1-Bit-Seitenbilder werden bitgenau nach JBIG2 umgepackt (nur verlustfrei, nie mit Zeichen-Mustererkennung) und Pixel für Pixel nachgeprüft, JPEG- und Farbbilder bleiben unberührt. Für eine Datei oder ganze Ordner, mit Bericht über die Ersparnis.</div>
+<div>– PDF reparieren &amp; entsperren – beschädigte PDF-Dateien reparieren, Passwortschutz mit bekanntem Passwort entfernen oder ein vergessenes Passwort wiederherstellen.</div>
+<div>– Passwortschutz – einzelne Dateien, ganze Ordner oder Dateien nach Liste verschlüsseln, mit Log der vergebenen Passwörter.</div>
+<div>– Metadaten bearbeiten – Titel, Autor, Anbieter, Stichwörter und die Archivangaben für das ganze Dokument; daraus bildet der Namensbaukasten den Dateinamen.</div>
+<div>– Dokumenteigenschaften – alles, was Acrobat unter Datei &gt; Dokumenteigenschaften (Befehl-D) zeigt, in denselben Reitern ansehen und bearbeiten, seit 2.0 auch die Verschlüsselung beim Speichern.</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-stempel.jpg" alt="Werkzeug Seitenzahlen und Stempel mit aufgedruckter Seitenzahl" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-texterkennung.jpg" alt="Werkzeug Texterkennung (OCR)" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-verzeichnis.jpg" alt="Verzeichniseditor mit erkannten Einträgen eines Inhaltsverzeichnisses" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-zuschneiden-autorand.jpg" alt="Werkzeug Seiten zuschneiden mit automatisch erkannten Rändern" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-betrachter.jpg" alt="Mathias' kleines PDF-Werkzeug -- der eingebaute PDF-Betrachter mit Lesezeichenleiste und Suchtreffer" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div>Alle Funktionen arbeiten in einer einzigen App: Dateien einmal laden und mit mehreren Werkzeugen nacheinander bearbeiten, ohne zwischendurch exportieren zu müssen. Keine Internetverbindung nötig (optional zuschaltbare Update-Prüfung ausgenommen, standardmäßig aus) und keine zusätzliche Software.</div>
+<div>&nbsp;</div>
+<div><strong>Systemvoraussetzungen</strong></div>
+<div>&nbsp;</div>
+<div>- macOS 11 (Big Sur) oder neuer, 64-Bit (Apple Silicon oder Intel)</div>
+<div>- Windows 10 (64-Bit) oder neuer</div>
+<div>- Ca. 250 MB freier Speicherplatz für die App, zusätzlich freier Platz für Zwischendateien während der Bearbeitung (grob das 2- bis 3-fache der Größe der bearbeiteten PDF-Dateien)</div>
+<div>- Keine Internetverbindung nötig (optional zuschaltbare Update-Prüfung ausgenommen, standardmäßig aus)</div>
+<div>- Keine zusätzliche Software nötig (kein Python, kein ImageMagick, kein Ghostscript o. ä.) -- vollständig eigenständig</div>
+<div>- Texterkennung: unter macOS eingebaut (Apple Vision), unter Windows über die Windows-Texterkennung (OCR-Sprachpaket der gewünschten Sprache in den Windows-Einstellungen nötig)</div>
+<div>- Verlustfrei verkleinern: das dafür nötige freie Programm jbig2enc liegt der Mac-Fassung bei; unter Windows muß es derzeit selbst als jbig2.exe neben das Programm gelegt werden – ohne es wird nur die Struktur verlustfrei verkleinert</div>
+<div>&nbsp;</div>
+<div>Herunterladen (nach Anmeldung): <a title="Mathias' kleines PDF-Werkzeug 2.1 für macOS" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Mac.dmg" target="_self">Version 2.1 für macOS (dmg)</a> &middot; <a title="Mathias' kleines PDF-Werkzeug 2.1 für Windows" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Win.zip" target="_self">Version 2.1 für Windows (zip)</a> &middot; <a title="Alle Dateien" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug" target="_self">alle Dateien</a></div>
+<div>Bedienungsanleitung als PDF: <a title="Bedienungsanleitung deutsch" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Bedienungsanleitung%202026-12-%2300-00%23.pdf" target="_self">deutsch</a> &middot; <a title="User manual English" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Bedienungsanleitung%20EN%202026-12-%2300-00%23.pdf" target="_self">englisch</a></div>
+<div>Kurzbeschreibung als PDF: <a title="Kurzbeschreibung deutsch" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Kurzbeschreibung%202026-12-%2300-00%23.pdf" target="_self">deutsch</a> &middot; <a title="Short description English" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Kurzbeschreibung%20EN%202026-12-%2300-00%23.pdf" target="_self">englisch</a></div>
+<div>Änderungen: <a title="Changelog deutsch" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Changelog%202026-12-%2300-00%23.md" target="_self">deutsch</a> &middot; <a title="Changelog English" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Changelog%20EN%202026-12-%2300-00%23.md" target="_self">englisch</a></div>
+<div>Und hier gibt es eine <a title="Bedienungsanleitung" href="/mathias-kleines-pdf-werkzeug-anleitung" target="_self">Bedienungsanleitung</a>.</div>
+<div><a title="Download auf GitHub" href="https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug" rel="external">Hier</a> geht es zum Quellcode und dem Anwendungsdownload auf GitHub.</div>
+</div>

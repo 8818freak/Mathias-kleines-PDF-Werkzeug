@@ -1,0 +1,88 @@
+<div>
+<div><strong><span style="font-size: medium;">Mathias' kleines PDF-Werkzeug (Mathias' little PDF tool)</span></strong></div>
+<div>&nbsp;</div>
+<div>For my work here I needed various programs to make the scanned documents available here as PDF. I could not find all the functions I needed in ready-made programs, so I had an AI build this useful program according to my instructions – it makes my work enormously easier!</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-uebersicht.jpg" alt="Mathias' kleines PDF-Werkzeug -- program window with tool list and file list" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><strong>New in version 2.1</strong></div>
+<div>&nbsp;</div>
+<div>– New tool “Verlustfrei verkleinern (JBIG2)” (Lossless shrink): makes existing PDF files smaller without any loss of quality. Black-and-white page images (CCITT fax, Flate/LZW at 1 bit per pixel, as written by many scanners and older Acrobat versions) are repacked bit for bit identically to JBIG2 – exclusively with the lossless “generic region” procedure, never in symbol or text mode, which replaces similar-looking characters with one shared pattern (known for swapped digits on copiers). Every repacked image is immediately verified pixel by pixel; JPEG, colour and greyscale images stay untouched, page count, text and the file's modification date are preserved, and the result is only taken over if the file really gets smaller. Black-and-white scans often shrink to half their size (in the test 7.9 MB became just 3.3 MB).</div>
+<div>– New tool “Textschicht übertragen” (Transfer text layer): puts the invisible text of an OCR version (e.g. from ABBYY FineReader) onto the unchanged pages of the original scan. OCR programs usually rewrite every page image on saving – often larger, sometimes worse; here the original's page images stay byte for byte, only the searchable text is added. Pages rotated differently are skipped and reported, existing text is not doubled.</div>
+<div>– Batch processing for both tools: process a single file or a whole folder including subfolders, and for the text layer two folders paired by the same file names. Output into a target folder or replace the originals (with an automatic backup copy first); the run happens in the background with a progress display and a cancel button, and the program stays usable. At the end there is a report with size before and after, saving and reason for every file, also savable as a TSV file for spreadsheet programs.</div>
+<div>– Together this means: first put the OCR program's text onto the original, then shrink losslessly – unchanged pages, searchable and still smaller than before.</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/34_verlustfrei_verkleinern.jpg" alt="Lossless shrink tool with folder run and final report" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/35_textschicht_uebertragen.jpg" alt="Transfer text layer tool with file pair, folder pair and report" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><strong>New in version 2.0</strong></div>
+<div>&nbsp;</div>
+<div>– Archive details in the “Edit metadata” tool (device, document type, software/firmware version, languages detected automatically, issue date optionally the oldest one in the PDF, revision, manufacturer, brand, parent product – stored in the PDF itself) and, built from them, the name builder before “Save as” and in batch renaming, e.g. “Tiptel 195 Bedienungsanleitung V 2.1 DE EN 1998-05”; several presets, date format freely selectable.</div>
+<div>– In the PDF viewer, select an area and right-click to copy its text or take it over into the metadata – for scans without a text layer via text recognition.</div>
+<div>– New tools “Page numbers and stamps”, “Text recognition (OCR)” (built-in means of macOS and Windows, Linux: Tesseract) and “Table of contents editor”; automatic border detection when cropping, optionally with deskewing.</div>
+<div>– Imposition when splitting, encryption in the document properties, tagged PDFs keep their structure; operation: current page clearly marked, jump-ahead adjustable per tool, short notifications instead of message boxes, pinch-to-zoom everywhere.</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-archivangaben.jpg" alt="Edit metadata tool with archive details and the file name built from them" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-namensbaukasten.jpg" alt="Name builder before Save as with the Telefonanleitungen archive preset" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><strong>What the program can do</strong></div>
+<div>&nbsp;</div>
+<div>Mathias' kleines PDF-Werkzeug helps to put scanned documents in order afterwards:</div>
+<div>&nbsp;</div>
+<div>– PDF viewer – view the pages as they would be saved (with rotation, redactions and planned cut lines): page through, jump to a page number, zoom, bookmark bar and text search with highlighted hits; select text and copy it or take it over into the metadata. Also available as a separate window for a second monitor that shows every edit live.</div>
+<div>– Create PDF – combine PDF/JPG/BMP/TIF(F) (including multi-page TIFFs) into one PDF file. Also extract only selected pages as a separate new file (copied or moved).</div>
+<div>– Rotate pages – straighten freely with the mouse, or 90°/180°, mirror, “rotate alternately” for scanned double pages; skew can also be suggested automatically. Colour of the reference lines freely selectable.</div>
+<div>– Split pages – any grid of rows × columns, drag cut lines with the mouse, automatic alignment to calm image areas; plus imposition: give every piece of an imposed sheet its page number and sort all sheets into reading order.</div>
+<div>– Split booklet pages and re-sort – bring scanned double pages from stapled booklets into the right order automatically (including extra-wide cover/fold-out pages).</div>
+<div>– Combine pages – join several parts (e.g. A4 scans of a large drawing) into one page: grid arrangement, freely movable, fine rotation and edge trimming per part.</div>
+<div>– Crop pages – trim pages from all four edges by a freely selectable amount, with draggable lines in the preview; detect borders automatically if desired (scanner background black, white or mixed, with safety margin and deskewing).</div>
+<div>– Change page order – rearrange a jumbled page sequence by target number, plus automatic sorting by capture date and renaming of the files on disk, optionally with an appended date or via the name builder from the archive details of each PDF.</div>
+<div>– Name pages – assign PDF-native page labels (as in Acrobat's page navigator), e.g. cover pages in Roman numerals before and after an Arabic-numbered book block.</div>
+<div>– Page numbers and stamps – print page numbers or a stamp text (“Page 12 of 40”, Roman, own text) onto a page range with one click, as real, searchable text; even pages mirrored if desired.</div>
+<div>– Image cleanup – for scanned black-and-white/text originals: binarise (threshold, suggested automatically if desired) and remove specks, with live preview.</div>
+<div>– Remove pages – delete selected pages immediately, or let the program search for probably blank pages – only as suggestions to deselect.</div>
+<div>– Normalize page size – bring pages to an exact DIN A format, a US format or a free size (millimetres or inches); black scan borders are detected and cut off automatically. Automatic mode for documents with mixed formats.</div>
+<div>– Set bookmarks – optionally give every page a chapter or sub-chapter title; becomes bookmarks in the PDF file on saving.</div>
+<div>– Text recognition (OCR) – uses the operating system's own means to put an invisible text layer onto scanned pages so they become searchable.</div>
+<div>– Transfer text layer (new in 2.1) – put the invisible text of an OCR version from another program (e.g. ABBYY FineReader) onto the unchanged pages of the original scan; the page images stay byte for byte. For one pair of files or two whole folders at once.</div>
+<div>– Table of contents editor – recognises printed tables of contents, assigns the page numbers and creates bookmarks and clickable links from them.</div>
+<div>– Redact text and images – make any number of areas of a page permanently unrecognisable; on saving, real redaction is applied and the rest of the page stays searchable.</div>
+<div>– Split PDF into images and PDFs – export as individual numbered image or PDF files or as one multi-page TIFF file.</div>
+<div>– Shrink PDF &amp; PDF/A – reduce file size considerably via JPEG encoding, lossless structural compression and PDF/A-2b marking, each also for several files at once.</div>
+<div>– Lossless shrink (JBIG2) (new in 2.1) – make black-and-white scans considerably smaller without any loss of quality: 1-bit page images are repacked bit-exactly to JBIG2 (lossless only, never with character pattern matching) and verified pixel by pixel, JPEG and colour images stay untouched. For one file or whole folders, with a report on the saving.</div>
+<div>– Repair &amp; unlock PDF – repair damaged PDF files, remove password protection with a known password or recover a forgotten password.</div>
+<div>– Password protection – encrypt single files, whole folders or files from a list, with a log of the passwords assigned.</div>
+<div>– Edit metadata – title, author, provider, keywords and the archive details for the whole document; the name builder forms the file name from them.</div>
+<div>– Document properties – view and edit everything Acrobat shows under File &gt; Document Properties (Command-D), in the same tabs, since 2.0 also the encryption on saving.</div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-stempel.jpg" alt="Page numbers and stamps tool with a printed page number" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-texterkennung.jpg" alt="Text recognition (OCR) tool" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-verzeichnis.jpg" alt="Table of contents editor with recognised entries of a table of contents" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-zuschneiden-autorand.jpg" alt="Crop pages tool with automatically detected borders" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div><img src="/assets/legacy/e107_images/generic/pdf-werkzeug-betrachter.jpg" alt="Mathias' kleines PDF-Werkzeug -- the built-in PDF viewer with bookmark bar and search hit" style="max-width: 100%; height: auto; display: block; border: 0;" /></div>
+<div>&nbsp;</div>
+<div>All functions work in one single app: load files once and process them with several tools one after another, without having to export in between. No internet connection needed (except for the optional update check, off by default) and no additional software.</div>
+<div>&nbsp;</div>
+<div><strong>System requirements</strong></div>
+<div>&nbsp;</div>
+<div>- macOS 11 (Big Sur) or later, 64-bit (Apple Silicon or Intel)</div>
+<div>- Windows 10 (64-bit) or later</div>
+<div>- About 250 MB of free disk space for the app, plus free space for temporary files during processing (roughly 2 to 3 times the size of the PDF files being processed)</div>
+<div>- No internet connection needed (except for the optional update check, off by default)</div>
+<div>- No additional software needed (no Python, no ImageMagick, no Ghostscript or the like) -- fully self-contained</div>
+<div>- Text recognition: built into macOS (Apple Vision), on Windows via Windows OCR (the OCR language pack of the desired language must be installed in the Windows settings)</div>
+<div>- Lossless shrink: the free program jbig2enc it needs is bundled with the Mac version; on Windows it currently has to be placed next to the program as jbig2.exe yourself – without it only the structure is compressed losslessly</div>
+<div>&nbsp;</div>
+<div>Download (after login): <a title="Mathias' kleines PDF-Werkzeug 2.1 for macOS" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Mac.dmg" target="_self">version 2.1 for macOS (dmg)</a> &middot; <a title="Mathias' kleines PDF-Werkzeug 2.1 for Windows" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Win.zip" target="_self">version 2.1 for Windows (zip)</a> &middot; <a title="All files" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug" target="_self">all files</a></div>
+<div>User manual as PDF: <a title="Bedienungsanleitung deutsch" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Bedienungsanleitung%202026-12-%2300-00%23.pdf" target="_self">German</a> &middot; <a title="User manual English" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Bedienungsanleitung%20EN%202026-12-%2300-00%23.pdf" target="_self">English</a></div>
+<div>Short description as PDF: <a title="Kurzbeschreibung deutsch" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Kurzbeschreibung%202026-12-%2300-00%23.pdf" target="_self">German</a> &middot; <a title="Short description English" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Kurzbeschreibung%20EN%202026-12-%2300-00%23.pdf" target="_self">English</a></div>
+<div>Changes: <a title="Changelog deutsch" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Changelog%202026-12-%2300-00%23.md" target="_self">German</a> &middot; <a title="Changelog English" href="/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/Mathias%20kleines%20PDF-Werkzeug%20Ver.%202.1%20Changelog%20EN%202026-12-%2300-00%23.md" target="_self">English</a></div>
+<div>And here is a <a title="User manual" href="/mathias-kleines-pdf-werkzeug-anleitung" target="_self">user manual</a> (German).</div>
+<div><a title="Download on GitHub" href="https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug" rel="external">Here</a> you can find the source code and the application download on GitHub.</div>
+</div>

@@ -342,187 +342,18 @@ def pdf_nacharbeiten(pfad: Path, sprache: str) -> dict:
 
 
 # =====================================================================
-# DE: CMS-Fassung fuer die Programmseite (e107), aus DEMSELBEN Text (TEXT) erzeugt.
-#     Regeln: Anleitung/CMS-HINWEISE.md -- kein <style>/<nav>/<figure>/<section>/<main>/<p>,
-#     nur Inline-Styles, nur Zeichen aus Windows-1252 (kein Pfeil, kein Minus U+2212),
-#     Bilder max-width: 100%; height: auto. Keine Seiten-Fusszeile (Webseite).
-# EN: CMS version for the program page (e107), generated from the SAME text (TEXT).
+# DE: CMS-Fassung der Programmseite (e107). Seit 27.12.2026 ein EIGENER, laengerer Text (nicht aus
+#     der kurzen PDF-Beschreibung erzeugt): gepflegt in beschreibung_cms_quelle.de.html / .en.html
+#     neben diesem Skript. Hier wird sie nur nach den CMS-Regeln (Anleitung/CMS-HINWEISE.md)
+#     geprueft und nach Release_<Version>/Webseite/ kopiert.
+# EN: CMS version of the program page. Since 2026-12-27 its OWN, longer text (not generated from the
+#     short PDF description), maintained in beschreibung_cms_quelle.de.html / .en.html; this script
+#     only checks it against the CMS rules and copies it into Release_<version>/Webseite/.
 # =====================================================================
-WEB_BILD = "/assets/legacy/e107_images/generic/"
-WEB_DOWNLOADS = "/downloads/Verschiedenes/Mathias%20kleines%20PDF-Werkzeug/"
-# DE: Dateiname des Bildes auf der Webseite (DE vorhanden aus der Anleitung, EN neu hochzuladen).
-# EN: file name of the image on the website (DE exists from the manual, EN to be uploaded).
-WEB_BILDNAME = {"de": "19_pdf_betrachter.jpg", "en": "19_pdf_betrachter_en.jpg"}
+CMS_QUELLEN = {"de": Path(__file__).with_name("beschreibung_cms_quelle.de.html"),
+               "en": Path(__file__).with_name("beschreibung_cms_quelle.en.html")}
 CMS_NAMEN = {"de": "beschreibung_cms.html", "en": "beschreibung_cms.en.html"}
 _VERBOTENE_TAGS = ("style", "nav", "figure", "figcaption", "section", "main", "p")
-_LEER = "<div>&nbsp;</div>"
-
-
-def _url(name: str) -> str:
-    """DE: Dateiname URL-kodiert wie auf der Webseite (Leerzeichen %20, # %23).
-    EN: file name URL-encoded as on the website."""
-    from urllib.parse import quote
-    return quote(name, safe="-_.~'()")
-
-
-def _cms_downloads(sprache: str) -> str:
-    """DE: Download-Zeilen (Konvention CLAUDE.md: dmg, Win.zip, Anleitungen, Changelog, GitHub).
-    EN: download lines (naming convention from CLAUDE.md)."""
-    d = WEB_DOWNLOADS
-    dmg = f"{P} Ver. {KURZ} Mac.dmg"
-    win = f"{P} Ver. {KURZ} Win.zip"
-    anl_de = f"{P} Ver. {KURZ} Bedienungsanleitung 2026-12-#00-00#.pdf"
-    anl_en = f"{P} Ver. {KURZ} Bedienungsanleitung EN 2026-12-#00-00#.pdf"
-    log_de = f"{P} Ver. {KURZ} Changelog 2026-12-#00-00#.md"
-    log_en = f"{P} Ver. {KURZ} Changelog EN 2026-12-#00-00#.md"
-    if sprache == "de":
-        t = ("Herunterladen (nach Anmeldung)", f"Version {KURZ} für macOS (dmg)", f"Version {KURZ} für Windows (zip)",
-             "alle Dateien", "Bedienungsanleitung als PDF", "deutsch", "englisch", "Änderungen",
-             "Und hier gibt es die", "Bedienungsanleitung", "online.")
-        github = ('<div><a title="Download auf GitHub" href="https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug" '
-                  'rel="external">Hier</a> geht es zum Quellcode und dem Anwendungsdownload auf GitHub.</div>')
-    else:
-        t = ("Download (after login)", f"Version {KURZ} for macOS (dmg)", f"Version {KURZ} for Windows (zip)",
-             "all files", "User manual as PDF", "German", "English", "Changes",
-             "The", "user manual", "is also available online.")
-        github = ('<div><a title="Download on GitHub" href="https://github.com/8818freak/Mathias-kleines-PDF-Werkzeug" '
-                  'rel="external">Here</a> you can find the source code and the application download on GitHub.</div>')
-    return "\n".join([
-        _LEER,
-        f'<div>{t[0]}: <a title="{t[1]}" href="{d}{_url(dmg)}" target="_self">{t[1]}</a> &middot; '
-        f'<a title="{t[2]}" href="{d}{_url(win)}" target="_self">{t[2]}</a> &middot; '
-        f'<a title="{t[3]}" href="{d.rstrip("/")}" target="_self">{t[3]}</a></div>',
-        f'<div>{t[4]}: <a title="{t[4]} – {t[5]}" href="{d}{_url(anl_de)}" target="_self">{t[5]}</a> &middot; '
-        f'<a title="{t[4]} – {t[6]}" href="{d}{_url(anl_en)}" target="_self">{t[6]}</a></div>',
-        f'<div>{t[7]}: <a title="Changelog – {t[5]}" href="{d}{_url(log_de)}" target="_self">{t[5]}</a> &middot; '
-        f'<a title="Changelog – {t[6]}" href="{d}{_url(log_en)}" target="_self">{t[6]}</a></div>',
-        f'<div>{t[8]} <a title="{t[9]}" href="/mathias-kleines-pdf-werkzeug-anleitung" target="_self">{t[9]}</a> '
-        f'{t[10]}</div>',
-        github,
-    ])
-
-
-def cms_fassung(sprache: str) -> str:
-    """DE: TEXT[sprache] in CMS-sicheres HTML umwandeln (Kopfbild und Inhaltsverzeichnis entfallen,
-        Ueberschriften als fette div, Aufzaehlungen als "– "-Zeilen wie auf den uebrigen Programmseiten).
-    EN: convert TEXT[sprache] to CMS-safe HTML (header image and contents box dropped)."""
-    from html.parser import HTMLParser
-
-    raus: list[str] = []
-
-    class Umwandler(HTMLParser):
-        def __init__(self):
-            super().__init__(convert_charrefs=False)
-            self.stapel: list[str] = []      # DE: offene Bloecke. EN: open blocks.
-            self.ueberspringen = 0
-            self.ol_nr = 0
-            self.in_ol = False
-
-        def handle_starttag(self, tag, attrs):
-            a = dict(attrs)
-            klasse = a.get("class", "")
-            if self.ueberspringen:
-                if tag == "div":
-                    self.ueberspringen += 1
-                return
-            if tag == "img":
-                if klasse == "kopf":
-                    return
-                raus.append(f'<div><img src="{WEB_BILD}{WEB_BILDNAME[sprache]}" alt="{a.get("alt", "")}" '
-                            'style="max-width: 100%; height: auto; display: block; border: 0;" /></div>')
-                return
-            if tag == "div" and klasse == "toc":
-                self.ueberspringen = 1
-                return
-            if tag == "h1":
-                raus.append('<div><strong><span style="font-size: medium;">')
-                self.stapel.append("</span></strong></div>")
-            elif tag == "h2":
-                raus.append(_LEER + f'\n<div id="{a.get("id", "")}"><strong>')
-                self.stapel.append("</strong></div>\n" + _LEER)
-            elif tag == "div" and klasse == "abb":
-                raus.append(_LEER + "\n<div>")
-                self.stapel.append("</div>\n" + _LEER)
-            elif tag == "div" and klasse == "unter":
-                raus.append('<div><small>')
-                self.stapel.append("</small></div>")
-            elif tag == "div" and klasse == "fuss":
-                raus.append(_LEER + "\n<div>")
-                self.stapel.append("</div>")
-            elif tag in ("div", "p"):
-                raus.append("<div>")
-                self.stapel.append("</div>")
-            elif tag == "ul":
-                self.stapel.append("")
-            elif tag == "ol":
-                self.in_ol, self.ol_nr = True, 0
-                self.stapel.append("")
-            elif tag == "li":
-                self.ol_nr += 1
-                raus.append(f"<div>{self.ol_nr}. " if self.in_ol else "<div>– ")
-                self.stapel.append("</div>")
-            elif tag == "b" or tag == "strong":
-                raus.append("<strong>")
-                self.stapel.append("</strong>")
-            elif tag == "i" or tag == "em":
-                raus.append("<em>")
-                self.stapel.append("</em>")
-            elif tag == "a":
-                href = a.get("href", "")
-                # DE: eigene Seiten relativ (CMS-Konvention). EN: own pages relative.
-                if href.startswith("https://www.telefonanleitungen.de/"):
-                    href = href[len("https://www.telefonanleitungen.de"):]
-                extern = ' rel="external"' if href.startswith("http") else ' target="_self"'
-                raus.append(f'<a title="{a.get("title", "")}" href="{href}"{extern}>' if a.get("title")
-                            else f'<a href="{href}"{extern}>')
-                self.stapel.append("</a>")
-            elif tag == "br":
-                raus.append("<br />")
-            else:
-                self.stapel.append("")
-
-        def handle_endtag(self, tag):
-            if self.ueberspringen:
-                if tag == "div":
-                    self.ueberspringen -= 1
-                return
-            if tag in ("img", "br"):
-                return
-            if tag == "ol":
-                self.in_ol = False
-            if self.stapel:
-                raus.append(self.stapel.pop())
-
-        def handle_data(self, data):
-            if not self.ueberspringen:
-                # DE: Leerraum zusammenfassen, aber Rand-Leerzeichen an Inline-Tags behalten.
-                # EN: collapse whitespace but keep edge spaces next to inline tags.
-                raus.append(re.sub(r"\s+", " ", data))
-
-        def handle_entityref(self, name):
-            if not self.ueberspringen:
-                raus.append(f"&{name};")
-
-        def handle_charref(self, name):
-            if not self.ueberspringen:
-                raus.append(f"&#{name};")
-
-    rumpf = TEXT[sprache].replace("{KOPF}", "").replace("{BILD}", "")
-    Umwandler().feed(rumpf)
-    inhalt = "".join(raus)
-    # DE: Zeilen ordnen: jede div auf eine eigene Zeile. EN: one div per line.
-    inhalt = re.sub(r"\s*(<div[ >])", r"\n\1", inhalt).strip()
-    inhalt = re.sub(r"(<div[^>]*>(?:<small>|<strong><span[^>]*>)?) +", r"\1", inhalt)
-    inhalt = re.sub(r" +((?:</small>|</span></strong>)?</div>)", r"\1", inhalt)
-    inhalt = re.sub(r" {2,}", " ", inhalt)
-    inhalt = re.sub(r"(" + re.escape(_LEER) + r"\s*){2,}", _LEER + "\n", inhalt)
-    inhalt = inhalt.replace("\u2192", "->").replace("\u2212", "-")
-    quelle = "app/doku/kurzbeschreibung_erzeugen.py"
-    kopf = (f"<!--\n  DE: CMS-taugliche Kurzbeschreibung fuer die Programmseite (e107-CMS), AUTOMATISCH erzeugt aus\n"
-            f"      {quelle} (Text TEXT['{sprache}'], dieselbe Quelle wie das PDF) -- nicht von Hand aendern,\n"
-            f"      sondern dort aendern und neu erzeugen. Regeln: Anleitung/CMS-HINWEISE.md\n"
-            f"  EN: CMS-ready short description, generated automatically from {quelle}.\n-->\n")
-    return kopf + "<div>\n" + inhalt + "\n" + _cms_downloads(sprache) + "\n</div>\n"
 
 
 def cms_pruefen(html: str) -> list[str]:
@@ -567,8 +398,12 @@ def main() -> int:
     web_ordner = ziel_ordner.parent / "Webseite"
     web_ordner.mkdir(parents=True, exist_ok=True)
     for sprache in ("de", "en"):
-        html = cms_fassung(sprache)
+        html = CMS_QUELLEN[sprache].read_text(encoding="utf-8")
         fehler = cms_pruefen(html)
+        # DE: Versionsnummer in den Download-Links muss zur Programmversion passen.
+        # EN: the version in the download links must match the program version.
+        if f"Ver.%20{KURZ}%20" not in html or re.search(r"Ver\.%20(?!" + re.escape(KURZ) + r"%20)[0-9.]+%20", html):
+            fehler.append(f"Download-Links nicht auf Version {KURZ}")
         (web_ordner / CMS_NAMEN[sprache]).write_text(html, encoding="utf-8")
         gut &= not fehler
         print("OK  " if not fehler else "FEHL", web_ordner / CMS_NAMEN[sprache], fehler or "CMS-Regeln eingehalten")
